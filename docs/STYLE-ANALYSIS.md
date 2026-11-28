@@ -1,8 +1,7 @@
 # Style Analysis — reference Shorts (visual pass)
 
 Date: 2026-11-29 | PC: Office
-Source: `Shorts-refs/The-48-Laws-SnapYT_App.mp4` (360x640, 116 s). Frames extracted to
-`Shorts-refs/frames/` (ref-sheet 4x2, four face close-ups). Nothing copied or traced.
+Source: `Shorts-refs/The-48-Laws-SnapYT_App.mp4` (360x640, 116 s); frames in `Shorts-refs/frames/` (4x2 sheet + 4 close-ups). Nothing copied or traced.
 
 ## Head and face
 
@@ -38,5 +37,4 @@ Source: `Shorts-refs/The-48-Laws-SnapYT_App.mp4` (360x640, 116 s). Frames extrac
 ## Where I am unsure
 
 - Exact hex values: 360p compression shifts colour, so I matched by eye, not by sampler.
-- Whether a 1px outline exists on some shapes; at this resolution it is not separable from shading.
-- Audio, music and voice are outside this visual pass and are not judged here.
+- Whether a 1px outline exists on some shapes; audio, music and voice are outside this visual pass.

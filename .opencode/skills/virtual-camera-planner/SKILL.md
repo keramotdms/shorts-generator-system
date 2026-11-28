@@ -22,7 +22,7 @@ Write a timed camera plan that tells the SVG renderer when to pan or zoom a flat
 
 # Input
 
-- `projects/<project>/05-scene/scenario-designer.json`
+- `projects/<project>/05-scene/scene-plan.json`
 - Context is read through project-memory from `config/channel.json` and `config/style-bible.json`; nothing niche/language/style is hardcoded.
 - `PROJECT` environment variable (defaults to `_template`).
 
@@ -92,7 +92,7 @@ Schema: `config/schemas/plan.json`
 # Steps
 
 1. Read safe margins and resolution from project-memory before opening the scene layout.
-2. Validate projects/<project>/05-scene/scenario-designer.json and list its scenes.
+2. Validate projects/<project>/05-scene/scene-plan.json and list its scenes.
 3. Assign at most two moves per scene with durations between 2 and 5 seconds.
 4. Check each zoom against the 8% cap and each pan against the caption band.
 5. Write the camera plan to projects/<project>/05-scene/virtual-camera-planner.json.

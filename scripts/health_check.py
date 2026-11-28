@@ -64,6 +64,12 @@ REQUIRED_FILES = [
     "config/schemas/manual-input.json",
     "config/schemas/media-effect.json",
     "config/schemas/trend-report.json",
+    "config/schemas/style-profile.json",
+    "config/schemas/character-brief.json",
+    "config/schemas/cast.json",
+    "config/schemas/scene-plan.json",
+    "config/style-profiles/explainer-limited.json",
+    "docs/GUIDELINES.md",
     "tests/fixtures/latest_script.json",
     "tests/fixtures/captions.json",
     "assets/character-parts/parts.json",
@@ -358,6 +364,52 @@ def check_output_formats() -> None:
         report("PASS", f"{summary['checked']} declared output file(s) match their formats")
 
 
+def check_style_profiles() -> None:
+    """Validate every style profile and the template project's profile/cast links."""
+    try:
+        import schema_validator
+    except Exception as exc:
+        report("FAIL", f"style profile check could not import schema_validator: {exc}")
+        return
+
+    folder = ROOT / "config" / "style-profiles"
+    profiles = sorted(folder.glob("*.json")) if folder.is_dir() else []
+    if not profiles:
+        report("FAIL", "No style profiles in config/style-profiles")
+        return
+    for path in profiles:
+        errors = schema_validator.validate_file("style-profile", path)
+        if errors:
+            report("FAIL", f"Style profile invalid: {path.name} ({errors[0]})")
+        else:
+            report("PASS", f"Style profile valid: {path.name}")
+
+    template = ROOT / "projects" / "_template" / "project.json"
+    if not template.is_file():
+        return
+    try:
+        data = json.loads(template.read_text(encoding="utf-8"))
+    except json.JSONDecodeError as exc:
+        report("FAIL", f"Invalid JSON: projects/_template/project.json ({exc})")
+        return
+    missing = [key for key in ("language", "style_profile", "cast", "voice_source") if key not in data]
+    if missing:
+        report("FAIL", f"projects/_template/project.json missing: {', '.join(missing)}")
+        return
+    report("PASS", "projects/_template/project.json declares language, style_profile, cast and voice_source")
+    profile = folder / f"{data['style_profile']}.json"
+    if profile.is_file():
+        report("PASS", f"Template style profile exists: {profile.name}")
+    else:
+        report("FAIL", f"Template style profile missing: {profile.name}")
+    for character_id in data.get("cast", []):
+        design = ROOT / "assets" / "characters" / str(character_id) / "character.json"
+        if design.is_file():
+            report("PASS", f"Cast member has a character design: {character_id}")
+        else:
+            report("WARN", f"Cast member has no character design yet: {character_id}")
+
+
 def check_gitignore() -> None:
     path = ROOT / ".gitignore"
     if not path.is_file():
@@ -380,6 +432,7 @@ def main() -> None:
     check_dirs()
     check_files()
     check_json()
+    check_style_profiles()
     check_skills()
     check_blocked_skills()
     check_optional_tools()

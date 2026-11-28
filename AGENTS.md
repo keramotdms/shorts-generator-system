@@ -12,6 +12,10 @@ Beginner-friendly, step-by-step build of an automated system for 2D animated You
 - Video length: 30–60 seconds, 9:16
 - Editing/rendering: FFmpeg + Python
 
+## Guidelines
+
+- `docs/GUIDELINES.md` holds the seven binding build rules: nothing hardcoded, character first, originality, visual verification, deterministic output, honest failure, limited animation. Read it before building anything.
+
 ## SAFETY RULES
 
 Applies to every session. Do not repeat them and do not override them.

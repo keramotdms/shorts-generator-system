@@ -1,0 +1,82 @@
+{
+  "id": "explainer-limited",
+  "version": 1,
+  "description": "Universal 2D flat-vector limited-animation explainer for vertical Shorts and Reels: mostly static art, micro-motion, captions carry the rhythm.",
+  "format": {
+    "width": 1080,
+    "height": 1920,
+    "fps": 30,
+    "video_codec": "h264",
+    "pixel_format": "yuv420p",
+    "audio_codec": "aac"
+  },
+  "cuts": {
+    "hard_pct": 65,
+    "soft_pct": 35,
+    "soft_frames": [3, 7],
+    "avg_shot_sec": [5, 10]
+  },
+  "camera": {
+    "push_in_pct_per_sec": [0.5, 1.0],
+    "pan_pct_per_sec_max": 0.2
+  },
+  "character_motion": {
+    "head_tilt_deg": 8,
+    "yaw_deg": [-20, 0, 20],
+    "yaw_change_sec": [0.4, 1.0],
+    "blink_sec": [3, 5],
+    "gaze": "viewer",
+    "brow": "expression-driven",
+    "mouth_source": "captions",
+    "breathing_pct": 0.5,
+    "hold_frame_pct": [50, 60]
+  },
+  "shot_types": ["wide", "medium", "closeup", "insert", "two-shot"],
+  "ui_templates": ["hook-question", "info-card", "quote-card", "end-question"],
+  "captions": {
+    "box_style": "dark_rounded",
+    "words_per_caption": [2, 5],
+    "change_sec": 1.5,
+    "highlight_words": [1, 2],
+    "highlight_colors": ["#F2C14E"],
+    "text_color": "#FFFFFF",
+    "position": "bottom_center",
+    "y_pct": [72, 80],
+    "safe_zone": {"top": 220, "bottom": 420, "side": 72},
+    "fade_frames": [2, 3]
+  },
+  "title_plaque": {
+    "enabled": true,
+    "position": "top_center",
+    "fill": "#742C2A",
+    "text_color": "#E3DED4",
+    "border_color": "#AC7D56",
+    "border_width": 2,
+    "radius": 24
+  },
+  "watermark": {
+    "enabled": true,
+    "text_source": "channel.brand.name",
+    "position": "top_left",
+    "opacity": 0.6
+  },
+  "grades": [
+    {"id": "warm-red", "warmth": 0.45, "contrast": 1.08, "tint": "#742C2A"},
+    {"id": "night-blue", "warmth": -0.35, "contrast": 1.12, "tint": "#141E24"},
+    {"id": "golden", "warmth": 0.6, "contrast": 1.05, "tint": "#C9963F"}
+  ],
+  "background": {
+    "blur_std_dev": [10, 16],
+    "vignette_pct": [15, 30],
+    "bokeh": true
+  },
+  "audio": {
+    "target_lufs": -14,
+    "true_peak_dbfs_max": -2,
+    "max_silence_sec": 0.4,
+    "music_bed": true
+  },
+  "story": {
+    "beats": ["hook_question", "middle_info_card", "end_question"]
+  }
+}

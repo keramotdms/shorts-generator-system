@@ -301,13 +301,20 @@ def cmd_collector(args: argparse.Namespace) -> None:
     characters["designs"] = {design_path.name: design}
 
     scene_data = script_data.get("scenes", []) if isinstance(script_data, dict) else []
+    plan_path = lib.stage(5, "scene-plan.json")
+    plan = lib.read_json(plan_path, required=False) or {}
+    plan_scenes = plan.get("scenes", []) if isinstance(plan, dict) else []
     scene_images: list[str] = []
     scene_files: list[str] = []
-    fallback_image = lib.ROOT / "assets" / "scenes" / "scene-warm-desk-smile.png"
     for index in range(1, len(scene_data) + 1):
         image = lib.stage(5, f"scene_{index:03d}.png")
+        if not image.is_file() and index - 1 < len(plan_scenes):
+            plate = plan_scenes[index - 1].get("scene_plate")
+            candidate = lib.ROOT / str(plate) if plate else None
+            if candidate is not None and candidate.is_file():
+                image = candidate
         if not image.is_file():
-            image = fallback_image
+            image = lib.ROOT / "assets" / "scenes" / "scene-warm-desk-smile.png"
         if not image.is_file():
             raise lib.SkillError(f"Missing input file: {lib.relative(image)}")
         scene_images.append(lib.relative(image))
@@ -319,6 +326,7 @@ def cmd_collector(args: argparse.Namespace) -> None:
         "script": script_data,
         "voiceover": lib.relative(voice) if voice.is_file() else None,
         "characters": characters,
+        "scene_plan": lib.relative(plan_path) if plan_path.is_file() else None,
         "scene_images": scene_images,
         "scenes": scene_files,
         "status": "PASS" if voice.is_file() else "WARN",
@@ -848,6 +856,25 @@ def self_test(skill: str) -> int:
         data = lib.read_json(VALID / "captions.json")
         assert len(data["captions"]) >= 3, data
         print(f"PASS {skill}: caption schema verified ({len(data['captions'])} real caption blocks)")
+    elif skill == "scenario-designer":
+        profile_path = lib.CONFIG_DIR / "style-profiles" / "explainer-limited.json"
+        lib.validate_schema("style-profile", profile_path)
+        lib.validate_schema("scene-plan", VALID / "scene-plan.json")
+        profile = lib.read_json(profile_path)
+        plan = lib.read_json(VALID / "scene-plan.json")
+        assert plan["style_profile"] == profile["id"], plan
+        assert plan["format"]["fps"] == profile["format"]["fps"], plan
+        assert plan["format"]["width"] == profile["format"]["width"], plan
+        assert len(plan["scenes"]) >= 3, plan
+        assert all(scene["end"] > scene["start"] for scene in plan["scenes"]), plan
+        assert plan["scenes"][0]["start"] == 0, plan
+        assert plan["scenes"][-1]["end"] == plan["total_duration_sec"], plan
+        change = {scene["captions"]["change_sec"] for scene in plan["scenes"]}
+        assert change == {profile["captions"]["change_sec"]}, change
+        print(
+            f"PASS {skill}: {len(plan['scenes'])} scenes match profile {profile['id']} "
+            f"({profile['format']['fps']} fps, {profile['captions']['change_sec']} s captions)"
+        )
     elif skill == "script-voice-character-collector":
         lib.validate_schema("latest_script", VALID / "latest_script.json")
         lib.validate_schema("collection", VALID / "collection.json")

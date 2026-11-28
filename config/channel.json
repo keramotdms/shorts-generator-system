@@ -8,5 +8,10 @@
     "resolution": "1080x1920"
   },
   "editing_tool": "FFmpeg + Python",
-  "platforms": ["YouTube Shorts", "Facebook Reels"]
+  "platforms": ["YouTube Shorts", "Facebook Reels"],
+  "brand": {
+    "name": "TO BE DECIDED",
+    "watermark_position": "top_left",
+    "note": "Ask once for the channel name, save it here, then the style profile watermark reads channel.brand.name."
+  }
 }

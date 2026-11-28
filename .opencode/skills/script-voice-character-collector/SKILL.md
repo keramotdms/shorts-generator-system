@@ -23,7 +23,7 @@ Collects script, voice and character inputs.
 - `projects/<project>/02-script/latest_script.json`
 - `projects/<project>/03-voice/voiceover.mp3`
 - `assets/characters/creator-01/character.json`
-- `assets/scenes/scene-warm-desk-smile.png`
+- `projects/<project>/05-scene/scene-plan.json` — scene order and plate paths from scenario-designer.
 - Context is read through project-memory from `config/channel.json` and `config/style-bible.json`; nothing niche/language/style is hardcoded.
 - `PROJECT` environment variable (defaults to `_template`).
 
@@ -36,8 +36,8 @@ Collects script, voice and character inputs.
 # Steps
 
 1. Read context through project-memory (`config/channel.json` + `config/style-bible.json`). Validate `projects/<project>/02-script/latest_script.json` with `python scripts/schema_validator.py latest_script projects/<project>/02-script/latest_script.json`; stop on failure.
-2. Confirm the three production inputs exist: `projects/<project>/03-voice/voiceover.mp3`, `projects/<project>/03-voice/captions.json` (word timings from voiceover-generator) and at least one file in `assets/characters/*.json`. Report each missing path explicitly.
-3. Run `python scripts/skill_tools.py script-voice-character-collector run` with `PROJECT=<project>`. The helper builds `collection.json` with `project`, `context`, `script`, `voiceover`, `characters` and `status`; `status` is `PASS` only when the MP3 exists, otherwise `WARN`.
+2. Confirm the production inputs exist: `projects/<project>/03-voice/voiceover.mp3`, `projects/<project>/03-voice/captions.json` (word timings from voiceover-generator), at least one file in `assets/characters/*.json` and `projects/<project>/05-scene/scene-plan.json`. Report each missing path explicitly.
+3. Run `python scripts/skill_tools.py script-voice-character-collector run` with `PROJECT=<project>`. The helper builds `collection.json` with `project`, `context`, `script`, `voiceover`, `characters`, `scene_images`, `scenes` and `status`; it reads each scene plate from the scene plan (falling back to `projects/<project>/05-scene/scene_001.png`), and `status` is `PASS` only when the MP3 exists, otherwise `WARN`.
 4. Write the result to `projects/<project>/05-scene/collection.json`; create the folder first. Do not copy any JSON into a skill folder.
 5. Run `python scripts/schema_validator.py collection projects/<project>/05-scene/collection.json`, re-open the file, and log any problem via error-log-keeper at `projects/<project>/08-final-test/error-log.jsonl`.
 
@@ -45,6 +45,7 @@ Collects script, voice and character inputs.
 - `collection.json` passes `config/schemas/collection.json`.
 - `context.niche`, `context.language` and `context.audience_location` match channel config exactly.
 - `script` is the full latest script object, not a path string.
+- `scene_images[]` follows the scene plan plates when it exists, and `scenes[]` has one entry per script scene.
 - `voiceover` is a relative path that exists, or `null` with `status: WARN`.
 
 **Output format (short example)**

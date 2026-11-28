@@ -1,0 +1,77 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "scene-plan.json",
+  "title": "Scene plan",
+  "type": "object",
+  "required": ["version", "project", "style_profile", "format", "total_duration_sec", "scenes"],
+  "properties": {
+    "version": {"type": "integer", "minimum": 1},
+    "project": {"type": "string", "minLength": 1},
+    "style_profile": {"type": "string", "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$"},
+    "format": {
+      "type": "object",
+      "required": ["width", "height", "fps"],
+      "properties": {
+        "width": {"type": "integer", "minimum": 1},
+        "height": {"type": "integer", "minimum": 1},
+        "fps": {"type": "integer", "minimum": 1, "maximum": 120}
+      }
+    },
+    "total_duration_sec": {"type": "number", "minimum": 1, "maximum": 60},
+    "scenes": {
+      "type": "array", "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": [
+          "scene_number", "start", "end", "speaker", "shot_type", "scene_plate",
+          "grade", "ui_template", "cut", "camera", "motion", "captions"
+        ],
+        "properties": {
+          "scene_number": {"type": "integer", "minimum": 1},
+          "start": {"type": "number", "minimum": 0},
+          "end": {"type": "number", "minimum": 0},
+          "speaker": {"type": "string", "minLength": 1},
+          "shot_type": {"type": "string", "enum": ["wide", "medium", "closeup", "insert", "two-shot", "over-shoulder"]},
+          "scene_plate": {"type": "string", "minLength": 3},
+          "grade": {"type": "string", "minLength": 3},
+          "ui_template": {"type": "string", "minLength": 3},
+          "cut": {
+            "type": "object",
+            "required": ["type", "soft_frames"],
+            "properties": {
+              "type": {"type": "string", "enum": ["hard", "soft"]},
+              "soft_frames": {"type": "integer", "minimum": 0, "maximum": 30}
+            }
+          },
+          "camera": {
+            "type": "object",
+            "required": ["push_in_pct", "pan_pct"],
+            "properties": {
+              "push_in_pct": {"type": "number", "minimum": 0, "maximum": 20},
+              "pan_pct": {"type": "number", "minimum": 0, "maximum": 10}
+            }
+          },
+          "motion": {
+            "type": "object",
+            "required": ["tilt_deg", "yaw_deg", "blink_sec", "hold_frames"],
+            "properties": {
+              "tilt_deg": {"type": "number", "minimum": -45, "maximum": 45},
+              "yaw_deg": {"type": "number", "minimum": -90, "maximum": 90},
+              "blink_sec": {"type": "number", "minimum": 0.5, "maximum": 30},
+              "hold_frames": {"type": "integer", "minimum": 0, "maximum": 10000}
+            }
+          },
+          "captions": {
+            "type": "object",
+            "required": ["first_index", "last_index", "change_sec"],
+            "properties": {
+              "first_index": {"type": "integer", "minimum": 0},
+              "last_index": {"type": "integer", "minimum": 0},
+              "change_sec": {"type": "number", "minimum": 0.3, "maximum": 5}
+            }
+          }
+        }
+      }
+    }
+  }
+}

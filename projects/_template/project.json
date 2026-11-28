@@ -5,11 +5,14 @@
   "niche": "Personal finance / side hustles",
   "language": "bn",
   "audience_location": "Bangladesh / Bangla-speaking",
+  "style_profile": "explainer-limited",
+  "cast": ["creator-01"],
+  "voice_source": "tts",
   "video": {
     "length_sec": [30, 60],
     "aspect_ratio": "9:16",
     "resolution": "1080x1920"
   },
   "pipeline_state": "pipeline-state.json",
-  "note": "Copy this folder to create a real project. Generated data goes in the numbered stage folders."
+  "note": "Copy this folder to create a real project. Generated data goes in the numbered stage folders. cast[] lists character ids from assets/characters/; voice_source is record or tts."
 }

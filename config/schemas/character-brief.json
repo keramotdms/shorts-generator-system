@@ -1,0 +1,54 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "character-brief.json",
+  "title": "Character brief",
+  "type": "object",
+  "required": [
+    "id", "name", "role", "style_profile", "age", "gender", "language",
+    "appearance", "costume", "expressions"
+  ],
+  "properties": {
+    "id": {"type": "string", "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$"},
+    "name": {"type": "string", "minLength": 1},
+    "role": {"type": "string", "enum": ["speaker", "extra", "narrator"]},
+    "style_profile": {"type": "string", "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$"},
+    "age": {"type": "integer", "minimum": 1, "maximum": 120},
+    "gender": {"type": "string", "enum": ["male", "female", "neutral"]},
+    "language": {"type": "string", "enum": ["bn", "en"]},
+    "appearance": {
+      "type": "object",
+      "required": ["skin_tone", "hair_style", "build"],
+      "properties": {
+        "skin_tone": {"type": "string", "pattern": "^#[0-9A-Fa-f]{6}$"},
+        "hair_style": {"type": "string", "minLength": 2},
+        "facial_hair": {"type": "string"},
+        "build": {"type": "string", "enum": ["slim", "average", "broad"]},
+        "glasses": {"type": "boolean"}
+      }
+    },
+    "costume": {
+      "type": "object",
+      "required": ["name", "colors"],
+      "properties": {
+        "name": {"type": "string", "minLength": 2},
+        "colors": {
+          "type": "array", "minItems": 1,
+          "items": {"type": "string", "pattern": "^#[0-9A-Fa-f]{6}$"}
+        }
+      }
+    },
+    "expressions": {
+      "type": "array", "minItems": 1, "maxItems": 6,
+      "items": {"type": "string", "enum": ["neutral", "smile", "surprised", "sad", "angry", "teary"]}
+    },
+    "props": {
+      "type": "array",
+      "items": {"type": "string", "minLength": 2}
+    },
+    "references": {
+      "type": "array",
+      "items": {"type": "string", "minLength": 3}
+    },
+    "notes": {"type": "string"}
+  }
+}

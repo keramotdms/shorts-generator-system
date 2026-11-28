@@ -1,0 +1,51 @@
+{
+  "version": 1,
+  "project": "_template",
+  "style_profile": "explainer-limited",
+  "format": {"width": 1080, "height": 1920, "fps": 30},
+  "total_duration_sec": 40,
+  "scenes": [
+    {
+      "scene_number": 1,
+      "start": 0,
+      "end": 12,
+      "speaker": "SPEAKER_1",
+      "shot_type": "medium",
+      "scene_plate": "assets/scenes/scenery/study-desk.png",
+      "grade": "warm-red",
+      "ui_template": "hook-question",
+      "cut": {"type": "hard", "soft_frames": 0},
+      "camera": {"push_in_pct": 9.6, "pan_pct": 1.2},
+      "motion": {"tilt_deg": 6, "yaw_deg": 0, "blink_sec": 4, "hold_frames": 198},
+      "captions": {"first_index": 0, "last_index": 3, "change_sec": 1.5}
+    },
+    {
+      "scene_number": 2,
+      "start": 12,
+      "end": 26,
+      "speaker": "SPEAKER_1",
+      "shot_type": "closeup",
+      "scene_plate": "assets/scenes/scenery/shop-interior.png",
+      "grade": "golden",
+      "ui_template": "info-card",
+      "cut": {"type": "soft", "soft_frames": 5},
+      "camera": {"push_in_pct": 11.2, "pan_pct": 1.4},
+      "motion": {"tilt_deg": -6, "yaw_deg": 20, "blink_sec": 3.5, "hold_frames": 231},
+      "captions": {"first_index": 4, "last_index": 7, "change_sec": 1.5}
+    },
+    {
+      "scene_number": 3,
+      "start": 26,
+      "end": 40,
+      "speaker": "SPEAKER_1",
+      "shot_type": "wide",
+      "scene_plate": "assets/scenes/scenery/street-night.png",
+      "grade": "night-blue",
+      "ui_template": "end-question",
+      "cut": {"type": "hard", "soft_frames": 0},
+      "camera": {"push_in_pct": 11.2, "pan_pct": 1.4},
+      "motion": {"tilt_deg": 4, "yaw_deg": -20, "blink_sec": 5, "hold_frames": 231},
+      "captions": {"first_index": 8, "last_index": 11, "change_sec": 1.5}
+    }
+  ]
+}

@@ -42,6 +42,10 @@ def setup_dummy() -> None:
         "duration_sec": 5,
         "source": "tests/fixtures/latest_script.json",
         "aspect_ratio": "9:16",
+        "language": "bn",
+        "style_profile": "explainer-limited",
+        "cast": ["creator-01"],
+        "voice_source": "tts",
     })
 
 

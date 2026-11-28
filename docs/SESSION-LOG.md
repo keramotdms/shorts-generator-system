@@ -4,6 +4,23 @@ One entry per work session. Newest entry goes at the top.
 
 Backfilled from `git log` on 2026-11-24 using these known facts: **Home = toolchain setup (`fb84b29`)**, **Office = everything else**. No commit needed `PC: Unknown`.
 
+## 2026-11-29 | PC: Office | commit: 71cbf7dc868420489342b0317d275bfd08bec211
+
+### What was done
+
+- Pulled `origin/main` (`75b76e2` -> `058933b`); installed nothing and touched no `.env`, Windows setting or third-party skill.
+- Confirmed vision works: viewed `assets/scenes/stage1-elder-medium.png` and described it in 5 lines.
+- Built `Shorts-refs/frames/` with FFmpeg: an 8-frame 4x2 `ref-sheet.png` and four 540px face close-ups (elder, mustache man, young man, woman); `Shorts-refs/` is gitignored and nothing was committed from it.
+- Rewrote `docs/STYLE-ANALYSIS.md` from the frame sheet (40 lines) covering head, eyes, brows, nose, mouth, hair/beard, clothing, hands, shading and background blur.
+
+### What is pending
+
+- Stage 1 visual verdict from the user; Stage 2 (scene blur, silhouettes, lighting, captions) not started.
+
+### Next step
+
+- Get OK on the style analysis, then start Stage 2 scene backgrounds.
+
 ## 2026-11-26 | PC: Office | commit: 534452af809a098e0ad99b38f6f400b0ad307cb2
 
 ### What was done

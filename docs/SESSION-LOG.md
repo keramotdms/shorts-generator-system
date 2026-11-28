@@ -4,6 +4,26 @@ One entry per work session. Newest entry goes at the top.
 
 Backfilled from `git log` on 2026-11-24 using these known facts: **Home = toolchain setup (`fb84b29`)**, **Office = everything else**. No commit needed `PC: Unknown`.
 
+## 2026-11-29 | PC: Office | commit: 8549284ea65042dddd05bd9ce8a7727c2c29afd6
+
+### What was done
+
+- Pulled `origin/main` (`2e4e3da`, already current); installed nothing, touched no `.env`, Windows setting or third-party skill.
+- Added `docs/GUIDELINES.md` with the seven binding rules and an `AGENTS.md` pointer; added `style-profile`, `character-brief`, `cast` and `scene-plan` schemas plus `config/style-profiles/explainer-limited.json` (1080x1920/30 fps, 65/35 cuts, 5-10 s shots, 1.5 s captions, -14 LUFS).
+- Extended `projects/_template/project.json` with `style_profile`, `cast[]`, `voice_source` and `language`; added `channel.brand` for the watermark source.
+- Turned `scenario-designer` into the scene planner: reads the tagged script, captions, scenery map and style profile, writes only `projects/<project>/05-scene/scene-plan.json`; collector and virtual-camera-planner now read that plan.
+- Updated contracts, `docs/OUTPUT-FORMATS.md`, health_check (profile/cast validation) and tests. `health_check` 110 PASS / 0 FAIL; `test_skills` 94 skills / 51 self-tests; `test_formats` and `test_chain` PASS; `test_no_template` PASS.
+
+### What is pending
+
+- Home PC engine benchmark (skipped here by instruction).
+- Character studio cast sheet/QA wiring and the video/caption studio stage.
+- User's visual verdict on the new scene-plan/profile system.
+
+### Next step
+
+- Wait for OK, then wire the cast/character studio or the caption/video studio to the new style profile.
+
 ## 2026-11-29 | PC: Office | commit: 71cbf7dc868420489342b0317d275bfd08bec211
 
 ### What was done

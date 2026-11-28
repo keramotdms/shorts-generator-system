@@ -1,41 +1,42 @@
-# Style Analysis — reference Shorts
+# Style Analysis — reference Shorts (visual pass)
 
-Date: 2026-11-27 | PC: Office
-Sources: `3-Idiots-2009-SnapYT.App.mp4` (143 s), `The-48-Laws-SnapYT.App.mp4` (116 s), both
-360x640 / 30 fps / H.264 ~594 kbps / AAC stereo 48 kHz. Measured only; nothing copied.
+Date: 2026-11-29 | PC: Office
+Source: `Shorts-refs/The-48-Laws-SnapYT_App.mp4` (360x640, 116 s). Frames extracted to
+`Shorts-refs/frames/` (ref-sheet 4x2, four face close-ups). Nothing copied or traced.
 
-## Pacing and camera
+## Head and face
 
-- 18 hard cuts in the 143 s video, 10 in the 116 s video (one 5-shot burst at 15.3-16.4 s).
-- The rest is slow motion on static art: 5-10% zoom per shot (Ken Burns) plus small pans.
-- Audio never falls below -32 dB for 0.4 s → narration over a continuous music bed, no silent gaps.
+- Head is a soft oval/rounded square, widest at the cheeks, small rounded chin, no jaw corner;
+  the short neck is nearly as wide as the jaw and merges into the collar with no outline.
+- Head is large: roughly one third of the visible body height.
+- Eyes: big white ovals, dark brown iris, black pupil, one white highlight; thin upper-lid line,
+  no lashes, lower lid mostly implied. Iris sits slightly high, looking at the viewer.
+- Brows: thick, soft-edged, gently arched, a shade darker than the hair; they carry most of the
+  expression.
+- Nose: minimal. One soft shadow wedge on the shaded side plus a small nostril tick; no outline.
+- Mouth: small. Neutral is a short dark line; the mustache man has an open smile with white teeth;
+  the elder has a small closed frown. Lips are not strongly coloured.
 
-## Characters
+## Hair, beard, clothing
 
-- Flat vector, no face outlines, soft edge shading, head ~0.35 of body height, 3-tone skin shading.
-- Story A: young woman (long black braid, gold hoops, pink kameez + mint dupatta, tears), mother
-  (green saree), Lamia (blue saree, yellow blouse, glasses, bun); extras are flat silhouettes.
-- Story B: elderly father (white beard, cap, glasses, white panjabi + brown shawl), Kamal
-  (mustache, maroon panjabi, gold chain), young man in a light blue shirt.
+- Hair is one solid silhouette with 2-3 tone bands and 2-3 thin strand lines, not many strands.
+- Elder: grey-white skullcap-like hair and a full beard hugging the jaw, with a white mustache.
+- Mustache man: bald crown, grey side patches, thick black mustache.
+- Young man: black side-part with a clean, low hairline; woman: green dupatta with red border.
+- Clothing is flat base colour + one darker fold shape per side + a lighter lit panel, thin
+  collar/placket lines, small button dots, a thin bright gold chain. Sleeves end in a cuff line.
 
-## Text
+## Hands, shading, background
 
-- Watermark "Fahad Bhuiyan" top-left on every frame.
-- Narration caption bottom-centre: black rounded pill, bold white Bengali, key words in yellow.
-- Title chip top-centre: red or green rounded rectangle with drop shadow, one line.
-
-## Motion graphics (recurring templates)
-
-- WhatsApp chat mockup (green header, voice-note waveform, sticker, Bangla Gboard, status bar).
-- Calendar card, analog wall clock, official result table with red stamp, laptop video call,
-  notebook + coffee, falling taka notes, bokeh particles, gold-framed "LAW 2" book card,
-  red circle/underline annotations, split-screen wipe.
-
-## Background and colour
-
-- Blurred depth-of-field plates, warm brown/teal grading, bokeh highlights, sharp midground props.
+- Hands are mitten palms with separate rounded fingers and a thumb; 2-3 thin crease lines;
+  often open near the chest. Fingers are simplified, never anatomically detailed.
+- No black outline on skin or cloth. Light comes from top-left: soft shadow on the right,
+  cheek tint, darker band under the chin, a light rim on the shoulder. Gradients are subtle.
+- Backgrounds are blurred interior plates with bokeh circles, warm brown/teal; props in front
+  are sharp. Captions are a dark pill bottom-centre with white Bangla and yellow keywords.
 
 ## Where I am unsure
 
-- I cannot hear the audio, so music genre and voice gender are unconfirmed.
-- Character names and the exact result digits are hard to read at 360p.
+- Exact hex values: 360p compression shifts colour, so I matched by eye, not by sampler.
+- Whether a 1px outline exists on some shapes; at this resolution it is not separable from shading.
+- Audio, music and voice are outside this visual pass and are not judged here.

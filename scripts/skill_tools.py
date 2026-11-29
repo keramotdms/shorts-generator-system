@@ -827,6 +827,9 @@ def self_test(skill: str) -> int:
     if skill == "scenery-designer":
         import scenery_designer
         return scenery_designer.self_test()
+    if skill == "motion-graphic-designer":
+        import motion_graphic_designer
+        return motion_graphic_designer.self_test()
     if skill == "project-memory":
         ctx = lib.style_context()
         assert ctx["niche"] and ctx["language"] and ctx["audience_location"]
@@ -930,7 +933,7 @@ def self_test(skill: str) -> int:
     elif skill == "pipeline-health-checker":
         contracts = lib.read_json(lib.CONTRACTS_PATH)
         skills = contracts["skills"]
-        assert len(skills) == 94, len(skills)
+        assert len(skills) == 95, len(skills)
         assert all(entry.get("input") and entry.get("output") for entry in skills.values())
         print(f"PASS {skill}: {len(skills)} contracts have non-empty exact input/output")
     elif skill == "handover":
@@ -1058,6 +1061,9 @@ def main(argv: list[str] | None = None, skill_override: str | None = None) -> in
         elif skill == "scenery-designer":
             import scenery_designer
             scenery_designer.run()
+        elif skill == "motion-graphic-designer":
+            import motion_graphic_designer
+            motion_graphic_designer.run()
         elif skill == "asset-manager":
             cmd_asset_manager(args)
         elif skill == "task-tracker":

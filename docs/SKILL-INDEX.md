@@ -1,6 +1,6 @@
 # Skill Index
 
-Total skills: 94
+Total skills: 95
 
 | Name | Category | Subcategory | Status | Phase |
 | --- | --- | --- | --- | --- |
@@ -42,6 +42,7 @@ Total skills: 94
 | element-designer | scene | - | implemented | later |
 | element-organizer | scene | - | implemented | later |
 | scenery-designer | scene | - | implemented | later |
+| motion-graphic-designer | scene | - | implemented | later |
 | scenario-designer | scene | - | implemented | later |
 | script-voice-character-collector | video-making | - | implemented | 3 |
 | lipsync-motion-planner | video-making | - | implemented | later |

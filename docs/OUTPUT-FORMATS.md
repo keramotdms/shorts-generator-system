@@ -95,6 +95,19 @@ format until its contract and SKILL.md Output section are changed first.
 | `projects/<project>/05-scene/collection.json` | `json_utf8` | script-voice-character-collector | rough-cut-assembler, script-video-voice-collector, video-maker |
 | `projects/<project>/05-scene/element-designer.json` | `json_utf8` | element-designer | element-organizer |
 | `projects/<project>/05-scene/element-organizer.json` | `json_utf8` | element-organizer | animator |
+| `projects/<project>/05-scene/motion-graphic-designer.json` | `json_utf8` | motion-graphic-designer | scenario-designer |
+| `projects/<project>/05-scene/motion/mg-01.png` | `png_frame_1080x1920` | motion-graphic-designer | _(none in contracts)_ |
+| `projects/<project>/05-scene/motion/mg-01.svg` | `svg_layered` | motion-graphic-designer | _(none in contracts)_ |
+| `projects/<project>/05-scene/motion/mg-02.png` | `png_frame_1080x1920` | motion-graphic-designer | _(none in contracts)_ |
+| `projects/<project>/05-scene/motion/mg-02.svg` | `svg_layered` | motion-graphic-designer | _(none in contracts)_ |
+| `projects/<project>/05-scene/motion/mg-03.png` | `png_frame_1080x1920` | motion-graphic-designer | _(none in contracts)_ |
+| `projects/<project>/05-scene/motion/mg-03.svg` | `svg_layered` | motion-graphic-designer | _(none in contracts)_ |
+| `projects/<project>/05-scene/motion/mg-04.png` | `png_frame_1080x1920` | motion-graphic-designer | _(none in contracts)_ |
+| `projects/<project>/05-scene/motion/mg-04.svg` | `svg_layered` | motion-graphic-designer | _(none in contracts)_ |
+| `projects/<project>/05-scene/motion/mg-05.png` | `png_frame_1080x1920` | motion-graphic-designer | _(none in contracts)_ |
+| `projects/<project>/05-scene/motion/mg-05.svg` | `svg_layered` | motion-graphic-designer | _(none in contracts)_ |
+| `projects/<project>/05-scene/motion/mg-06.png` | `png_frame_1080x1920` | motion-graphic-designer | _(none in contracts)_ |
+| `projects/<project>/05-scene/motion/mg-06.svg` | `svg_layered` | motion-graphic-designer | _(none in contracts)_ |
 | `projects/<project>/05-scene/scene-plan.json` | `json_utf8` | scenario-designer | script-voice-character-collector, virtual-camera-planner |
 | `projects/<project>/05-scene/scenery-designer.json` | `json_utf8` | scenery-designer | scenario-designer |
 | `projects/<project>/06-video/lipsync-motion-planner.json` | `json_utf8` | lipsync-motion-planner | _(none in contracts)_ |

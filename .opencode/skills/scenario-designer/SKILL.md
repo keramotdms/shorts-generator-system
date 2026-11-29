@@ -32,6 +32,7 @@ profile, never from this skill.
 - `config/style-bible.json` — channel-level style context.
 - `config/style-profiles/explainer-limited.json` — the numbers for cuts, camera, motion, captions, grades and background.
 - `projects/<project>/05-scene/scenery-designer.json` — scene-to-plate map; use its plates as backgrounds.
+- `projects/<project>/05-scene/motion-graphic-designer.json` — hero card hand-off from motion-graphic-designer; its `cards` entries say which scene cuts to which ready-to-use 1080x1920 PNG under `projects/<project>/05-scene/motion/`, with the label, hero text and timings.
 - `PROJECT` environment variable (defaults to `_template`).
 
 # Output

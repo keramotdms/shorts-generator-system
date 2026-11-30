@@ -823,7 +823,11 @@ def self_test(skill: str) -> int:
         return trend_finder.self_test()
     if skill == "character-designer":
         import character_designer
-        return character_designer.self_test()
+        status = character_designer.self_test()
+        if status != 0:
+            return status
+        import character_studio
+        return character_studio.self_test()
     if skill == "scenery-designer":
         import scenery_designer
         return scenery_designer.self_test()
@@ -896,10 +900,40 @@ def self_test(skill: str) -> int:
         print(f"PASS {skill}: script and caption schemas verified ({script['total_duration_sec']} sec)")
     elif skill == "character-qa-tester":
         import character_designer
-        return character_designer.qa_self_test()
+        import character_studio
+        status = character_designer.qa_self_test()
+        if status != 0:
+            return status
+        rigs = character_studio.load_rigs()
+        if not rigs:
+            character_studio.build_all(render=False, required=True)
+            rigs = character_studio.load_rigs()
+        reports = [character_studio.geometry_qa(rig, gesture)
+                   for rig in rigs for gesture in character_studio.GESTURES]
+        failures = [f"{report['character']}:{report['gesture']}:{name}"
+                    for report in reports for name in report["failures"]]
+        assert not failures, failures
+        print(f"PASS {skill}: geometry QA on {len(rigs)} studio rigs x "
+              f"{len(character_studio.GESTURES)} gestures")
+        return 0
     elif skill == "consistency-guardian":
         import character_designer
-        return character_designer.consistency_self_test()
+        import character_studio
+        status = character_designer.consistency_self_test()
+        if status != 0:
+            return status
+        rigs = character_studio.load_rigs()
+        if not rigs:
+            character_studio.build_all(render=False, required=True)
+            rigs = character_studio.load_rigs()
+        orders = {tuple(rig["z_order"]) for rig in rigs}
+        assert len(orders) == 1, "studio rigs disagree about z-order"
+        for rig in rigs:
+            state = character_studio.default_state()
+            assert character_studio.svg_document(rig, state) == character_studio.svg_document(rig, state), rig["id"]
+            assert len(rig["layers"]) == len(rig["z_order"]), rig["id"]
+        print(f"PASS {skill}: {len(rigs)} studio rigs share one z-order and re-render identically")
+        return 0
     elif skill in CHECKER_TARGETS:
         for kind, schema_name, _stage, _pattern in CHECKER_TARGETS[skill]:
             if kind in ("json", "characters"):
@@ -1060,7 +1094,13 @@ def main(argv: list[str] | None = None, skill_override: str | None = None) -> in
             trend_finder.run()
         elif skill == "character-designer":
             import character_designer
+            import character_studio
             character_designer.run()
+            character_studio.build_all(render=True)
+            rigs = character_studio.load_rigs()
+            qa_path, consistency_path = character_studio.write_qa_reports(rigs)
+            print(f"OUTPUT {lib.relative(qa_path)}")
+            print(f"OUTPUT {lib.relative(consistency_path)}")
         elif skill == "scenery-designer":
             import scenery_designer
             scenery_designer.run()

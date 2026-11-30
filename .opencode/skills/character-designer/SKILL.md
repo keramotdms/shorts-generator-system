@@ -18,10 +18,14 @@ Use when designing the 2D character look for a video in `projects/<project>/`.
 
 Build a reusable, parametric 2D presenter from a short brief. The skill picks parts by documented rules (role, age, personality, niche), creates three distinct candidates, locks the best one, and renders layered SVGs plus PNG previews. It supports `detail_level` = `basic`, `standard`, `rich` or `pro`; `pro` adds outline weight variation, inner shadow, rim light, fabric weave, four hair-strand layers, ear/neck shading and five-finger hands without changing creator-01's role, palette or proportions. It also builds a three-character cast (creator, mentor, learner) from the same part library and a prop sheet (coin, phone, notebook, bar-graph board, wallet). It uses the shared `scripts/svg_scene_builder.py` renderer, so the locked look is identical in later scenes.
 
+The studio (`scripts/character_studio.py`) is the second half: it turns a character brief into a deterministic flat-vector rig — explicit z-order, seven gestures solved with two-bone IK, six visemes, five brow states, three gaze directions, three head yaw angles, a per-frame micro-motion track and a labelled QA sheet. It fixes the old elder defects (oversized head, detached tube arms, forearm across the face, beard and hair in the same white, long narrow neck) by measuring head/body ratio, shoulder attachment, forearm/face clearance and beard/hair contrast instead of eyeballing them.
+
 # Input
 
 - `config/style-bible.json` — palette, `style.skin_palette`, font, channel voice.
+- `config/style-profiles/explainer-limited.json` — the production style profile: framing, motion limits (head tilt, yaw, blink, gaze, brow, breathing) and fps.
 - `projects/<project>/04-character/character-brief.json` — `role`, `age`, `gender`, `personality`, `niche`, `language`, `name`, `character_id`.
+- `projects/<project>/04-character/briefs/*.json` — one brief per studio character, validated against `config/schemas/character-brief.json` (role, age, gender, build, outfit, accessories, skin tone, personality, culture).
 - `assets/character-parts/parts.json` — parametric SVG parts, the expression/pose map, the `detail` layer library (face, hair, outfit, body, hands), the `detail.pro` layer library, 8 skin tones, 11 outfits and 9 accessories, the 5 props, and the culture notes.
 - Context is read through project-memory from `config/channel.json` and `config/style-bible.json`; nothing niche/language/style is hardcoded.
 - `PROJECT` environment variable (defaults to `_template`).
@@ -54,6 +58,22 @@ Build a reusable, parametric 2D presenter from a short brief. The skill picks pa
 - `assets/characters/props/props-sheet.png` — coin, phone, notebook, bar-graph board, wallet
 - `projects/<project>/04-character/character-cast.json` — cast family and prop report
 
+- `assets/characters/elder-01/rig.json` — studio rig: proportions, anchors, z-order, poses, checks
+- `assets/characters/elder-01/layered.svg` — studio layers, one <g id> per rig layer
+- `assets/characters/elder-01/preview.png` — studio neutral preview at 1080x1920
+- `assets/characters/elder-01/qa-sheet.png` — labeled QA sheet: 3 yaw, 3 gaze, 5 brows, 6 visemes, 7 gestures
+- `assets/characters/elder-01/motion.json` — deterministic micro-motion track from the style profile
+- `assets/characters/woman-01/rig.json` — studio rig: proportions, anchors, z-order, poses, checks
+- `assets/characters/woman-01/layered.svg` — studio layers, one <g id> per rig layer
+- `assets/characters/woman-01/preview.png` — studio neutral preview at 1080x1920
+- `assets/characters/woman-01/qa-sheet.png` — labeled QA sheet: 3 yaw, 3 gaze, 5 brows, 6 visemes, 7 gestures
+- `assets/characters/woman-01/motion.json` — deterministic micro-motion track from the style profile
+- `assets/characters/teen-01/rig.json` — studio rig: proportions, anchors, z-order, poses, checks
+- `assets/characters/teen-01/layered.svg` — studio layers, one <g id> per rig layer
+- `assets/characters/teen-01/preview.png` — studio neutral preview at 1080x1920
+- `assets/characters/teen-01/qa-sheet.png` — labeled QA sheet: 3 yaw, 3 gaze, 5 brows, 6 visemes, 7 gestures
+- `assets/characters/teen-01/motion.json` — deterministic micro-motion track from the style profile
+
 - Format `json_utf8`: `assets/characters/creator-01/character.json`
 - Format `svg_layered`: `assets/characters/creator-01/layered.svg`
 - Format `png_transparent`: `assets/characters/creator-01/preview.png`
@@ -79,6 +99,21 @@ Build a reusable, parametric 2D presenter from a short brief. The skill picks pa
 - Format `svg_layered`: `assets/characters/props/props-sheet.svg`
 - Format `png_transparent`: `assets/characters/props/props-sheet.png`
 - Format `json_utf8`: `projects/<project>/04-character/character-cast.json`
+- Format `json_utf8`: `assets/characters/elder-01/rig.json`
+- Format `svg_layered`: `assets/characters/elder-01/layered.svg`
+- Format `png_transparent`: `assets/characters/elder-01/preview.png`
+- Format `png_transparent`: `assets/characters/elder-01/qa-sheet.png`
+- Format `json_utf8`: `assets/characters/elder-01/motion.json`
+- Format `json_utf8`: `assets/characters/woman-01/rig.json`
+- Format `svg_layered`: `assets/characters/woman-01/layered.svg`
+- Format `png_transparent`: `assets/characters/woman-01/preview.png`
+- Format `png_transparent`: `assets/characters/woman-01/qa-sheet.png`
+- Format `json_utf8`: `assets/characters/woman-01/motion.json`
+- Format `json_utf8`: `assets/characters/teen-01/rig.json`
+- Format `svg_layered`: `assets/characters/teen-01/layered.svg`
+- Format `png_transparent`: `assets/characters/teen-01/preview.png`
+- Format `png_transparent`: `assets/characters/teen-01/qa-sheet.png`
+- Format `json_utf8`: `assets/characters/teen-01/motion.json`
 
 # Steps
 
@@ -90,6 +125,10 @@ Build a reusable, parametric 2D presenter from a short brief. The skill picks pa
 6. It builds `mentor-01` (panjabi and tupi) and `learner-01` (salwar kameez) from the same part library, writes their previews, then renders `assets/characters/cast/cast-sheet.png` and `assets/characters/props/props-sheet.png`.
 7. It regenerates the three legacy expression views from the locked design so every downstream consumer sees the same look.
 8. It validates the locked file and the cast against `config/schemas/character.json`, checks every layer id, gradient def, stroke width, five-finger hand marker and SVG size, measures the PNGs, and reports the evidence in `projects/<project>/04-character/character-design-set.json` and `character-cast.json`.
+9. Read every brief in `projects/<project>/04-character/briefs/` and validate it against `config/schemas/character-brief.json`. Stop if there are fewer than three briefs.
+10. Build one rig per brief: colours are resolved against the style bible palette, every proportion is computed from the visible body height (head 1/5 to 1/4), and the arms are solved with two-bone IK for the seven gestures `rest`, `hand-on-chest`, `point`, `hold-object`, `palms-open`, `wipe-eye`, `write`.
+11. Write `assets/characters/<id>/rig.json`, `layered.svg`, `preview.png`, `motion.json` and `qa-sheet.png`. The motion track reads tilt, yaw, blink, gaze and breathing limits from the style profile at its fps; it contains no video.
+12. Run geometry QA for every rig and gesture, write `projects/<project>/04-character/character-qa-tester.json` and `consistency-guardian.json`, and fail if any check fails.
 
 **Acceptance criteria (numeric)**
 - `character.json` passes `config/schemas/character.json`; `id` matches `^[a-z0-9-]+$`.
@@ -112,6 +151,9 @@ Build a reusable, parametric 2D presenter from a short brief. The skill picks pa
 - Each expression changes eyebrows, eyelids, mouth and cheeks together; `mouth_shapes` still exposes closed, open, wide and smile for lip-sync.
 - `compare.png` shows basic and rich side by side, and `compare-rich-pro.png` shows rich and pro side by side, for all 5 expressions at 1080x1920.
 - `cast-sheet.png` shows creator-01, mentor-01 and learner-01; `props-sheet.png` shows all 5 props, both at 1080x1920.
+- Studio rigs: every required layer is present, z-order is explicit, both upper arms contain their shoulder anchor, both forearms clear the face box except in `wipe-eye`, head/body ratio is inside 0.20-0.25, beard/hair contrast is at least 2.0, neck height is at most 0.22 of the head and neck width at least 0.30 of the head.
+- Each `qa-sheet.png` is labelled and shows 3 yaw angles, 3 gaze directions, 5 brow states, 6 visemes and 7 full-body gestures at 1080x1920-equivalent framing.
+- Two renders of the same rig are byte-identical, and the motion track is identical on every run at the profile fps.
 
 **Bangla cultural note**
 - Use a Bengali name in `name` (for example "রাফি", "রফিক" or "তিশা") and the `role_label` in Bengali (শিক্ষক, শিক্ষার্থী, ফ্রিল্যান্সার, দোকানদার, চাকরিজীবী, কনটেন্ট ক্রিয়েটর).
@@ -152,6 +194,8 @@ Build a reusable, parametric 2D presenter from a short brief. The skill picks pa
 - `PROJECT=<project> python scripts/skill_tools.py character-designer` → expected `PASS character-designer: 3 candidates, locked creator-01 at pro detail with 40 layers ...` plus OUTPUT paths for the character, design set, cast and report.
 - `python scripts/character_designer.py --detail-level rich` → still writes a valid 31-layer character with the 10/4/44 stroke scale.
 - `python scripts/character_designer.py --detail-level basic` → still writes a valid 10-layer character without gradients.
+- `python scripts/character_studio.py self-test` → expected `PASS character-studio: 3 rigs, 24 layers, z-order and arm joints verified`, then the head/body ratios, the 7 gestures x 3 rigs line, byte-identical PNGs and the deterministic motion track line.
+- `python scripts/character_studio.py build` → writes `rig.json`, `layered.svg`, `preview.png`, `motion.json` and `qa-sheet.png` for every brief.
 - `python scripts/schema_validator.py character assets/characters/creator-01/character.json` → expected `PASS character`.
 - Show `assets/characters/creator-01/compare-rich-pro.png`, `assets/characters/cast/cast-sheet.png` and `assets/characters/props/props-sheet.png` and confirm they match the described look.
 - Checklist: context came from project-memory; input validated; output paths are exact; no placeholder steps remain.

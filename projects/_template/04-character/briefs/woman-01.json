@@ -1,0 +1,25 @@
+{
+  "id": "woman-01",
+  "name": "Young Woman",
+  "role": "speaker",
+  "style_profile": "explainer-limited",
+  "age": 26,
+  "gender": "female",
+  "language": "bn",
+  "personality": "warm",
+  "appearance": {
+    "skin_tone": "#B97F58",
+    "hair_style": "long-braid",
+    "build": "slim",
+    "glasses": false
+  },
+  "costume": {"name": "salwar-kameez", "colors": ["#742C2A", "#E3DED4"]},
+  "accessories": ["earrings"],
+  "expressions": ["neutral", "smile", "surprised"],
+  "props": ["phone"],
+  "culture": {
+    "region": "Bangladesh",
+    "note": "Young professional; salwar kameez with a cream dupatta.",
+    "outfit_note": "Maroon kameez, cream dupatta."
+  }
+}

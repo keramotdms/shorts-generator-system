@@ -87,6 +87,21 @@ format until its contract and SKILL.md Output section are changed first.
 | `projects/<project>/03-voice/voiceover.mp3` | `mp3_voice` | narrator-voice, voiceover-captions, voiceover-generator | accessibility-safety-checker, audio-ducking-controller, audio-mixer, script-voice-character-collector, voiceover-tester |
 | `projects/<project>/04-character/character-cast.json` | `json_utf8` | character-designer | _(none in contracts)_ |
 | `projects/<project>/04-character/character-design-set.json` | `json_utf8` | character-designer | _(none in contracts)_ |
+| `assets/characters/elder-01/rig.json` | `json_utf8` | character-designer | character-qa-tester, consistency-guardian |
+| `assets/characters/elder-01/layered.svg` | `svg_layered` | character-designer | _(none in contracts)_ |
+| `assets/characters/elder-01/preview.png` | `png_transparent` | character-designer | _(none in contracts)_ |
+| `assets/characters/elder-01/qa-sheet.png` | `png_transparent` | character-designer | _(none in contracts)_ |
+| `assets/characters/elder-01/motion.json` | `json_utf8` | character-designer | _(none in contracts)_ |
+| `assets/characters/woman-01/rig.json` | `json_utf8` | character-designer | character-qa-tester, consistency-guardian |
+| `assets/characters/woman-01/layered.svg` | `svg_layered` | character-designer | _(none in contracts)_ |
+| `assets/characters/woman-01/preview.png` | `png_transparent` | character-designer | _(none in contracts)_ |
+| `assets/characters/woman-01/qa-sheet.png` | `png_transparent` | character-designer | _(none in contracts)_ |
+| `assets/characters/woman-01/motion.json` | `json_utf8` | character-designer | _(none in contracts)_ |
+| `assets/characters/teen-01/rig.json` | `json_utf8` | character-designer | character-qa-tester, consistency-guardian |
+| `assets/characters/teen-01/layered.svg` | `svg_layered` | character-designer | _(none in contracts)_ |
+| `assets/characters/teen-01/preview.png` | `png_transparent` | character-designer | _(none in contracts)_ |
+| `assets/characters/teen-01/qa-sheet.png` | `png_transparent` | character-designer | _(none in contracts)_ |
+| `assets/characters/teen-01/motion.json` | `json_utf8` | character-designer | _(none in contracts)_ |
 | `projects/<project>/04-character/character-organizer.json` | `json_utf8` | character-organizer | _(none in contracts)_ |
 | `projects/<project>/04-character/character-qa-tester.json` | `json_utf8` | character-qa-tester | _(none in contracts)_ |
 | `projects/<project>/04-character/character-setup-manager.json` | `json_utf8` | character-setup-manager | _(none in contracts)_ |

@@ -1,0 +1,634 @@
+{
+  "version": 1,
+  "id": "elder-01",
+  "name": "Elder Man",
+  "style_profile": "explainer-limited",
+  "brief": {
+    "id": "elder-01",
+    "name": "Elder Man",
+    "role": "speaker",
+    "style_profile": "explainer-limited",
+    "age": 68,
+    "gender": "male",
+    "language": "bn",
+    "personality": "serious",
+    "appearance": {
+      "skin_tone": "#A27350",
+      "hair_style": "short-grey",
+      "facial_hair": "full-white-beard",
+      "build": "average",
+      "glasses": true
+    },
+    "costume": {
+      "name": "panjabi",
+      "colors": [
+        "#E3DED4",
+        "#AC7D56"
+      ]
+    },
+    "accessories": [
+      "glasses",
+      "tupi"
+    ],
+    "expressions": [
+      "neutral",
+      "sad",
+      "smile"
+    ],
+    "props": [
+      "tissue"
+    ],
+    "culture": {
+      "region": "Bangladesh",
+      "note": "Elder father figure; modest panjabi and tupi.",
+      "outfit_note": "Cream panjabi with a brown shawl tone."
+    }
+  },
+  "canvas": {
+    "width": 1080,
+    "height": 1920,
+    "framing": "full"
+  },
+  "palette": {
+    "skin": "#A9683A",
+    "skin_shadow": "#915733",
+    "skin_light": "#B37D56",
+    "hair": "#6B7A71",
+    "beard": "#E3DED4",
+    "costume": "#E3DED4",
+    "accent": "#AC7D56",
+    "line": "#47211B",
+    "cream": "#E3DED4",
+    "night": "#141E24",
+    "maroon": "#742C2A",
+    "warm_tan": "#AC7D56",
+    "panel": "#D7C9B8"
+  },
+  "proportions": {
+    "visible_body_height": 1480,
+    "head_height": 333,
+    "head_width": 266,
+    "head_body_ratio": 0.23,
+    "neck_height": 47,
+    "neck_width": 85,
+    "torso_width": 439,
+    "shoulder_width": 439,
+    "upper_arm": 244,
+    "forearm": 229,
+    "arm_width": 53,
+    "hand_radius": 35,
+    "hip_y": 1090
+  },
+  "anchors": {
+    "head": [
+      540.0,
+      456.5
+    ],
+    "chin": [
+      540.0,
+      623.0
+    ],
+    "shoulder": [
+      540.0,
+      676.0
+    ],
+    "shoulder-r": [
+      727.7,
+      708.0
+    ],
+    "shoulder-l": [
+      352.3,
+      708.0
+    ],
+    "hip": [
+      540.0,
+      1090.0
+    ]
+  },
+  "face": {
+    "eye_y": 443,
+    "eye_l": [
+      487.0,
+      443.0
+    ],
+    "eye_r": [
+      593.0,
+      443.0
+    ],
+    "eye_width": 51,
+    "eye_height": 28,
+    "brow_y": 410,
+    "mouth_y": 516,
+    "mouth_width": 69,
+    "brows": [
+      "neutral",
+      "raised",
+      "furrowed",
+      "worried",
+      "soft"
+    ],
+    "visemes": [
+      "rest",
+      "a",
+      "e",
+      "o",
+      "u",
+      "m"
+    ]
+  },
+  "face_bbox": [
+    449.56,
+    349.94,
+    180.88,
+    219.78
+  ],
+  "z_order": [
+    "back-hair",
+    "braid",
+    "far-upper-arm",
+    "far-forearm",
+    "far-hand",
+    "legs",
+    "torso",
+    "neck",
+    "head",
+    "beard",
+    "ear-l",
+    "ear-r",
+    "eye-l",
+    "eye-r",
+    "brow-l",
+    "brow-r",
+    "nose",
+    "mouth",
+    "front-hair",
+    "accessories",
+    "near-upper-arm",
+    "near-forearm",
+    "prop",
+    "near-hand"
+  ],
+  "motion": {
+    "fps": 30,
+    "default_duration_sec": 6
+  },
+  "poses": {
+    "rest": {
+      "near": {
+        "shoulder": [
+          727.7,
+          708.0
+        ],
+        "elbow": [
+          790.4,
+          943.81
+        ],
+        "wrist": [
+          761.7,
+          1171.0
+        ]
+      },
+      "far": {
+        "shoulder": [
+          352.3,
+          708.0
+        ],
+        "elbow": [
+          289.6,
+          943.81
+        ],
+        "wrist": [
+          318.3,
+          1171.0
+        ]
+      }
+    },
+    "hand-on-chest": {
+      "near": {
+        "shoulder": [
+          727.7,
+          708.0
+        ],
+        "elbow": [
+          824.76,
+          931.86
+        ],
+        "wrist": [
+          608.0,
+          858.0
+        ]
+      },
+      "far": {
+        "shoulder": [
+          352.3,
+          708.0
+        ],
+        "elbow": [
+          289.6,
+          943.81
+        ],
+        "wrist": [
+          318.3,
+          1171.0
+        ]
+      }
+    },
+    "point": {
+      "near": {
+        "shoulder": [
+          727.7,
+          708.0
+        ],
+        "elbow": [
+          953.67,
+          615.94
+        ],
+        "wrist": [
+          897.7,
+          838.0
+        ]
+      },
+      "far": {
+        "shoulder": [
+          352.3,
+          708.0
+        ],
+        "elbow": [
+          289.6,
+          943.81
+        ],
+        "wrist": [
+          318.3,
+          1171.0
+        ]
+      }
+    },
+    "hold-object": {
+      "near": {
+        "shoulder": [
+          727.7,
+          708.0
+        ],
+        "elbow": [
+          824.76,
+          931.86
+        ],
+        "wrist": [
+          600.0,
+          888.0
+        ]
+      },
+      "far": {
+        "shoulder": [
+          352.3,
+          708.0
+        ],
+        "elbow": [
+          255.24,
+          931.86
+        ],
+        "wrist": [
+          480.0,
+          888.0
+        ]
+      }
+    },
+    "palms-open": {
+      "near": {
+        "shoulder": [
+          727.7,
+          708.0
+        ],
+        "elbow": [
+          962.48,
+          641.55
+        ],
+        "wrist": [
+          887.7,
+          858.0
+        ]
+      },
+      "far": {
+        "shoulder": [
+          352.3,
+          708.0
+        ],
+        "elbow": [
+          117.52,
+          641.55
+        ],
+        "wrist": [
+          192.3,
+          858.0
+        ]
+      }
+    },
+    "wipe-eye": {
+      "near": {
+        "shoulder": [
+          727.7,
+          708.0
+        ],
+        "elbow": [
+          825.89,
+          484.63
+        ],
+        "wrist": [
+          600.0,
+          447.0
+        ]
+      },
+      "far": {
+        "shoulder": [
+          352.3,
+          708.0
+        ],
+        "elbow": [
+          289.6,
+          943.81
+        ],
+        "wrist": [
+          318.3,
+          1171.0
+        ]
+      }
+    },
+    "write": {
+      "near": {
+        "shoulder": [
+          727.7,
+          708.0
+        ],
+        "elbow": [
+          826.36,
+          931.16
+        ],
+        "wrist": [
+          817.7,
+          1160.0
+        ]
+      },
+      "far": {
+        "shoulder": [
+          352.3,
+          708.0
+        ],
+        "elbow": [
+          376.97,
+          950.75
+        ],
+        "wrist": [
+          470.0,
+          1160.0
+        ]
+      }
+    }
+  },
+  "layers": [
+    {
+      "id": "back-hair",
+      "z": 0,
+      "bbox": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "id": "braid",
+      "z": 1,
+      "bbox": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "id": "far-upper-arm",
+      "z": 2,
+      "bbox": [
+        263.1,
+        681.5,
+        115.7,
+        288.81
+      ]
+    },
+    {
+      "id": "far-forearm",
+      "z": 3,
+      "bbox": [
+        267.08,
+        921.28,
+        73.75,
+        272.24
+      ]
+    },
+    {
+      "id": "far-hand",
+      "z": 4,
+      "bbox": [
+        283.3,
+        1136.0,
+        70.0,
+        70.0
+      ]
+    },
+    {
+      "id": "legs",
+      "z": 5,
+      "bbox": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "id": "torso",
+      "z": 6,
+      "bbox": [
+        320.5,
+        676.0,
+        439.0,
+        414.0
+      ]
+    },
+    {
+      "id": "neck",
+      "z": 7,
+      "bbox": [
+        497.5,
+        619.0,
+        85.0,
+        55.0
+      ]
+    },
+    {
+      "id": "head",
+      "z": 8,
+      "bbox": [
+        407.0,
+        290.0,
+        266.0,
+        333.0
+      ]
+    },
+    {
+      "id": "beard",
+      "z": 9,
+      "bbox": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "id": "ear-l",
+      "z": 10,
+      "bbox": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "id": "ear-r",
+      "z": 11,
+      "bbox": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "id": "eye-l",
+      "z": 12,
+      "bbox": [
+        436.0,
+        392.0,
+        102.0,
+        102.0
+      ]
+    },
+    {
+      "id": "eye-r",
+      "z": 13,
+      "bbox": [
+        542.0,
+        392.0,
+        102.0,
+        102.0
+      ]
+    },
+    {
+      "id": "brow-l",
+      "z": 14,
+      "bbox": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "id": "brow-r",
+      "z": 15,
+      "bbox": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "id": "nose",
+      "z": 16,
+      "bbox": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "id": "mouth",
+      "z": 17,
+      "bbox": [
+        471.0,
+        447.0,
+        138.0,
+        138.0
+      ]
+    },
+    {
+      "id": "front-hair",
+      "z": 18,
+      "bbox": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "id": "accessories",
+      "z": 19,
+      "bbox": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "id": "near-upper-arm",
+      "z": 20,
+      "bbox": [
+        701.2,
+        681.5,
+        115.7,
+        288.81
+      ]
+    },
+    {
+      "id": "near-forearm",
+      "z": 21,
+      "bbox": [
+        739.18,
+        921.28,
+        73.75,
+        272.24
+      ]
+    },
+    {
+      "id": "prop",
+      "z": 22,
+      "bbox": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "id": "near-hand",
+      "z": 23,
+      "bbox": [
+        726.7,
+        1136.0,
+        70.0,
+        70.0
+      ]
+    }
+  ],
+  "checks": {
+    "head_body_ratio": 0.23,
+    "beard_hair_contrast": 3.371,
+    "shoulder_span": 439
+  }
+}

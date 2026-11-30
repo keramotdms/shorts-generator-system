@@ -22,6 +22,9 @@ Compares every rendered scene against the locked parametric character and proves
 
 - `projects/<project>/06-video/scenes/`
 - `assets/characters/creator-01/character.json`
+- `assets/characters/elder-01/rig.json`
+- `assets/characters/woman-01/rig.json`
+- `assets/characters/teen-01/rig.json`
 - `assets/character-parts/parts.json`
 - Context is read through project-memory from `config/channel.json` and `config/style-bible.json`; nothing niche/language/style is hardcoded.
 - `PROJECT` environment variable (defaults to `_template`).
@@ -41,10 +44,12 @@ Compares every rendered scene against the locked parametric character and proves
 5. Count scene files and compare that number with the collector scene list; a gap is WARN.
 6. Save frame indexes, mismatch reasons, both render hashes and a continuity verdict to `projects/<project>/04-character/consistency-guardian.json`.
 7. Assert the report lists every scene filename that was examined.
+8. Studio rigs: assert every `rig.json` uses the same z-order list and the same layer count, and that rendering the same rig twice produces an identical SVG. A different z-order between rigs is FAIL because it would flip an arm behind a torso in one scene only.
+9. Write the shared z-order and the per-character re-render verdict into the same report.
 
 # How to test
 
-- `python scripts/skill_tools.py consistency-guardian --self-test` → expected `PASS consistency-guardian: identical part ids/colors/proportions and byte-identical renders across two scenes`. Then confirm `projects/<project>/04-character/consistency-guardian.json` exists and is non-empty after a real run.
+- `python scripts/skill_tools.py consistency-guardian --self-test` → expected `PASS consistency-guardian: identical part ids/colors/proportions and byte-identical renders across two scenes`, then `PASS consistency-guardian: 3 studio rigs share one z-order and re-render identically`. Then confirm `projects/<project>/04-character/consistency-guardian.json` exists and is non-empty after a real run.
 - Checklist: context came from project-memory; input validated; output path is exact; no placeholder steps remain.
 
 # Depends on / feeds into

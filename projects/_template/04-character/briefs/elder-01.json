@@ -1,0 +1,26 @@
+{
+  "id": "elder-01",
+  "name": "Elder Man",
+  "role": "speaker",
+  "style_profile": "explainer-limited",
+  "age": 68,
+  "gender": "male",
+  "language": "bn",
+  "personality": "serious",
+  "appearance": {
+    "skin_tone": "#A27350",
+    "hair_style": "short-grey",
+    "facial_hair": "full-white-beard",
+    "build": "average",
+    "glasses": true
+  },
+  "costume": {"name": "panjabi", "colors": ["#E3DED4", "#AC7D56"]},
+  "accessories": ["glasses", "tupi"],
+  "expressions": ["neutral", "sad", "smile"],
+  "props": ["tissue"],
+  "culture": {
+    "region": "Bangladesh",
+    "note": "Elder father figure; modest panjabi and tupi.",
+    "outfit_note": "Cream panjabi with a brown shawl tone."
+  }
+}

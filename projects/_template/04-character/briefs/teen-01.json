@@ -1,0 +1,25 @@
+{
+  "id": "teen-01",
+  "name": "Teen Student",
+  "role": "speaker",
+  "style_profile": "explainer-limited",
+  "age": 15,
+  "gender": "male",
+  "language": "bn",
+  "personality": "energetic",
+  "appearance": {
+    "skin_tone": "#906542",
+    "hair_style": "short-crop",
+    "build": "slim",
+    "glasses": false
+  },
+  "costume": {"name": "school-shirt", "colors": ["#E3DED4", "#141E24"]},
+  "accessories": ["bag"],
+  "expressions": ["neutral", "smile", "surprised"],
+  "props": ["notebook"],
+  "culture": {
+    "region": "Bangladesh",
+    "note": "School student; cream shirt, dark trousers, shoulder bag.",
+    "outfit_note": "Cream school shirt with dark trousers."
+  }
+}

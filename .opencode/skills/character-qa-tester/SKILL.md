@@ -21,6 +21,9 @@ Tests the locked parametric character, its layer structure and its rendered prev
 # Input
 
 - `assets/characters/creator-01/character.json`
+- `assets/characters/elder-01/rig.json`
+- `assets/characters/woman-01/rig.json`
+- `assets/characters/teen-01/rig.json`
 - `assets/character-parts/parts.json`
 - `assets/characters/creator-01/layered.svg`
 - Context is read through project-memory from `config/channel.json` and `config/style-bible.json`; nothing niche/language/style is hardcoded.
@@ -41,10 +44,12 @@ Tests the locked parametric character, its layer structure and its rendered prev
 5. Check `assets/characters/creator-01/preview.png` and `assets/characters/creator-01/preview-sheet.png` parse as PNG and measure exactly 1080x1920.
 6. Compare hair, clothing and voice fields with `config/style-bible.json`; report any contradiction as FAIL.
 7. Write field-by-field findings to `projects/<project>/04-character/character-qa-tester.json`, with at least 3 checked fields and one explicit PASS or FAIL verdict.
+8. Geometry QA for every studio rig, in every one of the seven gestures: all required layers present, z-order explicit, both upper-arm boxes contain their shoulder anchor and overlap the torso, no forearm box overlaps the face box outside `wipe-eye`, head/body ratio inside 0.20-0.25, beard/hair contrast at least 2.0, neck height at most 0.22 of the head and neck width at least 0.30 of the head.
+9. Report the verdict per character and per gesture in the same JSON; one failing check fails the whole report.
 
 # How to test
 
-- `python scripts/skill_tools.py character-qa-tester --self-test` → expected `PASS character-qa-tester: schema, 10 layer ids, palette (5) and 1080x1920 PNGs verified`. Then confirm `projects/<project>/04-character/character-qa-tester.json` exists and is non-empty after a real run.
+- `python scripts/skill_tools.py character-qa-tester --self-test` → expected `PASS character-qa-tester: schema, 10 layer ids, palette (5) and 1080x1920 PNGs verified`, then `PASS character-qa-tester: geometry QA on 3 studio rigs x 7 gestures`. Then confirm `projects/<project>/04-character/character-qa-tester.json` exists and is non-empty after a real run.
 - Checklist: context came from project-memory; input validated; output path is exact; no placeholder steps remain.
 
 # Depends on / feeds into

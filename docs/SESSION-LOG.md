@@ -4,6 +4,26 @@ One entry per work session. Newest entry goes at the top.
 
 Backfilled from `git log` on 2026-11-24 using these known facts: **Home = toolchain setup (`fb84b29`)**, **Office = everything else**. No commit needed `PC: Unknown`.
 
+## 2026-11-30 | PC: Office | commit: 7d8dac4
+
+### What was done
+
+- Pulled `origin/main` first; installed nothing, touched no `.env`, Windows setting or third-party skill. New skills from the pulls were `scenery-designer` (93 -> 94), `motion-graphic-designer` (94 -> 95) and `narrator-voice` (95 -> 96); all left unchanged.
+- Added `scripts/character_studio.py`: brief -> deterministic flat-vector rig with 24 explicit z-order layers, two-bone IK arms, 7 gestures, 6 visemes, 5 brow states, 3 gaze directions, 3 head yaw angles, a per-frame micro-motion track read from `config/style-profiles/explainer-limited.json`, automatic geometry QA and labelled QA sheets. No video, SVG/PNG only.
+- Added 3 proof briefs (`elder-01`, `woman-01`, `teen-01`) under `projects/_template/04-character/briefs/` and generated `rig.json`, `layered.svg`, `preview.png`, `qa-sheet.png` and `motion.json` under `assets/characters/<id>/`.
+- Fixed the old elder defects by measurement, not eyeballing: head/body ratio 0.22-0.24 (inside 0.20-0.25), both upper arms contain their shoulder anchor, no forearm crosses the face box except `wipe-eye`, neck height <= 0.22 head and width >= 0.30 head, beard/hair contrast >= 2.0, two renders byte-identical.
+- Wired `character-designer`, `character-qa-tester` and `consistency-guardian` self-tests to the studio; updated contracts, `docs/OUTPUT-FORMATS.md` and `health_check.py`. After the mid-session pulls, `health_check` 123 PASS / 0 FAIL / 2 INFO; `test_skills` 96 skills / 52 self-tests / 0 failures (the pulled `narrator-voice` self-test reports BLOCKED because `edge-tts` is absent on this Office PC, which is INFO here); `test_formats` 169 outputs; `test_chain` PASS; `test_no_template` PASS.
+
+### What is pending
+
+- User's visual verdict on the 3 characters (geometry QA passes, but the look is unconfirmed).
+- Video/caption studio stage: scene renderer that consumes the rigs and motion tracks.
+- Home PC render benchmark (skipped here by instruction).
+
+### Next step
+
+- Wait for OK on the 3 characters, then start the scene/video studio stage that consumes `rig.json` + `motion.json`.
+
 ## 2026-11-29 | PC: Office | commit: 8549284ea65042dddd05bd9ce8a7727c2c29afd6
 
 ### What was done

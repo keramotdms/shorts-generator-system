@@ -23,6 +23,7 @@ ORDER = [
     "content-calendar", "story-thinker", "story-organizer", "hook-writer", "script-writer",
     "script-tester", "script-user-tester", "retention-pacing-optimizer", "loop-cta-designer",
     "localization", "fact-checker", "voiceover-organizer", "pronunciation-emotion-director",
+    "narrator-voice",
     "voiceover-generator", "voiceover-tester", "voiceover-captions", "music-sfx-selector",
     "audio-mixer", "character-thinker-counter", "character-organizer", "character-designer",
     "character-setup-manager", "expression-pose-library", "character-qa-tester",
@@ -50,7 +51,7 @@ ORDER = [
 # Files/directories that enter the pipeline from outside (config, manual exports, seeds).
 SEEDS = {
     "config/channel.json", "config/style-bible.json", "config/skill-contracts.json",
-    "config/style-profiles/explainer-limited.json",
+    "config/style-profiles/explainer-limited.json", "config/voice-catalog.json",
     "assets/character-parts/parts.json",
     P + "project.json", P + "pipeline-state.json", P + "10-publish/inputs/", P, P + "08-final-test/",
     P + "04-character/character-brief.json",

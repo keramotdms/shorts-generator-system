@@ -62,14 +62,14 @@ format until its contract and SKILL.md Output section are changed first.
 | `assets/scenes/scenery/street-night.svg` | `svg_layered` | scenery-designer | _(none in contracts)_ |
 | `assets/scenes/scenery/study-desk.png` | `png_frame_1080x1920` | scenery-designer | _(none in contracts)_ |
 | `assets/scenes/scenery/study-desk.svg` | `svg_layered` | scenery-designer | _(none in contracts)_ |
-| `config/style-bible.json` | `json_utf8` | project-memory | branding-manager, character-designer, character-thinker-counter, color-grading-keeper, element-designer, intro-outro-manager, motion-graphic-editor, music-sfx-selector, scenario-designer, stock-asset-finder, template-preset-manager, transition-designer, voiceover-organizer, watermark-logo-placer |
+| `config/style-bible.json` | `json_utf8` | project-memory | branding-manager, character-designer, character-thinker-counter, color-grading-keeper, element-designer, intro-outro-manager, motion-graphic-editor, music-sfx-selector, narrator-voice, scenario-designer, stock-asset-finder, template-preset-manager, transition-designer, voiceover-organizer, watermark-logo-placer |
 | `projects/<project>/01-research/audience-persona-builder.json` | `json_utf8` | audience-persona-builder | copywriter, marketing-specialist |
 | `projects/<project>/01-research/competitor-analyzer.json` | `json_utf8` | competitor-analyzer | _(none in contracts)_ |
 | `projects/<project>/01-research/content-calendar.json` | `json_utf8` | content-calendar | _(none in contracts)_ |
 | `projects/<project>/01-research/fact-checker.json` | `json_utf8` | fact-checker | _(none in contracts)_ |
 | `projects/<project>/01-research/niche-report.md` | `markdown` | book-finder | audience-persona-builder, competitor-analyzer, content-calendar, story-thinker |
 | `projects/<project>/02-script/hook.json` | `json_utf8` | hook-writer | hook-visual-editor, pattern-interrupt-inserter, script-writer |
-| `projects/<project>/02-script/latest_script.json` | `json_utf8` | script-writer | broll-variety-planner, character-thinker-counter, copyright-policy-checker, copywriter, cut-rhythm-editor, description-maker, element-designer, emphasis-sticker-placer, fact-checker, localization, loop-cta-designer, music-sfx-selector, pronunciation-emotion-director, red-team, retention-pacing-optimizer, scenario-designer, script-tester, script-user-tester, script-voice-character-collector, seo-specialist, stock-asset-finder, thumbnail-designer, variant-batch-renderer, voiceover-captions, voiceover-generator, voiceover-organizer, voiceover-tester |
+| `projects/<project>/02-script/latest_script.json` | `json_utf8` | script-writer | broll-variety-planner, character-thinker-counter, copyright-policy-checker, copywriter, cut-rhythm-editor, description-maker, element-designer, emphasis-sticker-placer, fact-checker, localization, loop-cta-designer, music-sfx-selector, narrator-voice, pronunciation-emotion-director, red-team, retention-pacing-optimizer, scenario-designer, script-tester, script-user-tester, script-voice-character-collector, seo-specialist, stock-asset-finder, thumbnail-designer, variant-batch-renderer, voiceover-captions, voiceover-generator, voiceover-organizer, voiceover-tester |
 | `projects/<project>/02-script/localization.json` | `json_utf8` | localization | _(none in contracts)_ |
 | `projects/<project>/02-script/loop-cta-designer.json` | `json_utf8` | loop-cta-designer | seamless-loop-editor |
 | `projects/<project>/02-script/retention-pacing-optimizer.json` | `json_utf8` | retention-pacing-optimizer | _(none in contracts)_ |
@@ -78,12 +78,13 @@ format until its contract and SKILL.md Output section are changed first.
 | `projects/<project>/02-script/story-organizer.json` | `json_utf8` | story-organizer | _(none in contracts)_ |
 | `projects/<project>/02-script/story.json` | `json_utf8` | story-thinker | hook-writer, script-writer, story-organizer |
 | `projects/<project>/03-voice/audio-mixer.json` | `json_utf8` | audio-mixer | _(none in contracts)_ |
-| `projects/<project>/03-voice/captions.json` | `json_utf8` | voiceover-captions, voiceover-generator | caption-maker, lipsync-motion-planner |
+| `projects/<project>/03-voice/captions.json` | `json_utf8` | narrator-voice, voiceover-captions, voiceover-generator | caption-maker, lipsync-motion-planner |
 | `projects/<project>/03-voice/music-sfx-selector.json` | `json_utf8` | music-sfx-selector | audio-ducking-controller, audio-mixer, beat-sync-editor, sfx-timing-placer |
+| `projects/<project>/03-voice/narrator-voice.json` | `json_utf8` | narrator-voice | voiceover-tester |
 | `projects/<project>/03-voice/pronunciation-emotion-director.json` | `json_utf8` | pronunciation-emotion-director | _(none in contracts)_ |
 | `projects/<project>/03-voice/voiceover-organizer.json` | `json_utf8` | voiceover-organizer | pronunciation-emotion-director |
 | `projects/<project>/03-voice/voiceover-tester.json` | `json_utf8` | voiceover-tester | _(none in contracts)_ |
-| `projects/<project>/03-voice/voiceover.mp3` | `mp3_voice` | voiceover-captions, voiceover-generator | accessibility-safety-checker, audio-ducking-controller, audio-mixer, script-voice-character-collector, voiceover-tester |
+| `projects/<project>/03-voice/voiceover.mp3` | `mp3_voice` | narrator-voice, voiceover-captions, voiceover-generator | accessibility-safety-checker, audio-ducking-controller, audio-mixer, script-voice-character-collector, voiceover-tester |
 | `projects/<project>/04-character/character-cast.json` | `json_utf8` | character-designer | _(none in contracts)_ |
 | `projects/<project>/04-character/character-design-set.json` | `json_utf8` | character-designer | _(none in contracts)_ |
 | `projects/<project>/04-character/character-organizer.json` | `json_utf8` | character-organizer | _(none in contracts)_ |

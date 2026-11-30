@@ -1,0 +1,62 @@
+{
+  "version": 1,
+  "source": "Microsoft Edge neural voices available through the free edge-tts client",
+  "notes": "Voice identity is decided by config/style-bible.json -> voice (language + default_gender). This catalogue only maps that decision to an edge-tts voice id and to the delivery presets narrator-voice applies per segment. scripts/narrator_voice.py holds no voice id, no rate and no pitch of its own.",
+  "defaults": {
+    "rate": "+0%",
+    "pitch": "+0Hz",
+    "volume": "+0%"
+  },
+  "voices": {
+    "bn": {
+      "male": {
+        "id": "bn-BD-PradeepNeural",
+        "locale": "bn-BD",
+        "display_name": "Pradeep"
+      },
+      "female": {
+        "id": "bn-BD-NabanitaNeural",
+        "locale": "bn-BD",
+        "display_name": "Nabanita"
+      }
+    },
+    "en": {
+      "male": {
+        "id": "en-US-AndrewNeural",
+        "locale": "en-US",
+        "display_name": "Andrew"
+      },
+      "female": {
+        "id": "en-US-AvaNeural",
+        "locale": "en-US",
+        "display_name": "Ava"
+      }
+    }
+  },
+  "presets": {
+    "neutral": {
+      "rate": "+0%",
+      "pitch": "+0Hz",
+      "label": "even narration for the body of the Short"
+    },
+    "hook": {
+      "rate": "+6%",
+      "pitch": "+2Hz",
+      "label": "opening line, slightly faster and higher"
+    },
+    "finale": {
+      "rate": "-4%",
+      "pitch": "-1Hz",
+      "label": "loop line, slightly slower so it lands"
+    }
+  },
+  "roles": {
+    "first": "hook",
+    "last": "finale",
+    "default": "neutral"
+  },
+  "wpm": {
+    "bn": [110, 130],
+    "en": [120, 150]
+  }
+}

@@ -22,6 +22,7 @@ Checks voice clarity, speed and duration.
 
 - `projects/<project>/03-voice/voiceover.mp3`
 - `projects/<project>/02-script/latest_script.json`
+- `projects/<project>/03-voice/narrator-voice.json`
 - Context is read through project-memory from `config/channel.json` and `config/style-bible.json`; nothing niche/language/style is hardcoded.
 - `PROJECT` environment variable (defaults to `_template`).
 
@@ -38,6 +39,7 @@ Checks voice clarity, speed and duration.
 4. Compare word count against the 110-130 wpm Bangla range and mark too-fast delivery as WARN.
 5. Record measured seconds, WPM estimate and verdict in `projects/<project>/03-voice/voiceover-tester.json`.
 6. Re-open the report and assert the measured duration is a number greater than 0.
+7. Compare against `projects/<project>/03-voice/narrator-voice.json`: the take must have been read by the plan's narrator voice, its duration must be within 1 second of `audio.duration_sec`, and its WPM must sit inside `audio.wpm_band`. Mark any mismatch WARN and name the field.
 
 # Bangla rules
 
@@ -52,7 +54,7 @@ Checks voice clarity, speed and duration.
 
 # Depends on / feeds into
 
-voiceover-generator -> final-test
+narrator-voice, voiceover-generator -> final-test
 
 # Failure handling
 

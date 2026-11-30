@@ -376,6 +376,23 @@
         "projects/<project>/03-voice/pronunciation-emotion-director.json": "json_utf8"
       }
     },
+    "narrator-voice": {
+      "input": "projects/<project>/02-script/latest_script.json + config/style-bible.json + config/voice-catalog.json",
+      "output": "projects/<project>/03-voice/narrator-voice.json + projects/<project>/03-voice/voiceover.mp3 + projects/<project>/03-voice/captions.json",
+      "upstream": "script-writer, project-memory",
+      "downstream": "voiceover-tester, audio-mixer",
+      "category": "voice",
+      "status": "implemented",
+      "phase": "3",
+      "type": "script-backed",
+      "batch": "G",
+      "schema": "plan",
+      "format": {
+        "projects/<project>/03-voice/narrator-voice.json": "json_utf8",
+        "projects/<project>/03-voice/voiceover.mp3": "mp3_voice",
+        "projects/<project>/03-voice/captions.json": "json_utf8"
+      }
+    },
     "voiceover-generator": {
       "input": "projects/<project>/02-script/latest_script.json",
       "output": "projects/<project>/03-voice/voiceover.mp3 + projects/<project>/03-voice/captions.json",
@@ -392,9 +409,9 @@
       }
     },
     "voiceover-tester": {
-      "input": "projects/<project>/03-voice/voiceover.mp3 + projects/<project>/02-script/latest_script.json",
+      "input": "projects/<project>/03-voice/voiceover.mp3 + projects/<project>/02-script/latest_script.json + projects/<project>/03-voice/narrator-voice.json",
       "output": "projects/<project>/03-voice/voiceover-tester.json",
-      "upstream": "voiceover-generator",
+      "upstream": "narrator-voice, voiceover-generator",
       "downstream": "final-test",
       "category": "voice",
       "status": "implemented",

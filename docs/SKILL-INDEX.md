@@ -1,6 +1,6 @@
 # Skill Index
 
-Total skills: 95
+Total skills: 96
 
 | Name | Category | Subcategory | Status | Phase |
 | --- | --- | --- | --- | --- |
@@ -27,6 +27,7 @@ Total skills: 95
 | localization | script | - | implemented | later |
 | voiceover-organizer | voice | - | implemented | later |
 | pronunciation-emotion-director | voice | - | implemented | later |
+| narrator-voice | voice | - | implemented | 3 |
 | voiceover-generator | voice | - | implemented | 3 |
 | voiceover-tester | voice | - | implemented | later |
 | music-sfx-selector | voice | - | implemented | later |

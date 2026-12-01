@@ -4,6 +4,28 @@ One entry per work session. Newest entry goes at the top.
 
 Backfilled from `git log` on 2026-11-24 using these known facts: **Home = toolchain setup (`fb84b29`)**, **Office = everything else**. No commit needed `PC: Unknown`.
 
+## 2026-12-02 | PC: Home | commit: (this commit)
+
+### What was done
+
+- Pulled `origin/main` (already at `450a9d9`); installed nothing, touched no `.env`, Windows setting or third-party skill.
+- Built `projects/video-002/` end to end as a rough cut: 10-line original fictional workplace story inspired by Law 1 of *The 48 Laws of Power* (title/author/law name only, no book text, anecdote or cover).
+- Script saved to `projects/video-002/02-script/latest_script.json` against the existing schema (file changed, schema unchanged); `SCHEMA PASS`.
+- Voice stage bypassed: this PC has the embeddable Python 3.15 with no `pip`, no Bangla system voice and no `edge-tts`, and no install was allowed. Direct script `projects/video-002/build_video.py` used instead, with two lines added to `docs/lessons.md`.
+- 12 stills built only from existing PNGs (`elder-01`, `creator-01` + neutral/smile/surprised, `learner-01`, prop crops from `props-sheet.png`, `warm-desk-background.png`); law card drawn with FFmpeg `drawtext` + Hind Siliguri (Latin glyphs), no cover image.
+- 12 clips at 1080x1920/30 fps with a 0.5%/s centred push-in (2x upscale before `zoompan`), hard cuts, total 56.0 s; captions burned with libass + Noto Sans Bengali, 30 events, 2-5 words, yellow highlights on line 01 title words and `প্রথম নিয়ম`, box at ~76% frame height; title plaque 0-2 s, end text last 2 s.
+- Audio is silent 48 kHz (no voice) with one `loudnorm=I=-14:TP=-2` pass. `format_validator` on `final-video.mp4` with `mp4_final`: **PASS** (h264 High, yuv420p, 1080x1920, 30 fps, aac 48 kHz, faststart, 56.0 s < 60 s, 3.06 MB).
+
+### What is pending
+
+- Voice: `edge-tts` + pip on this PC (needs an explicit install approval, one item at a time).
+- User's visual/auditory check of `final-video.mp4`, `contact.png` and `caption-frame.png` (Bangla conjuncts).
+- Beat 03b uses `creator-01-surprised.png` because no pointing-gesture still exists for creator-01; beat 04 crops the `furrowed` brow cell from `elder-01/qa-sheet.png`.
+
+### Next step
+
+- Get the visual verdict and the Bangla conjunct check, then add voice when an install is approved.
+
 ## 2026-11-30 | PC: Office | commit: 7d8dac4
 
 ### What was done

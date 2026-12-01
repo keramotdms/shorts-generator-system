@@ -4,7 +4,7 @@ One entry per work session. Newest entry goes at the top.
 
 Backfilled from `git log` on 2026-11-24 using these known facts: **Home = toolchain setup (`fb84b29`)**, **Office = everything else**. No commit needed `PC: Unknown`.
 
-## 2026-12-02 | PC: Home | commit: (this commit)
+## 2026-12-02 | PC: Home | commit: 66dfd11
 
 ### What was done
 

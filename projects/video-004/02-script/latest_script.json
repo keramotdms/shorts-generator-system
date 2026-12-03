@@ -1,0 +1,274 @@
+{
+  "language": "bn",
+  "title": "ভোট ছাড়াই গোটা শহরের মালিক হওয়া মানুষটা কে ছিল?",
+  "hook": "ভোট ছাড়াই গোটা শহরের মালিক হওয়া মানুষটা কে ছিল?",
+  "total_duration_sec": 600,
+  "scenes": [
+    {
+      "scene_number": 1,
+      "narration": "একটা প্রশ্ন দিয়ে শুরু করি। তুমি যে শহরে থাকো, সেই শহরের রাস্তা, সেতু, পার্ক, মাঠ — সব কাদের পরিকল্পনা? সাধারণত বলবে, সরকার। কিন্তু নিউইয়র্কে চল্লিশ বছর ধরে একটাই উত্তর ছিল — রবার্ট মোজেস। কোনো নির্বাচনে তাঁর নাম ছিল না। কোনো ভোটে জয়ী হননি। তাঁর কোনো বস ছিল না, কারণ বস মানে তিনিই ছিলেন। আর তবু পুরো শহর তাঁর ইশারায় চলত।",
+      "visual_prompt": "Aerial view of New York bridges and highways, then a portrait of Robert Moses. Title plaque over the top of frame.",
+      "highlight_words": ["ভোটে", "ইশারায়"],
+      "duration_sec": 26
+    },
+    {
+      "scene_number": 2,
+      "narration": "আর আজকের ভিডিওতে আমরা তিনটা জিনিস জানবো। প্রথমত, ভোট ছাড়াই একজন মানুষ কীভাবে এত ক্ষমতা পান। দ্বিতীয়ত, সেই ক্ষমতার দাম কে দেয়। আর শেষে, তুমি তোমার নিজের জীবনে সেই ভুলটা কীভাবে এড়াবে।",
+      "visual_prompt": "Three-item checklist animating on screen: how power is gained, who pays the price, what you will learn.",
+      "highlight_words": ["ক্ষমতা"],
+      "duration_sec": 15
+    },
+    {
+      "scene_number": 3,
+      "narration": "আর একদম শেষে তোমার জন্য একটা প্রশ্ন আছে। ভিডিওটা শেষ হওয়ার আগে সেটা ভাববে — তুমি কোন কাজটা একা ধরে রেখেছো, যেটা ছেড়ে দিলে সত্যি কথা কিছুই বিগড়বে না।",
+      "visual_prompt": "Close-up of the narrator speaking straight to camera.",
+      "highlight_words": ["একা"],
+      "duration_sec": 12
+    },
+    {
+      "scene_number": 4,
+      "narration": "১৮৮৮ সালে, আমেরিকার নিউ হ্যাভেন শহরে, রবার্ট মোজেসের জন্ম হয় এক ধনী, শিক্ষিত পরিবারে। মা বেলা সিলভারম্যান মোজেস ছিলেন খুব দৃঢ় মানুষ। ছোট রবার্টকে তিনিই শেখাতেন শিক্ষা, শৃঙ্খলা আর জনসেবার মান। বাবা ছিলেন ব্যবসায়ী। মোট কথা, শুরু থেকেই তাঁর হাতে ছিল সবকিছু।",
+      "visual_prompt": "Part 1 chapter card, then a young boy in an early-1900s study room with books.",
+      "highlight_words": ["জন্ম", "শিক্ষা"],
+      "duration_sec": 22
+    },
+    {
+      "scene_number": 5,
+      "narration": "মোজেস ছিলেন পড়ুয়া মানুষ। ইয়েল বিশ্ববিদ্যালয় থেকে স্নাতক, তারপর অক্সফোর্ডে ছাত্রবৃত্তি, আর কলাম্বিয়া বিশ্ববিদ্যালয় থেকে রাষ্ট্রবিজ্ঞানে পিএইচডি। মাত্র ত্রিশ বয়সের মানুষ — ডিগ্রিও আছে, মাথাও আছে, স্বপ্নও আছে।",
+      "visual_prompt": "Three university emblems appearing one after another, then a young Moses holding a doctoral certificate.",
+      "highlight_words": ["পড়ুয়া", "স্বপ্ন"],
+      "duration_sec": 18
+    },
+    {
+      "scene_number": 6,
+      "narration": "স্বপ্নটা ছিল একদম সাধারণ — সরকারকে সৎ আর দক্ষ করা। তিনি কাজ করতেন নিউইয়র্ক সিটির মিউনিসিপাল রিসার্চ ব্যুরোতে। কোনো ক্ষমতার পদ ছিল না, শুধু কাজ করার ইচ্ছা ছিল।",
+      "visual_prompt": "Young Moses at a plain desk buried in paperwork, no title plate anywhere.",
+      "highlight_words": ["দক্ষ"],
+      "duration_sec": 18
+    },
+    {
+      "scene_number": 7,
+      "narration": "১৯১৯ সালে তিনি লেখেন একটা পূর্ণ পরিকল্পনা — পুরো রাজ্য সরকার যেন নতুন করে সাজানো হয়। সেই পরিকল্পনা পড়েন তারকা গভর্নর আল স্মিথ। আর সেখান থেকেই শুরু হয় মোজেসের আসল গল্প।",
+      "visual_prompt": "A thick report handed to Governor Al Smith, who reads it with growing interest.",
+      "highlight_words": ["পরিকল্পনা", "আল স্মিথ"],
+      "duration_sec": 18
+    },
+    {
+      "scene_number": 8,
+      "narration": "১৯২৪ সালে গভর্নর স্মিথ তাঁকে নিয়োগ দেন নতুন তৈরি নিউইয়র্ক স্টেট কাউন্সিল অব পার্কসের চেয়ারম্যান হিসেবে। এটাই ছিল টার্নিং পয়েন্ট। কারণ এখন তাঁর হাতে ক্ষমতাও আছে, টাকাও আছে, আর কেউ জিজ্ঞেস করে না কেন।",
+      "visual_prompt": "Moses seated at the head of a long table, nameplate reading CHAIRMAN, others listening.",
+      "highlight_words": ["টার্নিং পয়েন্ট"],
+      "duration_sec": 16
+    },
+    {
+      "scene_number": 9,
+      "narration": "মোজেস শুরু করেন পার্ক আর পার্কওয়ে বানানো। শহরকে প্রকৃতির সঙ্গে যোগ করার সুন্দর রাস্তা, মানুষ যেন সহজে বেরিয়ে যায়। প্রথম কাজগুলো এত জনপ্রিয় হয় যে সাধারণ মানুষ তাঁকে ভালোবাসতে শুরু করে। আর সেই ভালোবাসাই পরে তাঁর সবচেয়ে বড় অস্ত্র হয়ে ওঠে।",
+      "visual_prompt": "Scenic parkway through green hills, families driving out of the city, crowds cheering Moses.",
+      "highlight_words": ["জনপ্রিয়", "অস্ত্র"],
+      "duration_sec": 18
+    },
+    {
+      "scene_number": 10,
+      "narration": "পার্ট টু — ক্ষমতা লুকানোর চারটা কৌশল। এখানেই আসল শিক্ষা।",
+      "visual_prompt": "Chapter card: PART 2, Four Tactics of Hidden Power.",
+      "highlight_words": ["কৌশল"],
+      "duration_sec": 6
+    },
+    {
+      "scene_number": 11,
+      "narration": "কৌশল এক। ক্ষমতা কখনো এক জায়গায় রাখবেন না। মোজেস একসঙ্গে ধরতেন অনেকগুলো পদ — পার্ক পরিষদের চেয়ারম্যান, সেতু কর্তৃপক্ষের প্রধান, হাইওয়ে কমিশনার। প্রতিটা পদের নিজস্ব অফিস, নিজস্ব বোর্ড, নিজস্ব নিয়ম।",
+      "visual_prompt": "One man standing in the centre while many office doors and title plates appear around him.",
+      "highlight_words": ["এক জায়গায়", "পদ"],
+      "duration_sec": 20
+    },
+    {
+      "scene_number": 12,
+      "narration": "আর পদগুলোর নাম ছিল এমন যে, কেউ মনে করতেই পারত না এগুলো একই মানুষের হাতে। ফলে কোনো একটা জায়গায় তাঁকে ধরাটাই অসম্ভব হয়ে যায়। সিস্টেমটা এত জটিল করা হয়েছিল যে, সেটাই ছিল প্রতিরক্ষা।",
+      "visual_prompt": "A tangled diagram of overlapping boards and committees, all arrows pointing to one person.",
+      "highlight_words": ["ধরাটাই", "প্রতিরক্ষা"],
+      "duration_sec": 18
+    },
+    {
+      "scene_number": 13,
+      "narration": "কৌশল দুই। টাকা। মোজেস সরকারি বাজেটের ওপর নির্ভর করতেন না। তিনি আলাদা কর্তৃপক্ষ গঠন করতেন, যার নিজস্ব আয় আর নিজস্ব হিসাব থাকত। ফলে সরকার তাঁকে বলতে পারত না কাজটা কেমন হবে — কারণ টাকাটার হিসাবও তো ছিল তাঁর হাতে।",
+      "visual_prompt": "Money flowing into a separate vault labelled AUTHORITY, separate from the city budget.",
+      "highlight_words": ["টাকা", "নিজস্ব"],
+      "duration_sec": 20
+    },
+    {
+      "scene_number": 14,
+      "narration": "কৌশল তিন। ঋণ। যে যাঁকে কাজ দিলেন, সে-সবাই তাঁর ঋণী হয়ে গেল। ঠিকাদার, কর্মচারী, রাজনীতিক — সবাই বুঝত পারল পরের টাকাটা কাথা থেকে আসবে। আর সেই ঋণই ক্ষমতার সবচেয়ে নীরব মুদ্রা।",
+      "visual_prompt": "Hands exchanging money and handshakes, faces staying quiet.",
+      "highlight_words": ["ঋণ", "নীরব মুদ্রা"],
+      "duration_sec": 15
+    },
+    {
+      "scene_number": 15,
+      "narration": "কৌশল চার। সবচেয়ে শক্তিশালী, আর সবচেয়ে সহজ। কেউ প্রশ্ন করত না। কারণ কেউ বুঝত না কে কোন দায়িত্বে। পদগুলো এত জটিলভাবে জড়িয়ে রাখা ছিল যে সাধারণ নাগরিক, সাংবাদিক, এমনকি অনেক রাজনীতিকও বুঝত পারত না কাকে দায়ী করা যায়। আর যাকে দায়ী করা যায় না, তাকে হারানোও যায় না।",
+      "visual_prompt": "A crowd pointing in different directions, no single person held responsible.",
+      "highlight_words": ["প্রশ্ন", "দায়ী"],
+      "duration_sec": 19
+    },
+    {
+      "scene_number": 16,
+      "narration": "ফল কী হলো? কাজ দ্রুত হতো। কাগজপত্রে দেরি হতো না। সেতু তৈরি হতো বছরের মধ্যে, অনেক সময় পরিকল্পিত সময়ের আগেই। একদিকে দক্ষতা, অন্যদিকে কোনো জবাবদিহি নেই। আর ঠিক এই দুটো একসঙ্গে যখন মেশে, তখন শুরু হয় বিপদ।",
+      "visual_prompt": "A bridge rising fast in time-lapse on one side, an empty accountability desk on the other.",
+      "highlight_words": ["দক্ষতা", "জবাবদিহি"],
+      "duration_sec": 16
+    },
+    {
+      "scene_number": 17,
+      "narration": "পার্ট থ্রি — যা বানালেন।",
+      "visual_prompt": "Chapter card: PART 3, What He Built.",
+      "highlight_words": ["বানালেন"],
+      "duration_sec": 5
+    },
+    {
+      "scene_number": 18,
+      "narration": "মোজেস তৈরি করেছেন ট্রিবোরো ব্রিজ — যেটা ছিল তাঁর সবচেয়ে বড় অর্থনৈতিক শক্তির উৎস। গোটা অঞ্চল জুড়ে পার্কওয়ের জাল। শহর এক মুহূর্তে বড় হয়ে যায়, মানুষ চলাচল করতে পারে, ব্যবসা ছড়ায়। আর মোজেস হয়ে যান মাস্টার বিল্ডার।",
+      "visual_prompt": "Triborough Bridge and a growing network of parkways spreading across the region.",
+      "highlight_words": ["ট্রিবোরো ব্রিজ"],
+      "duration_sec": 18
+    },
+    {
+      "scene_number": 19,
+      "narration": "আর কাজ কেন এত দ্রুত হতো, জানো? কারণ একজন মানুষ সিদ্ধান্ত নিলে সে সিদ্ধান্ত থামত না। কমিটি বসত না, আবার বসত না। দ্রুততা আসলে একচেটিয়া ক্ষমতার পার্শ্বপ্রতিক্রিয়া। ভালো কাজেও, খারাপ কাজেও।",
+      "visual_prompt": "A single decision stamp slamming down repeatedly with no committee meetings in between.",
+      "highlight_words": ["দ্রুত", "একচেটিয়া"],
+      "duration_sec": 16
+    },
+    {
+      "scene_number": 20,
+      "narration": "সবাই বললেন দক্ষ। সংবাদপত্র প্রশংসা করল, রাজনীতিকরা তাঁকে ছাড়তে চাইলেন না, সাধারণ মানুষ তাঁকে ভালোবাসল। কারণ দেখত পারছিল যে রাস্তা হচ্ছে, পার্ক হচ্ছে, সেতু হচ্ছে। যা দেখা যায়, তার দাম বোঝা যায়।",
+      "visual_prompt": "Newspaper front pages praising Moses, crowds applauding a new bridge opening.",
+      "highlight_words": ["প্রশংসা", "দেখা যায়"],
+      "duration_sec": 16
+    },
+    {
+      "scene_number": 21,
+      "narration": "কিন্তু যা দেখা যায় না, তার দাম বোঝা যায় না। আর ঠিক সেই অদৃশ্য দামটাই তাঁর পতন এনেছিল।",
+      "visual_prompt": "The camera tilts from the shiny bridge down to a dark demolished neighbourhood below.",
+      "highlight_words": ["অদৃশ্য"],
+      "duration_sec": 9
+    },
+    {
+      "scene_number": 22,
+      "narration": "পার্ট ফোর — দাম কে দিল।",
+      "visual_prompt": "Chapter card: PART 4, Who Paid the Price.",
+      "highlight_words": ["দাম"],
+      "duration_sec": 8
+    },
+    {
+      "scene_number": 23,
+      "narration": "যেখানে মোজেস হাইওয়ে এনেছেন, সেখান থেকে হাজারো ঘর উবে গেছে। পুরো পুরো পাড়া কেটে ফেলা হয়েছে। যারা সেখানে বাস করত — প্রধানত গরিব আর সংখ্যালঘু পরিবার — তাদের কেউ জিজ্ঞেস করেনি তুমি কি যেতে চাও।",
+      "visual_prompt": "Row houses torn down for a highway, families carrying their belongings away.",
+      "highlight_words": ["হাজারো ঘর", "উবে"],
+      "duration_sec": 16
+    },
+    {
+      "scene_number": 24,
+      "narration": "এখানেই মোজেসের সবচেয়ে বড় ভুলটা ছিল। তিনি ভেবেছিলেন শহর মানে রাস্তা আর সেতু। কিন্তু শহর মানে মানুষ। রাস্তা যেখানে পাশ দেয়, সেখানে জীবনটা থেমে যায় — পাড়ার বন্ধুত্ব, ছোট ছোট ব্যবসা, সংস্কৃতি, সবকিছু।",
+      "visual_prompt": "Split frame: an empty road on one side, a living neighbourhood on the other.",
+      "highlight_words": ["শহর মানে মানুষ"],
+      "duration_sec": 16
+    },
+    {
+      "scene_number": 25,
+      "narration": "ধীরে ধীরে মিডিয়া, গবেষক আর সমালোচকরা সেই অদৃশ্য দামটা গোনা শুরু করলেন। কে কোন বাড়ি হারাল, কোন পাড়া ভেঙে গেল, কার জীবন উল্টে গেল — সব হিসাব করা হতে লাগল। আর যখন হিসাব শুরু হয়, তখন ক্ষমতার আড়াল থেকে যায় না।",
+      "visual_prompt": "Reporters and researchers pinning maps and documents on a wall of evidence.",
+      "highlight_words": ["হিসাব", "আড়াল"],
+      "duration_sec": 16
+    },
+    {
+      "scene_number": 26,
+      "narration": "পার্ট ফাইভ — কীভাবে একজন অপরাজেয় মানুষ হারলেন।",
+      "visual_prompt": "Chapter card: PART 5, The Fall.",
+      "highlight_words": ["পতন"],
+      "duration_sec": 8
+    },
+    {
+      "scene_number": 27,
+      "narration": "১৯৬০-এর দশক। রাজনীতি বদলাচ্ছে। নতুন প্রজন্মের রাজনীতিগণ এসেছে, যারা জনগণের কথা শুনতে প্রস্তুত। তাদের মধ্যে সবচেয়ে গুরুত্বপূর্ণ মেয়র জন ভি. লিন্ডসে। তিনি বুঝেছিলেন জনমত এখন আর অবহেলা করা যায় না। আর মোজেসের স্বরাজ তার কাছে আর মানানো হয় না।",
+      "visual_prompt": "A new generation of politicians on a campaign trail, Mayor John V. Lindsay greeting crowds.",
+      "highlight_words": ["লিন্ডসে", "জনমত"],
+      "duration_sec": 18
+    },
+    {
+      "scene_number": 28,
+      "narration": "সংঘাতের জায়গা ছিল লোয়ার ম্যানহাটন এক্সপ্রেসওয়ে। মোজেসের পরিকল্পনা — শহরের পুরোনো, ঐতিহ্যবাহী এলাকার ভেতর দিয়ে একটা বিশাল হাইওয়ে। প্রতিবাদ শুরু হয় সমাজ গোষ্ঠী থেকে, তারপর শহর পরিকল্পনাকারী থেকে, তারপর পরিবেশবাদীদের হাতে।",
+      "visual_prompt": "A wide expressway line drawn straight through old city blocks on a map.",
+      "highlight_words": ["প্রতিবাদ"],
+      "duration_sec": 18
+    },
+    {
+      "scene_number": 29,
+      "narration": "আর সবচেয়ে শক্ত কণ্ঠ ছিল জেন জেকবসের — একজন সাংবাদিক ও লেখক। কোনো পদ নেই, কোনো অফিস নেই, কোনো বাজেট নেই। শুধু জেদ আর লেখা। তিনি লিখেছিলেন শহর কীভাবে বেঁচে থায় সে নিয়ে। আর তাঁর লেখা মানুষের মাথায় ঢোকার পর প্রতিবাদ আর থামতে পারেনি।",
+      "visual_prompt": "Jane Jacobs writing at a desk, then her words spreading through a protesting crowd.",
+      "highlight_words": ["জেন জেকবস", "জেদ"],
+      "duration_sec": 19
+    },
+    {
+      "scene_number": 30,
+      "narration": "শেষে কী হলো? সেই এক্সপ্রেসওয়ে কখনো বানানো হয়নি। মোজেসের জন্য এটা ছিল বড় পরাজয়। একজন মানুষ, যিনি চল্লিশ বছর ধরে কাউকে হারানোর অভ্যাস করেছিলেন, শেষে হারলেন এমন একজনের কাছে, যাঁর হাতে ছিল কোনো ক্ষমতাই নেই।",
+      "visual_prompt": "The expressway plan stamped CANCELLED, Moses alone in an empty office.",
+      "highlight_words": ["পরাজয়", "হারলেন"],
+      "duration_sec": 18
+    },
+    {
+      "scene_number": 31,
+      "narration": "কারণ তিনি মানুষের কথা শুনতেন না। ক্ষমতা যখন অনেকক্ষণ এক মানুষের হাতে থাকে, তখন সে মানুষ ভাবতে শুরু করে সে সবার ওপরে। আর যে নিজেকে সবার ওপরে ভাবে, সে নিজের ভুল দেখতেই পারে না।",
+      "visual_prompt": "Moses standing above a crowd on a balcony, turning away from them.",
+      "highlight_words": ["সবার ওপরে", "ভুল"],
+      "duration_sec": 18
+    },
+    {
+      "scene_number": 32,
+      "narration": "তো সংক্ষেপে কী হলো? একজন দক্ষ ও আদর্শবাদী মানুষ ক্ষমতায় ওঠেন। ক্ষমতা চারদিকে ছড়িয়ে দেন যেন কেউ ধরতে না পারে। কাজ দ্রুত হয়, সবাই প্রশংসা করে। কিন্তু যাদের সে দেখছিলেন না, তারা চুপ করে জমা জমাতে থাকে। আর শেষে সেই জমা হয়ে ওঠে পতন।",
+      "visual_prompt": "Rapid recap montage of all five parts ending on a collapsing tower of blocks.",
+      "highlight_words": ["দেখছিলেন না", "পতন"],
+      "duration_sec": 16
+    },
+    {
+      "scene_number": 33,
+      "narration": "তো আমরা এখান থেকে কী শিখবো? শিক্ষা এক — ক্ষমতা যত বড়, জবাবদিহি যত কম, পতন তত নিশ্চিত। এটা চাকরিতেও, ব্যবসাতেও, পরিবারেও সমান।",
+      "visual_prompt": "Lesson card with a seesaw: power up, accountability down, collapse at the end.",
+      "highlight_words": ["শিক্ষা এক"],
+      "duration_sec": 12
+    },
+    {
+      "scene_number": 34,
+      "narration": "শিক্ষা দুই — তুমি যদি সবকিছু নিজেই ধরে রাখো, তাহলে তুমি নিজেকেই হুমকি দিচ্ছো। কাজ বাড়বে না, তোমার মাথা গরম হবে, আর একদিন সব থেমে যাবে।",
+      "visual_prompt": "One person juggling every task alone until the desk collapses.",
+      "highlight_words": ["শিক্ষা দুই", "হুমকি"],
+      "duration_sec": 14
+    },
+    {
+      "scene_number": 35,
+      "narration": "শিক্ষা তিন — যাঁদের তুমি ছোট করো, চুপ করাও, তাঁদের চুপ করানো মানে নিজের বিরুদ্ধে বোমা রাখা। জেন জেকবসের হাতে মোজেস হারেননি — তিনি নিজের চুপ করানো মানুষদের হাতে হারেন।",
+      "visual_prompt": "Silent crowd turning into a wave that pushes over a giant figure.",
+      "highlight_words": ["শিক্ষা তিন", "বোমা"],
+      "duration_sec": 14
+    },
+    {
+      "scene_number": 36,
+      "narration": "আর এখন তোমার প্রশ্ন। তুমি কোন কাজটা একা ধরে রেখেছো, যেটা সত্যি কথা ছেড়ে দিলে কিছুই বিগড়বে না? কাজটা কোনটা — কমেন্টে লিখে যাও। আর ভালো লাগলে সাবস্ক্রাইব করো, কারণ পরের অধ্যায়ে আসছে আরও একটা ক্ষমতার গল্প।",
+      "visual_prompt": "Narrator back on camera with a comment bubble and a subscribe button.",
+      "highlight_words": ["কমেন্টে", "সাবস্ক্রাইব"],
+      "duration_sec": 20
+    },
+    {
+      "scene_number": 37,
+      "narration": "বইটির নাম The Power Broker, লেখক রবার্ট এ. কারো।",
+      "visual_prompt": "Text-only book card: The Power Broker, Robert A. Caro. No cover image.",
+      "highlight_words": ["The Power Broker"],
+      "duration_sec": 20
+    },
+    {
+      "scene_number": 38,
+      "narration": "এটি তথ্যভিত্তিক বিশ্লেষণ। বই থেকে কোনো লেখা বা ছবি ব্যবহার করা হয়নি।",
+      "visual_prompt": "End card with the disclaimer text.",
+      "highlight_words": ["তথ্যভিত্তিক"],
+      "duration_sec": 8
+    }
+  ]
+}

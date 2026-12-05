@@ -4,6 +4,26 @@ One entry per work session. Newest entry goes at the top.
 
 Backfilled from `git log` on 2026-11-24 using these known facts: **Home = toolchain setup (`fb84b29`)**, **Office = everything else**. No commit needed `PC: Unknown`.
 
+## 2026-12-05 | PC: Home | commit: f696bc6
+
+### What was done
+
+- Pulled `origin/main` (`404ecf6`, then `ccd0b18`); installed nothing, touched no `.env`, Windows setting or third-party skill.
+- Finished `projects/video-004/` as a 16:9 long-form cut (1920x1080, 30 fps) with voice and captions, using direct scripts because the voice/caption/video skills are Shorts-shaped (1080x1920, <=60s): `build_voice.py` + `build_video.py`.
+- Voice: edge-tts `bn-BD-PradeepNeural` (id/rate/pitch read from `config/style-bible.json` + `config/voice-catalog.json`, nothing hardcoded), 38 scene takes, 530.6 s of narration, joined after checking the join against the sum; every take cached so three `NoAudioReceived` throttle bursts only cost the blocked scene, and one wedged socket was killed by a 90s watchdog instead of hanging the run.
+- Pictures, clips, captions: existing stills `05-scene/stills/01-38.png`, 38 push-in clips cut on cumulative audio time (max one frame of drift in total), 289 line-level caption chunks (66 highlighted) burned with libass + staged Noto Sans Bengali, background box at ~80% frame height.
+- Final: `08-final-test/final-video.mp4`, 530.6 s, h264 High / yuv420p / aac 48 kHz stereo, 38.3 MB, one `loudnorm=I=-14:TP=-2` pass measured back at -15.3 LUFS; `contact.png` (24 frames) plus two caption frames for the Bangla check.
+- `format_validator ... mp4_final` = 3 FAILs (width 1920, height 1080, duration 530.63s) because that profile is 9:16 and <=60s - no landscape long-form profile exists; reported honestly, profile untouched. Five new entries in `docs/lessons.md`.
+
+**What is pending:**
+- User's visual check of `final-video.mp4`, `contact.png`, `caption-frame.png` / `caption-frame2.png` (Bangla conjuncts, caption box position).
+- User's auditory check: pronunciation, pacing, whether -15.3 LUFS is loud enough.
+- `projects/video-004` duration is 530.6 s vs the script's 480 s estimate - narration is slower than planned.
+
+**Next step:** Get the visual + auditory verdict on video-004, then decide whether to trim scenes to hit 8:00 or keep the natural 8:51 read.
+
+---
+
 ## 2026-12-02 | PC: Home | commit: 66dfd11
 
 ### What was done

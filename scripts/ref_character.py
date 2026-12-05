@@ -17,6 +17,8 @@ without any transform.
 Characters:
     ref-elder   grey-white skullcap hair, white beard, glasses, white panjabi
     ref-young   black side-part hair, light blue shirt
+    ref-woman   centre-part hair with a long braid, green saree with a gold
+                border, bindi, jhumka earrings and a gold necklace
 
 Expressions: neutral, smile, surprised, worried, thinking
 Poses:       idle, wave, point, think
@@ -52,6 +54,16 @@ CHARACTERS: dict[str, dict[str, object]] = {
         "cloth": "#8FB3CD", "cloth_light": "#BCD5E6", "cloth_shadow": "#6B90AC",
         "glasses": "", "gold": "",
         "beard": "", "beard_dark": "",
+        "iris": "#3A2A1C",
+    },
+    "ref-woman": {
+        "skin": "#C08558", "skin_light": "#DFAE7E", "skin_shadow": "#96603A",
+        "hair": "#2A211E", "hair_dark": "#171110", "hair_light": "#574941",
+        "brow": "#2E2320", "lip": "#8E2A2E",
+        "cloth": "#3E7C6A", "cloth_light": "#66A491", "cloth_shadow": "#2A5A4C",
+        "glasses": "", "gold": "#D9A43C",
+        "beard": "", "beard_dark": "",
+        "bindi": "#B0342C", "saree": True,
         "iris": "#3A2A1C",
     },
 }
@@ -118,6 +130,42 @@ def neck(cid: str, c: dict[str, object]) -> str:
   </g>"""
 
 
+def drape(cid: str, c: dict[str, object]) -> str:
+    """Saree pallu over one shoulder with a gold border (woman only)."""
+    if not c.get("saree"):
+        return ""
+    gold = str(c["gold"])
+    return f"""
+    <g clip-path="url(#torsoclip-{cid})">
+      <path d="M250 800 L560 800 L1000 1920 L640 1920 Z"
+            fill="{c['cloth_light']}" opacity="0.45"/>
+      <path d="M250 800 L640 1920" fill="none" stroke="{gold}"
+            stroke-width="20" opacity="0.9"/>
+      <path d="M320 800 L716 1920" fill="none" stroke="{gold}"
+            stroke-width="8" opacity="0.65"/>
+      <rect x="60" y="1848" width="960" height="90" fill="{gold}" opacity="0.9"/>
+      <rect x="60" y="1816" width="960" height="18" fill="{gold}" opacity="0.9"/>
+    </g>"""
+
+
+def jewel(c: dict[str, object]) -> str:
+    """Necklace on the chest (woman only)."""
+    if not c.get("saree"):
+        return ""
+    gold = str(c["gold"])
+    return f"""
+  <g id="jewel">
+    <path d="M462 838 Q540 916 618 838" fill="none" stroke="{gold}"
+          stroke-width="9" opacity="0.95" stroke-linecap="round"/>
+    <path d="M486 842 Q540 900 594 842" fill="none"
+          stroke="{mix(gold, '#FFFFFF', 0.45)}" stroke-width="4"
+          opacity="0.9" stroke-linecap="round"/>
+    <circle cx="540" cy="906" r="13" fill="{gold}"/>
+    <circle cx="540" cy="912" r="6"
+            fill="{mix(gold, str(c['cloth_shadow']), 0.6)}"/>
+  </g>"""
+
+
 def torso(cid: str, c: dict[str, object]) -> str:
     return f"""
   <g id="torso">
@@ -134,6 +182,7 @@ def torso(cid: str, c: dict[str, object]) -> str:
             stroke="{c['cloth_shadow']}" stroke-width="60" opacity="0.35"
             filter="url(#b14-{cid})" stroke-linecap="round"/>
     </g>
+    {drape(cid, c)}
     <path d="M474 812 L540 912 L606 812" fill="none"
           stroke="{c['cloth_shadow']}" stroke-width="13" opacity="0.95"/>
     <path d="M486 818 L540 900 L594 818" fill="none"
@@ -263,7 +312,8 @@ def brows(c: dict[str, object], expr: str) -> str:
 
 
 def mouth(expr: str, c: dict[str, object]) -> str:
-    dark = mix(str(c["skin"]), "#4A2418", 0.85)
+    dark = (str(c["lip"]) if c.get("lip")
+            else mix(str(c["skin"]), "#4A2418", 0.85))
     shapes = {
         "neutral": f'<path d="M508 694 Q540 704 572 694" fill="none" '
                    f'stroke="{dark}" stroke-width="9" stroke-linecap="round"/>',
@@ -308,6 +358,22 @@ def beard(c: dict[str, object], expr: str) -> str:
           opacity="0.6" stroke-linecap="round"/>"""
 
 
+def adorn(c: dict[str, object]) -> str:
+    """Bindi and jhumka earrings (woman only)."""
+    if not c.get("bindi"):
+        return ""
+    gold, gem = str(c["gold"]), str(c["bindi"])
+    out = (f'<circle cx="540" cy="498" r="12" fill="{gem}"/>'
+           f'<circle cx="540" cy="498" r="5" '
+           f'fill="{mix(gem, "#FFFFFF", 0.35)}"/>')
+    for ex in (362, 718):
+        out += (f'<circle cx="{ex}" cy="640" r="15" fill="{gold}"/>'
+                f'<path d="M{ex - 15} 640 Q{ex} 702 {ex + 15} 640 Z" '
+                f'fill="{gold}"/>'
+                f'<circle cx="{ex}" cy="704" r="9" fill="{gold}"/>')
+    return out
+
+
 def glasses(c: dict[str, object]) -> str:
     if not c.get("glasses"):
         return ""
@@ -324,6 +390,7 @@ def glasses(c: dict[str, object]) -> str:
 
 
 def hair(cid: str, c: dict[str, object]) -> str:
+    extra = ""
     if cid == "ref-elder":
         # high skullcap hairline, temples down past the ears
         shape = ("M364 596 C356 392 434 316 540 316 C648 316 722 392 714 596 "
@@ -340,6 +407,38 @@ def hair(cid: str, c: dict[str, object]) -> str:
           stroke-width="7" opacity="0.4" stroke-linecap="round"/>
     <path d="M436 448 Q470 424 520 410" fill="none" stroke="{c['hair_dark']}"
           stroke-width="6" opacity="0.35" stroke-linecap="round"/>"""
+    elif c.get("saree"):
+        # centre part, hair pulled back, long braid over the right shoulder
+        shape = ("M362 604 C354 400 432 312 540 312 C648 312 726 400 718 604 "
+                 "C714 540 706 486 694 452 C676 472 646 482 610 478 "
+                 "C584 474 552 472 540 472 C528 472 496 474 470 478 "
+                 "C434 482 404 472 386 452 C374 486 366 540 362 604 Z")
+        bands = f"""
+    <path d="M404 446 Q540 396 676 444" fill="none"
+          stroke="{c['hair_light']}" stroke-width="30" opacity="0.35"
+          filter="url(#b14-{cid})" stroke-linecap="round"/>
+    <path d="M540 322 L540 468" fill="none" stroke="{c['hair_dark']}"
+          stroke-width="7" opacity="0.6" stroke-linecap="round"/>
+    <path d="M446 420 Q500 398 556 396" fill="none"
+          stroke="{c['hair_light']}" stroke-width="7" opacity="0.4"
+          stroke-linecap="round"/>"""
+        seg = [(704, 776, 46), (692, 842, 46), (680, 906, 44),
+               (668, 970, 42), (658, 1030, 38), (650, 1088, 34)]
+        braid = ('<g id="braid">'
+                 f'<ellipse cx="708" cy="700" rx="26" ry="20" '
+                 f'fill="{c["hair_dark"]}"/>')
+        braid += "".join(
+            f'<ellipse cx="{x}" cy="{y}" rx="{r}" ry="{round(r * 1.35)}" '
+            f'fill="{c["hair"]}"/>' for x, y, r in seg)
+        for i, (x, y, r) in enumerate(seg):
+            braid += (f'<path d="M{x - r + 6} {y - r * 1.1} L{x + r - 6} '
+                      f'{y + r * 1.1}" fill="none" '
+                      f'stroke="{c["hair_light"]}" stroke-width="6" '
+                      f'opacity="{0.4 if i % 2 else 0.24}" '
+                      f'stroke-linecap="round"/>')
+        braid += (f'<ellipse cx="646" cy="1130" rx="20" ry="24" '
+                  f'fill="{c["hair_dark"]}"/></g>')
+        extra = braid
     else:
         # black side-part: low hairline sweeping across the forehead
         shape = ("M366 555 C358 388 434 316 540 316 C646 316 722 390 714 555 "
@@ -359,7 +458,7 @@ def hair(cid: str, c: dict[str, object]) -> str:
   <g id="hair">
     <path d="{shape}" fill="{c['hair']}"/>
     {bands}
-  </g>"""
+  </g>{extra}"""
 
 
 def head(cid: str, c: dict[str, object], expr: str) -> str:
@@ -392,6 +491,7 @@ def head(cid: str, c: dict[str, object], expr: str) -> str:
     {brows(c, expr)}
     {eyes(c, cid, expr)}
     {glasses(c)}
+    {adorn(c)}
   </g>"""
 
 
@@ -410,6 +510,7 @@ def markup(char_id: str, expression: str = "neutral", pose: str = "idle") -> str
     {defs(char_id, c)}
     {neck(char_id, c)}
     {torso(char_id, c)}
+    {jewel(c)}
     {arms(c, char_id, pose)}
     {head(char_id, c, expr)}
     {hair(char_id, c)}
@@ -431,6 +532,10 @@ def main() -> int:
         ("v2-elder-thinking", "ref-elder", "thinking", "think"),
         ("v2-young-neutral", "ref-young", "neutral", "idle"),
         ("v2-young-worried", "ref-young", "worried", "idle"),
+        ("v3-woman-neutral", "ref-woman", "neutral", "idle"),
+        ("v3-woman-smile", "ref-woman", "smile", "wave"),
+        ("v3-woman-thinking", "ref-woman", "thinking", "think"),
+        ("v3-woman-worried", "ref-woman", "worried", "idle"),
     ]
     if len(sys.argv) > 1 and sys.argv[1] != "test":
         raise SystemExit("usage: python scripts/ref_character.py [test]")

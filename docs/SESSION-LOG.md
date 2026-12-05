@@ -4,6 +4,25 @@ One entry per work session. Newest entry goes at the top.
 
 Backfilled from `git log` on 2026-11-24 using these known facts: **Home = toolchain setup (`fb84b29`)**, **Office = everything else**. No commit needed `PC: Unknown`.
 
+## 2026-12-05 | PC: Home | commit: 8656c30
+
+### What was done
+
+- Pulled `origin/main` (`926ec7b`, already up to date); installed nothing, touched no `.env`, Windows setting or third-party skill.
+- Rebuilt the video-005 character art to match the reference: new `scripts/ref_character.py` draws `ref-elder` (grey-white hair, glasses, white panjabi, gold wristbands) and `ref-young` (black side-part, light blue shirt) directly in 1080x1920 frame coordinates - the generic part library's thick-keyline full bodies were too far from the reference bust style.
+- Five expressions x four poses verified on a contact sheet; `compose.py` now branches on the `ref-` id prefix (identity transform, and no `feDropShadow` filter because Edge fringes it with a white halo - proven by A/B render).
+- Collar/neck join verified by raw-RGB pixel scan: 0 background pixels inside the collar V; red-gap band also checked numerically.
+- Re-rendered all 17 stills, rebuilt 17 clips, continuous captions (34 ASS events, 0 gaps, 0 overlaps), muxed `08-final-test/final-video.mp4`: 65.03 s, 1080x1920 30 fps h264, aac 48 kHz stereo, 10.1 MB, -15.4 LUFS / -4.9 dBTP; `format_validator ... mp4_final` = only `FAIL duration 65.03s exceeds 60s`. Four new `docs/lessons.md` entries.
+
+**What is pending:**
+
+- User's visual verdict on the new reference-style characters (`contact.png`, `caption-frame.png`).
+- Open question: 65.03 s exceeds the repo's `mp4_final` 60 s cap - trim the cut or accept the FAIL.
+
+**Next step:** Get the character look approved and decide 65 s vs 60 s, then description/SEO stage.
+
+---
+
 ## 2026-12-05 | PC: Home | commit: f696bc6
 
 ### What was done

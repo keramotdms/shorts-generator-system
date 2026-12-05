@@ -1,19 +1,27 @@
 #!/usr/bin/env python3
 """Reference-style 2D character for clone Shorts (chest-up, no black keylines).
 
-The generic character library draws full bodies with thick outlines; the
-reference video draws a chest-up bust with soft shading only.  This module
-draws that look directly in 1080x1920 frame coordinates, so compose.py can
-place it without any transform.
+Matches the reference video's drawing rules (docs/STYLE-ANALYSIS.md):
+    - flat base colour + soft blurred shading only, no hard gradient seams
+    - big white eyes with dark iris, thin upper-lid line, thick soft brows
+    - minimal nose (one soft shadow wedge + a nostril tick), small mouth
+    - one solid hair silhouette with a clean hairline; elder has a full
+      white beard and mustache hugging the jaw
+    - flat clothing: darker fold per side, lit panel on the top-left,
+      thin collar/placket lines and small button dots
+    - mitten hands with rounded fingers, cuff line at the wrist
+
+Drawn directly in 1080x1920 frame coordinates, so compose.py can place it
+without any transform.
 
 Characters:
-    ref-elder   grey-white hair, glasses, white panjabi, gold wristbands
-    ref-young   black side-part hair, light blue shirt, no glasses
+    ref-elder   grey-white skullcap hair, white beard, glasses, white panjabi
+    ref-young   black side-part hair, light blue shirt
 
 Expressions: neutral, smile, surprised, worried, thinking
 Poses:       idle, wave, point, think
 
-Run:  python scripts/ref_character.py test      # 4 test frames in .tmp
+Run:  python scripts/ref_character.py test      # 6 test frames in .tmp
 No packages are installed; PNG conversion uses the installed Edge renderer.
 """
 from __future__ import annotations
@@ -31,9 +39,10 @@ CHARACTERS: dict[str, dict[str, object]] = {
     "ref-elder": {
         "skin": "#C68A5A", "skin_light": "#E3B183", "skin_shadow": "#9B663A",
         "hair": "#DDD9D3", "hair_dark": "#B6B0A8", "hair_light": "#FFFFFF",
-        "brow": "#98908A",
+        "brow": "#9A938C",
         "cloth": "#F4F1EC", "cloth_light": "#FFFFFF", "cloth_shadow": "#D6D0C6",
         "glasses": "#3B2E25", "gold": "#E0A93A",
+        "beard": "#EDEAE4", "beard_dark": "#D3CEC6",
         "iris": "#4A3524",
     },
     "ref-young": {
@@ -42,6 +51,7 @@ CHARACTERS: dict[str, dict[str, object]] = {
         "brow": "#241F1C",
         "cloth": "#8FB3CD", "cloth_light": "#BCD5E6", "cloth_shadow": "#6B90AC",
         "glasses": "", "gold": "",
+        "beard": "", "beard_dark": "",
         "iris": "#3A2A1C",
     },
 }
@@ -51,6 +61,14 @@ EXPR_ALIASES = {
     "concerned": "worried", "think": "thinking",
 }
 POSE_ALIASES = {"stand": "idle", "waving": "wave", "pointing": "point"}
+
+# head and torso silhouettes (widest at the cheeks, small rounded chin)
+HEAD_PATH = ("M540 335 C650 335 718 410 716 510 "
+             "C715 575 704 626 684 664 C660 714 606 752 540 752 "
+             "C474 752 420 714 396 664 C376 626 365 575 364 510 "
+             "C362 410 430 335 540 335 Z")
+TORSO_PATH = ("M96 1920 L108 1240 C120 1010 260 866 470 806 L540 912 L610 806 "
+              "C820 866 960 1010 972 1240 L984 1920 Z")
 
 
 def _hex(color: str) -> tuple[int, int, int]:
@@ -74,26 +92,17 @@ def shade(c: dict[str, object], amount: float = 0.5) -> str:
 def defs(cid: str, c: dict[str, object]) -> str:
     return f"""
   <defs>
-    <radialGradient id="skin-{cid}" cx="0.34" cy="0.26" r="0.92">
-      <stop offset="0%" stop-color="{c['skin_light']}"/>
-      <stop offset="55%" stop-color="{c['skin']}"/>
-      <stop offset="100%" stop-color="{mix(str(c['skin']), str(c['skin_shadow']), 0.55)}"/>
-    </radialGradient>
-    <linearGradient id="cloth-{cid}" x1="0.1" y1="0" x2="0.7" y2="1">
-      <stop offset="0%" stop-color="{c['cloth_light']}"/>
-      <stop offset="55%" stop-color="{c['cloth']}"/>
-      <stop offset="100%" stop-color="{mix(str(c['cloth']), str(c['cloth_shadow']), 0.7)}"/>
-    </linearGradient>
-    <linearGradient id="hair-{cid}" x1="0.2" y1="0" x2="0.8" y2="1">
-      <stop offset="0%" stop-color="{c['hair_light']}"/>
-      <stop offset="60%" stop-color="{c['hair']}"/>
-      <stop offset="100%" stop-color="{c['hair_dark']}"/>
-    </linearGradient>
-    <clipPath id="headclip-{cid}"><ellipse cx="540" cy="545" rx="172" ry="205"/></clipPath>
-    <clipPath id="torsoclip-{cid}">
-      <path d="M96 1920 L108 1240 C120 1010 260 866 470 806 L540 912 L610 806
-               C820 866 960 1010 972 1240 L984 1920 Z"/>
-    </clipPath>
+    <filter id="b30-{cid}" x="-60%" y="-60%" width="220%" height="220%">
+      <feGaussianBlur stdDeviation="30"/>
+    </filter>
+    <filter id="b14-{cid}" x="-60%" y="-60%" width="220%" height="220%">
+      <feGaussianBlur stdDeviation="14"/>
+    </filter>
+    <filter id="b7-{cid}" x="-60%" y="-60%" width="220%" height="220%">
+      <feGaussianBlur stdDeviation="7"/>
+    </filter>
+    <clipPath id="headclip-{cid}"><path d="{HEAD_PATH}"/></clipPath>
+    <clipPath id="torsoclip-{cid}"><path d="{TORSO_PATH}"/></clipPath>
   </defs>"""
 
 
@@ -101,33 +110,39 @@ def defs(cid: str, c: dict[str, object]) -> str:
 def neck(cid: str, c: dict[str, object]) -> str:
     return f"""
   <g id="neck">
-    <rect x="466" y="672" width="148" height="264" rx="52" fill="url(#skin-{cid})"/>
-    <path d="M452 706 Q540 792 628 706 L628 752 Q540 842 452 752 Z"
-          fill="{shade(c, 0.75)}" opacity="0.55"/>
+    <rect x="460" y="672" width="160" height="264" rx="52" fill="{c['skin']}"/>
+    <ellipse cx="540" cy="716" rx="126" ry="66" fill="{c['skin_shadow']}"
+             opacity="0.42" filter="url(#b14-{cid})"/>
+    <path d="M460 700 Q540 776 620 700 L620 740 Q540 812 460 740 Z"
+          fill="{c['skin_shadow']}" opacity="0.5" filter="url(#b14-{cid})"/>
   </g>"""
 
 
 def torso(cid: str, c: dict[str, object]) -> str:
     return f"""
   <g id="torso">
-    <path d="M96 1920 L108 1240 C120 1010 260 866 470 806 L540 912 L610 806
-             C820 866 960 1010 972 1240 L984 1920 Z" fill="url(#cloth-{cid})"/>
+    <path d="{TORSO_PATH}" fill="{c['cloth']}"/>
     <g clip-path="url(#torsoclip-{cid})">
-      <ellipse cx="930" cy="1420" rx="230" ry="560"
-               fill="{c['cloth_shadow']}" opacity="0.55"/>
-      <ellipse cx="170" cy="1560" rx="150" ry="460"
-               fill="{c['cloth_shadow']}" opacity="0.26"/>
-      <path d="M138 1150 C175 1010 285 900 440 838" fill="none"
-            stroke="{c['cloth_light']}" stroke-width="18" opacity="0.45"
-            stroke-linecap="round"/>
+      <ellipse cx="950" cy="1450" rx="215" ry="560"
+               fill="{c['cloth_shadow']}" opacity="0.45" filter="url(#b30-{cid})"/>
+      <ellipse cx="130" cy="1620" rx="145" ry="480"
+               fill="{c['cloth_shadow']}" opacity="0.24" filter="url(#b30-{cid})"/>
+      <path d="M136 1230 C186 1030 300 906 444 842" fill="none"
+            stroke="{c['cloth_light']}" stroke-width="44" opacity="0.5"
+            filter="url(#b14-{cid})" stroke-linecap="round"/>
+      <path d="M930 1260 C900 1100 840 1000 760 940" fill="none"
+            stroke="{c['cloth_shadow']}" stroke-width="60" opacity="0.35"
+            filter="url(#b14-{cid})" stroke-linecap="round"/>
     </g>
     <path d="M474 812 L540 912 L606 812" fill="none"
-          stroke="{c['cloth_shadow']}" stroke-width="12" opacity="0.9"/>
-    <path d="M540 912 L540 1520" fill="none" stroke="{c['cloth_shadow']}"
-          stroke-width="8" stroke-dasharray="6 26" opacity="0.85"/>
-    <circle cx="540" cy="1030" r="9" fill="{c['cloth_shadow']}"/>
-    <circle cx="540" cy="1160" r="9" fill="{c['cloth_shadow']}"/>
-    <circle cx="540" cy="1290" r="9" fill="{c['cloth_shadow']}"/>
+          stroke="{c['cloth_shadow']}" stroke-width="13" opacity="0.95"/>
+    <path d="M486 818 L540 900 L594 818" fill="none"
+          stroke="{c['cloth_light']}" stroke-width="5" opacity="0.7"/>
+    <path d="M540 916 L540 1500" fill="none" stroke="{c['cloth_shadow']}"
+          stroke-width="8" stroke-dasharray="6 26" opacity="0.9"/>
+    <circle cx="540" cy="1040" r="8" fill="{c['cloth_shadow']}"/>
+    <circle cx="540" cy="1170" r="8" fill="{c['cloth_shadow']}"/>
+    <circle cx="540" cy="1300" r="8" fill="{c['cloth_shadow']}"/>
   </g>"""
 
 
@@ -144,8 +159,8 @@ def _wrist(c: dict[str, object]) -> str:
 
 def hand_open(x: float, y: float, rot: float, c: dict[str, object],
               cid: str) -> str:
-    skin = f"url(#skin-{cid})"
-    shade_c = shade(c, 0.6)
+    skin = str(c["skin"])
+    shade_c = shade(c, 0.55)
     fingers = ""
     for fx, fh in ((-58, 84), (-26, 96), (6, 92), (38, 78)):
         fingers += (f'<rect x="{fx}" y="{-16 - fh}" width="30" height="{fh}" '
@@ -156,10 +171,8 @@ def hand_open(x: float, y: float, rot: float, c: dict[str, object],
     <rect x="48" y="-40" width="34" height="76" rx="17" fill="{skin}"
           transform="rotate(-32 48 -40)"/>
     <rect x="-62" y="-72" width="124" height="112" rx="46" fill="{skin}"/>
-    <path d="M-32 4 Q0 22 32 2" fill="none" stroke="{shade_c}" stroke-width="7"
-          opacity="0.5" stroke-linecap="round"/>
-    <path d="M-40 -30 L-40 -6 M-8 -36 L-8 -6 M24 -32 L24 -6"
-          stroke="{shade_c}" stroke-width="5" opacity="0.35"
+    <path d="M-40 -30 L-40 -8 M-8 -36 L-8 -8 M24 -32 L24 -8"
+          stroke="{shade_c}" stroke-width="5" opacity="0.3"
           stroke-linecap="round"/>
     {_wrist(c)}
   </g>"""
@@ -167,17 +180,17 @@ def hand_open(x: float, y: float, rot: float, c: dict[str, object],
 
 def hand_point(x: float, y: float, rot: float, c: dict[str, object],
                cid: str) -> str:
-    skin = f"url(#skin-{cid})"
-    shade_c = shade(c, 0.6)
+    skin = str(c["skin"])
+    shade_c = shade(c, 0.55)
     return f"""
   <g id="point-{x:.0f}-{y:.0f}" transform="translate({x},{y}) rotate({rot})">
     <rect x="-46" y="-138" width="36" height="96" rx="18" fill="{skin}"/>
     <rect x="-56" y="-58" width="112" height="112" rx="44" fill="{skin}"/>
     <rect x="8" y="-36" width="40" height="76" rx="20" fill="{skin}"
           transform="rotate(-18 8 -36)"/>
-    <path d="M-30 -4 L28 -4" stroke="{shade_c}" stroke-width="7" opacity="0.5"
+    <path d="M-30 -6 L28 -6" stroke="{shade_c}" stroke-width="7" opacity="0.45"
           stroke-linecap="round"/>
-    <path d="M-40 -66 L40 -66" stroke="{shade_c}" stroke-width="6" opacity="0.3"
+    <path d="M-40 -66 L40 -66" stroke="{shade_c}" stroke-width="6" opacity="0.28"
           stroke-linecap="round"/>
     {_wrist(c)}
   </g>"""
@@ -194,10 +207,10 @@ def arm(sleeve_path: str, wrist: tuple[int, int], rot: float, pose: str,
     edge = mix(str(c["cloth"]), str(c["cloth_shadow"]), 0.55)
     return f"""
   <g id="arm">
-    <path d="{sleeve_path}" fill="none" stroke="{edge}"
-          stroke-width="158" stroke-linecap="round"/>
-    <path d="{sleeve_path}" fill="none" stroke="url(#cloth-{cid})"
-          stroke-width="140" stroke-linecap="round"/>
+    <path d="{sleeve_path}" fill="none" stroke="{edge}" opacity="0.55"
+          stroke-width="154" stroke-linecap="round"/>
+    <path d="{sleeve_path}" fill="none" stroke="{c['cloth']}"
+          stroke-width="142" stroke-linecap="round"/>
     {hand}
   </g>"""
 
@@ -217,64 +230,82 @@ def arms(c: dict[str, object], cid: str, pose: str) -> str:
 
 
 # -------------------------------------------------------------------- face
-def eyes(c: dict[str, object], expr: str) -> str:
-    iris_y = 556 if expr != "surprised" else 560
-    lid = ""
-    if expr in {"smile", "thinking"}:
-        lid = ""
-    whites = ""
-    for cx in (476, 604):
-        whites += f"""
-    <ellipse cx="{cx}" cy="566" rx="37" ry="28" fill="#FFFFFF" opacity="0.96"/>
-    <circle cx="{cx}" cy="{iris_y}" r="17" fill="{c['iris']}"/>
-    <circle cx="{cx}" cy="{iris_y}" r="8" fill="#150F0A"/>
-    <circle cx="{cx - 8}" cy="{iris_y - 8}" r="6" fill="#FFFFFF"/>
-    <path d="M{cx - 37} 562 Q{cx} 534 {cx + 37} 562" fill="none"
-          stroke="{c['brow']}" stroke-width="7" stroke-linecap="round" opacity="0.85"/>"""
-    return whites + lid
+def eyes(c: dict[str, object], cid: str, expr: str) -> str:
+    iris_y = 566
+    out = ""
+    for cx in (478, 602):
+        out += f"""
+    <ellipse cx="{cx}" cy="572" rx="41" ry="30" fill="#FFFFFF" opacity="0.97"/>
+    <circle cx="{cx}" cy="{iris_y}" r="19" fill="{c['iris']}"/>
+    <circle cx="{cx}" cy="{iris_y}" r="9.5" fill="#14100C"/>
+    <circle cx="{cx - 11}" cy="{iris_y - 10}" r="6.5" fill="#FFFFFF"/>
+    <path d="M{cx - 41} 568 Q{cx} 538 {cx + 41} 568" fill="none"
+          stroke="{c['brow']}" stroke-width="6" stroke-linecap="round"
+          opacity="0.9"/>"""
+    return out
 
 
 def brows(c: dict[str, object], expr: str) -> str:
-    color = c["brow"]
+    color = str(c["brow"])
     paths = {
-        "neutral": ("M434 488 Q476 466 520 482", "M560 482 Q604 466 646 488"),
-        "smile": ("M434 482 Q476 460 520 476", "M560 476 Q604 460 646 482"),
-        "surprised": ("M430 458 Q476 434 522 454", "M558 454 Q604 434 650 458"),
-        "worried": ("M434 500 Q476 480 520 466", "M560 466 Q604 480 646 500"),
-        "thinking": ("M430 462 Q476 442 522 458", "M560 484 Q604 470 646 488"),
+        "neutral": ("M436 510 Q478 488 524 504", "M556 504 Q602 488 644 510"),
+        "smile": ("M436 504 Q478 482 524 498", "M556 498 Q602 482 644 504"),
+        "surprised": ("M432 484 Q478 460 524 478", "M556 478 Q602 460 648 484"),
+        "worried": ("M436 520 Q478 500 524 484", "M556 484 Q602 500 644 520"),
+        "thinking": ("M432 486 Q478 466 524 480", "M556 508 Q602 494 644 512"),
     }
     left, right = paths.get(expr, paths["neutral"])
     return f"""
-    <path d="{left}" fill="none" stroke="{color}" stroke-width="19"
+    <path d="{left}" fill="none" stroke="{color}" stroke-width="21"
           stroke-linecap="round"/>
-    <path d="{right}" fill="none" stroke="{color}" stroke-width="19"
+    <path d="{right}" fill="none" stroke="{color}" stroke-width="21"
           stroke-linecap="round"/>"""
 
 
 def mouth(expr: str, c: dict[str, object]) -> str:
     dark = mix(str(c["skin"]), "#4A2418", 0.85)
     shapes = {
-        "neutral": f'<path d="M498 686 Q540 698 582 686" fill="none" stroke="{dark}"'
-                   ' stroke-width="9" stroke-linecap="round"/>',
-        "smile": f'<path d="M492 674 Q540 722 588 674" fill="none" stroke="{dark}"'
-                 ' stroke-width="10" stroke-linecap="round"/>',
-        "surprised": f'<ellipse cx="540" cy="690" rx="30" ry="38" fill="{dark}"/>'
-                     f'<path d="M518 706 Q540 726 562 706 Z" fill="{mix(dark, "#8C3A34", 0.6)}"/>',
-        "worried": f'<path d="M500 702 Q540 676 580 702" fill="none" stroke="{dark}"'
-                   ' stroke-width="9" stroke-linecap="round"/>',
-        "thinking": f'<path d="M502 692 Q540 678 578 694" fill="none" stroke="{dark}"'
-                    ' stroke-width="9" stroke-linecap="round"/>',
+        "neutral": f'<path d="M508 694 Q540 704 572 694" fill="none" '
+                   f'stroke="{dark}" stroke-width="9" stroke-linecap="round"/>',
+        "smile": f'<path d="M502 686 Q540 718 578 686" fill="none" '
+                 f'stroke="{dark}" stroke-width="10" stroke-linecap="round"/>',
+        "surprised": f'<ellipse cx="540" cy="694" rx="28" ry="36" fill="{dark}"/>'
+                     f'<path d="M520 708 Q540 726 560 708 Z" '
+                     f'fill="{mix(dark, "#8C3A34", 0.6)}"/>',
+        "worried": f'<path d="M510 708 Q540 682 570 708" fill="none" '
+                   f'stroke="{dark}" stroke-width="9" stroke-linecap="round"/>',
+        "thinking": f'<path d="M512 698 Q540 688 568 698" fill="none" '
+                    f'stroke="{dark}" stroke-width="9" stroke-linecap="round"/>',
     }
     return shapes.get(expr, shapes["neutral"])
 
 
-def nose(c: dict[str, object]) -> str:
-    n = shade(c, 0.65)
+def nose(c: dict[str, object], cid: str) -> str:
+    n = str(c["skin_shadow"])
     return f"""
-    <path d="M542 604 Q556 632 536 638" fill="none" stroke="{n}" stroke-width="7"
-          stroke-linecap="round" opacity="0.6"/>
-    <path d="M552 634 Q560 638 552 642" fill="none" stroke="{n}" stroke-width="5"
-          stroke-linecap="round" opacity="0.45"/>"""
+    <path d="M552 604 Q570 634 548 644" fill="none" stroke="{n}"
+          stroke-width="9" stroke-linecap="round" opacity="0.5"
+          filter="url(#b7-{cid})"/>
+    <path d="M534 648 Q544 654 554 648" fill="none" stroke="{n}"
+          stroke-width="6" stroke-linecap="round" opacity="0.55"/>"""
+
+
+def beard(c: dict[str, object], expr: str) -> str:
+    """Full white beard hugging the jaw + mustache (reference elder)."""
+    if not c.get("beard"):
+        return ""
+    bd, bm = str(c["beard"]), str(c["beard_dark"])
+    return f"""
+    <path d="M398 548 C396 636 412 700 446 740 C474 776 508 796 540 796
+             C572 796 606 776 634 740 C668 700 684 636 682 548
+             C678 596 664 624 638 640 C610 658 578 666 540 666
+             C502 666 470 658 442 640 C416 624 402 596 398 548 Z"
+          fill="{bd}"/>
+    <path d="M466 658 C500 646 580 646 614 658 C596 680 566 690 540 690
+             C514 690 484 680 466 658 Z" fill="{bm}"/>
+    <path d="M470 662 C500 654 580 654 610 662" fill="none"
+          stroke="{mix(bd, '#8A8378', 0.5)}" stroke-width="5"
+          opacity="0.6" stroke-linecap="round"/>"""
 
 
 def glasses(c: dict[str, object]) -> str:
@@ -283,62 +314,83 @@ def glasses(c: dict[str, object]) -> str:
     g = c["glasses"]
     return f"""
   <g id="glasses" opacity="0.95">
-    <rect x="416" y="524" width="120" height="88" rx="28" fill="none"
-          stroke="{g}" stroke-width="9"/>
-    <rect x="544" y="524" width="120" height="88" rx="28" fill="none"
-          stroke="{g}" stroke-width="9"/>
-    <path d="M536 562 L544 562 M416 554 L372 542 M664 554 L708 542"
-          stroke="{g}" stroke-width="9" stroke-linecap="round"/>
+    <rect x="418" y="534" width="120" height="84" rx="26" fill="none"
+          stroke="{g}" stroke-width="8"/>
+    <rect x="542" y="534" width="120" height="84" rx="26" fill="none"
+          stroke="{g}" stroke-width="8"/>
+    <path d="M538 568 L542 568 M418 562 L374 552 M662 562 L706 552"
+          stroke="{g}" stroke-width="8" stroke-linecap="round"/>
   </g>"""
 
 
 def hair(cid: str, c: dict[str, object]) -> str:
-    fill = f"url(#hair-{cid})"
-    strands = f"""
-    <path d="M470 372 Q540 350 616 374" fill="none" stroke="{c['hair_light']}"
-          stroke-width="9" opacity="0.5" stroke-linecap="round"/>
-    <path d="M426 430 Q470 400 528 388" fill="none" stroke="{c['hair_light']}"
-          stroke-width="7" opacity="0.35" stroke-linecap="round"/>"""
     if cid == "ref-elder":
-        # grey-white cap: high hairline, temples down past the ears
-        shape = ("M362 588 C356 384 432 330 540 330 C648 330 724 384 718 588 "
-                 "C706 486 664 436 596 424 C520 410 448 442 410 494 "
-                 "C386 528 370 556 362 588 Z")
-        tone = ""
+        # high skullcap hairline, temples down past the ears
+        shape = ("M364 596 C356 392 434 316 540 316 C648 316 722 392 714 596 "
+                 "C710 530 702 470 692 440 C670 452 636 458 596 452 "
+                 "C540 444 486 452 440 476 C404 496 374 540 364 596 Z")
+        bands = f"""
+    <path d="M386 470 C430 402 500 372 560 368" fill="none"
+          stroke="{c['hair_light']}" stroke-width="34" opacity="0.5"
+          filter="url(#b14-{cid})" stroke-linecap="round"/>
+    <path d="M404 540 C440 490 500 466 560 462" fill="none"
+          stroke="{c['hair_dark']}" stroke-width="26" opacity="0.35"
+          filter="url(#b14-{cid})" stroke-linecap="round"/>
+    <path d="M470 396 Q540 376 616 398" fill="none" stroke="{c['hair_dark']}"
+          stroke-width="7" opacity="0.4" stroke-linecap="round"/>
+    <path d="M436 448 Q470 424 520 410" fill="none" stroke="{c['hair_dark']}"
+          stroke-width="6" opacity="0.35" stroke-linecap="round"/>"""
     else:
-        shape = ("M362 578 C356 372 432 326 540 326 C652 326 724 372 718 578 "
-                 "C706 470 668 420 604 406 C540 392 466 418 424 470 "
-                 "C394 508 372 540 362 578 Z")
-        tone = f"""
-    <path d="M596 340 C520 356 442 402 406 474 C420 420 470 386 540 376
-             C610 366 660 384 700 428 C676 372 644 344 596 340 Z"
-          fill="{c['hair_light']}" opacity="0.18"/>"""
+        # black side-part: low hairline sweeping across the forehead
+        shape = ("M366 555 C358 388 434 316 540 316 C646 316 722 390 714 555 "
+                 "C713 580 711 600 708 622 C704 590 700 560 694 536 "
+                 "C686 480 664 452 630 444 C584 434 540 452 496 462 "
+                 "C452 472 424 494 404 528 C396 548 388 576 382 604 "
+                 "C376 586 370 570 366 555 Z")
+        bands = f"""
+    <path d="M420 412 Q520 356 646 400" fill="none"
+          stroke="{c['hair_light']}" stroke-width="30" opacity="0.35"
+          filter="url(#b14-{cid})" stroke-linecap="round"/>
+    <path d="M474 430 Q546 408 622 434" fill="none" stroke="{c['hair_light']}"
+          stroke-width="7" opacity="0.45" stroke-linecap="round"/>
+    <path d="M410 500 Q452 470 512 456" fill="none" stroke="{c['hair_light']}"
+          stroke-width="6" opacity="0.35" stroke-linecap="round"/>"""
     return f"""
   <g id="hair">
-    <path d="{shape}" fill="{fill}"/>
-    {tone}{strands}
+    <path d="{shape}" fill="{c['hair']}"/>
+    {bands}
   </g>"""
 
 
-def head(c: dict[str, object], cid: str, expr: str) -> str:
-    skin = f"url(#skin-{cid})"
+def head(cid: str, c: dict[str, object], expr: str) -> str:
+    blush = mix(str(c["skin"]), "#D9694A", 0.5)
     return f"""
   <g id="head">
-    <ellipse cx="368" cy="576" rx="32" ry="46" fill="{skin}"/>
-    <ellipse cx="712" cy="576" rx="32" ry="46" fill="{skin}"/>
-    <ellipse cx="540" cy="545" rx="172" ry="205" fill="{skin}"/>
+    <ellipse cx="362" cy="588" rx="33" ry="47" fill="{c['skin']}"/>
+    <ellipse cx="718" cy="588" rx="33" ry="47" fill="{c['skin']}"/>
+    <ellipse cx="368" cy="588" rx="15" ry="24" fill="{c['skin_shadow']}"
+             opacity="0.35" filter="url(#b7-{cid})"/>
+    <ellipse cx="712" cy="588" rx="15" ry="24" fill="{c['skin_shadow']}"
+             opacity="0.35" filter="url(#b7-{cid})"/>
+    <path d="{HEAD_PATH}" fill="{c['skin']}"/>
     <g clip-path="url(#headclip-{cid})">
-      <ellipse cx="690" cy="620" rx="150" ry="200" fill="{c['skin_shadow']}"
-               opacity="0.22"/>
-      <ellipse cx="470" cy="742" rx="150" ry="70" fill="{c['skin_shadow']}"
-               opacity="0.20"/>
-      <ellipse cx="452" cy="596" rx="72" ry="56" fill="{mix(str(c['skin']), '#E08A6A', 0.45)}"
-               opacity="0.35"/>
+      <ellipse cx="726" cy="600" rx="150" ry="230" fill="{c['skin_shadow']}"
+               opacity="0.32" filter="url(#b30-{cid})"/>
+      <ellipse cx="540" cy="800" rx="210" ry="96" fill="{c['skin_shadow']}"
+               opacity="0.38" filter="url(#b30-{cid})"/>
+      <ellipse cx="452" cy="620" rx="64" ry="44" fill="{blush}"
+               opacity="0.3" filter="url(#b14-{cid})"/>
+      <ellipse cx="474" cy="430" rx="132" ry="92" fill="{c['skin_light']}"
+               opacity="0.5" filter="url(#b30-{cid})"/>
+      <ellipse cx="648" cy="478" rx="84" ry="62" fill="{c['skin_shadow']}"
+               opacity="0.2" filter="url(#b14-{cid})"/>
     </g>
-    {nose(c)}
+    {nose(c, cid)}
+    {beard(c, expr)}
+    {'<g transform="translate(0,10)">' + mouth(expr, c) + '</g>'
+     if c.get("beard") else mouth(expr, c)}
     {brows(c, expr)}
-    {eyes(c, expr)}
-    {mouth(expr, c)}
+    {eyes(c, cid, expr)}
     {glasses(c)}
   </g>"""
 
@@ -359,7 +411,7 @@ def markup(char_id: str, expression: str = "neutral", pose: str = "idle") -> str
     {neck(char_id, c)}
     {torso(char_id, c)}
     {arms(c, char_id, pose)}
-    {head(c, char_id, expr)}
+    {head(char_id, c, expr)}
     {hair(char_id, c)}
   </g>"""
 
@@ -373,12 +425,12 @@ def main() -> int:
     out_dir = ROOT / ".tmp" / "ref-character"
     out_dir.mkdir(parents=True, exist_ok=True)
     cases = [
-        ("elder-neutral", "ref-elder", "neutral", "idle"),
-        ("elder-smile-wave", "ref-elder", "smile", "wave"),
-        ("elder-surprised-point", "ref-elder", "surprised", "point"),
-        ("elder-thinking", "ref-elder", "thinking", "think"),
-        ("young-neutral", "ref-young", "neutral", "idle"),
-        ("young-worried", "ref-young", "worried", "idle"),
+        ("v2-elder-neutral", "ref-elder", "neutral", "idle"),
+        ("v2-elder-smile-wave", "ref-elder", "smile", "wave"),
+        ("v2-elder-surprised-point", "ref-elder", "surprised", "point"),
+        ("v2-elder-thinking", "ref-elder", "thinking", "think"),
+        ("v2-young-neutral", "ref-young", "neutral", "idle"),
+        ("v2-young-worried", "ref-young", "worried", "idle"),
     ]
     if len(sys.argv) > 1 and sys.argv[1] != "test":
         raise SystemExit("usage: python scripts/ref_character.py [test]")

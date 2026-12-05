@@ -25,6 +25,7 @@ CHANNEL = ROOT / "config" / "channel.json"
 
 sys.path.insert(0, str(ROOT / "scripts"))
 import svg_scene_builder as b  # noqa: E402
+import ref_character as rc  # noqa: E402
 
 W, H = b.WIDTH, b.HEIGHT
 
@@ -215,14 +216,23 @@ def top_of(lines: list[str]) -> int:
 
 
 # ------------------------------------------------------------------ scene
-def scene_svg(character_path: Path, expression: str, pose: str,
-               tag: tuple[str, str | None] | None,
-               pill: tuple[str, list[str]] | str | None) -> str:
-    character = b.load_character(character_path)
-    markup = soften(b.character_markup(character, expression, pose))
+def scene_svg(char_id: str, expression: str, pose: str,
+              tag: tuple[str, str | None] | None,
+              pill: tuple[str, list[str]] | str | None) -> str:
+    if char_id.startswith("ref-"):
+        placed = rc.markup(char_id, expression, pose)   # drawn in frame coords
+    else:
+        character = b.load_character(
+            ROOT / "assets" / "characters" / char_id / "character.json")
+        placed = (f'<g transform="translate({CHAR_TX},{CHAR_TY}) '
+                  f'scale({CHAR_SCALE})">'
+                  + soften(b.character_markup(character, expression, pose))
+                  + "</g>")
     body = [font_style(), DEFS, plate()]
-    body.append(f'<g filter="url(#shadow)" transform="translate({CHAR_TX},{CHAR_TY}) '
-                f'scale({CHAR_SCALE})">{markup}</g>')
+    if char_id.startswith("ref-"):
+        body.append(f"<g>{placed}</g>")        # Edge renders a light halo on feDropShadow
+    else:
+        body.append(f'<g filter="url(#shadow)">{placed}</g>')
     body.append('<rect x="0" y="1500" width="1080" height="420" fill="url(#fade)"/>')
     if tag:
         body.append(tag_box(tag[0], tag[1]))
@@ -248,16 +258,16 @@ def render(name: str, **kwargs) -> Path:
 
 # scene_number -> (character id, expression, pose); story beats, not one default face
 PLAN: dict[int, tuple[str, str, str]] = {
-    1: ("creator-01", "surprised", "point"),
-    2: ("creator-01", "thinking", "think"),
-    3: ("creator-01", "worried", "idle"),
-    4: ("mentor-01", "neutral", "idle"),
-    5: ("creator-01", "smile", "point"),
-    6: ("mentor-01", "neutral", "point"),
-    7: ("creator-01", "worried", "think"),
-    8: ("mentor-01", "neutral", "wave"),
-    9: ("creator-01", "smile", "wave"),
-    10: ("creator-01", "smile", "idle"),
+    1: ("ref-young", "surprised", "point"),
+    2: ("ref-young", "thinking", "think"),
+    3: ("ref-young", "worried", "idle"),
+    4: ("ref-elder", "neutral", "idle"),
+    5: ("ref-young", "smile", "point"),
+    6: ("ref-elder", "neutral", "point"),
+    7: ("ref-young", "worried", "think"),
+    8: ("ref-elder", "neutral", "wave"),
+    9: ("ref-young", "smile", "wave"),
+    10: ("ref-young", "smile", "idle"),
 }
 ALT_POSE = {"point": "idle", "idle": "think", "think": "smile", "wave": "idle"}
 ALT_EXPR = {"surprised": "neutral", "thinking": "smile", "worried": "neutral",
@@ -299,8 +309,7 @@ def stills_mode() -> Path:
             name = f"{n:02d}-{letter}"
             render(
                 name,
-                character_path=ROOT / "assets" / "characters" / char_id
-                / "character.json",
+                char_id=char_id,
                 expression=cur_expr, pose=cur_pose, tag=TAG, pill=None,
             )
             files.append(f"{name}.png")
@@ -326,14 +335,13 @@ def main() -> int:
         encoding="utf-8"))
     scenes = script["scenes"]
     people = [
-        ("test-frame", "smile", "point", scenes[0]),
-        ("test-frame-b", "surprised", "think", scenes[1]),
+        ("test-frame", "ref-young", "smile", "point", scenes[0]),
+        ("test-frame-b", "ref-elder", "neutral", "idle", scenes[1]),
     ]
-    for name, expression, pose, scene in people:
+    for name, char_id, expression, pose, scene in people:
         render(
             name,
-            character_path=ROOT / "assets" / "characters" / "creator-01"
-            / "character.json",
+            char_id=char_id,
             expression=expression, pose=pose,
             tag=("৪৮ লজ", "ধারা ১"),
             pill=(str(scene["narration"]), list(scene.get("highlight_words", []))),

@@ -1,0 +1,2232 @@
+{
+ "language": "bn",
+ "total_duration_sec": 530.64,
+ "source": "edge-tts WordBoundary timings (projects/video-004/build_voice.py)",
+ "audio_file": "03-voice/voiceover.mp3",
+ "captions": [
+  {
+   "text": "একটা প্রশ্ন দিয়ে শুরু করি",
+   "start": 0.125,
+   "end": 1.512,
+   "scene_number": 1,
+   "max_chars_per_line": 26
+  },
+  {
+   "text": "তুমি যে শহরে থাকো সেই",
+   "start": 2.513,
+   "end": 4.037,
+   "scene_number": 1,
+   "max_chars_per_line": 26
+  },
+  {
+   "text": "শহরের রাস্তা সেতু পার্ক মাঠ",
+   "start": 4.037,
+   "end": 6.112,
+   "scene_number": 1,
+   "max_chars_per_line": 26
+  },
+  {
+   "text": "সব কাদের পরিকল্পনা",
+   "start": 6.213,
+   "end": 7.537,
+   "scene_number": 1,
+   "max_chars_per_line": 26
+  },
+  {
+   "text": "সাধারণত বলবে সরকার",
+   "start": 8.512,
+   "end": 10.037,
+   "scene_number": 1,
+   "max_chars_per_line": 26
+  },
+  {
+   "text": "কিন্তু নিউইয়র্কে চল্লিশ বছর ধরে",
+   "start": 10.925,
+   "end": 12.812,
+   "scene_number": 1,
+   "max_chars_per_line": 26
+  },
+  {
+   "text": "একটাই উত্তর ছিল রবার্ট মোজেস",
+   "start": 12.838,
+   "end": 14.775,
+   "scene_number": 1,
+   "max_chars_per_line": 26
+  },
+  {
+   "text": "কোনো নির্বাচনে তাঁর নাম ছিল",
+   "start": 15.787,
+   "end": 17.3,
+   "scene_number": 1,
+   "max_chars_per_line": 26
+  },
+  {
+   "text": "না",
+   "start": 17.375,
+   "end": 18.075,
+   "scene_number": 1,
+   "max_chars_per_line": 26
+  },
+  {
+   "text": "কোনো ভোটে জয়ী হননি",
+   "start": 18.488,
+   "end": 19.662,
+   "scene_number": 1,
+   "max_chars_per_line": 26,
+   "highlight": [
+    "ভোটে"
+   ]
+  },
+  {
+   "text": "তাঁর কোনো বস ছিল না",
+   "start": 20.625,
+   "end": 21.75,
+   "scene_number": 1,
+   "max_chars_per_line": 26
+  },
+  {
+   "text": "কারণ বস মানে তিনিই ছিলেন",
+   "start": 21.85,
+   "end": 23.4,
+   "scene_number": 1,
+   "max_chars_per_line": 26
+  },
+  {
+   "text": "আর তবু পুরো শহর তাঁর",
+   "start": 24.375,
+   "end": 25.65,
+   "scene_number": 1,
+   "max_chars_per_line": 26
+  },
+  {
+   "text": "ইশারায় চলত",
+   "start": 25.65,
+   "end": 26.4,
+   "scene_number": 1,
+   "max_chars_per_line": 26,
+   "highlight": [
+    "ইশারায়"
+   ]
+  },
+  {
+   "text": "আর আজকের ভিডিওতে আমরা তিনটা",
+   "start": 27.497,
+   "end": 29.196,
+   "scene_number": 2,
+   "max_chars_per_line": 26
+  },
+  {
+   "text": "জিনিস জানবো",
+   "start": 29.209,
+   "end": 29.909,
+   "scene_number": 2,
+   "max_chars_per_line": 26
+  },
+  {
+   "text": "প্রথমত ভোট ছাড়াই একজন মানুষ",
+   "start": 30.859,
+   "end": 32.659,
+   "scene_number": 2,
+   "max_chars_per_line": 26
+  },
+  {
+   "text": "কীভাবে এত ক্ষমতা পান",
+   "start": 32.671,
+   "end": 33.921,
+   "scene_number": 2,
+   "max_chars_per_line": 26,
+   "highlight": [
+    "ক্ষমতা"
+   ]
+  },
+  {
+   "text": "দ্বিতীয়ত সেই ক্ষমতার দাম কে",
+   "start": 34.897,
+   "end": 36.671,
+   "scene_number": 2,
+   "max_chars_per_line": 26,
+   "highlight": [
+    "ক্ষমতা"
+   ]
+  },
+  {
+   "text": "দেয়",
+   "start": 36.684,
+   "end": 37.384,
+   "scene_number": 2,
+   "max_chars_per_line": 26
+  },
+  {
+   "text": "আর শেষে তুমি তোমার নিজের",
+   "start": 37.872,
+   "end": 39.409,
+   "scene_number": 2,
+   "max_chars_per_line": 26
+  },
+  {
+   "text": "জীবনে সেই ভুলটা কীভাবে এড়াবে",
+   "start": 39.409,
+   "end": 41.084,
+   "scene_number": 2,
+   "max_chars_per_line": 26
+  },
+  {
+   "text": "আর একদম শেষে তোমার জন্য",
+   "start": 42.161,
+   "end": 43.573,
+   "scene_number": 3,
+   "max_chars_per_line": 26
+  },
+  {
+   "text": "একটা প্রশ্ন আছে",
+   "start": 43.586,
+   "end": 44.46,
+   "scene_number": 3,
+   "max_chars_per_line": 26
+  },
+  {
+   "text": "ভিডিওটা শেষ হওয়ার আগে সেটা",
+   "start": 45.486,
+   "end": 47.073,
+   "scene_number": 3,
+   "max_chars_per_line": 26
+  },
+  {
+   "text": "ভাববে তুমি কোন কাজটা একা",
+   "start": 47.085,
+   "end": 48.873,
+   "scene_number": 3,
+   "max_chars_per_line": 26,
+   "highlight": [
+    "একা"
+   ]
+  },
+  {
+   "text": "ধরে রেখেছো যেটা ছেড়ে দিলে",
+   "start": 48.886,
+   "end": 50.573,
+   "scene_number": 3,
+   "max_chars_per_line": 26
+  },
+  {
+   "text": "সত্যি কথা কিছুই বিগড়বে না",
+   "start": 50.598,
+   "end": 52.048,
+   "scene_number": 3,
+   "max_chars_per_line": 26
+  },
+  {
+   "text": "১৮৮৮ সালে আমেরিকার নিউ হ্যাভেন",
+   "start": 53.116,
+   "end": 56.128,
+   "scene_number": 4,
+   "max_chars_per_line": 26
+  },
+  {
+   "text": "শহরে রবার্ট মোজেসের জন্ম হয়",
+   "start": 56.141,
+   "end": 58.066,
+   "scene_number": 4,
+   "max_chars_per_line": 26,
+   "highlight": [
+    "জন্ম"
+   ]
+  },
+  {
+   "text": "এক ধনী শিক্ষিত পরিবারে",
+   "start": 58.116,
+   "end": 59.603,
+   "scene_number": 4,
+   "max_chars_per_line": 26
+  },
+  {
+   "text": "মা বেলা সিলভারম্যান মোজেস ছিলেন",
+   "start": 60.591,
+   "end": 62.341,
+   "scene_number": 4,
+   "max_chars_per_line": 26
+  },
+  {
+   "text": "খুব দৃঢ় মানুষ",
+   "start": 62.366,
+   "end": 63.204,
+   "scene_number": 4,
+   "max_chars_per_line": 26
+  },
+  {
+   "text": "ছোট রবার্টকে তিনিই শেখাতেন শিক্ষা",
+   "start": 64.191,
+   "end": 66.166,
+   "scene_number": 4,
+   "max_chars_per_line": 26,
+   "highlight": [
+    "শিক্ষা"
+   ]
+  },
+  {
+   "text": "শৃঙ্খলা আর জনসেবার মান",
+   "start": 66.278,
+   "end": 67.716,
+   "scene_number": 4,
+   "max_chars_per_line": 26
+  },
+  {
+   "text": "বাবা ছিলেন ব্যবসায়ী",
+   "start": 68.704,
+   "end": 69.841,
+   "scene_number": 4,
+   "max_chars_per_line": 26
+  },
+  {
+   "text": "মোট কথা শুরু থেকেই তাঁর",
+   "start": 70.828,
+   "end": 72.316,
+   "scene_number": 4,
+   "max_chars_per_line": 26
+  },
+  {
+   "text": "হাতে ছিল সবকিছু",
+   "start": 72.316,
+   "end": 73.366,
+   "scene_number": 4,
+   "max_chars_per_line": 26
+  },
+  {
+   "text": "মোজেস ছিলেন পড়ুয়া মানুষ",
+   "start": 74.514,
+   "end": 75.976,
+   "scene_number": 5,
+   "max_chars_per_line": 26,
+   "highlight": [
+    "পড়ুয়া"
+   ]
+  },
+  {
+   "text": "ইয়েল বিশ্ববিদ্যালয় থেকে স্নাতক",
+   "start": 76.976,
+   "end": 78.701,
+   "scene_number": 5,
+   "max_chars_per_line": 26
+  },
+  {
+   "text": "তারপর অক্সফোর্ডে ছাত্রবৃত্তি",
+   "start": 78.764,
+   "end": 80.501,
+   "scene_number": 5,
+   "max_chars_per_line": 26
+  },
+  {
+   "text": "আর কলাম্বিয়া বিশ্ববিদ্যালয়",
+   "start": 80.701,
+   "end": 82.089,
+   "scene_number": 5,
+   "max_chars_per_line": 26
+  },
+  {
+   "text": "থেকে রাষ্ট্রবিজ্ঞানে পিএইচডি",
+   "start": 82.113,
+   "end": 83.601,
+   "scene_number": 5,
+   "max_chars_per_line": 26
+  },
+  {
+   "text": "মাত্র ত্রিশ বয়সের মানুষ ডিগ্রিও",
+   "start": 84.589,
+   "end": 86.614,
+   "scene_number": 5,
+   "max_chars_per_line": 26
+  },
+  {
+   "text": "আছে মাথাও আছে স্বপ্নও আছে",
+   "start": 86.638,
+   "end": 88.438,
+   "scene_number": 5,
+   "max_chars_per_line": 26,
+   "highlight": [
+    "স্বপ্ন"
+   ]
+  },
+  {
+   "text": "স্বপ্নটা ছিল একদম সাধারণ সরকারকে",
+   "start": 89.537,
+   "end": 91.849,
+   "scene_number": 6,
+   "max_chars_per_line": 26
+  },
+  {
+   "text": "সৎ আর দক্ষ করা",
+   "start": 91.862,
+   "end": 92.874,
+   "scene_number": 6,
+   "max_chars_per_line": 26,
+   "highlight": [
+    "দক্ষ"
+   ]
+  },
+  {
+   "text": "তিনি কাজ করতেন নিউইয়র্ক সিটির",
+   "start": 93.849,
+   "end": 95.649,
+   "scene_number": 6,
+   "max_chars_per_line": 26
+  },
+  {
+   "text": "মিউনিসিপাল রিসার্চ ব্যুরোতে",
+   "start": 95.649,
+   "end": 97.086,
+   "scene_number": 6,
+   "max_chars_per_line": 26
+  },
+  {
+   "text": "কোনো ক্ষমতার পদ ছিল না",
+   "start": 98.049,
+   "end": 99.399,
+   "scene_number": 6,
+   "max_chars_per_line": 26
+  },
+  {
+   "text": "শুধু কাজ করার ইচ্ছা ছিল",
+   "start": 99.499,
+   "end": 100.874,
+   "scene_number": 6,
+   "max_chars_per_line": 26
+  },
+  {
+   "text": "১৯১৯ সালে তিনি লেখেন একটা",
+   "start": 101.993,
+   "end": 104.28,
+   "scene_number": 7,
+   "max_chars_per_line": 26
+  },
+  {
+   "text": "পূর্ণ পরিকল্পনা পুরো রাজ্য সরকার",
+   "start": 104.293,
+   "end": 106.468,
+   "scene_number": 7,
+   "max_chars_per_line": 26,
+   "highlight": [
+    "পরিকল্পনা"
+   ]
+  },
+  {
+   "text": "যেন নতুন করে সাজানো হয়",
+   "start": 106.468,
+   "end": 107.83,
+   "scene_number": 7,
+   "max_chars_per_line": 26
+  },
+  {
+   "text": "সেই পরিকল্পনা পড়েন তারকা গভর্নর",
+   "start": 108.805,
+   "end": 110.93,
+   "scene_number": 7,
+   "max_chars_per_line": 26,
+   "highlight": [
+    "পরিকল্পনা"
+   ]
+  },
+  {
+   "text": "আল স্মিথ",
+   "start": 110.942,
+   "end": 111.642,
+   "scene_number": 7,
+   "max_chars_per_line": 26,
+   "highlight": [
+    "আল স্মিথ"
+   ]
+  },
+  {
+   "text": "আর সেখান থেকেই শুরু হয়",
+   "start": 112.417,
+   "end": 113.742,
+   "scene_number": 7,
+   "max_chars_per_line": 26
+  },
+  {
+   "text": "মোজেসের আসল গল্প",
+   "start": 113.78,
+   "end": 114.855,
+   "scene_number": 7,
+   "max_chars_per_line": 26
+  },
+  {
+   "text": "১৯২৪ সালে গভর্নর স্মিথ তাঁকে",
+   "start": 115.997,
+   "end": 118.66,
+   "scene_number": 8,
+   "max_chars_per_line": 26
+  },
+  {
+   "text": "নিয়োগ দেন নতুন তৈরি নিউইয়র্ক",
+   "start": 118.672,
+   "end": 120.26,
+   "scene_number": 8,
+   "max_chars_per_line": 26
+  },
+  {
+   "text": "স্টেট কাউন্সিল অব পার্কসের চেয়ারম্যান",
+   "start": 120.284,
+   "end": 122.072,
+   "scene_number": 8,
+   "max_chars_per_line": 26
+  },
+  {
+   "text": "হিসেবে",
+   "start": 122.085,
+   "end": 122.785,
+   "scene_number": 8,
+   "max_chars_per_line": 26
+  },
+  {
+   "text": "এটাই ছিল টার্নিং পয়েন্ট",
+   "start": 123.422,
+   "end": 124.859,
+   "scene_number": 8,
+   "max_chars_per_line": 26,
+   "highlight": [
+    "টার্নিং পয়েন্ট"
+   ]
+  },
+  {
+   "text": "কারণ এখন তাঁর হাতে ক্ষমতাও",
+   "start": 125.784,
+   "end": 127.322,
+   "scene_number": 8,
+   "max_chars_per_line": 26
+  },
+  {
+   "text": "আছে টাকাও আছে আর কেউ",
+   "start": 127.347,
+   "end": 128.972,
+   "scene_number": 8,
+   "max_chars_per_line": 26
+  },
+  {
+   "text": "জিজ্ঞেস করে না কেন",
+   "start": 128.985,
+   "end": 129.947,
+   "scene_number": 8,
+   "max_chars_per_line": 26
+  },
+  {
+   "text": "মোজেস শুরু করেন পার্ক আর",
+   "start": 131.082,
+   "end": 132.494,
+   "scene_number": 9,
+   "max_chars_per_line": 26
+  },
+  {
+   "text": "পার্কওয়ে বানানো",
+   "start": 132.506,
+   "end": 133.319,
+   "scene_number": 9,
+   "max_chars_per_line": 26
+  },
+  {
+   "text": "শহরকে প্রকৃতির সঙ্গে যোগ করার",
+   "start": 134.281,
+   "end": 136.132,
+   "scene_number": 9,
+   "max_chars_per_line": 26
+  },
+  {
+   "text": "সুন্দর রাস্তা মানুষ যেন সহজে",
+   "start": 136.132,
+   "end": 137.957,
+   "scene_number": 9,
+   "max_chars_per_line": 26
+  },
+  {
+   "text": "বেরিয়ে যায়",
+   "start": 137.957,
+   "end": 138.657,
+   "scene_number": 9,
+   "max_chars_per_line": 26
+  },
+  {
+   "text": "প্রথম কাজগুলো এত জনপ্রিয় হয়",
+   "start": 139.382,
+   "end": 141.182,
+   "scene_number": 9,
+   "max_chars_per_line": 26,
+   "highlight": [
+    "জনপ্রিয়"
+   ]
+  },
+  {
+   "text": "যে সাধারণ মানুষ তাঁকে ভালোবাসতে",
+   "start": 141.219,
+   "end": 142.982,
+   "scene_number": 9,
+   "max_chars_per_line": 26
+  },
+  {
+   "text": "শুরু করে",
+   "start": 142.981,
+   "end": 143.681,
+   "scene_number": 9,
+   "max_chars_per_line": 26
+  },
+  {
+   "text": "আর সেই ভালোবাসাই পরে তাঁর",
+   "start": 144.469,
+   "end": 145.982,
+   "scene_number": 9,
+   "max_chars_per_line": 26
+  },
+  {
+   "text": "সবচেয়ে বড় অস্ত্র হয়ে ওঠে",
+   "start": 145.981,
+   "end": 147.357,
+   "scene_number": 9,
+   "max_chars_per_line": 26,
+   "highlight": [
+    "অস্ত্র"
+   ]
+  },
+  {
+   "text": "পার্ট টু ক্ষমতা লুকানোর চারটা",
+   "start": 148.457,
+   "end": 150.294,
+   "scene_number": 10,
+   "max_chars_per_line": 26
+  },
+  {
+   "text": "কৌশল",
+   "start": 150.306,
+   "end": 151.006,
+   "scene_number": 10,
+   "max_chars_per_line": 26,
+   "highlight": [
+    "কৌশল"
+   ]
+  },
+  {
+   "text": "এখানেই আসল শিক্ষা",
+   "start": 151.669,
+   "end": 152.769,
+   "scene_number": 10,
+   "max_chars_per_line": 26
+  },
+  {
+   "text": "কৌশল এক",
+   "start": 153.857,
+   "end": 154.557,
+   "scene_number": 11,
+   "max_chars_per_line": 26
+  },
+  {
+   "text": "ক্ষমতা কখনো এক জায়গায় রাখবেন",
+   "start": 155.419,
+   "end": 157.119,
+   "scene_number": 11,
+   "max_chars_per_line": 26,
+   "highlight": [
+    "এক জায়গায়"
+   ]
+  },
+  {
+   "text": "না",
+   "start": 157.132,
+   "end": 157.832,
+   "scene_number": 11,
+   "max_chars_per_line": 26
+  },
+  {
+   "text": "মোজেস একসঙ্গে ধরতেন অনেকগুলো পদ",
+   "start": 158.244,
+   "end": 160.306,
+   "scene_number": 11,
+   "max_chars_per_line": 26,
+   "highlight": [
+    "পদ"
+   ]
+  },
+  {
+   "text": "পার্ক পরিষদের চেয়ারম্যান সেতু",
+   "start": 160.394,
+   "end": 162.182,
+   "scene_number": 11,
+   "max_chars_per_line": 26
+  },
+  {
+   "text": "কর্তৃপক্ষের প্রধান হাইওয়ে কমিশনার",
+   "start": 162.194,
+   "end": 164.382,
+   "scene_number": 11,
+   "max_chars_per_line": 26
+  },
+  {
+   "text": "প্রতিটা পদের নিজস্ব অফিস নিজস্ব",
+   "start": 165.244,
+   "end": 167.331,
+   "scene_number": 11,
+   "max_chars_per_line": 26,
+   "highlight": [
+    "পদ"
+   ]
+  },
+  {
+   "text": "বোর্ড নিজস্ব নিয়ম",
+   "start": 167.344,
+   "end": 168.519,
+   "scene_number": 11,
+   "max_chars_per_line": 26
+  },
+  {
+   "text": "আর পদগুলোর নাম ছিল এমন",
+   "start": 169.601,
+   "end": 171.125,
+   "scene_number": 12,
+   "max_chars_per_line": 26
+  },
+  {
+   "text": "যে কেউ মনে করতেই পারত",
+   "start": 171.151,
+   "end": 172.601,
+   "scene_number": 12,
+   "max_chars_per_line": 26
+  },
+  {
+   "text": "না এগুলো একই মানুষের হাতে",
+   "start": 172.651,
+   "end": 174.088,
+   "scene_number": 12,
+   "max_chars_per_line": 26
+  },
+  {
+   "text": "ফলে কোনো একটা জায়গায় তাঁকে",
+   "start": 175.013,
+   "end": 176.451,
+   "scene_number": 12,
+   "max_chars_per_line": 26
+  },
+  {
+   "text": "ধরাটাই অসম্ভব হয়ে যায়",
+   "start": 176.451,
+   "end": 177.838,
+   "scene_number": 12,
+   "max_chars_per_line": 26,
+   "highlight": [
+    "ধরাটাই"
+   ]
+  },
+  {
+   "text": "সিস্টেমটা এত জটিল করা হয়েছিল",
+   "start": 178.775,
+   "end": 180.613,
+   "scene_number": 12,
+   "max_chars_per_line": 26
+  },
+  {
+   "text": "যে সেটাই ছিল প্রতিরক্ষা",
+   "start": 180.676,
+   "end": 182.201,
+   "scene_number": 12,
+   "max_chars_per_line": 26,
+   "highlight": [
+    "প্রতিরক্ষা"
+   ]
+  },
+  {
+   "text": "কৌশল দুই",
+   "start": 183.305,
+   "end": 184.005,
+   "scene_number": 13,
+   "max_chars_per_line": 26
+  },
+  {
+   "text": "টাকা",
+   "start": 184.967,
+   "end": 185.667,
+   "scene_number": 13,
+   "max_chars_per_line": 26,
+   "highlight": [
+    "টাকা"
+   ]
+  },
+  {
+   "text": "মোজেস সরকারি বাজেটের ওপর নির্ভর",
+   "start": 186.33,
+   "end": 188.229,
+   "scene_number": 13,
+   "max_chars_per_line": 26
+  },
+  {
+   "text": "করতেন না",
+   "start": 188.242,
+   "end": 188.942,
+   "scene_number": 13,
+   "max_chars_per_line": 26
+  },
+  {
+   "text": "তিনি আলাদা কর্তৃপক্ষ গঠন করতেন",
+   "start": 189.705,
+   "end": 191.692,
+   "scene_number": 13,
+   "max_chars_per_line": 26
+  },
+  {
+   "text": "যার নিজস্ব আয় আর নিজস্ব",
+   "start": 191.767,
+   "end": 193.229,
+   "scene_number": 13,
+   "max_chars_per_line": 26,
+   "highlight": [
+    "নিজস্ব"
+   ]
+  },
+  {
+   "text": "হিসাব থাকত",
+   "start": 193.242,
+   "end": 193.942,
+   "scene_number": 13,
+   "max_chars_per_line": 26
+  },
+  {
+   "text": "ফলে সরকার তাঁকে বলতে পারত",
+   "start": 194.829,
+   "end": 196.455,
+   "scene_number": 13,
+   "max_chars_per_line": 26
+  },
+  {
+   "text": "না কাজটা কেমন হবে কারণ",
+   "start": 196.492,
+   "end": 198.08,
+   "scene_number": 13,
+   "max_chars_per_line": 26
+  },
+  {
+   "text": "টাকাটার হিসাবও তো ছিল তাঁর",
+   "start": 198.104,
+   "end": 199.504,
+   "scene_number": 13,
+   "max_chars_per_line": 26,
+   "highlight": [
+    "টাকা"
+   ]
+  },
+  {
+   "text": "হাতে",
+   "start": 199.504,
+   "end": 200.204,
+   "scene_number": 13,
+   "max_chars_per_line": 26
+  },
+  {
+   "text": "কৌশল তিন",
+   "start": 200.873,
+   "end": 201.61,
+   "scene_number": 14,
+   "max_chars_per_line": 26
+  },
+  {
+   "text": "ঋণ",
+   "start": 202.635,
+   "end": 203.335,
+   "scene_number": 14,
+   "max_chars_per_line": 26,
+   "highlight": [
+    "ঋণ"
+   ]
+  },
+  {
+   "text": "যে যাঁকে কাজ দিলেন সে-সবাই",
+   "start": 204.035,
+   "end": 205.722,
+   "scene_number": 14,
+   "max_chars_per_line": 26
+  },
+  {
+   "text": "তাঁর ঋণী হয়ে গেল",
+   "start": 205.735,
+   "end": 206.585,
+   "scene_number": 14,
+   "max_chars_per_line": 26,
+   "highlight": [
+    "ঋণ"
+   ]
+  },
+  {
+   "text": "ঠিকাদার কর্মচারী রাজনীতিক সবাই",
+   "start": 207.572,
+   "end": 210.035,
+   "scene_number": 14,
+   "max_chars_per_line": 26
+  },
+  {
+   "text": "বুঝত পারল পরের টাকাটা কাথা",
+   "start": 210.047,
+   "end": 211.547,
+   "scene_number": 14,
+   "max_chars_per_line": 26
+  },
+  {
+   "text": "থেকে আসবে",
+   "start": 211.56,
+   "end": 212.26,
+   "scene_number": 14,
+   "max_chars_per_line": 26
+  },
+  {
+   "text": "আর সেই ঋণই ক্ষমতার সবচেয়ে",
+   "start": 213.072,
+   "end": 214.647,
+   "scene_number": 14,
+   "max_chars_per_line": 26,
+   "highlight": [
+    "ঋণ"
+   ]
+  },
+  {
+   "text": "নীরব মুদ্রা",
+   "start": 214.647,
+   "end": 215.347,
+   "scene_number": 14,
+   "max_chars_per_line": 26,
+   "highlight": [
+    "নীরব মুদ্রা"
+   ]
+  },
+  {
+   "text": "কৌশল চার",
+   "start": 216.353,
+   "end": 217.09,
+   "scene_number": 15,
+   "max_chars_per_line": 26
+  },
+  {
+   "text": "সবচেয়ে শক্তিশালী আর সবচেয়ে সহজ",
+   "start": 217.978,
+   "end": 220.14,
+   "scene_number": 15,
+   "max_chars_per_line": 26
+  },
+  {
+   "text": "কেউ প্রশ্ন করত না",
+   "start": 221.09,
+   "end": 222.19,
+   "scene_number": 15,
+   "max_chars_per_line": 26,
+   "highlight": [
+    "প্রশ্ন"
+   ]
+  },
+  {
+   "text": "কারণ কেউ বুঝত না কে",
+   "start": 223.165,
+   "end": 224.39,
+   "scene_number": 15,
+   "max_chars_per_line": 26
+  },
+  {
+   "text": "কোন দায়িত্বে",
+   "start": 224.415,
+   "end": 225.115,
+   "scene_number": 15,
+   "max_chars_per_line": 26
+  },
+  {
+   "text": "পদগুলো এত জটিলভাবে জড়িয়ে রাখা",
+   "start": 226.015,
+   "end": 227.928,
+   "scene_number": 15,
+   "max_chars_per_line": 26
+  },
+  {
+   "text": "ছিল যে সাধারণ নাগরিক সাংবাদিক",
+   "start": 227.94,
+   "end": 230.065,
+   "scene_number": 15,
+   "max_chars_per_line": 26
+  },
+  {
+   "text": "এমনকি অনেক রাজনীতিকও বুঝত পারত",
+   "start": 230.165,
+   "end": 232.265,
+   "scene_number": 15,
+   "max_chars_per_line": 26
+  },
+  {
+   "text": "না কাকে দায়ী করা যায়",
+   "start": 232.315,
+   "end": 233.415,
+   "scene_number": 15,
+   "max_chars_per_line": 26,
+   "highlight": [
+    "দায়ী"
+   ]
+  },
+  {
+   "text": "আর যাকে দায়ী করা যায়",
+   "start": 234.327,
+   "end": 235.54,
+   "scene_number": 15,
+   "max_chars_per_line": 26,
+   "highlight": [
+    "দায়ী"
+   ]
+  },
+  {
+   "text": "না তাকে হারানোও যায় না",
+   "start": 235.552,
+   "end": 236.928,
+   "scene_number": 15,
+   "max_chars_per_line": 26
+  },
+  {
+   "text": "ফল কী হলো",
+   "start": 238.025,
+   "end": 238.725,
+   "scene_number": 16,
+   "max_chars_per_line": 26
+  },
+  {
+   "text": "কাজ দ্রুত হতো",
+   "start": 239.712,
+   "end": 240.587,
+   "scene_number": 16,
+   "max_chars_per_line": 26
+  },
+  {
+   "text": "কাগজপত্রে দেরি হতো না",
+   "start": 241.512,
+   "end": 242.812,
+   "scene_number": 16,
+   "max_chars_per_line": 26
+  },
+  {
+   "text": "সেতু তৈরি হতো বছরের মধ্যে",
+   "start": 243.824,
+   "end": 245.462,
+   "scene_number": 16,
+   "max_chars_per_line": 26
+  },
+  {
+   "text": "অনেক সময় পরিকল্পিত সময়ের আগেই",
+   "start": 245.574,
+   "end": 247.537,
+   "scene_number": 16,
+   "max_chars_per_line": 26
+  },
+  {
+   "text": "একদিকে দক্ষতা অন্যদিকে কোনো জবাবদিহি",
+   "start": 248.512,
+   "end": 250.887,
+   "scene_number": 16,
+   "max_chars_per_line": 26,
+   "highlight": [
+    "দক্ষতা",
+    "জবাবদিহি"
+   ]
+  },
+  {
+   "text": "নেই",
+   "start": 250.9,
+   "end": 251.6,
+   "scene_number": 16,
+   "max_chars_per_line": 26
+  },
+  {
+   "text": "আর ঠিক এই দুটো একসঙ্গে",
+   "start": 252.087,
+   "end": 253.399,
+   "scene_number": 16,
+   "max_chars_per_line": 26
+  },
+  {
+   "text": "যখন মেশে তখন শুরু হয়",
+   "start": 253.4,
+   "end": 254.837,
+   "scene_number": 16,
+   "max_chars_per_line": 26
+  },
+  {
+   "text": "বিপদ",
+   "start": 254.887,
+   "end": 255.587,
+   "scene_number": 16,
+   "max_chars_per_line": 26
+  },
+  {
+   "text": "পার্ট থ্রি যা বানালেন",
+   "start": 256.276,
+   "end": 257.651,
+   "scene_number": 17,
+   "max_chars_per_line": 26,
+   "highlight": [
+    "বানালেন"
+   ]
+  },
+  {
+   "text": "মোজেস তৈরি করেছেন ট্রিবোরো ব্রিজ",
+   "start": 258.749,
+   "end": 260.662,
+   "scene_number": 18,
+   "max_chars_per_line": 26,
+   "highlight": [
+    "ট্রিবোরো ব্রিজ"
+   ]
+  },
+  {
+   "text": "যেটা ছিল তাঁর সবচেয়ে বড়",
+   "start": 260.861,
+   "end": 262.287,
+   "scene_number": 18,
+   "max_chars_per_line": 26
+  },
+  {
+   "text": "অর্থনৈতিক শক্তির উৎস",
+   "start": 262.299,
+   "end": 263.562,
+   "scene_number": 18,
+   "max_chars_per_line": 26
+  },
+  {
+   "text": "গোটা অঞ্চল জুড়ে পার্কওয়ের জাল",
+   "start": 264.574,
+   "end": 266.299,
+   "scene_number": 18,
+   "max_chars_per_line": 26
+  },
+  {
+   "text": "শহর এক মুহূর্তে বড় হয়ে",
+   "start": 267.249,
+   "end": 268.661,
+   "scene_number": 18,
+   "max_chars_per_line": 26
+  },
+  {
+   "text": "যায় মানুষ চলাচল করতে পারে",
+   "start": 268.661,
+   "end": 270.261,
+   "scene_number": 18,
+   "max_chars_per_line": 26
+  },
+  {
+   "text": "ব্যবসা ছড়ায়",
+   "start": 270.349,
+   "end": 271.049,
+   "scene_number": 18,
+   "max_chars_per_line": 26
+  },
+  {
+   "text": "আর মোজেস হয়ে যান মাস্টার",
+   "start": 271.974,
+   "end": 273.424,
+   "scene_number": 18,
+   "max_chars_per_line": 26
+  },
+  {
+   "text": "বিল্ডার",
+   "start": 273.424,
+   "end": 274.124,
+   "scene_number": 18,
+   "max_chars_per_line": 26
+  },
+  {
+   "text": "আর কাজ কেন এত দ্রুত",
+   "start": 274.841,
+   "end": 276.028,
+   "scene_number": 19,
+   "max_chars_per_line": 26,
+   "highlight": [
+    "দ্রুত"
+   ]
+  },
+  {
+   "text": "হতো জানো",
+   "start": 276.065,
+   "end": 276.765,
+   "scene_number": 19,
+   "max_chars_per_line": 26
+  },
+  {
+   "text": "কারণ একজন মানুষ সিদ্ধান্ত নিলে",
+   "start": 277.703,
+   "end": 279.416,
+   "scene_number": 19,
+   "max_chars_per_line": 26
+  },
+  {
+   "text": "সে সিদ্ধান্ত থামত না",
+   "start": 279.441,
+   "end": 280.666,
+   "scene_number": 19,
+   "max_chars_per_line": 26
+  },
+  {
+   "text": "কমিটি বসত না আবার বসত",
+   "start": 281.603,
+   "end": 283.303,
+   "scene_number": 19,
+   "max_chars_per_line": 26
+  },
+  {
+   "text": "না",
+   "start": 283.365,
+   "end": 284.065,
+   "scene_number": 19,
+   "max_chars_per_line": 26
+  },
+  {
+   "text": "দ্রুততা আসলে একচেটিয়া ক্ষমতার",
+   "start": 284.49,
+   "end": 286.303,
+   "scene_number": 19,
+   "max_chars_per_line": 26,
+   "highlight": [
+    "দ্রুত",
+    "একচেটিয়া"
+   ]
+  },
+  {
+   "text": "পার্শ্বপ্রতিক্রিয়া",
+   "start": 286.316,
+   "end": 287.166,
+   "scene_number": 19,
+   "max_chars_per_line": 26
+  },
+  {
+   "text": "ভালো কাজেও খারাপ কাজেও",
+   "start": 288.178,
+   "end": 289.716,
+   "scene_number": 19,
+   "max_chars_per_line": 26
+  },
+  {
+   "text": "সবাই বললেন দক্ষ",
+   "start": 290.837,
+   "end": 291.962,
+   "scene_number": 20,
+   "max_chars_per_line": 26
+  },
+  {
+   "text": "সংবাদপত্র প্রশংসা করল রাজনীতিকরা",
+   "start": 292.975,
+   "end": 295.437,
+   "scene_number": 20,
+   "max_chars_per_line": 26,
+   "highlight": [
+    "প্রশংসা"
+   ]
+  },
+  {
+   "text": "তাঁকে ছাড়তে চাইলেন না সাধারণ",
+   "start": 295.449,
+   "end": 297.262,
+   "scene_number": 20,
+   "max_chars_per_line": 26
+  },
+  {
+   "text": "মানুষ তাঁকে ভালোবাসল",
+   "start": 297.287,
+   "end": 298.437,
+   "scene_number": 20,
+   "max_chars_per_line": 26
+  },
+  {
+   "text": "কারণ দেখত পারছিল যে রাস্তা",
+   "start": 299.337,
+   "end": 300.912,
+   "scene_number": 20,
+   "max_chars_per_line": 26
+  },
+  {
+   "text": "হচ্ছে পার্ক হচ্ছে সেতু হচ্ছে",
+   "start": 300.912,
+   "end": 302.687,
+   "scene_number": 20,
+   "max_chars_per_line": 26
+  },
+  {
+   "text": "যা দেখা যায় তার দাম",
+   "start": 303.687,
+   "end": 304.974,
+   "scene_number": 20,
+   "max_chars_per_line": 26,
+   "highlight": [
+    "দেখা যায়"
+   ]
+  },
+  {
+   "text": "বোঝা যায়",
+   "start": 304.999,
+   "end": 305.699,
+   "scene_number": 20,
+   "max_chars_per_line": 26
+  },
+  {
+   "text": "কিন্তু যা দেখা যায় না",
+   "start": 306.58,
+   "end": 307.755,
+   "scene_number": 21,
+   "max_chars_per_line": 26
+  },
+  {
+   "text": "তার দাম বোঝা যায় না",
+   "start": 307.855,
+   "end": 308.98,
+   "scene_number": 21,
+   "max_chars_per_line": 26
+  },
+  {
+   "text": "আর ঠিক সেই অদৃশ্য দামটাই",
+   "start": 309.967,
+   "end": 311.505,
+   "scene_number": 21,
+   "max_chars_per_line": 26,
+   "highlight": [
+    "অদৃশ্য"
+   ]
+  },
+  {
+   "text": "তাঁর পতন এনেছিল",
+   "start": 311.517,
+   "end": 312.505,
+   "scene_number": 21,
+   "max_chars_per_line": 26
+  },
+  {
+   "text": "পার্ট ফোর দাম কে দিল",
+   "start": 313.625,
+   "end": 315.024,
+   "scene_number": 22,
+   "max_chars_per_line": 26,
+   "highlight": [
+    "দাম"
+   ]
+  },
+  {
+   "text": "যেখানে মোজেস হাইওয়ে এনেছেন সেখান",
+   "start": 316.122,
+   "end": 318.209,
+   "scene_number": 23,
+   "max_chars_per_line": 26
+  },
+  {
+   "text": "থেকে হাজারো ঘর উবে গেছে",
+   "start": 318.221,
+   "end": 319.622,
+   "scene_number": 23,
+   "max_chars_per_line": 26,
+   "highlight": [
+    "হাজারো ঘর",
+    "উবে"
+   ]
+  },
+  {
+   "text": "পুরো পুরো পাড়া কেটে ফেলা",
+   "start": 320.596,
+   "end": 321.896,
+   "scene_number": 23,
+   "max_chars_per_line": 26
+  },
+  {
+   "text": "হয়েছে",
+   "start": 321.896,
+   "end": 322.596,
+   "scene_number": 23,
+   "max_chars_per_line": 26
+  },
+  {
+   "text": "যারা সেখানে বাস করত প্রধানত",
+   "start": 323.309,
+   "end": 325.246,
+   "scene_number": 23,
+   "max_chars_per_line": 26
+  },
+  {
+   "text": "গরিব আর সংখ্যালঘু পরিবার তাদের",
+   "start": 325.284,
+   "end": 327.246,
+   "scene_number": 23,
+   "max_chars_per_line": 26
+  },
+  {
+   "text": "কেউ জিজ্ঞেস করেনি তুমি কি",
+   "start": 327.246,
+   "end": 328.584,
+   "scene_number": 23,
+   "max_chars_per_line": 26
+  },
+  {
+   "text": "যেতে চাও",
+   "start": 328.597,
+   "end": 329.297,
+   "scene_number": 23,
+   "max_chars_per_line": 26
+  },
+  {
+   "text": "এখানেই মোজেসের সবচেয়ে বড় ভুলটা",
+   "start": 330.173,
+   "end": 332.023,
+   "scene_number": 24,
+   "max_chars_per_line": 26
+  },
+  {
+   "text": "ছিল",
+   "start": 332.036,
+   "end": 332.736,
+   "scene_number": 24,
+   "max_chars_per_line": 26
+  },
+  {
+   "text": "তিনি ভেবেছিলেন শহর মানে রাস্তা",
+   "start": 333.298,
+   "end": 335.048,
+   "scene_number": 24,
+   "max_chars_per_line": 26
+  },
+  {
+   "text": "আর সেতু",
+   "start": 335.061,
+   "end": 335.761,
+   "scene_number": 24,
+   "max_chars_per_line": 26
+  },
+  {
+   "text": "কিন্তু শহর মানে মানুষ",
+   "start": 336.523,
+   "end": 337.86,
+   "scene_number": 24,
+   "max_chars_per_line": 26,
+   "highlight": [
+    "শহর মানে মানুষ"
+   ]
+  },
+  {
+   "text": "রাস্তা যেখানে পাশ দেয় সেখানে",
+   "start": 338.873,
+   "end": 340.71,
+   "scene_number": 24,
+   "max_chars_per_line": 26
+  },
+  {
+   "text": "জীবনটা থেমে যায় পাড়ার বন্ধুত্ব",
+   "start": 340.71,
+   "end": 342.673,
+   "scene_number": 24,
+   "max_chars_per_line": 26
+  },
+  {
+   "text": "ছোট ছোট ব্যবসা সংস্কৃতি সবকিছু",
+   "start": 342.81,
+   "end": 345.323,
+   "scene_number": 24,
+   "max_chars_per_line": 26
+  },
+  {
+   "text": "ধীরে ধীরে মিডিয়া গবেষক আর",
+   "start": 346.421,
+   "end": 348.208,
+   "scene_number": 25,
+   "max_chars_per_line": 26
+  },
+  {
+   "text": "সমালোচকরা সেই অদৃশ্য দামটা গোনা",
+   "start": 348.209,
+   "end": 350.196,
+   "scene_number": 25,
+   "max_chars_per_line": 26
+  },
+  {
+   "text": "শুরু করলেন",
+   "start": 350.209,
+   "end": 350.909,
+   "scene_number": 25,
+   "max_chars_per_line": 26
+  },
+  {
+   "text": "কে কোন বাড়ি হারাল কোন",
+   "start": 351.809,
+   "end": 353.246,
+   "scene_number": 25,
+   "max_chars_per_line": 26
+  },
+  {
+   "text": "পাড়া ভেঙে গেল কার জীবন",
+   "start": 353.296,
+   "end": 354.846,
+   "scene_number": 25,
+   "max_chars_per_line": 26
+  },
+  {
+   "text": "উল্টে গেল সব হিসাব করা",
+   "start": 354.871,
+   "end": 356.383,
+   "scene_number": 25,
+   "max_chars_per_line": 26,
+   "highlight": [
+    "হিসাব"
+   ]
+  },
+  {
+   "text": "হতে লাগল",
+   "start": 356.396,
+   "end": 357.096,
+   "scene_number": 25,
+   "max_chars_per_line": 26
+  },
+  {
+   "text": "আর যখন হিসাব শুরু হয়",
+   "start": 357.896,
+   "end": 359.208,
+   "scene_number": 25,
+   "max_chars_per_line": 26,
+   "highlight": [
+    "হিসাব"
+   ]
+  },
+  {
+   "text": "তখন ক্ষমতার আড়াল থেকে যায়",
+   "start": 359.333,
+   "end": 360.921,
+   "scene_number": 25,
+   "max_chars_per_line": 26,
+   "highlight": [
+    "আড়াল"
+   ]
+  },
+  {
+   "text": "না",
+   "start": 360.933,
+   "end": 361.633,
+   "scene_number": 25,
+   "max_chars_per_line": 26
+  },
+  {
+   "text": "পার্ট ফাইভ কীভাবে একজন অপরাজেয়",
+   "start": 362.164,
+   "end": 364.214,
+   "scene_number": 26,
+   "max_chars_per_line": 26
+  },
+  {
+   "text": "মানুষ হারলেন",
+   "start": 364.227,
+   "end": 364.927,
+   "scene_number": 26,
+   "max_chars_per_line": 26
+  },
+  {
+   "text": "১৯৬০ -এর দশক",
+   "start": 366.017,
+   "end": 367.716,
+   "scene_number": 27,
+   "max_chars_per_line": 26
+  },
+  {
+   "text": "রাজনীতি বদলাচ্ছে",
+   "start": 368.667,
+   "end": 369.729,
+   "scene_number": 27,
+   "max_chars_per_line": 26
+  },
+  {
+   "text": "নতুন প্রজন্মের রাজনীতিগণ এসেছে",
+   "start": 370.766,
+   "end": 372.667,
+   "scene_number": 27,
+   "max_chars_per_line": 26
+  },
+  {
+   "text": "যারা জনগণের কথা শুনতে প্রস্তুত",
+   "start": 372.766,
+   "end": 374.704,
+   "scene_number": 27,
+   "max_chars_per_line": 26
+  },
+  {
+   "text": "তাদের মধ্যে সবচেয়ে গুরুত্বপূর্ণ",
+   "start": 375.592,
+   "end": 377.229,
+   "scene_number": 27,
+   "max_chars_per_line": 26
+  },
+  {
+   "text": "মেয়র জন ভি",
+   "start": 377.279,
+   "end": 377.979,
+   "scene_number": 27,
+   "max_chars_per_line": 26
+  },
+  {
+   "text": "লিন্ডসে",
+   "start": 378.954,
+   "end": 379.654,
+   "scene_number": 27,
+   "max_chars_per_line": 26,
+   "highlight": [
+    "লিন্ডসে"
+   ]
+  },
+  {
+   "text": "তিনি বুঝেছিলেন জনমত এখন আর",
+   "start": 380.429,
+   "end": 382.204,
+   "scene_number": 27,
+   "max_chars_per_line": 26,
+   "highlight": [
+    "জনমত"
+   ]
+  },
+  {
+   "text": "অবহেলা করা যায় না",
+   "start": 382.216,
+   "end": 383.229,
+   "scene_number": 27,
+   "max_chars_per_line": 26
+  },
+  {
+   "text": "আর মোজেসের স্বরাজ তার কাছে",
+   "start": 384.216,
+   "end": 385.779,
+   "scene_number": 27,
+   "max_chars_per_line": 26
+  },
+  {
+   "text": "আর মানানো হয় না",
+   "start": 385.804,
+   "end": 386.666,
+   "scene_number": 27,
+   "max_chars_per_line": 26
+  },
+  {
+   "text": "সংঘাতের জায়গা ছিল লোয়ার ম্যানহাটন",
+   "start": 387.773,
+   "end": 389.798,
+   "scene_number": 28,
+   "max_chars_per_line": 26
+  },
+  {
+   "text": "এক্সপ্রেসওয়ে",
+   "start": 389.823,
+   "end": 390.523,
+   "scene_number": 28,
+   "max_chars_per_line": 26
+  },
+  {
+   "text": "মোজেসের পরিকল্পনা শহরের পুরোনো",
+   "start": 391.473,
+   "end": 393.685,
+   "scene_number": 28,
+   "max_chars_per_line": 26
+  },
+  {
+   "text": "ঐতিহ্যবাহী এলাকার ভেতর দিয়ে একটা",
+   "start": 393.81,
+   "end": 395.698,
+   "scene_number": 28,
+   "max_chars_per_line": 26
+  },
+  {
+   "text": "বিশাল হাইওয়ে",
+   "start": 395.71,
+   "end": 396.486,
+   "scene_number": 28,
+   "max_chars_per_line": 26
+  },
+  {
+   "text": "প্রতিবাদ শুরু হয় সমাজ গোষ্ঠী",
+   "start": 397.41,
+   "end": 399.048,
+   "scene_number": 28,
+   "max_chars_per_line": 26,
+   "highlight": [
+    "প্রতিবাদ"
+   ]
+  },
+  {
+   "text": "থেকে তারপর শহর পরিকল্পনাকারী থেকে",
+   "start": 399.06,
+   "end": 401.361,
+   "scene_number": 28,
+   "max_chars_per_line": 26
+  },
+  {
+   "text": "তারপর পরিবেশবাদীদের হাতে",
+   "start": 401.486,
+   "end": 403.086,
+   "scene_number": 28,
+   "max_chars_per_line": 26
+  },
+  {
+   "text": "আর সবচেয়ে শক্ত কণ্ঠ ছিল",
+   "start": 404.153,
+   "end": 405.653,
+   "scene_number": 29,
+   "max_chars_per_line": 26
+  },
+  {
+   "text": "জেন জেকবসের একজন সাংবাদিক ও",
+   "start": 405.715,
+   "end": 407.615,
+   "scene_number": 29,
+   "max_chars_per_line": 26,
+   "highlight": [
+    "জেন জেকবস"
+   ]
+  },
+  {
+   "text": "লেখক",
+   "start": 407.665,
+   "end": 408.365,
+   "scene_number": 29,
+   "max_chars_per_line": 26
+  },
+  {
+   "text": "কোনো পদ নেই কোনো অফিস",
+   "start": 408.94,
+   "end": 410.352,
+   "scene_number": 29,
+   "max_chars_per_line": 26
+  },
+  {
+   "text": "নেই কোনো বাজেট নেই",
+   "start": 410.378,
+   "end": 411.577,
+   "scene_number": 29,
+   "max_chars_per_line": 26
+  },
+  {
+   "text": "শুধু জেদ আর লেখা",
+   "start": 412.54,
+   "end": 413.565,
+   "scene_number": 29,
+   "max_chars_per_line": 26,
+   "highlight": [
+    "জেদ"
+   ]
+  },
+  {
+   "text": "তিনি লিখেছিলেন শহর কীভাবে বেঁচে",
+   "start": 414.552,
+   "end": 416.478,
+   "scene_number": 29,
+   "max_chars_per_line": 26
+  },
+  {
+   "text": "থায় সে নিয়ে",
+   "start": 416.478,
+   "end": 417.178,
+   "scene_number": 29,
+   "max_chars_per_line": 26
+  },
+  {
+   "text": "আর তাঁর লেখা মানুষের মাথায়",
+   "start": 418.102,
+   "end": 419.553,
+   "scene_number": 29,
+   "max_chars_per_line": 26
+  },
+  {
+   "text": "ঢোকার পর প্রতিবাদ আর থামতে",
+   "start": 419.565,
+   "end": 421.077,
+   "scene_number": 29,
+   "max_chars_per_line": 26
+  },
+  {
+   "text": "পারেনি",
+   "start": 421.078,
+   "end": 421.778,
+   "scene_number": 29,
+   "max_chars_per_line": 26
+  },
+  {
+   "text": "শেষে কী হলো",
+   "start": 422.501,
+   "end": 423.288,
+   "scene_number": 30,
+   "max_chars_per_line": 26
+  },
+  {
+   "text": "সেই এক্সপ্রেসওয়ে কখনো বানানো",
+   "start": 424.289,
+   "end": 425.951,
+   "scene_number": 30,
+   "max_chars_per_line": 26
+  },
+  {
+   "text": "হয়নি",
+   "start": 425.963,
+   "end": 426.663,
+   "scene_number": 30,
+   "max_chars_per_line": 26
+  },
+  {
+   "text": "মোজেসের জন্য এটা ছিল বড়",
+   "start": 427.288,
+   "end": 428.788,
+   "scene_number": 30,
+   "max_chars_per_line": 26
+  },
+  {
+   "text": "পরাজয়",
+   "start": 428.801,
+   "end": 429.501,
+   "scene_number": 30,
+   "max_chars_per_line": 26,
+   "highlight": [
+    "পরাজয়"
+   ]
+  },
+  {
+   "text": "একজন মানুষ যিনি চল্লিশ বছর",
+   "start": 430.238,
+   "end": 432.239,
+   "scene_number": 30,
+   "max_chars_per_line": 26
+  },
+  {
+   "text": "ধরে কাউকে হারানোর অভ্যাস করেছিলেন",
+   "start": 432.251,
+   "end": 434.226,
+   "scene_number": 30,
+   "max_chars_per_line": 26
+  },
+  {
+   "text": "শেষে হারলেন এমন একজনের কাছে",
+   "start": 434.364,
+   "end": 436.201,
+   "scene_number": 30,
+   "max_chars_per_line": 26,
+   "highlight": [
+    "হারলেন"
+   ]
+  },
+  {
+   "text": "যাঁর হাতে ছিল কোনো ক্ষমতাই",
+   "start": 436.339,
+   "end": 437.863,
+   "scene_number": 30,
+   "max_chars_per_line": 26
+  },
+  {
+   "text": "নেই",
+   "start": 437.876,
+   "end": 438.576,
+   "scene_number": 30,
+   "max_chars_per_line": 26
+  },
+  {
+   "text": "কারণ তিনি মানুষের কথা শুনতেন",
+   "start": 439.169,
+   "end": 440.881,
+   "scene_number": 31,
+   "max_chars_per_line": 26
+  },
+  {
+   "text": "না",
+   "start": 440.893,
+   "end": 441.593,
+   "scene_number": 31,
+   "max_chars_per_line": 26
+  },
+  {
+   "text": "ক্ষমতা যখন অনেকক্ষণ এক মানুষের",
+   "start": 441.981,
+   "end": 443.819,
+   "scene_number": 31,
+   "max_chars_per_line": 26
+  },
+  {
+   "text": "হাতে থাকে তখন সে মানুষ",
+   "start": 443.819,
+   "end": 445.406,
+   "scene_number": 31,
+   "max_chars_per_line": 26
+  },
+  {
+   "text": "ভাবতে শুরু করে সে সবার",
+   "start": 445.418,
+   "end": 446.706,
+   "scene_number": 31,
+   "max_chars_per_line": 26
+  },
+  {
+   "text": "ওপরে",
+   "start": 446.706,
+   "end": 447.406,
+   "scene_number": 31,
+   "max_chars_per_line": 26
+  },
+  {
+   "text": "আর যে নিজেকে সবার ওপরে",
+   "start": 447.981,
+   "end": 449.394,
+   "scene_number": 31,
+   "max_chars_per_line": 26,
+   "highlight": [
+    "সবার ওপরে"
+   ]
+  },
+  {
+   "text": "ভাবে সে নিজের ভুল দেখতেই",
+   "start": 449.406,
+   "end": 450.968,
+   "scene_number": 31,
+   "max_chars_per_line": 26,
+   "highlight": [
+    "ভুল"
+   ]
+  },
+  {
+   "text": "পারে না",
+   "start": 450.994,
+   "end": 451.694,
+   "scene_number": 31,
+   "max_chars_per_line": 26
+  },
+  {
+   "text": "তো সংক্ষেপে কী হলো",
+   "start": 452.428,
+   "end": 453.54,
+   "scene_number": 32,
+   "max_chars_per_line": 26
+  },
+  {
+   "text": "একজন দক্ষ ও আদর্শবাদী মানুষ",
+   "start": 454.516,
+   "end": 456.365,
+   "scene_number": 32,
+   "max_chars_per_line": 26
+  },
+  {
+   "text": "ক্ষমতায় ওঠেন",
+   "start": 456.378,
+   "end": 457.14,
+   "scene_number": 32,
+   "max_chars_per_line": 26
+  },
+  {
+   "text": "ক্ষমতা চারদিকে ছড়িয়ে দেন যেন",
+   "start": 458.091,
+   "end": 459.791,
+   "scene_number": 32,
+   "max_chars_per_line": 26
+  },
+  {
+   "text": "কেউ ধরতে না পারে",
+   "start": 459.828,
+   "end": 460.741,
+   "scene_number": 32,
+   "max_chars_per_line": 26
+  },
+  {
+   "text": "কাজ দ্রুত হয় সবাই প্রশংসা",
+   "start": 461.715,
+   "end": 463.49,
+   "scene_number": 32,
+   "max_chars_per_line": 26
+  },
+  {
+   "text": "করে",
+   "start": 463.503,
+   "end": 464.203,
+   "scene_number": 32,
+   "max_chars_per_line": 26
+  },
+  {
+   "text": "কিন্তু যাদের সে দেখছিলেন না",
+   "start": 464.715,
+   "end": 466.215,
+   "scene_number": 32,
+   "max_chars_per_line": 26,
+   "highlight": [
+    "দেখছিলেন না"
+   ]
+  },
+  {
+   "text": "তারা চুপ করে জমা জমাতে",
+   "start": 466.316,
+   "end": 467.766,
+   "scene_number": 32,
+   "max_chars_per_line": 26
+  },
+  {
+   "text": "থাকে",
+   "start": 467.766,
+   "end": 468.466,
+   "scene_number": 32,
+   "max_chars_per_line": 26
+  },
+  {
+   "text": "আর শেষে সেই জমা হয়ে",
+   "start": 469.028,
+   "end": 470.278,
+   "scene_number": 32,
+   "max_chars_per_line": 26
+  },
+  {
+   "text": "ওঠে পতন",
+   "start": 470.29,
+   "end": 470.99,
+   "scene_number": 32,
+   "max_chars_per_line": 26,
+   "highlight": [
+    "পতন"
+   ]
+  },
+  {
+   "text": "তো আমরা এখান থেকে কী",
+   "start": 471.94,
+   "end": 473.002,
+   "scene_number": 33,
+   "max_chars_per_line": 26
+  },
+  {
+   "text": "শিখবো",
+   "start": 473.015,
+   "end": 473.715,
+   "scene_number": 33,
+   "max_chars_per_line": 26
+  },
+  {
+   "text": "শিক্ষা এক ক্ষমতা যত বড়",
+   "start": 474.39,
+   "end": 476.09,
+   "scene_number": 33,
+   "max_chars_per_line": 26,
+   "highlight": [
+    "শিক্ষা এক"
+   ]
+  },
+  {
+   "text": "জবাবদিহি যত কম পতন তত",
+   "start": 476.19,
+   "end": 478.028,
+   "scene_number": 33,
+   "max_chars_per_line": 26
+  },
+  {
+   "text": "নিশ্চিত",
+   "start": 478.077,
+   "end": 478.777,
+   "scene_number": 33,
+   "max_chars_per_line": 26
+  },
+  {
+   "text": "এটা চাকরিতেও ব্যবসাতেও পরিবারেও",
+   "start": 479.478,
+   "end": 481.59,
+   "scene_number": 33,
+   "max_chars_per_line": 26
+  },
+  {
+   "text": "সমান",
+   "start": 481.602,
+   "end": 482.302,
+   "scene_number": 33,
+   "max_chars_per_line": 26
+  },
+  {
+   "text": "শিক্ষা দুই তুমি যদি সবকিছু",
+   "start": 483.053,
+   "end": 484.878,
+   "scene_number": 34,
+   "max_chars_per_line": 26,
+   "highlight": [
+    "শিক্ষা দুই"
+   ]
+  },
+  {
+   "text": "নিজেই ধরে রাখো তাহলে তুমি",
+   "start": 484.89,
+   "end": 486.591,
+   "scene_number": 34,
+   "max_chars_per_line": 26
+  },
+  {
+   "text": "নিজেকেই হুমকি দিচ্ছো",
+   "start": 486.603,
+   "end": 487.728,
+   "scene_number": 34,
+   "max_chars_per_line": 26,
+   "highlight": [
+    "হুমকি"
+   ]
+  },
+  {
+   "text": "কাজ বাড়বে না তোমার মাথা",
+   "start": 488.703,
+   "end": 490.165,
+   "scene_number": 34,
+   "max_chars_per_line": 26
+  },
+  {
+   "text": "গরম হবে আর একদিন সব",
+   "start": 490.178,
+   "end": 491.715,
+   "scene_number": 34,
+   "max_chars_per_line": 26
+  },
+  {
+   "text": "থেমে যাবে",
+   "start": 491.728,
+   "end": 492.428,
+   "scene_number": 34,
+   "max_chars_per_line": 26
+  },
+  {
+   "text": "শিক্ষা তিন যাঁদের তুমি ছোট",
+   "start": 493.349,
+   "end": 494.974,
+   "scene_number": 35,
+   "max_chars_per_line": 26,
+   "highlight": [
+    "শিক্ষা তিন"
+   ]
+  },
+  {
+   "text": "করো চুপ করাও তাঁদের চুপ",
+   "start": 495.012,
+   "end": 496.762,
+   "scene_number": 35,
+   "max_chars_per_line": 26
+  },
+  {
+   "text": "করানো মানে নিজের বিরুদ্ধে বোমা",
+   "start": 496.774,
+   "end": 498.336,
+   "scene_number": 35,
+   "max_chars_per_line": 26,
+   "highlight": [
+    "বোমা"
+   ]
+  },
+  {
+   "text": "রাখা",
+   "start": 498.349,
+   "end": 499.049,
+   "scene_number": 35,
+   "max_chars_per_line": 26
+  },
+  {
+   "text": "জেন জেকবসের হাতে মোজেস হারেননি",
+   "start": 499.612,
+   "end": 501.511,
+   "scene_number": 35,
+   "max_chars_per_line": 26
+  },
+  {
+   "text": "তিনি নিজের চুপ করানো মানুষদের",
+   "start": 501.649,
+   "end": 503.399,
+   "scene_number": 35,
+   "max_chars_per_line": 26
+  },
+  {
+   "text": "হাতে হারেন",
+   "start": 503.399,
+   "end": 504.099,
+   "scene_number": 35,
+   "max_chars_per_line": 26
+  },
+  {
+   "text": "আর এখন তোমার প্রশ্ন",
+   "start": 505.085,
+   "end": 506.197,
+   "scene_number": 36,
+   "max_chars_per_line": 26
+  },
+  {
+   "text": "তুমি কোন কাজটা একা ধরে",
+   "start": 507.21,
+   "end": 508.585,
+   "scene_number": 36,
+   "max_chars_per_line": 26
+  },
+  {
+   "text": "রেখেছো যেটা সত্যি কথা ছেড়ে",
+   "start": 508.585,
+   "end": 510.385,
+   "scene_number": 36,
+   "max_chars_per_line": 26
+  },
+  {
+   "text": "দিলে কিছুই বিগড়বে না",
+   "start": 510.398,
+   "end": 511.485,
+   "scene_number": 36,
+   "max_chars_per_line": 26
+  },
+  {
+   "text": "কাজটা কোনটা কমেন্টে লিখে যাও",
+   "start": 512.423,
+   "end": 514.385,
+   "scene_number": 36,
+   "max_chars_per_line": 26,
+   "highlight": [
+    "কমেন্টে"
+   ]
+  },
+  {
+   "text": "আর ভালো লাগলে সাবস্ক্রাইব করো",
+   "start": 515.335,
+   "end": 517.06,
+   "scene_number": 36,
+   "max_chars_per_line": 26,
+   "highlight": [
+    "সাবস্ক্রাইব"
+   ]
+  },
+  {
+   "text": "কারণ পরের অধ্যায়ে আসছে আরও",
+   "start": 517.185,
+   "end": 518.872,
+   "scene_number": 36,
+   "max_chars_per_line": 26
+  },
+  {
+   "text": "একটা ক্ষমতার গল্প",
+   "start": 518.885,
+   "end": 519.847,
+   "scene_number": 36,
+   "max_chars_per_line": 26
+  },
+  {
+   "text": "বইটির নাম The Power Broker",
+   "start": 520.962,
+   "end": 522.374,
+   "scene_number": 37,
+   "max_chars_per_line": 26,
+   "highlight": [
+    "The Power Broker"
+   ]
+  },
+  {
+   "text": "লেখক রবার্ট এ কারো",
+   "start": 522.487,
+   "end": 523.687,
+   "scene_number": 37,
+   "max_chars_per_line": 26
+  },
+  {
+   "text": "এটি তথ্যভিত্তিক বিশ্লেষণ",
+   "start": 524.765,
+   "end": 526.278,
+   "scene_number": 38,
+   "max_chars_per_line": 26,
+   "highlight": [
+    "তথ্যভিত্তিক"
+   ]
+  },
+  {
+   "text": "বই থেকে কোনো লেখা বা",
+   "start": 527.29,
+   "end": 528.44,
+   "scene_number": 38,
+   "max_chars_per_line": 26
+  },
+  {
+   "text": "ছবি ব্যবহার করা হয়নি",
+   "start": 528.452,
+   "end": 529.678,
+   "scene_number": 38,
+   "max_chars_per_line": 26
+  }
+ ]
+}

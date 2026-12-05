@@ -1,0 +1,282 @@
+{
+ "source": "edge-tts (config/style-bible.json + config/voice-catalog.json)",
+ "voice": {
+  "id": "bn-BD-PradeepNeural",
+  "locale": "bn-BD",
+  "rate": "+0%",
+  "pitch": "+0Hz",
+  "volume": "+0%",
+  "language": "bn",
+  "gender": "male"
+ },
+ "total_duration_sec": 530.64,
+ "audio_file": "03-voice/voiceover.mp3",
+ "scenes": [
+  {
+   "scene_number": 1,
+   "start": 0.0,
+   "end": 27.384,
+   "duration_sec": 27.384,
+   "segment": ".tmp/video-004/voice/scene-01.mp3"
+  },
+  {
+   "scene_number": 2,
+   "start": 27.384,
+   "end": 42.048,
+   "duration_sec": 14.664,
+   "segment": ".tmp/video-004/voice/scene-02.mp3"
+  },
+  {
+   "scene_number": 3,
+   "start": 42.048,
+   "end": 53.016,
+   "duration_sec": 10.968,
+   "segment": ".tmp/video-004/voice/scene-03.mp3"
+  },
+  {
+   "scene_number": 4,
+   "start": 53.016,
+   "end": 74.376,
+   "duration_sec": 21.36,
+   "segment": ".tmp/video-004/voice/scene-04.mp3"
+  },
+  {
+   "scene_number": 5,
+   "start": 74.376,
+   "end": 89.424,
+   "duration_sec": 15.048,
+   "segment": ".tmp/video-004/voice/scene-05.mp3"
+  },
+  {
+   "scene_number": 6,
+   "start": 89.424,
+   "end": 101.88,
+   "duration_sec": 12.456,
+   "segment": ".tmp/video-004/voice/scene-06.mp3"
+  },
+  {
+   "scene_number": 7,
+   "start": 101.88,
+   "end": 115.872,
+   "duration_sec": 13.992,
+   "segment": ".tmp/video-004/voice/scene-07.mp3"
+  },
+  {
+   "scene_number": 8,
+   "start": 115.872,
+   "end": 130.944,
+   "duration_sec": 15.072,
+   "segment": ".tmp/video-004/voice/scene-08.mp3"
+  },
+  {
+   "scene_number": 9,
+   "start": 130.944,
+   "end": 148.344,
+   "duration_sec": 17.4,
+   "segment": ".tmp/video-004/voice/scene-09.mp3"
+  },
+  {
+   "scene_number": 10,
+   "start": 148.344,
+   "end": 153.744,
+   "duration_sec": 5.4,
+   "segment": ".tmp/video-004/voice/scene-10.mp3"
+  },
+  {
+   "scene_number": 11,
+   "start": 153.744,
+   "end": 169.488,
+   "duration_sec": 15.744,
+   "segment": ".tmp/video-004/voice/scene-11.mp3"
+  },
+  {
+   "scene_number": 12,
+   "start": 169.488,
+   "end": 183.192,
+   "duration_sec": 13.704,
+   "segment": ".tmp/video-004/voice/scene-12.mp3"
+  },
+  {
+   "scene_number": 13,
+   "start": 183.192,
+   "end": 200.76,
+   "duration_sec": 17.568,
+   "segment": ".tmp/video-004/voice/scene-13.mp3"
+  },
+  {
+   "scene_number": 14,
+   "start": 200.76,
+   "end": 216.24,
+   "duration_sec": 15.48,
+   "segment": ".tmp/video-004/voice/scene-14.mp3"
+  },
+  {
+   "scene_number": 15,
+   "start": 216.24,
+   "end": 237.912,
+   "duration_sec": 21.672,
+   "segment": ".tmp/video-004/voice/scene-15.mp3"
+  },
+  {
+   "scene_number": 16,
+   "start": 237.912,
+   "end": 256.176,
+   "duration_sec": 18.264,
+   "segment": ".tmp/video-004/voice/scene-16.mp3"
+  },
+  {
+   "scene_number": 17,
+   "start": 256.176,
+   "end": 258.624,
+   "duration_sec": 2.448,
+   "segment": ".tmp/video-004/voice/scene-17.mp3"
+  },
+  {
+   "scene_number": 18,
+   "start": 258.624,
+   "end": 274.728,
+   "duration_sec": 16.104,
+   "segment": ".tmp/video-004/voice/scene-18.mp3"
+  },
+  {
+   "scene_number": 19,
+   "start": 274.728,
+   "end": 290.712,
+   "duration_sec": 15.984,
+   "segment": ".tmp/video-004/voice/scene-19.mp3"
+  },
+  {
+   "scene_number": 20,
+   "start": 290.712,
+   "end": 306.48,
+   "duration_sec": 15.768,
+   "segment": ".tmp/video-004/voice/scene-20.mp3"
+  },
+  {
+   "scene_number": 21,
+   "start": 306.48,
+   "end": 313.512,
+   "duration_sec": 7.032,
+   "segment": ".tmp/video-004/voice/scene-21.mp3"
+  },
+  {
+   "scene_number": 22,
+   "start": 313.512,
+   "end": 315.984,
+   "duration_sec": 2.472,
+   "segment": ".tmp/video-004/voice/scene-22.mp3"
+  },
+  {
+   "scene_number": 23,
+   "start": 315.984,
+   "end": 330.048,
+   "duration_sec": 14.064,
+   "segment": ".tmp/video-004/voice/scene-23.mp3"
+  },
+  {
+   "scene_number": 24,
+   "start": 330.048,
+   "end": 346.296,
+   "duration_sec": 16.248,
+   "segment": ".tmp/video-004/voice/scene-24.mp3"
+  },
+  {
+   "scene_number": 25,
+   "start": 346.296,
+   "end": 362.064,
+   "duration_sec": 15.768,
+   "segment": ".tmp/video-004/voice/scene-25.mp3"
+  },
+  {
+   "scene_number": 26,
+   "start": 362.064,
+   "end": 365.904,
+   "duration_sec": 3.84,
+   "segment": ".tmp/video-004/voice/scene-26.mp3"
+  },
+  {
+   "scene_number": 27,
+   "start": 365.904,
+   "end": 387.648,
+   "duration_sec": 21.744,
+   "segment": ".tmp/video-004/voice/scene-27.mp3"
+  },
+  {
+   "scene_number": 28,
+   "start": 387.648,
+   "end": 404.04,
+   "duration_sec": 16.392,
+   "segment": ".tmp/video-004/voice/scene-28.mp3"
+  },
+  {
+   "scene_number": 29,
+   "start": 404.04,
+   "end": 422.376,
+   "duration_sec": 18.336,
+   "segment": ".tmp/video-004/voice/scene-29.mp3"
+  },
+  {
+   "scene_number": 30,
+   "start": 422.376,
+   "end": 439.056,
+   "duration_sec": 16.68,
+   "segment": ".tmp/video-004/voice/scene-30.mp3"
+  },
+  {
+   "scene_number": 31,
+   "start": 439.056,
+   "end": 452.328,
+   "duration_sec": 13.272,
+   "segment": ".tmp/video-004/voice/scene-31.mp3"
+  },
+  {
+   "scene_number": 32,
+   "start": 452.328,
+   "end": 471.84,
+   "duration_sec": 19.512,
+   "segment": ".tmp/video-004/voice/scene-32.mp3"
+  },
+  {
+   "scene_number": 33,
+   "start": 471.84,
+   "end": 482.928,
+   "duration_sec": 11.088,
+   "segment": ".tmp/video-004/voice/scene-33.mp3"
+  },
+  {
+   "scene_number": 34,
+   "start": 482.928,
+   "end": 493.224,
+   "duration_sec": 10.296,
+   "segment": ".tmp/video-004/voice/scene-34.mp3"
+  },
+  {
+   "scene_number": 35,
+   "start": 493.224,
+   "end": 504.96,
+   "duration_sec": 11.736,
+   "segment": ".tmp/video-004/voice/scene-35.mp3"
+  },
+  {
+   "scene_number": 36,
+   "start": 504.96,
+   "end": 520.824,
+   "duration_sec": 15.864,
+   "segment": ".tmp/video-004/voice/scene-36.mp3"
+  },
+  {
+   "scene_number": 37,
+   "start": 520.824,
+   "end": 524.64,
+   "duration_sec": 3.816,
+   "segment": ".tmp/video-004/voice/scene-37.mp3"
+  },
+  {
+   "scene_number": 38,
+   "start": 524.64,
+   "end": 530.64,
+   "duration_sec": 6.0,
+   "segment": ".tmp/video-004/voice/scene-38.mp3"
+  }
+ ]
+}

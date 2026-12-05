@@ -19,6 +19,7 @@ SCRIPT = PROJ / "02-script" / "latest_script.json"
 STILLS = PROJ / "05-scene" / "stills"
 SVG_DIR = PROJ / "05-scene" / "svg"
 CLIPS = PROJ / "06-video"
+VOICE = PROJ / "03-voice"
 OUT = PROJ / "08-final-test"
 FONT = ROOT / "assets" / "fonts" / "noto-sans-bengali" / "NotoSansBengali-Variable.ttf"
 
@@ -285,10 +286,38 @@ def stills() -> list[Path]:
 
 
 # ----------------------------------------------------------------- clips
-def clip_one(n: int, still: str, dur: float) -> Path:
+def voice_durations() -> dict[int, float] | None:
+    """Per-scene real audio duration from build_voice.py, or None before it ran."""
+    path = VOICE / "voice-map.json"
+    if not path.is_file():
+        return None
+    data = json.loads(path.read_text(encoding="utf-8"))
+    return {int(r["scene_number"]): float(r["duration_sec"])
+            for r in data["scenes"]}
+
+
+def scene_frame_counts() -> list[tuple[int, int]]:
+    """(scene_number, frames). Frame boundaries are cut on the *cumulative* audio
+    time, so per-clip rounding error can never accumulate into caption drift."""
+    scenes = load_scenes()
+    voiced = voice_durations()
+    counts: list[tuple[int, int]] = []
+    previous = 0
+    cum = 0.0
+    for scene in scenes:
+        n = int(scene["scene_number"])
+        dur = voiced[n] if voiced and n in voiced else float(scene["duration_sec"])
+        cum += dur
+        boundary = round(cum * FPS)
+        counts.append((n, max(1, boundary - previous)))
+        previous = boundary
+    return counts
+
+
+def clip_one(n: int, still: str, frames: int) -> Path:
     dst = CLIPS / f"clip-{n:02d}.mp4"
-    frames = round(dur * FPS)
-    zoom = 1 + 0.005 * dur / 2          # 0.5% per second, centred
+    dur = frames / FPS
+    zoom = 1 + 0.005 * dur / 2          # slow push-in, centred
     vf = (
         f"scale={W * 2}:{H * 2}:flags=lanczos,"
         f"zoompan=z='1+({zoom}-1)*on/{frames}':x='iw/2-(iw/zoom/2)':"
@@ -298,25 +327,98 @@ def clip_one(n: int, still: str, dur: float) -> Path:
     run([FFMPEG, "-y", "-loglevel", "error", "-loop", "1", "-i", str(STILLS / still),
          "-vf", vf, "-frames:v", str(frames), "-c:v", "libx264", "-preset", "fast",
          "-crf", "21", "-r", str(FPS), str(dst)])
-    print(f"CLIP {dst.relative_to(ROOT)}  {still} {dur}s")
+    print(f"CLIP {dst.relative_to(ROOT)}  {still} {frames}f {dur:.2f}s")
     return dst
 
 
 def clips() -> list[Path]:
     CLIPS.mkdir(parents=True, exist_ok=True)
-    scenes = load_scenes()
+    voiced = voice_durations()
+    print(f"CLIPS {'voice-map timings' if voiced else 'script timings (no voice yet)'}")
     out = []
-    for scene in scenes:
-        n = scene["scene_number"]
-        out.append(clip_one(n, f"{n:02d}.png", float(scene["duration_sec"])))
+    for n, frames in scene_frame_counts():
+        out.append(clip_one(n, f"{n:02d}.png", frames))
     return out
+
+
+# -------------------------------------------------------------- captions
+def ass_time(seconds: float) -> str:
+    if seconds < 0:
+        seconds = 0.0
+    h = int(seconds // 3600)
+    m = int(seconds % 3600 // 60)
+    s = seconds % 60
+    return f"{h}:{m:02d}:{s:05.2f}"
+
+
+def ass_escape(text: str) -> str:
+    return text.replace("{", "(").replace("}", ")").replace("\n", " ")
+
+
+def build_ass() -> Path | None:
+    """Burn-in track from 03-voice/captions.json (2-5 word chunks, yellow marks)."""
+    src = VOICE / "captions.json"
+    if not src.is_file():
+        print("CAPTIONS skipped - 03-voice/captions.json not built yet")
+        return None
+    data = json.loads(src.read_text(encoding="utf-8"))
+    rows = data["captions"]
+    dst = CLIPS / "captions.ass"
+    CLIPS.mkdir(parents=True, exist_ok=True)
+    lines = [
+        "[Script Info]",
+        "ScriptType: v4.00+",
+        f"PlayResX: {W}",
+        f"PlayResY: {H}",
+        "WrapStyle: 0",
+        "ScaledBorderAndShadow: yes",
+        "YCbCr Matrix: TV.709",
+        "",
+        "[V4+ Styles]",
+        "Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, "
+        "OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, "
+        "ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, "
+        "MarginR, MarginV, Encoding",
+        # BorderStyle 4 = libass background box, Outline = box padding (px)
+        "Style: Cap,Noto Sans Bengali,56,&H00FFFFFF,&H000000FF,&H00000000,"
+        "&H50000000,1,0,0,0,100,100,0,0,4,18,0,2,160,160,210,1",
+        "",
+        "[Events]",
+        "Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, "
+        "Effect, Text",
+    ]
+    previous_end = 0.0
+    highlighted = 0
+    for row in rows:
+        start = max(float(row["start"]), previous_end)
+        end = max(float(row["end"]), start + 0.2)
+        previous_end = end
+        text = ass_escape(row["text"])
+        marks = row.get("highlight") or []
+        if isinstance(marks, bool):        # older run stored a flag, not phrases
+            marks = []
+        for phrase in marks:
+            phrase = ass_escape(phrase)
+            if phrase and phrase in text:
+                text = text.replace(phrase, r"{\c&H00FFFF&}" + phrase
+                                    + r"{\c&H00FFFFFF&}", 1)
+                highlighted += 1
+                break
+        lines.append(f"Dialogue: 0,{ass_time(start)},{ass_time(end)},Cap,,0,0,0,,"
+                     f"{text}")
+    dst.write_text("\n".join(lines) + "\n", encoding="utf-8")
+    print(f"CAPTIONS {len(rows)} events -> {dst.relative_to(ROOT)} "
+          f"({highlighted} highlighted)")
+    return dst
 
 
 # ------------------------------------------------------------------- mux
 def mux() -> Path:
     OUT.mkdir(parents=True, exist_ok=True)
     scenes = load_scenes()
-    total = sum(float(s["duration_sec"]) for s in scenes)
+    voiced = voice_durations()
+    total = (sum(voiced.values()) if voiced
+             else sum(float(s["duration_sec"]) for s in scenes))
     concat_list = CLIPS / "concat.txt"
     concat_list.write_text(
         "".join(f"file 'clip-{s['scene_number']:02d}.mp4'\n" for s in scenes),
@@ -324,14 +426,44 @@ def mux() -> Path:
     joined = CLIPS / "joined.mp4"
     run([FFMPEG, "-y", "-loglevel", "error", "-f", "concat", "-safe", "0",
          "-i", str(concat_list), "-c", "copy", str(joined)])
+
+    ass = build_ass()
+    audio = VOICE / "voiceover.mp3"
     final = OUT / "final-video.mp4"
-    run([FFMPEG, "-y", "-loglevel", "error", "-i", str(joined),
-         "-f", "lavfi", "-t", f"{total}", "-i", "anullsrc=r=48000:cl=stereo",
-         "-map", "0:v", "-map", "1:a", "-c:v", "copy",
-         "-c:a", "aac", "-b:a", "128k", "-ar", "48000", "-ac", "2",
-         "-movflags", "+faststart", "-shortest", str(final)])
+    args = [FFMPEG, "-y", "-loglevel", "error", "-i", str(joined)]
+    if audio.is_file():
+        args += ["-i", str(audio)]
+    else:                                  # no voice: keep the mux deliverable
+        args += ["-f", "lavfi", "-t", f"{total}", "-i", "anullsrc=r=48000:cl=stereo"]
+    args += ["-map", "0:v", "-map", "1:a"]
+    filters = []
+    if ass is not None:
+        # libass loads every file in fontsdir as a font, so stage the TTF alone:
+        # the folder also holds OFL.txt, which it would try to parse and log on.
+        font_dir = ROOT / ".tmp" / "video-004" / "fonts"
+        font_dir.mkdir(parents=True, exist_ok=True)
+        staged = font_dir / FONT.name
+        if not staged.is_file() or staged.stat().st_size != FONT.stat().st_size:
+            shutil.copy2(FONT, staged)
+        rel = ass.relative_to(ROOT).as_posix()
+        font_rel = font_dir.relative_to(ROOT).as_posix()
+        filters.append(f"subtitles=filename={rel}:fontsdir={font_rel}")
+    if filters:
+        args += ["-vf", ",".join(filters), "-c:v", "libx264", "-preset", "fast",
+                 "-crf", "21", "-r", str(FPS)]
+    else:
+        args += ["-c:v", "copy"]
+    if audio.is_file():                    # exactly one loudnorm, on the final mix
+        args += ["-af", "loudnorm=I=-14:TP=-2:LRA=11"]
+    args += ["-c:a", "aac", "-b:a", "128k", "-ar", "48000", "-ac", "2",
+             "-movflags", "+faststart", "-shortest", str(final)]
+    run(args)
+
+    actual = ffprobe_duration(final)
+    if abs(actual - total) > 1.0:
+        raise SystemExit(f"FAIL: final {actual:.2f}s != expected {total:.2f}s")
     contact(final, total)
-    print(f"OUTPUT {final.relative_to(ROOT)}  {ffprobe_duration(final):.1f}s "
+    print(f"OUTPUT {final.relative_to(ROOT)}  {actual:.1f}s "
           f"(target {total:.1f}s)")
     return final
 
@@ -350,6 +482,8 @@ def main() -> None:
         stills()
     if which in ("clips", "all"):
         clips()
+    if which in ("captions", "all"):
+        build_ass()
     if which in ("mux", "all"):
         mux()
 

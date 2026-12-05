@@ -19,6 +19,13 @@ Characters:
     ref-young   black side-part hair, light blue shirt
     ref-woman   centre-part hair with a long braid, green saree with a gold
                 border, bindi, jhumka earrings and a gold necklace
+    ref-elder-woman  grey low bun, off-white saree, glasses, bindi, wrinkles
+    ref-father  short crop, moustache, khaki shirt
+    ref-mother  black low bun, terracotta saree, bindi, necklace, wrinkles
+    ref-brother young crop, green t-shirt
+    ref-sister  centre part with a ponytail, purple kurti and yellow dupatta
+    ref-boss    slick combed-back hair, navy suit, red tie, glasses
+    ref-friend  short crop, orange t-shirt
 
 Expressions: neutral, smile, surprised, worried, thinking
 Poses:       idle, wave, point, think
@@ -64,6 +71,73 @@ CHARACTERS: dict[str, dict[str, object]] = {
         "glasses": "", "gold": "#D9A43C",
         "beard": "", "beard_dark": "",
         "bindi": "#B0342C", "saree": True,
+        "iris": "#3A2A1C",
+    },
+    "ref-elder-woman": {
+        "skin": "#BE8256", "skin_light": "#DCAB7C", "skin_shadow": "#8F5C35",
+        "hair": "#DCD7CF", "hair_dark": "#B4ADA3", "hair_light": "#FFFFFF",
+        "brow": "#9A938C", "lip": "#9B4A46",
+        "cloth": "#F1EEE7", "cloth_light": "#FFFFFF", "cloth_shadow": "#D3CCC1",
+        "glasses": "#4A3A2E", "gold": "#D9A43C",
+        "beard": "", "beard_dark": "",
+        "bindi": "#8E2A34", "saree": True, "hair_style": "bun",
+        "wrinkles": True,
+        "iris": "#43301F",
+    },
+    "ref-father": {
+        "skin": "#B87B4E", "skin_light": "#D6A274", "skin_shadow": "#8A5732",
+        "hair": "#2A2320", "hair_dark": "#161110", "hair_light": "#5A4A40",
+        "brow": "#2E2622", "lip": "",
+        "cloth": "#C6AE84", "cloth_light": "#E0CDA8", "cloth_shadow": "#9E8862",
+        "glasses": "", "gold": "", "beard": "", "beard_dark": "",
+        "hair_style": "crop", "garment": "shirt", "mustache": "#241D19",
+        "iris": "#3A2A1C",
+    },
+    "ref-mother": {
+        "skin": "#C08558", "skin_light": "#DFAE7E", "skin_shadow": "#96603A",
+        "hair": "#241D1A", "hair_dark": "#131010", "hair_light": "#4E423C",
+        "brow": "#2A2220", "lip": "#8E3A38",
+        "cloth": "#C26A4A", "cloth_light": "#DC8E6E", "cloth_shadow": "#964A30",
+        "glasses": "", "gold": "#D9A43C", "beard": "", "beard_dark": "",
+        "bindi": "#8E2A34", "saree": True, "hair_style": "bun",
+        "wrinkles": True,
+        "iris": "#3A2A1C",
+    },
+    "ref-brother": {
+        "skin": "#C8915F", "skin_light": "#E5B689", "skin_shadow": "#9D6A3C",
+        "hair": "#231E1B", "hair_dark": "#141110", "hair_light": "#4A423C",
+        "brow": "#241F1C", "lip": "",
+        "cloth": "#5F8D6B", "cloth_light": "#82AC8C", "cloth_shadow": "#436B4E",
+        "glasses": "", "gold": "", "beard": "", "beard_dark": "",
+        "hair_style": "crop", "garment": "tee",
+        "iris": "#3A2A1C",
+    },
+    "ref-sister": {
+        "skin": "#CE9765", "skin_light": "#EABE8F", "skin_shadow": "#A06C3E",
+        "hair": "#241D1A", "hair_dark": "#131010", "hair_light": "#4E423C",
+        "brow": "#2A2220", "lip": "#A63C46",
+        "cloth": "#7B5EA7", "cloth_light": "#9F86C4", "cloth_shadow": "#5B427F",
+        "glasses": "", "gold": "#D9A43C", "beard": "", "beard_dark": "",
+        "bindi": "#8E2A34", "hair_style": "ponytail", "garment": "kurti",
+        "dupatta": "#E2B94E",
+        "iris": "#3A2A1C",
+    },
+    "ref-boss": {
+        "skin": "#C08558", "skin_light": "#DFAE7E", "skin_shadow": "#96603A",
+        "hair": "#1E1A18", "hair_dark": "#100D0C", "hair_light": "#443A34",
+        "brow": "#221D1A", "lip": "",
+        "cloth": "#2F3A4A", "cloth_light": "#4A5670", "cloth_shadow": "#1E2733",
+        "glasses": "#2B2B2B", "gold": "#B99A55", "beard": "", "beard_dark": "",
+        "hair_style": "slick", "garment": "suit", "tie": "#8E2A2E",
+        "iris": "#3A2A1C",
+    },
+    "ref-friend": {
+        "skin": "#C68A5A", "skin_light": "#E3B183", "skin_shadow": "#9B663A",
+        "hair": "#2A2320", "hair_dark": "#161110", "hair_light": "#5A4A40",
+        "brow": "#2E2622", "lip": "",
+        "cloth": "#D97742", "cloth_light": "#E79A6D", "cloth_shadow": "#A9572B",
+        "glasses": "", "gold": "", "beard": "", "beard_dark": "",
+        "hair_style": "crop", "garment": "tee",
         "iris": "#3A2A1C",
     },
 }
@@ -166,7 +240,59 @@ def jewel(c: dict[str, object]) -> str:
   </g>"""
 
 
+def outfit(cid: str, c: dict[str, object], garment: str) -> str:
+    """Garment-specific chest details drawn over the base torso."""
+    if garment == "shirt":
+        return f"""
+    <path d="M470 800 L528 890 L462 912 Z" fill="{c['cloth_light']}"
+          stroke="{c['cloth_shadow']}" stroke-width="7" stroke-linejoin="round"/>
+    <path d="M610 800 L552 890 L618 912 Z" fill="{c['cloth_light']}"
+          stroke="{c['cloth_shadow']}" stroke-width="7" stroke-linejoin="round"/>
+    <rect x="646" y="1012" width="118" height="92" rx="10"
+          fill="{c['cloth_shadow']}" opacity="0.35"/>
+    <path d="M646 1012 L764 1012" stroke="{c['cloth_light']}"
+          stroke-width="8" opacity="0.7"/>"""
+    if garment == "tee":
+        return f"""
+    <rect x="492" y="880" width="96" height="740" fill="{c['cloth']}"/>
+    <path d="M462 806 Q540 906 618 806" fill="none"
+          stroke="{c['cloth_shadow']}" stroke-width="26"
+          stroke-linecap="round"/>
+    <path d="M474 800 Q540 888 606 800" fill="none"
+          stroke="{c['cloth_light']}" stroke-width="6" opacity="0.55"/>"""
+    if garment == "suit":
+        tie = str(c["tie"])
+        return f"""
+    <path d="M300 828 L470 804 L546 1006 L430 1920 L286 1920 Z"
+          fill="{c['cloth']}"/>
+    <path d="M780 828 L610 804 L534 1006 L650 1920 L794 1920 Z"
+          fill="{c['cloth']}"/>
+    <path d="M470 804 L546 1006 L610 804 L636 826 L540 1050 L444 826 Z"
+          fill="#F4F2EE"/>
+    <path d="M300 828 L470 804" stroke="{c['cloth_light']}" stroke-width="10"
+          opacity="0.5"/>
+    <path d="M780 828 L610 804" stroke="{c['cloth_light']}" stroke-width="10"
+          opacity="0.5"/>
+    <path d="M516 862 L564 862 L576 918 L540 952 L504 918 Z" fill="{tie}"/>
+    <path d="M540 952 L572 1044 L540 1180 L508 1044 Z" fill="{tie}"/>
+    <path d="M540 952 L540 1180" stroke="{mix(tie, '#000000', 0.3)}"
+          stroke-width="4" opacity="0.6"/>"""
+    if garment == "kurti":
+        dup = str(c.get("dupatta") or c["cloth_light"])
+        return f"""
+    <g clip-path="url(#torsoclip-{cid})">
+      <path d="M300 846 L410 812 L520 1500 L392 1524 Z" fill="{dup}"
+            opacity="0.8"/>
+      <path d="M300 846 L410 812" stroke="{mix(dup, '#FFFFFF', 0.45)}"
+            stroke-width="9" opacity="0.85"/>
+      <path d="M392 1524 L520 1500" stroke="{mix(dup, '#FFFFFF', 0.45)}"
+            stroke-width="9" opacity="0.85"/>
+    </g>"""
+    return ""
+
+
 def torso(cid: str, c: dict[str, object]) -> str:
+    garment = str(c.get("garment") or ("saree" if c.get("saree") else "panjabi"))
     return f"""
   <g id="torso">
     <path d="{TORSO_PATH}" fill="{c['cloth']}"/>
@@ -192,6 +318,7 @@ def torso(cid: str, c: dict[str, object]) -> str:
     <circle cx="540" cy="1040" r="8" fill="{c['cloth_shadow']}"/>
     <circle cx="540" cy="1170" r="8" fill="{c['cloth_shadow']}"/>
     <circle cx="540" cy="1300" r="8" fill="{c['cloth_shadow']}"/>
+    {outfit(cid, c, garment)}
   </g>"""
 
 
@@ -340,6 +467,32 @@ def nose(c: dict[str, object], cid: str) -> str:
           stroke-width="6" stroke-linecap="round" opacity="0.55"/>"""
 
 
+def mustache(c: dict[str, object]) -> str:
+    """Trimmed moustache for the father figure."""
+    color = c.get("mustache")
+    if not color:
+        return ""
+    return f"""
+    <path d="M490 674 Q518 652 540 666 Q562 652 590 674 Q562 692 540 680
+             Q518 692 490 674 Z" fill="{color}"/>"""
+
+
+def wrinkles(c: dict[str, object]) -> str:
+    """Subtle age lines: crow's feet and nasolabial folds."""
+    if not c.get("wrinkles"):
+        return ""
+    s = str(c["skin_shadow"])
+    return f"""
+    <path d="M432 574 L410 560 M430 588 L406 584" fill="none" stroke="{s}"
+          stroke-width="5" opacity="0.3" stroke-linecap="round"/>
+    <path d="M648 574 L670 560 M650 588 L674 584" fill="none" stroke="{s}"
+          stroke-width="5" opacity="0.3" stroke-linecap="round"/>
+    <path d="M498 648 Q486 674 492 694" fill="none" stroke="{s}"
+          stroke-width="6" opacity="0.25" stroke-linecap="round"/>
+    <path d="M582 648 Q594 674 588 694" fill="none" stroke="{s}"
+          stroke-width="6" opacity="0.25" stroke-linecap="round"/>"""
+
+
 def beard(c: dict[str, object], expr: str) -> str:
     """Full white beard hugging the jaw + mustache (reference elder)."""
     if not c.get("beard"):
@@ -390,8 +543,11 @@ def glasses(c: dict[str, object]) -> str:
 
 
 def hair(cid: str, c: dict[str, object]) -> str:
+    style = str(c.get("hair_style") or
+                ("elder-man" if cid == "ref-elder"
+                 else "braid" if c.get("saree") else "side-part"))
     extra = ""
-    if cid == "ref-elder":
+    if style == "elder-man":
         # high skullcap hairline, temples down past the ears
         shape = ("M364 596 C356 392 434 316 540 316 C648 316 722 392 714 596 "
                  "C710 530 702 470 692 440 C670 452 636 458 596 452 "
@@ -407,7 +563,7 @@ def hair(cid: str, c: dict[str, object]) -> str:
           stroke-width="7" opacity="0.4" stroke-linecap="round"/>
     <path d="M436 448 Q470 424 520 410" fill="none" stroke="{c['hair_dark']}"
           stroke-width="6" opacity="0.35" stroke-linecap="round"/>"""
-    elif c.get("saree"):
+    elif style == "braid":
         # centre part, hair pulled back, long braid over the right shoulder
         shape = ("M362 604 C354 400 432 312 540 312 C648 312 726 400 718 604 "
                  "C714 540 706 486 694 452 C676 472 646 482 610 478 "
@@ -439,8 +595,77 @@ def hair(cid: str, c: dict[str, object]) -> str:
         braid += (f'<ellipse cx="646" cy="1130" rx="20" ry="24" '
                   f'fill="{c["hair_dark"]}"/></g>')
         extra = braid
+    elif style == "bun":
+        # centre part, low bun sitting behind the crown
+        shape = ("M362 604 C354 400 432 312 540 312 C648 312 726 400 718 604 "
+                 "C714 540 706 486 694 452 C676 472 646 482 610 478 "
+                 "C584 474 552 472 540 472 C528 472 496 474 470 478 "
+                 "C434 482 404 472 386 452 C374 486 366 540 362 604 Z")
+        bands = f"""
+    <path d="M404 446 Q540 396 676 444" fill="none"
+          stroke="{c['hair_light']}" stroke-width="30" opacity="0.35"
+          filter="url(#b14-{cid})" stroke-linecap="round"/>
+    <path d="M540 322 L540 468" fill="none" stroke="{c['hair_dark']}"
+          stroke-width="7" opacity="0.6" stroke-linecap="round"/>"""
+        extra = (f'<g id="bun">'
+                 f'<ellipse cx="540" cy="298" rx="76" ry="50" '
+                 f'fill="{c["hair"]}"/>'
+                 f'<path d="M474 302 Q540 266 606 302" fill="none" '
+                 f'stroke="{c["hair_light"]}" stroke-width="13" '
+                 f'opacity="0.3" stroke-linecap="round"/>'
+                 f'<path d="M492 334 Q540 350 588 334" fill="none" '
+                 f'stroke="{c["hair_dark"]}" stroke-width="8" '
+                 f'opacity="0.45" stroke-linecap="round"/></g>')
+    elif style == "ponytail":
+        # shoulder-length bob framing the face (no tail in front of the body)
+        shape = ("M348 700 C340 430 424 306 540 306 C656 306 740 430 732 700 "
+                 "C724 762 700 802 668 826 C692 720 692 560 664 500 "
+                 "C630 440 572 436 540 436 C508 436 450 440 416 500 "
+                 "C388 560 390 720 412 826 C380 802 356 762 348 700 Z")
+        bands = f"""
+    <path d="M396 420 Q540 350 684 420" fill="none"
+          stroke="{c['hair_light']}" stroke-width="34" opacity="0.28"
+          filter="url(#b14-{cid})" stroke-linecap="round"/>
+    <path d="M368 620 Q352 676 366 760" fill="none"
+          stroke="{c['hair_light']}" stroke-width="9" opacity="0.3"
+          stroke-linecap="round"/>
+    <path d="M712 620 Q728 676 714 760" fill="none"
+          stroke="{c['hair_light']}" stroke-width="9" opacity="0.3"
+          stroke-linecap="round"/>"""
+        extra = ""
+    elif style == "crop":
+        # short cropped hair, trimmed sideburns
+        shape = ("M368 566 C362 420 438 330 540 330 C642 330 718 420 712 566 "
+                 "C710 596 708 618 704 640 C700 592 692 552 680 522 "
+                 "C660 470 620 448 566 444 C520 442 470 454 436 486 "
+                 "C414 508 396 546 386 600 C380 588 372 578 368 566 Z")
+        bands = f"""
+    <path d="M424 440 Q520 386 640 424" fill="none"
+          stroke="{c['hair_light']}" stroke-width="26" opacity="0.32"
+          filter="url(#b14-{cid})" stroke-linecap="round"/>
+    <path d="M470 428 Q540 408 610 430" fill="none"
+          stroke="{c['hair_light']}" stroke-width="7" opacity="0.4"
+          stroke-linecap="round"/>
+    <path d="M404 520 Q436 486 486 470" fill="none"
+          stroke="{c['hair_light']}" stroke-width="6" opacity="0.3"
+          stroke-linecap="round"/>"""
+    elif style == "slick":
+        # combed-back hair with a hard side part
+        shape = ("M360 552 C356 392 436 314 540 314 C650 314 724 396 718 560 "
+                 "C714 512 700 470 684 446 C660 468 600 476 540 468 "
+                 "C474 460 424 478 402 516 C390 538 380 570 376 600 "
+                 "C370 584 364 568 360 552 Z")
+        bands = f"""
+    <path d="M410 440 Q540 386 690 442" fill="none"
+          stroke="{c['hair_light']}" stroke-width="30" opacity="0.3"
+          filter="url(#b14-{cid})" stroke-linecap="round"/>
+    <path d="M470 400 Q560 380 668 410" fill="none"
+          stroke="{c['hair_light']}" stroke-width="7" opacity="0.4"
+          stroke-linecap="round"/>
+    <path d="M470 434 Q560 414 668 444" fill="none"
+          stroke="{c['hair_light']}" stroke-width="6" opacity="0.3"
+          stroke-linecap="round"/>"""
     else:
-        # black side-part: low hairline sweeping across the forehead
         shape = ("M366 555 C358 388 434 316 540 316 C646 316 722 390 714 555 "
                  "C713 580 711 600 708 622 C704 590 700 560 694 536 "
                  "C686 480 664 452 630 444 C584 434 540 452 496 462 "
@@ -486,8 +711,10 @@ def head(cid: str, c: dict[str, object], expr: str) -> str:
     </g>
     {nose(c, cid)}
     {beard(c, expr)}
+    {mustache(c)}
     {'<g transform="translate(0,10)">' + mouth(expr, c) + '</g>'
      if c.get("beard") else mouth(expr, c)}
+    {wrinkles(c)}
     {brows(c, expr)}
     {eyes(c, cid, expr)}
     {glasses(c)}
@@ -536,6 +763,20 @@ def main() -> int:
         ("v3-woman-smile", "ref-woman", "smile", "wave"),
         ("v3-woman-thinking", "ref-woman", "thinking", "think"),
         ("v3-woman-worried", "ref-woman", "worried", "idle"),
+        ("cast-elder-woman", "ref-elder-woman", "smile", "idle"),
+        ("cast-elder-woman-worried", "ref-elder-woman", "worried", "idle"),
+        ("cast-father", "ref-father", "neutral", "idle"),
+        ("cast-father-point", "ref-father", "surprised", "point"),
+        ("cast-mother", "ref-mother", "smile", "idle"),
+        ("cast-mother-worried", "ref-mother", "worried", "idle"),
+        ("cast-brother", "ref-brother", "smile", "idle"),
+        ("cast-brother-point", "ref-brother", "surprised", "point"),
+        ("cast-sister", "ref-sister", "smile", "wave"),
+        ("cast-sister-worried", "ref-sister", "worried", "idle"),
+        ("cast-boss", "ref-boss", "neutral", "idle"),
+        ("cast-boss-point", "ref-boss", "thinking", "point"),
+        ("cast-friend", "ref-friend", "smile", "idle"),
+        ("cast-friend-thinking", "ref-friend", "thinking", "think"),
     ]
     if len(sys.argv) > 1 and sys.argv[1] != "test":
         raise SystemExit("usage: python scripts/ref_character.py [test]")

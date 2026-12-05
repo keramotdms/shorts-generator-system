@@ -1,12 +1,13 @@
 #!/usr/bin/env python3
-"""One labelled cast sheet with every reference-style character.
+"""One labelled cast sheet with every reference-style character, full body.
 
-Renders each character from ref_character.py, crops the chest-up part, and
-composes a 5x2 sheet whose labels are Bangla (Noto Sans Bengali embedded as a
-font data-URI, so the conjuncts shape correctly in Edge).
+Each character is rendered by ref_fullbody.py (head art from ref_character.py
+plus the age-appropriate outfit), cropped to the figure, and placed in a 5x2
+grid whose labels are Bangla (Noto Sans Bengali embedded as a font data-URI so
+the conjuncts shape correctly in Edge).
 
 Run:  python scripts/ref_cast_sheet.py
-Out:  assets/characters/cast/cast-sheet.png  (2000x1500)
+Out:  assets/characters/cast/cast-sheet.png  (2000x1540)
 """
 from __future__ import annotations
 
@@ -19,34 +20,44 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "scripts"))
-import ref_character as rc  # noqa: E402
+import ref_fullbody as fb  # noqa: E402
 import svg_scene_builder as b  # noqa: E402
 
 FONT = ROOT / "assets/fonts/noto-sans-bengali/NotoSansBengali-Variable.ttf"
 TMP = ROOT / ".tmp" / "cast-sheet"
 OUT = ROOT / "assets/characters/cast/cast-sheet.png"
 
-W, H = 2000, 1500
+W, H = 2000, 1540
 COLS, ROWS = 5, 2
-CELL_W, CELL_H = 372, 604
-IMG_W, IMG_H = 366, 454
-CROP_H = 1340
+CELL_W, CELL_H = 372, 660
+IMG_W, IMG_H = 352, 446
+CROP_Y, CROP_H = 300, 1390
 MARGIN = 34
 GAP = 16
-TITLE_H = 132
+TITLE_H = 128
 
-# id, Bangla role, Bangla hint, expression
-CAST: list[tuple[str, str, str, str]] = [
-    ("ref-elder", "বয়স্ক পুরুষ", "দাড়ি, চশমা, সাদা পাঞ্জাবি", "smile"),
-    ("ref-elder-woman", "বয়স্কা নারী", "সাদা শাড়ি, চশমা, খোঁপা", "smile"),
-    ("ref-father", "বাবা", "গোঁফ, খাকি শার্ট", "neutral"),
-    ("ref-mother", "মা", "টেরাকোটা শাড়ি, খোঁপা", "smile"),
-    ("ref-brother", "ভাই", "সবুজ টি-শার্ট", "smile"),
-    ("ref-sister", "বোন", "বেগুনি কোর্তা, হলুদ ওড়না", "smile"),
-    ("ref-boss", "বস", "নেভি স্যুট, লাল টাই, চশমা", "neutral"),
-    ("ref-friend", "বন্ধু", "কমলা টি-শার্ট", "smile"),
-    ("ref-woman", "মহিলা", "সবুজ শাড়ি, বেণী, টিপ", "neutral"),
-    ("ref-young", "তরুণ পুরুষ", "নীল শার্ট, side-part চুল", "neutral"),
+# id, Bangla role, age, Bangla outfit line, expression
+CAST: list[tuple[str, str, str, str, str]] = [
+    ("ref-elder", "বয়স্ক পুরুষ", "৬৮ বছর",
+     "দাড়ি, চশমা, মেরুন পাঞ্জাবি", "smile"),
+    ("ref-elder-woman", "বয়স্কা নারী", "৬২ বছর",
+     "কমলা শাড়ি, চশমা, খোঁপা, চুড়ি", "smile"),
+    ("ref-father", "বাবা", "৪৮ বছর",
+     "গোঁফ, খাকি শার্ট, ঘড়ি", "neutral"),
+    ("ref-mother", "মা", "৪২ বছর",
+     "টেরাকোটা শাড়ি, খোঁপা, চুড়ি", "smile"),
+    ("ref-brother", "ভাই", "১৯ বছর",
+     "সবুজ টি-শার্ট, ঘড়ি, জুতা", "smile"),
+    ("ref-sister", "বোন", "২১ বছর",
+     "বেগুনি কোর্তা, ওড়না, বেণী", "smile"),
+    ("ref-boss", "বস", "৪৪ বছর",
+     "নেভি স্যুট, লাল টাই, চশমা", "neutral"),
+    ("ref-friend", "বন্ধু", "২৫ বছর",
+     "কমলা টি-শার্ট, ঘড়ি", "smile"),
+    ("ref-woman", "মহিলা", "২৪ বছর",
+     "সবুজ শাড়ি, বেণী, টিপ, চুড়ি", "smile"),
+    ("ref-young", "তরুণ পুরুষ", "২৫ বছর",
+     "নীল শার্ট, ঘড়ি, জুতা", "neutral"),
 ]
 
 FFMPEG = shutil.which("ffmpeg")
@@ -67,10 +78,10 @@ def font_style() -> str:
 
 
 def render_png(svg_path: Path, png_path: Path, width: int, height: int) -> None:
-    """Edge headless screenshot at an arbitrary window size."""
     edge = b.edge_executable()
     if edge is None:
         raise SystemExit("FAIL: no Edge executable for SVG->PNG")
+    TMP.mkdir(parents=True, exist_ok=True)
     profile = Path(tempfile.mkdtemp(prefix="cast-sheet-", dir=str(TMP)))
     try:
         result = subprocess.run([
@@ -90,14 +101,15 @@ def render_png(svg_path: Path, png_path: Path, width: int, height: int) -> None:
 
 
 def cell_image(char_id: str, expression: str) -> str:
-    """Character PNG cropped chest-up and embedded as a data URI."""
-    full = TMP / f"{char_id}.png"
-    svg = TMP / f"{char_id}.svg"
-    b.write_svg(svg, rc.frame_svg(char_id, expression, "idle"))
+    """Full-body PNG cropped to the figure and embedded as a data URI."""
+    full = TMP / f"full-{char_id}.png"
+    svg = TMP / f"full-{char_id}.svg"
+    b.write_svg(svg, fb.frame_svg(char_id, expression, "idle"))
     b.svg_to_png(svg, full)
-    cell = TMP / f"{char_id}-cell.png"
+    cell = TMP / f"cell-{char_id}.png"
     proc = subprocess.run([FFMPEG, "-y", "-loglevel", "error", "-i", str(full),
-                           "-vf", f"crop=1080:{CROP_H}:0:0,scale={IMG_W}:{IMG_H}",
+                           "-vf", f"crop=1080:{CROP_H}:0:{CROP_Y},"
+                                  f"scale={IMG_W}:{IMG_H}:flags=lanczos",
                            str(cell)], capture_output=True, text=True)
     if proc.returncode != 0:
         raise SystemExit(proc.stderr[-400:])
@@ -107,30 +119,31 @@ def cell_image(char_id: str, expression: str) -> str:
 def build_svg() -> str:
     parts = [f'<rect width="{W}" height="{H}" fill="#F7F2E7"/>',
              f'<rect x="0" y="0" width="{W}" height="{TITLE_H}" fill="#2F3A4A"/>',
-             f'<text x="{MARGIN}" y="62" font-size="44" font-weight="700" '
+             f'<text x="{MARGIN}" y="60" font-size="44" font-weight="700" '
              f'fill="#FFFFFF">ক্যারেক্টার কাস্ট শিট</text>',
-             f'<text x="{MARGIN}" y="104" font-size="26" fill="#C9D2E0">'
-             f'১০ জন · reference style 2D · একই আঁকার নিয়ম</text>']
-    for index, (char_id, role, hint, expres) in enumerate(CAST):
+             f'<text x="{MARGIN}" y="102" font-size="26" fill="#C9D2E0">'
+             f'১০ জন · বয়স অনুযায়ী পোশাক · একই 2D reference style</text>']
+    for index, (char_id, role, age, outfit, expres) in enumerate(CAST):
         col, row = index % COLS, index // COLS
         x = MARGIN + col * (CELL_W + GAP)
-        y = TITLE_H + 26 + row * (CELL_H + GAP)
+        y = TITLE_H + 24 + row * (CELL_H + GAP)
         data = cell_image(char_id, expres)
-        top = y + 10 + (IMG_H - IMG_H) // 2
         parts.append(
             f'<g id="cell-{char_id}">'
             f'<rect x="{x}" y="{y}" width="{CELL_W}" height="{CELL_H}" rx="22" '
             f'fill="#FFFFFF" stroke="#D8D0C2" stroke-width="3"/>'
-            f'<image x="{x + 3}" y="{top}" width="{IMG_W}" height="{IMG_H}" '
+            f'<image x="{x + 10}" y="{y + 8}" width="{IMG_W}" height="{IMG_H}" '
             f'href="data:image/png;base64,{data}"/>'
-            f'<rect x="{x}" y="{y + IMG_H + 12}" width="{CELL_W}" height="3" '
+            f'<rect x="{x}" y="{y + IMG_H + 14}" width="{CELL_W}" height="3" '
             f'fill="#E4DACA"/>'
-            f'<text x="{x + CELL_W / 2}" y="{y + IMG_H + 58}" font-size="34" '
+            f'<text x="{x + CELL_W / 2}" y="{y + IMG_H + 60}" font-size="34" '
             f'font-weight="700" fill="#2F3A4A" text-anchor="middle">'
             f'{esc(role)}</text>'
-            f'<text x="{x + CELL_W / 2}" y="{y + IMG_H + 92}" font-size="21" '
-            f'fill="#6B6459" text-anchor="middle">{esc(hint)}</text>'
-            f'<text x="{x + CELL_W / 2}" y="{y + IMG_H + 122}" font-size="18" '
+            f'<text x="{x + CELL_W / 2}" y="{y + IMG_H + 96}" font-size="24" '
+            f'fill="#8E2A2E" text-anchor="middle">{esc(age)}</text>'
+            f'<text x="{x + CELL_W / 2}" y="{y + IMG_H + 132}" font-size="20" '
+            f'fill="#6B6459" text-anchor="middle">{esc(outfit)}</text>'
+            f'<text x="{x + CELL_W / 2}" y="{y + IMG_H + 166}" font-size="17" '
             f'fill="#9A9386" text-anchor="middle">{char_id}</text>'
             '</g>')
     return (f'<svg xmlns="http://www.w3.org/2000/svg" width="{W}" height="{H}" '

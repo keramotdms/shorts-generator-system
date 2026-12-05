@@ -1,0 +1,78 @@
+{
+  "language": "bn",
+  "title": "বসকে সবার সামনে ভুল ধরিয়ে দিলে কী হয়?",
+  "hook": "বসকে সবার সামনে ভুল ধরিয়ে দিলে কী হয়?",
+  "total_duration_sec": 46,
+  "scenes": [
+    {
+      "scene_number": 1,
+      "narration": "বসকে সবার সামনে ভুল ধরিয়ে দিলে কী হয়?",
+      "visual_prompt": "Boss Karim shaheb alone in the office, neutral expression, title plaque over the top of frame.",
+      "highlight_words": ["বসকে", "ভুল"],
+      "duration_sec": 4
+    },
+    {
+      "scene_number": 2,
+      "narration": "রাফি নতুন চাকরিতে ঢুকেছে। সে খুব মেধাবী। আর সেটা সবাইকে দেখাতে ভালোবাসে।",
+      "visual_prompt": "Rafi (creator-01) looking confident and eager to show off.",
+      "highlight_words": ["মেধাবী"],
+      "duration_sec": 6
+    },
+    {
+      "scene_number": 3,
+      "narration": "একদিন মিটিংয়ে বস করিম সাহেব একটা পরিকল্পনা দেখালেন। রাফি সবার সামনেই বলে বসল, স্যার, এই হিসাবে ভুল আছে।",
+      "visual_prompt": "Boss presenting the bar-graph board, then Rafi pointing in front of everyone.",
+      "highlight_words": ["পরিকল্পনা"],
+      "duration_sec": 10
+    },
+    {
+      "scene_number": 4,
+      "narration": "রাফি ঠিকই বলেছিল। কিন্তু করিম সাহেবের মুখটা শক্ত হয়ে গেল। ঘরটা চুপ হয়ে গেল।",
+      "visual_prompt": "Boss with a hard, stony face; the room goes silent.",
+      "highlight_words": ["শক্ত"],
+      "duration_sec": 6
+    },
+    {
+      "scene_number": 5,
+      "narration": "এরপর রাফির প্রস্তাবগুলো আটকে যেতে লাগল। আর পরের প্রমোশনটা পেল অন্য একজন।",
+      "visual_prompt": "Colleague learner-01 with a notebook and board, promoted while Rafi is overlooked.",
+      "highlight_words": ["প্রমোশনটা"],
+      "duration_sec": 7
+    },
+    {
+      "scene_number": 6,
+      "narration": "রাফি বুঝতেই পারল না, ভুলটা কোথায়। সে তো সত্যি কথাই বলেছিল।",
+      "visual_prompt": "Rafi thinking and worried, unable to understand what went wrong.",
+      "highlight_words": ["ভুলটা"],
+      "duration_sec": 6
+    },
+    {
+      "scene_number": 7,
+      "narration": "রবার্ট গ্রিনের বই, দ্য ফর্টি-এইট ল'জ অব পাওয়ার-এর প্রথম নিয়ম বলে, যাঁর ওপর তোমার ভবিষ্যৎ নির্ভর করে, তাঁকে সবার সামনে ছোট কোরো না।",
+      "visual_prompt": "Text-only law card: LAW 1, Never Outshine the Master, The 48 Laws of Power.",
+      "highlight_words": ["প্রথম নিয়ম"],
+      "duration_sec": 11
+    },
+    {
+      "scene_number": 8,
+      "narration": "এর মানে এই নয় যে যোগ্যতা লুকাবে। ভুল দেখলে একা গিয়ে বলো। আর ভালো আইডিয়ার কৃতিত্ব বসের সঙ্গে ভাগ করো।",
+      "visual_prompt": "Rafi speaking privately, then Rafi and the boss together.",
+      "highlight_words": ["একা"],
+      "duration_sec": 8
+    },
+    {
+      "scene_number": 9,
+      "narration": "আপনার কি কখনো এমন হয়েছে? কমেন্টে জানান।",
+      "visual_prompt": "Rafi smiling, call to comment.",
+      "highlight_words": ["কমেন্টে"],
+      "duration_sec": 4
+    },
+    {
+      "scene_number": 10,
+      "narration": "এটি একটি কাল্পনিক গল্প। বই থেকে অনুপ্রাণিত।",
+      "visual_prompt": "End card with the disclaimer text.",
+      "highlight_words": ["কাল্পনিক"],
+      "duration_sec": 4
+    }
+  ]
+}

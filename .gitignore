@@ -95,3 +95,6 @@ Thumbs.db
 .idea/
 .vscode/
 *.swp
+
+# ===== Regenerable scene SVG sources (compose.py rewrites them) =====
+projects/*/05-scene/stills/*.svg

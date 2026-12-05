@@ -1,0 +1,277 @@
+{
+ "language": "bn",
+ "total_duration_sec": 65.04,
+ "source": "edge-tts WordBoundary timings (projects/video-005/build_voice.py)",
+ "audio_file": "03-voice/voiceover.mp3",
+ "captions": [
+  {
+   "text": "বসকে সবার সামনে ভুল ধরিয়ে",
+   "start": 0.138,
+   "end": 1.75,
+   "scene_number": 1,
+   "max_chars_per_line": 26,
+   "highlight": [
+    "বসকে",
+    "ভুল"
+   ]
+  },
+  {
+   "text": "দিলে কী হয়",
+   "start": 1.75,
+   "end": 2.45,
+   "scene_number": 1,
+   "max_chars_per_line": 26
+  },
+  {
+   "text": "রাফি নতুন চাকরিতে ঢুকেছে",
+   "start": 3.474,
+   "end": 5.024,
+   "scene_number": 2,
+   "max_chars_per_line": 26
+  },
+  {
+   "text": "সে খুব মেধাবী",
+   "start": 6.036,
+   "end": 6.898,
+   "scene_number": 2,
+   "max_chars_per_line": 26,
+   "highlight": [
+    "মেধাবী"
+   ]
+  },
+  {
+   "text": "আর সেটা সবাইকে দেখাতে ভালোবাসে",
+   "start": 7.886,
+   "end": 9.736,
+   "scene_number": 2,
+   "max_chars_per_line": 26
+  },
+  {
+   "text": "একদিন মিটিংয়ে বস করিম সাহেব",
+   "start": 10.841,
+   "end": 12.528,
+   "scene_number": 3,
+   "max_chars_per_line": 26
+  },
+  {
+   "text": "একটা পরিকল্পনা দেখালেন",
+   "start": 12.54,
+   "end": 13.816,
+   "scene_number": 3,
+   "max_chars_per_line": 26,
+   "highlight": [
+    "পরিকল্পনা"
+   ]
+  },
+  {
+   "text": "রাফি সবার সামনেই বলে বসল",
+   "start": 14.803,
+   "end": 16.453,
+   "scene_number": 3,
+   "max_chars_per_line": 26
+  },
+  {
+   "text": "স্যার এই হিসাবে ভুল আছে",
+   "start": 16.515,
+   "end": 18.015,
+   "scene_number": 3,
+   "max_chars_per_line": 26
+  },
+  {
+   "text": "রাফি ঠিকই বলেছিল",
+   "start": 19.182,
+   "end": 20.27,
+   "scene_number": 4,
+   "max_chars_per_line": 26
+  },
+  {
+   "text": "কিন্তু করিম সাহেবের মুখটা শক্ত",
+   "start": 21.257,
+   "end": 22.982,
+   "scene_number": 4,
+   "max_chars_per_line": 26,
+   "highlight": [
+    "শক্ত"
+   ]
+  },
+  {
+   "text": "হয়ে গেল",
+   "start": 23.032,
+   "end": 23.732,
+   "scene_number": 4,
+   "max_chars_per_line": 26
+  },
+  {
+   "text": "ঘরটা চুপ হয়ে গেল",
+   "start": 24.495,
+   "end": 25.545,
+   "scene_number": 4,
+   "max_chars_per_line": 26
+  },
+  {
+   "text": "এরপর রাফির প্রস্তাবগুলো আটকে যেতে",
+   "start": 26.681,
+   "end": 28.693,
+   "scene_number": 5,
+   "max_chars_per_line": 26
+  },
+  {
+   "text": "লাগল",
+   "start": 28.706,
+   "end": 29.406,
+   "scene_number": 5,
+   "max_chars_per_line": 26
+  },
+  {
+   "text": "আর পরের প্রমোশনটা পেল অন্য",
+   "start": 29.956,
+   "end": 31.568,
+   "scene_number": 5,
+   "max_chars_per_line": 26,
+   "highlight": [
+    "প্রমোশনটা"
+   ]
+  },
+  {
+   "text": "একজন",
+   "start": 31.581,
+   "end": 32.281,
+   "scene_number": 5,
+   "max_chars_per_line": 26
+  },
+  {
+   "text": "রাফি বুঝতেই পারল না ভুলটা",
+   "start": 33.029,
+   "end": 34.666,
+   "scene_number": 6,
+   "max_chars_per_line": 26,
+   "highlight": [
+    "ভুলটা"
+   ]
+  },
+  {
+   "text": "কোথায়",
+   "start": 34.679,
+   "end": 35.379,
+   "scene_number": 6,
+   "max_chars_per_line": 26
+  },
+  {
+   "text": "সে তো সত্যি কথাই বলেছিল",
+   "start": 36.016,
+   "end": 37.516,
+   "scene_number": 6,
+   "max_chars_per_line": 26
+  },
+  {
+   "text": "রবার্ট গ্রিনের বই দ্য ফর্টি-এইট",
+   "start": 38.645,
+   "end": 40.445,
+   "scene_number": 7,
+   "max_chars_per_line": 26
+  },
+  {
+   "text": "ল'জ অব পাওয়ার-এর প্রথম নিয়ম",
+   "start": 40.458,
+   "end": 41.882,
+   "scene_number": 7,
+   "max_chars_per_line": 26,
+   "highlight": [
+    "প্রথম নিয়ম"
+   ]
+  },
+  {
+   "text": "বলে যাঁর ওপর তোমার ভবিষ্যৎ",
+   "start": 41.908,
+   "end": 43.72,
+   "scene_number": 7,
+   "max_chars_per_line": 26
+  },
+  {
+   "text": "নির্ভর করে তাঁকে সবার সামনে",
+   "start": 43.72,
+   "end": 45.545,
+   "scene_number": 7,
+   "max_chars_per_line": 26
+  },
+  {
+   "text": "ছোট কোরো না",
+   "start": 45.557,
+   "end": 46.257,
+   "scene_number": 7,
+   "max_chars_per_line": 26
+  },
+  {
+   "text": "এর মানে এই নয় যে",
+   "start": 47.309,
+   "end": 48.297,
+   "scene_number": 8,
+   "max_chars_per_line": 26
+  },
+  {
+   "text": "যোগ্যতা লুকাবে",
+   "start": 48.321,
+   "end": 49.159,
+   "scene_number": 8,
+   "max_chars_per_line": 26
+  },
+  {
+   "text": "ভুল দেখলে একা গিয়ে বলো",
+   "start": 50.134,
+   "end": 51.472,
+   "scene_number": 8,
+   "max_chars_per_line": 26,
+   "highlight": [
+    "একা"
+   ]
+  },
+  {
+   "text": "আর ভালো আইডিয়ার কৃতিত্ব বসের",
+   "start": 52.471,
+   "end": 54.209,
+   "scene_number": 8,
+   "max_chars_per_line": 26
+  },
+  {
+   "text": "সঙ্গে ভাগ করো",
+   "start": 54.209,
+   "end": 54.996,
+   "scene_number": 8,
+   "max_chars_per_line": 26
+  },
+  {
+   "text": "আপনার কি কখনো এমন হয়েছে",
+   "start": 56.069,
+   "end": 57.619,
+   "scene_number": 9,
+   "max_chars_per_line": 26
+  },
+  {
+   "text": "কমেন্টে জানান",
+   "start": 58.582,
+   "end": 59.382,
+   "scene_number": 9,
+   "max_chars_per_line": 26,
+   "highlight": [
+    "কমেন্টে"
+   ]
+  },
+  {
+   "text": "এটি একটি কাল্পনিক গল্প",
+   "start": 60.509,
+   "end": 61.859,
+   "scene_number": 10,
+   "max_chars_per_line": 26,
+   "highlight": [
+    "কাল্পনিক"
+   ]
+  },
+  {
+   "text": "বই থেকে অনুপ্রাণিত",
+   "start": 62.884,
+   "end": 63.984,
+   "scene_number": 10,
+   "max_chars_per_line": 26
+  }
+ ]
+}

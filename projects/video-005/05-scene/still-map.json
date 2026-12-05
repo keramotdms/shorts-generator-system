@@ -1,0 +1,89 @@
+[
+ {
+  "scene_number": 1,
+  "stills": [
+   "01-a.png"
+  ],
+  "duration_sec": 3.336,
+  "character": "creator-01"
+ },
+ {
+  "scene_number": 2,
+  "stills": [
+   "02-a.png",
+   "02-b.png"
+  ],
+  "duration_sec": 7.392,
+  "character": "creator-01"
+ },
+ {
+  "scene_number": 3,
+  "stills": [
+   "03-a.png",
+   "03-b.png"
+  ],
+  "duration_sec": 8.304,
+  "character": "creator-01"
+ },
+ {
+  "scene_number": 4,
+  "stills": [
+   "04-a.png",
+   "04-b.png"
+  ],
+  "duration_sec": 7.536,
+  "character": "mentor-01"
+ },
+ {
+  "scene_number": 5,
+  "stills": [
+   "05-a.png",
+   "05-b.png"
+  ],
+  "duration_sec": 6.336,
+  "character": "creator-01"
+ },
+ {
+  "scene_number": 6,
+  "stills": [
+   "06-a.png",
+   "06-b.png"
+  ],
+  "duration_sec": 5.616,
+  "character": "mentor-01"
+ },
+ {
+  "scene_number": 7,
+  "stills": [
+   "07-a.png",
+   "07-b.png"
+  ],
+  "duration_sec": 8.664,
+  "character": "creator-01"
+ },
+ {
+  "scene_number": 8,
+  "stills": [
+   "08-a.png",
+   "08-b.png"
+  ],
+  "duration_sec": 8.76,
+  "character": "mentor-01"
+ },
+ {
+  "scene_number": 9,
+  "stills": [
+   "09-a.png"
+  ],
+  "duration_sec": 4.44,
+  "character": "creator-01"
+ },
+ {
+  "scene_number": 10,
+  "stills": [
+   "10-a.png"
+  ],
+  "duration_sec": 4.656,
+  "character": "creator-01"
+ }
+]

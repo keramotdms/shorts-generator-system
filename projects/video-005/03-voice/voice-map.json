@@ -1,0 +1,86 @@
+{
+ "source": "edge-tts (config/style-bible.json + config/voice-catalog.json)",
+ "voice": {
+  "id": "bn-BD-PradeepNeural",
+  "locale": "bn-BD",
+  "rate": "+0%",
+  "pitch": "+0Hz",
+  "volume": "+0%",
+  "language": "bn",
+  "gender": "male"
+ },
+ "total_duration_sec": 65.04,
+ "audio_file": "03-voice/voiceover.mp3",
+ "scenes": [
+  {
+   "scene_number": 1,
+   "start": 0.0,
+   "end": 3.336,
+   "duration_sec": 3.336,
+   "segment": ".tmp/video-005/voice/scene-01.mp3"
+  },
+  {
+   "scene_number": 2,
+   "start": 3.336,
+   "end": 10.728,
+   "duration_sec": 7.392,
+   "segment": ".tmp/video-005/voice/scene-02.mp3"
+  },
+  {
+   "scene_number": 3,
+   "start": 10.728,
+   "end": 19.032,
+   "duration_sec": 8.304,
+   "segment": ".tmp/video-005/voice/scene-03.mp3"
+  },
+  {
+   "scene_number": 4,
+   "start": 19.032,
+   "end": 26.568,
+   "duration_sec": 7.536,
+   "segment": ".tmp/video-005/voice/scene-04.mp3"
+  },
+  {
+   "scene_number": 5,
+   "start": 26.568,
+   "end": 32.904,
+   "duration_sec": 6.336,
+   "segment": ".tmp/video-005/voice/scene-05.mp3"
+  },
+  {
+   "scene_number": 6,
+   "start": 32.904,
+   "end": 38.52,
+   "duration_sec": 5.616,
+   "segment": ".tmp/video-005/voice/scene-06.mp3"
+  },
+  {
+   "scene_number": 7,
+   "start": 38.52,
+   "end": 47.184,
+   "duration_sec": 8.664,
+   "segment": ".tmp/video-005/voice/scene-07.mp3"
+  },
+  {
+   "scene_number": 8,
+   "start": 47.184,
+   "end": 55.944,
+   "duration_sec": 8.76,
+   "segment": ".tmp/video-005/voice/scene-08.mp3"
+  },
+  {
+   "scene_number": 9,
+   "start": 55.944,
+   "end": 60.384,
+   "duration_sec": 4.44,
+   "segment": ".tmp/video-005/voice/scene-09.mp3"
+  },
+  {
+   "scene_number": 10,
+   "start": 60.384,
+   "end": 65.04,
+   "duration_sec": 4.656,
+   "segment": ".tmp/video-005/voice/scene-10.mp3"
+  }
+ ]
+}

@@ -334,7 +334,7 @@ def _wrist(c: dict[str, object]) -> str:
 
 
 def hand_open(x: float, y: float, rot: float, c: dict[str, object],
-              cid: str) -> str:
+              cid: str, cuff: bool = True) -> str:
     skin = str(c["skin"])
     shade_c = shade(c, 0.55)
     fingers = ""
@@ -350,12 +350,12 @@ def hand_open(x: float, y: float, rot: float, c: dict[str, object],
     <path d="M-40 -30 L-40 -8 M-8 -36 L-8 -8 M24 -32 L24 -8"
           stroke="{shade_c}" stroke-width="5" opacity="0.3"
           stroke-linecap="round"/>
-    {_wrist(c)}
+    {_wrist(c) if cuff else ""}
   </g>"""
 
 
 def hand_point(x: float, y: float, rot: float, c: dict[str, object],
-               cid: str) -> str:
+               cid: str, cuff: bool = True) -> str:
     skin = str(c["skin"])
     shade_c = shade(c, 0.55)
     return f"""
@@ -368,7 +368,7 @@ def hand_point(x: float, y: float, rot: float, c: dict[str, object],
           stroke-linecap="round"/>
     <path d="M-40 -66 L40 -66" stroke="{shade_c}" stroke-width="6" opacity="0.28"
           stroke-linecap="round"/>
-    {_wrist(c)}
+    {_wrist(c) if cuff else ""}
   </g>"""
 
 

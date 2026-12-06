@@ -7,7 +7,7 @@ grid whose labels are Bangla (Noto Sans Bengali embedded as a font data-URI so
 the conjuncts shape correctly in Edge).
 
 Run:  python scripts/ref_cast_sheet.py
-Out:  assets/characters/cast/cast-sheet.png  (2000x1540)
+Out:  assets/characters/cast/cast-sheet.png  (2000x1400)
 """
 from __future__ import annotations
 
@@ -27,11 +27,11 @@ FONT = ROOT / "assets/fonts/noto-sans-bengali/NotoSansBengali-Variable.ttf"
 TMP = ROOT / ".tmp" / "cast-sheet"
 OUT = ROOT / "assets/characters/cast/cast-sheet.png"
 
-W, H = 2000, 1540
+W, H = 2000, 1400
 COLS, ROWS = 5, 2
-CELL_W, CELL_H = 372, 660
-IMG_W, IMG_H = 352, 446
-CROP_Y, CROP_H = 300, 1390
+CELL_W, CELL_H = 372, 600
+IMG_W, IMG_H = 352, 396
+CROP_Y, CROP_H = 346, 1214
 MARGIN = 34
 GAP = 16
 TITLE_H = 128
@@ -39,7 +39,7 @@ TITLE_H = 128
 # id, Bangla role, age, Bangla outfit line, expression
 CAST: list[tuple[str, str, str, str, str]] = [
     ("ref-elder", "বয়স্ক পুরুষ", "৬৮ বছর",
-     "দাড়ি, চশমা, মেরুন পাঞ্জাবি", "smile"),
+     "দাড়ি, চশমা, সাদা পাঞ্জাবি", "smile"),
     ("ref-elder-woman", "বয়স্কা নারী", "৬২ বছর",
      "কমলা শাড়ি, চশমা, খোঁপা, চুড়ি", "smile"),
     ("ref-father", "বাবা", "৪৮ বছর",
@@ -55,7 +55,7 @@ CAST: list[tuple[str, str, str, str, str]] = [
     ("ref-friend", "বন্ধু", "২৫ বছর",
      "কমলা টি-শার্ট, ঘড়ি", "smile"),
     ("ref-woman", "মহিলা", "২৪ বছর",
-     "সবুজ শাড়ি, বেণী, টিপ, চুড়ি", "smile"),
+     "সবুজ শাড়ি, বেণী, চুড়ি", "smile"),
     ("ref-young", "তরুণ পুরুষ", "২৫ বছর",
      "নীল শার্ট, ঘড়ি, জুতা", "neutral"),
 ]

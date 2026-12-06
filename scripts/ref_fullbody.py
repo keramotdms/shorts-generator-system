@@ -1,17 +1,25 @@
 #!/usr/bin/env python3
-"""Full-body reference-style characters (head/hair/face reused from ref_character).
+"""Full-body reference-style characters (head and hair reused from ref_character).
 
 The bust art in ref_character.py is drawn for a head-and-chest frame. This
-module keeps that head, hair and hand art (head/hands scaled to 60%) and adds a
-full body: tapered torso with a garment-specific hem, arms hanging at the
-sides, trousers or saree skirt, shoes, and age-appropriate accessories
-(watch, bangles, tilak, necklace).
+module keeps that head and hair (scaled to 40% and anchored under the jaw) and
+builds an adult body underneath:
 
-Proportions: head 262 px, figure 280-1600 px => 5 heads tall.
+    head top 385 · chin 560 · shoulders 690 · chest 800 · waist 888 ·
+    crotch 1120 · trouser hem 1412 · sole 1526
+    head 175 px, figure 385-1526 px  ->  6.5 heads tall
+
+Males get broad shoulders and a narrow waist; females get narrower shoulders,
+a high waist and wider hips (the saree/kurti hides the hip line but the shoulder
+and waist still read female). Each arm is one filled silhouette drawn behind the
+torso, so the deltoid merges into the body with no cap seam, and short sleeves
+end on a perpendicular cut so a raised arm matches a hanging one.
+
 Run:  python scripts/ref_fullbody.py test
 """
 from __future__ import annotations
 
+import math
 import sys
 from pathlib import Path
 
@@ -20,389 +28,779 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 import ref_character as rc  # noqa: E402
 import svg_scene_builder as b  # noqa: E402
 
-S = 0.60
-HEAD_Y = 726
+S = 0.40
+HEAD_Y = 648
 HEAD_ANCHOR = f"translate(540 {HEAD_Y}) scale({S}) translate(-540 -972)"
-HAND_L = (352, 952)
-HAND_R = (728, 952)
+HAND_S = 0.46
+
+SHOULDER_Y = 664
+WAIST_Y = 888
+HIP_Y = 1000
+ANKLE_Y = 1440
+
+WRIST_L = (378, 992)
+WRIST_R = (702, 992)
 
 # --------------------------------------------------------------- extra wardrobe
 EXTRAS: dict[str, dict[str, object]] = {
     "ref-elder": {
-        "age": "৬৮ বছর", "garment": "panjabi",
-        "cloth": "#8E5A5E", "cloth_light": "#B07A7E", "cloth_shadow": "#6B4145",
-        "pants": "#EDE7DA", "pants_kind": "pyjama", "shoes": "sandal",
-        "watch": False, "bangles": False, "tilak": "#D9A43C", "gold": "",
+        "age": "৬৮ বছর", "garment": "panjabi", "sex": "m",
+        "cloth": "#FFFFFF", "cloth_light": "#FFFFFF", "cloth_shadow": "#DCD6C8",
+        "pants": "#F7F4EC", "pants_kind": "pyjama", "shoes": "sandal",
+        "watch": False, "necklace": False, "tilak": "#D9A43C", "gold": "",
     },
     "ref-elder-woman": {
-        "age": "৬২ বছর", "garment": "saree",
+        "age": "৬২ বছর", "garment": "saree", "sex": "f",
         "cloth": "#E3A06A", "cloth_light": "#F2BE90", "cloth_shadow": "#B87A48",
-        "pants": "#E3A06A", "shoes": "sandal",
-        "bangles": True, "tilak": "", "watch": False,
+        "pants": "#E3A06A", "blouse": "#DA9463", "shoes": "sandal",
+        "necklace": True, "gold": "#D9A43C", "tilak": "", "watch": False,
     },
     "ref-father": {
-        "age": "৪৮ বছর", "garment": "shirt",
+        "age": "৪৮ বছর", "garment": "shirt", "sex": "m",
         "pants": "#4A5568", "shoes": "formal", "watch": True,
-        "bangles": False, "tilak": "",
+        "necklace": False, "tilak": "", "gold": "",
     },
     "ref-mother": {
-        "age": "৪২ বছর", "garment": "saree",
-        "pants": "#C26A4A", "shoes": "sandal", "bangles": True,
-        "tilak": "", "watch": False,
+        "age": "৪২ বছর", "garment": "saree", "sex": "f",
+        "pants": "#C26A4A", "blouse": "#B65F42", "shoes": "sandal",
+        "necklace": True, "gold": "#D9A43C", "tilak": "", "watch": False,
     },
     "ref-brother": {
-        "age": "১৯ বছর", "garment": "tee",
+        "age": "১৯ বছর", "garment": "tee", "sex": "m",
         "pants": "#2F3A4A", "shoes": "sneaker", "watch": True,
-        "bangles": False, "tilak": "",
+        "necklace": False, "tilak": "", "gold": "",
     },
     "ref-sister": {
-        "age": "২১ বছর", "garment": "kurti", "hair_style": "braid",
+        "age": "২১ বছর", "garment": "kurti", "sex": "f", "hair_style": "braid",
         "pants": "#4B3A6B", "shoes": "sandal", "watch": False,
-        "bangles": True, "tilak": "#D9A43C",
+        "necklace": True, "gold": "#D9A43C", "tilak": "",
     },
     "ref-boss": {
-        "age": "৪৪ বছর", "garment": "suit",
+        "age": "৪৪ বছর", "garment": "suit", "sex": "m",
         "hair": "#6E6259", "hair_dark": "#4A403A", "hair_light": "#C9C2B8",
         "brow": "#4A403A",
         "pants": "#39445C", "shoes": "formal", "watch": True,
-        "bangles": False, "tilak": "", "gold": "",
+        "necklace": False, "tilak": "", "gold": "", "tie": "#8E2A2E",
     },
     "ref-friend": {
-        "age": "২৫ বছর", "garment": "tee", "hair_style": "slick",
+        "age": "২৫ বছর", "garment": "tee", "sex": "m", "hair_style": "slick",
         "pants": "#3D4657", "shoes": "sneaker", "watch": True,
-        "bangles": False, "tilak": "",
+        "necklace": False, "tilak": "", "gold": "",
     },
     "ref-woman": {
-        "age": "২৪ বছর", "garment": "saree",
-        "pants": "#3E7C6A", "shoes": "sandal", "bangles": True,
-        "tilak": "", "watch": False,
+        "age": "২৪ বছর", "garment": "saree", "sex": "f",
+        "pants": "#3E7C6A", "blouse": "#357062", "shoes": "sandal",
+        "necklace": True, "gold": "#D9A43C", "tilak": "", "watch": False,
     },
     "ref-young": {
-        "age": "২৫ বছর", "garment": "shirt",
+        "age": "২৫ বছর", "garment": "shirt", "sex": "m",
         "pants": "#3B4757", "shoes": "formal", "watch": True,
-        "bangles": False, "tilak": "",
+        "necklace": False, "tilak": "", "gold": "",
     },
 }
 
-HEMS = {"panjabi": 1200, "kurti": 1120, "shirt": 1000, "tee": 1010,
-        "saree": 930, "suit": 1080}
-TORSO = ("M342 690 C376 640 452 618 540 618 C628 618 704 640 738 690 "
-         "L702 900 L{hem_w} {hem} Q540 {hem_q} {hem_w2} {hem} L378 900 Z")
-
-
-def torso_path(hem: int) -> str:
-    return (f"M342 690 C376 640 452 618 540 618 C628 618 704 640 738 690 "
-            f"L702 900 L716 {hem - 26} Q540 {hem + 16} 364 {hem - 26} "
-            f"L378 900 Z")
+# hem (y) and extra hem width for each garment
+HEMS = {"panjabi": 1216, "kurti": 1150, "shirt": 1028, "tee": 1014,
+        "saree": 852, "suit": 1078}
+FLARE = {"panjabi": 22, "kurti": 16, "shirt": 4, "tee": 4, "saree": 0, "suit": 2}
 
 
 def look(char_id: str) -> dict[str, object]:
     base = dict(rc.CHARACTERS[char_id])
     base.update(EXTRAS[char_id])
+    base["bindi"] = ""          # no forehead dot on any full-body character
     return base
 
 
-# ------------------------------------------------------------------- body
-def body_defs(cid: str, hem: int, kind: str) -> str:
-    saree = ""
+# ------------------------------------------------------------------- torso
+def dims(sex: str) -> tuple[int, int, int, int]:
+    """Ribcage half-widths: shoulder, chest, waist, hip. The deltoids come from
+    the arm shapes, so the torso itself stays narrow at the top."""
+    return (150, 158, 148, 160) if sex == "m" else (132, 144, 118, 166)
+
+
+def torso_path(sex: str, hem: int, flare: int) -> str:
+    sw, cw, ww, hw = dims(sex)
+    return (f"M{540 - sw} 676 "
+            f"C{540 - sw + 12} 636 {540 - sw + 62} 606 486 604 "
+            f"L594 604 "
+            f"C{540 + sw - 62} 606 {540 + sw - 12} 636 {540 + sw} 676 "
+            f"C{540 + cw} 752 {540 + cw - 6} 796 {540 + ww} {WAIST_Y} "
+            f"C{540 + ww + 8} 940 {540 + hw + flare} 962 "
+            f"{540 + hw + flare} {hem - 26} "
+            f"Q540 {hem + 12} {540 - hw - flare} {hem - 26} "
+            f"C{540 - hw - flare} 962 {540 - ww - 8} 940 {540 - ww} {WAIST_Y} "
+            f"C{540 - cw + 6} 796 {540 - cw} 752 {540 - sw} 676 Z")
+
+
+def blouse_path() -> str:
+    """Saree blouse: covers the sides of the waist and arches up at the front so
+    the midriff shows through the gap (the skin patch is drawn behind it)."""
+    return ("M408 676 C420 636 462 606 486 604 L594 604 C618 606 660 636 672 676 "
+            "C684 748 682 800 666 874 Q604 890 570 858 Q540 830 510 858 "
+            "Q476 890 414 874 C398 800 396 748 408 676 Z")
+
+
+def garment_path(sex: str, kind: str, hem: int, flare: int) -> str:
+    return blouse_path() if kind == "saree" else torso_path(sex, hem, flare)
+
+
+def body_defs(cid: str, hem: int, flare: int, sex: str, kind: str) -> str:
+    base = (f'<clipPath id="bodyclip-{cid}">'
+            f'<path d="{garment_path(sex, kind, hem, flare)}"/></clipPath>')
+    extra = ""
     if kind == "saree":
-        saree = (f'<clipPath id="sareeclip-{cid}">'
-                 f'<path d="{torso_path(hem)}"/>'
-                 f'<path d="M348 892 L732 892 L790 1400 Q540 1414 290 1400 Z"/>'
-                 f'<path d="M290 1400 Q540 1414 790 1400 L790 1446 Q540 1460 '
-                 f'290 1446 Z"/></clipPath>')
+        extra = (f'<clipPath id="sareeclip-{cid}">'
+                 f'<path d="{garment_path(sex, kind, hem, flare)}"/>'
+                 f'<path d="M420 898 L660 898 L772 {ANKLE_Y - 30} '
+                 f'Q540 {ANKLE_Y + 4} 308 {ANKLE_Y - 30} Z"/></clipPath>')
     return f"""
   <defs>
-    <clipPath id="bodyclip-{cid}"><path d="{torso_path(hem)}"/></clipPath>
-    {saree}
+    {base}
+    {extra}
   </defs>"""
+
+
+def neck_markup(c: dict[str, object]) -> str:
+    """Short tapered neck: 74 wide under the jaw, flaring into the shoulders."""
+    skin = str(c["skin"])
+    shade = str(c["skin_shadow"])
+    return (f'<path d="M503 540 L577 540 L592 690 Q540 714 488 690 Z" '
+            f'fill="{skin}"/>'
+            f'<path d="M503 540 L577 540 L580 580 Q540 600 500 580 Z" '
+            f'fill="{shade}" opacity="0.3"/>')
+
+
+def collar(c: dict[str, object], kind: str) -> str:
+    cloth = c["cloth"]
+    light = c["cloth_light"]
+    dark = c["cloth_shadow"]
+    if kind == "panjabi":
+        return (f'<path d="M480 592 Q540 620 600 592 L604 640 '
+                f'Q540 672 476 640 Z" fill="{light}" stroke="{dark}" '
+                f'stroke-width="4"/>')
+    if kind == "kurti":
+        return (f'<path d="M474 594 Q540 668 606 594" fill="none" '
+                f'stroke="{rc.mix(str(cloth), "#000000", 0.2)}" '
+                f'stroke-width="14" stroke-linecap="round" opacity="0.9"/>')
+    if kind == "shirt":
+        return (f'<path d="M488 592 L540 604 L592 592 L600 642 L552 654 '
+                f'L540 622 L528 654 L480 642 Z" fill="{light}" '
+                f'stroke="{dark}" stroke-width="4" stroke-linejoin="round"/>')
+    if kind == "tee":
+        return (f'<path d="M474 592 Q540 640 606 592 L606 610 Q540 660 474 610 Z" '
+                f'fill="{dark}" opacity="0.55"/>')
+    if kind == "suit":
+        return (f'<path d="M486 592 L540 600 L594 592 L600 640 L540 664 '
+                f'L480 640 Z" fill="#F4F2EE" stroke="{dark}" stroke-width="4"/>')
+    if kind == "saree":
+        blouse = str(c.get("blouse") or cloth)
+        return (f'<path d="M474 596 Q540 664 606 596" fill="none" '
+                f'stroke="{rc.mix(blouse, "#000000", 0.2)}" '
+                f'stroke-width="12" stroke-linecap="round" opacity="0.85"/>')
+    return ""
 
 
 def torso(cid: str, c: dict[str, object], kind: str) -> str:
     hem = HEMS[kind]
-    cloth, light, dark = c["cloth"], c["cloth_light"], c["cloth_shadow"]
-    out = [f'<path d="{torso_path(hem)}" fill="{cloth}"/>',
+    flare = FLARE[kind]
+    sw, cw, ww, hw = dims(str(c.get("sex") or "m"))
+    cloth = c["cloth"]
+    light = c["cloth_light"]
+    dark = c["cloth_shadow"]
+    path = garment_path(str(c.get("sex") or "m"), kind, hem, flare)
+    base = str(c.get("blouse") or cloth) if kind == "saree" else str(cloth)
+    glow = rc.mix(base, "#FFFFFF", 0.32)
+    out = [f'<path d="{path}" fill="{base}"/>',
            f'<g clip-path="url(#bodyclip-{cid})">',
-           f'<ellipse cx="690" cy="850" rx="120" ry="280" fill="{dark}" '
-           f'opacity="0.35" filter="url(#b30-{cid})"/>',
-           f'<ellipse cx="390" cy="900" rx="86" ry="240" fill="{dark}" '
-           f'opacity="0.22" filter="url(#b30-{cid})"/>',
-           f'<path d="M402 690 C420 800 424 900 434 980" fill="none" '
-           f'stroke="{light}" stroke-width="26" opacity="0.35" '
-           f'filter="url(#b14-{cid})" stroke-linecap="round"/>',
-           "</g>"]
+           # soft volume: shadow along the right side, light down the left chest
+           f'<ellipse cx="{540 + cw - 30}" cy="{820}" rx="{cw // 2 + 40}" '
+           f'ry="260" fill="{dark}" opacity="0.30" filter="url(#b30-{cid})"/>',
+           f'<ellipse cx="{540 - sw + 40}" cy="{760}" rx="90" ry="150" '
+           f'fill="{glow}" opacity="0.3" filter="url(#b30-{cid})"/>',
+           f'<path d="M{540 - ww + 30} 700 C{540 - ww + 20} 800 '
+           f'{540 - ww + 16} 880 {540 - ww + 26} 960" fill="none" '
+           f'stroke="{light}" stroke-width="26" opacity="0.30" '
+           f'filter="url(#b14-{cid})" stroke-linecap="round"/>']
+    if kind != "saree":
+        # yoke + armhole seams: the sleeve reads as a separate panel, which
+        # stops the shoulders from looking like one round hump
+        out.append(f'<path d="M486 606 Q{540 - sw + 34} 630 {540 - sw + 8} 672" '
+                   f'fill="none" stroke="{dark}" stroke-width="4" '
+                   f'opacity="0.35"/>'
+                   f'<path d="M594 606 Q{540 + sw - 34} 630 {540 + sw - 8} 672" '
+                   f'fill="none" stroke="{dark}" stroke-width="4" '
+                   f'opacity="0.35"/>')
+        out.append(f'<path d="M{540 - sw + 8} 672 Q{540 - sw - 4} 744 '
+                   f'{540 - cw + 6} 800" fill="none" stroke="{dark}" '
+                   f'stroke-width="4.5" opacity="0.4"/>'
+                   f'<path d="M{540 + sw - 8} 672 Q{540 + sw + 4} 744 '
+                   f'{540 + cw - 6} 800" fill="none" stroke="{dark}" '
+                   f'stroke-width="4.5" opacity="0.4"/>')
     if kind in ("panjabi", "kurti"):
-        out.append(f'<path d="M472 632 L540 716 L608 632" fill="none" '
-                   f'stroke="{dark}" stroke-width="8"/>')
-        out.append(f'<path d="M488 640 L540 706 L592 640" fill="none" '
-                   f'stroke="{light}" stroke-width="4" opacity="0.7"/>')
-        out.append(f'<path d="M540 720 L540 {hem - 26}" fill="none" '
-                   f'stroke="{dark}" stroke-width="6" stroke-dasharray="5 20" '
-                   f'opacity="0.85"/>')
-        for by in (800, 880, 960):
-            out.append(f'<circle cx="540" cy="{by}" r="6" fill="{dark}"/>')
+        out.append(f'<path d="M540 640 L540 {hem - 18}" fill="none" '
+                   f'stroke="{dark}" stroke-width="5" opacity="0.55"/>')
+        out.append(f'<path d="M520 640 L520 {hem - 18}" fill="none" '
+                   f'stroke="{light}" stroke-width="3" opacity="0.6"/>')
+        for by in (720, 800, 880, 960, 1040):
+            if by < hem - 20:
+                out.append(f'<circle cx="534" cy="{by}" r="6" fill="{dark}"/>')
+        # side slits
+        out.append(f'<path d="M{540 - hw - flare + 14} {hem - 120} '
+                   f'L{540 - hw - flare + 18} {hem - 6}" fill="none" '
+                   f'stroke="{dark}" stroke-width="5" opacity="0.5"/>')
+        out.append(f'<path d="M{540 + hw + flare - 14} {hem - 120} '
+                   f'L{540 + hw + flare - 18} {hem - 6}" fill="none" '
+                   f'stroke="{dark}" stroke-width="5" opacity="0.5"/>')
+        # hem shadow keeps a white panjabi from melting into white pyjamas
+        out.append(f'<path d="M{540 - hw - flare + 26} {hem - 16} '
+                   f'Q540 {hem + 2} {540 + hw + flare - 26} {hem - 16}" '
+                   f'fill="none" stroke="{dark}" stroke-width="7" '
+                   f'opacity="0.55"/>')
     elif kind == "shirt":
-        out.append(f'<path d="M464 624 L520 710 L454 728 Z" fill="{light}" '
-                   f'stroke="{dark}" stroke-width="6" stroke-linejoin="round"/>')
-        out.append(f'<path d="M616 624 L560 710 L626 728 Z" fill="{light}" '
-                   f'stroke="{dark}" stroke-width="6" stroke-linejoin="round"/>')
-        out.append(f'<path d="M540 718 L540 {hem - 16}" fill="none" '
-                   f'stroke="{dark}" stroke-width="6" opacity="0.8"/>')
-        for by in (790, 860):
-            out.append(f'<circle cx="540" cy="{by}" r="6" fill="{dark}"/>')
-        out.append(f'<rect x="612" y="800" width="72" height="56" rx="8" '
-                   f'fill="{dark}" opacity="0.3"/>')
+        out.append(f'<path d="M540 646 L540 {hem - 16}" fill="none" '
+                   f'stroke="{dark}" stroke-width="5" opacity="0.55"/>')
+        out.append(f'<path d="M522 646 L522 {hem - 16}" fill="none" '
+                   f'stroke="{light}" stroke-width="3" opacity="0.6"/>')
+        for by in (716, 790, 864, 938):
+            if by < hem - 16:
+                out.append(f'<circle cx="534" cy="{by}" r="6" fill="{dark}"/>')
+        out.append(f'<rect x="{540 + 52}" y="820" width="86" height="64" '
+                   f'rx="8" fill="{dark}" opacity="0.22"/>')
     elif kind == "tee":
-        out.append(f'<path d="M468 622 Q540 714 612 622" fill="none" '
-                   f'stroke="{dark}" stroke-width="18" stroke-linecap="round"/>')
-        out.append(f'<path d="M480 616 Q540 698 600 616" fill="none" '
-                   f'stroke="{light}" stroke-width="5" opacity="0.5"/>')
+        out.append(f'<path d="M{540 - ww + 6} 900 Q540 936 {540 + ww - 6} 900" '
+                   f'fill="none" stroke="{dark}" stroke-width="5" '
+                   f'opacity="0.35"/>')
     elif kind == "suit":
         tie = str(c.get("tie") or "#8E2A2E")
-        out.append(f'<g clip-path="url(#bodyclip-{cid})">')
-        out.append(f'<path d="M488 624 L540 872 L592 624 L624 642 L540 934 '
-                   f'L456 642 Z" fill="#F4F2EE"/>')
-        out.append(f'<path d="M488 624 L540 872 L462 898 L452 642 Z" '
+        out.append(f'<path d="M472 600 L540 806 L608 600 L630 618 L540 892 '
+                   f'L450 618 Z" fill="#F4F2EE"/>')
+        # lapels folded back over the shirt, with a lit edge
+        out.append(f'<path d="M472 600 L540 806 L512 868 L442 620 Z" '
                    f'fill="{cloth}" stroke="{dark}" stroke-width="4" '
                    f'stroke-linejoin="round"/>')
-        out.append(f'<path d="M592 624 L540 872 L618 898 L628 642 Z" '
+        out.append(f'<path d="M608 600 L540 806 L568 868 L638 620 Z" '
                    f'fill="{cloth}" stroke="{dark}" stroke-width="4" '
                    f'stroke-linejoin="round"/>')
-        out.append(f'<path d="M518 678 L562 678 L574 732 L540 764 L506 732 Z" '
+        out.append(f'<path d="M472 600 L540 806" stroke="{light}" '
+                   f'stroke-width="6" opacity="0.4"/>'
+                   f'<path d="M608 600 L540 806" stroke="{light}" '
+                   f'stroke-width="6" opacity="0.4"/>')
+        # tie on top, inside the V so the lapels never cut it
+        out.append(f'<path d="M520 662 L560 662 L566 704 L540 726 L514 704 Z" '
+                   f'fill="{rc.mix(tie, "#000000", 0.12)}"/>')
+        out.append(f'<path d="M540 726 L566 800 L540 900 L514 800 Z" '
                    f'fill="{tie}"/>')
-        out.append(f'<path d="M540 764 L568 850 L540 944 L512 850 Z" '
-                   f'fill="{tie}"/>')
-        out.append(f'<path d="M540 764 L540 944" '
-                   f'stroke="{rc.mix(tie, "#000000", 0.3)}" stroke-width="4" '
-                   f'opacity="0.6"/>')
-        out.append(f'<path d="M488 624 L540 872" stroke="{light}" '
-                   f'stroke-width="8" opacity="0.45"/>')
-        out.append(f'<path d="M592 624 L540 872" stroke="{light}" '
-                   f'stroke-width="8" opacity="0.45"/>')
-        out.append(f'<path d="M540 760 L540 1044" stroke="{dark}" '
-                   f'stroke-width="6" opacity="0.55"/>')
-        out.append(f'<path d="M378 {hem - 44} Q540 {hem - 26} 702 {hem - 44}" '
-                   f'fill="none" stroke="{dark}" stroke-width="7" '
-                   f'opacity="0.5"/>')
-        for by in (812, 892):
+        out.append(f'<path d="M540 734 L540 894" '
+                   f'stroke="{rc.mix(tie, "#000000", 0.35)}" stroke-width="4" '
+                   f'opacity="0.55"/>')
+        out.append(f'<path d="M{540 - hw} {hem - 40} Q540 {hem - 22} '
+                   f'{540 + hw} {hem - 40}" fill="none" stroke="{dark}" '
+                   f'stroke-width="7" opacity="0.45"/>')
+        for by in (800, 874):
             out.append(f'<circle cx="596" cy="{by}" r="7" fill="{dark}"/>')
-        out.append('</g>')
     elif kind == "saree":
-        out.append(f'<path d="M468 632 Q540 704 612 632" fill="none" '
-                   f'stroke="{rc.mix(str(cloth), "#000000", 0.25)}" '
-                   f'stroke-width="9" opacity="0.7"/>')
-    if kind == "kurti" and c.get("dupatta"):
-        dup = str(c["dupatta"])
-        edge = rc.mix(dup, "#FFFFFF", 0.4)
-        out.append(f'<g clip-path="url(#bodyclip-{cid})">'
-                   f'<path d="M414 620 Q494 726 548 838 Q586 914 604 996" '
-                   f'fill="none" stroke="{dup}" stroke-width="54" '
-                   f'stroke-linecap="round" opacity="0.95"/>'
-                   f'<path d="M420 630 Q498 730 552 840" fill="none" '
-                   f'stroke="{edge}" stroke-width="6" opacity="0.85"/></g>')
-        out.append(f'<path d="M602 990 Q610 1120 598 1240" fill="none" '
-                   f'stroke="{dup}" stroke-width="54" stroke-linecap="round" '
-                   f'opacity="0.95"/>'
-                   f'<path d="M604 996 Q612 1122 600 1236" fill="none" '
-                   f'stroke="{edge}" stroke-width="6" opacity="0.85"/>')
+        pass
+    out.append('</g>')
     return "\n".join(out)
 
 
 # ------------------------------------------------------------------ lower
-def trousers(c: dict[str, object], kind: str) -> str:
+def trousers(cid: str, c: dict[str, object], kind: str) -> str:
+    """One trouser silhouette: hips merged, crotch at 1120, legs tapering to
+    the ankle so no white gap shows between them."""
     if kind == "saree":
         return ""
+    sex = str(c.get("sex") or "m")
+    sw, cw, ww, hw = dims(sex)
     color = str(c.get("pants") or "#3A4A5A")
-    dark = rc.mix(color, "#000000", 0.3)
+    dark = rc.mix(color, "#000000", 0.32)
     light = rc.mix(color, "#FFFFFF", 0.12)
     if c.get("pants_kind") == "pyjama":
-        return (f'<g id="trousers"><path d="M372 906 L524 906 L520 1450 '
-                f'L374 1450 Z" fill="{color}"/><path d="M556 906 L708 906 '
-                f'L706 1450 L560 1450 Z" fill="{color}"/>'
-                f'<path d="M392 1160 Q430 1176 452 1160" fill="none" '
-                f'stroke="{dark}" stroke-width="5" opacity="0.35"/>'
-                f'<path d="M590 1160 Q630 1176 652 1160" fill="none" '
-                f'stroke="{dark}" stroke-width="5" opacity="0.35"/></g>')
-    return (f'<g id="trousers"><path d="M362 906 L520 906 L516 1450 L364 1450 Z" '
-            f'fill="{color}"/><path d="M560 906 L718 906 L716 1450 L564 1450 Z" '
-            f'fill="{color}"/>'
-            f'<path d="M382 960 L382 1460" stroke="{light}" stroke-width="9" '
-            f'opacity="0.32"/><path d="M598 960 L598 1460" stroke="{light}" '
-            f'stroke-width="9" opacity="0.28"/>'
-            f'<path d="M540 906 L540 976" stroke="{dark}" stroke-width="7"/></g>')
+        o_l, o_r, cr, i_l, i_r = 378, 702, 1150, 522, 558
+        al, ai, ari, ar = 424, 486, 594, 656
+    elif sex == "f":
+        o_l, o_r, cr, i_l, i_r = 386, 694, 1120, 524, 556
+        al, ai, ari, ar = 428, 486, 594, 652
+    else:
+        o_l, o_r, cr, i_l, i_r = 376, 704, 1120, 514, 566
+        al, ai, ari, ar = 422, 488, 592, 658
+    shape = (f"M{o_l} 906 L{o_r} 906 L{ar} 1412 L{ari} 1412 "
+             f"L540 {cr} L{ai} 1412 L{al} 1412 Z")
+    out = [f'<clipPath id="trousers-{cid}"><path d="{shape}"/></clipPath>',
+           f'<path d="{shape}" fill="{color}"/>',
+           f'<g clip-path="url(#trousers-{cid})">',
+           f'<path d="M{ai + 14} {cr + 30} L{ai + 4} 1412" stroke="{dark}" '
+           f'stroke-width="26" opacity="0.3" filter="url(#b14-{cid})"/>'
+           f'<path d="M{ari - 14} {cr + 30} L{ari - 4} 1412" stroke="{dark}" '
+           f'stroke-width="26" opacity="0.3" filter="url(#b14-{cid})"/>'
+           f'<path d="M{o_l + 30} 930 L{al + 26} 1412" stroke="{dark}" '
+           f'stroke-width="20" opacity="0.16" filter="url(#b14-{cid})"/>',
+           f'<path d="M{o_l + 8} 936 L{al + 10} 1412" stroke="{light}" '
+           f'stroke-width="9" opacity="0.22"/>'
+           f'<path d="M{o_r - 8} 936 L{ar - 10} 1412" stroke="{light}" '
+           f'stroke-width="9" opacity="0.16"/>',
+           f'<path d="M{al + 40} 1268 Q{al + 80} 1288 {ai - 12} 1268" '
+           f'fill="none" stroke="{dark}" stroke-width="5" opacity="0.2"/>'
+           f'<path d="M{ar - 40} 1268 Q{ar - 80} 1288 {ari + 12} 1268" '
+           f'fill="none" stroke="{dark}" stroke-width="5" opacity="0.2"/>',
+           f'<path d="M540 {cr} L540 {cr + 46}" stroke="{dark}" '
+           f'stroke-width="7" opacity="0.45"/>'
+           f'</g>']
+    return f'<g id="trousers">{"".join(out)}</g>'
 
 
-def saree_skirt(c: dict[str, object]) -> str:
-    cloth, light, dark = c["cloth"], c["cloth_light"], c["cloth_shadow"]
+def saree_skirt(cid: str, c: dict[str, object]) -> str:
+    cloth = c["cloth"]
+    light = str(c["cloth_light"])
+    dark = str(c["cloth_shadow"])
     gold = str(c.get("gold") or "#D9A43C")
-    out = [f'<path d="M348 892 L732 892 L790 1400 Q540 1414 290 1400 Z" '
+    hem = ANKLE_Y - 30
+    skin = str(c["skin"])
+    shade = str(c["skin_shadow"])
+    out = [f'<path d="M400 790 Q540 830 680 790 L682 908 L398 908 Z" '
+           f'fill="{skin}"/>',
+           f'<path d="M406 850 Q540 890 674 850 L676 908 L404 908 Z" '
+           f'fill="{shade}" opacity="0.12"/>',
+           f'<ellipse cx="540" cy="884" rx="8" ry="14" fill="{shade}" '
+           f'opacity="0.45"/>',
+           # shade at the sides so the midriff reads apart from the bare arms
+           f'<path d="M418 800 L414 908" stroke="{shade}" stroke-width="26" '
+           f'opacity="0.35" filter="url(#b14-{cid})"/>'
+           f'<path d="M662 800 L666 908" stroke="{shade}" stroke-width="26" '
+           f'opacity="0.3" filter="url(#b14-{cid})"/>',
+           # skirt: waist band, pleats fanning from the navel, gold border
+           f'<path d="M420 898 L660 898 C700 1040 744 1250 772 {hem} '
+           f'Q540 {hem + 34} 308 {hem} C336 1250 380 1040 420 898 Z" '
            f'fill="{cloth}"/>']
-    for x0, x1 in ((392, 368), (452, 444), (514, 518), (576, 592), (638, 666),
-                   (700, 738)):
-        out.append(f'<path d="M{x0} 940 L{x1} 1400" stroke="{dark}" '
-                   f'stroke-width="6" opacity="0.35"/>')
-    out.append(f'<path d="M290 1400 Q540 1414 790 1400 L790 1446 Q540 1460 '
-               f'290 1446 Z" fill="{gold}" opacity="0.9"/>')
-    out.append(f'<path d="M290 1398 Q540 1412 790 1398 L790 1434 Q540 1448 '
-               f'290 1434 Z" fill="{gold}" opacity="0.9"/>')
+    for hx in (404, 454, 500, 540, 580, 626, 676):
+        x0 = 540 + (hx - 540) * 0.22
+        out.append(f'<path d="M{x0:.0f} 904 Q{(x0 + hx) / 2:.0f} '
+                   f'{(904 + hem) / 2:.0f} {hx} {hem - 2}" stroke="{dark}" '
+                   f'stroke-width="5" opacity="0.26"/>')
+    out.append(f'<path d="M308 {hem} Q540 {hem + 34} 772 {hem} L772 {hem + 22} '
+               f'Q540 {hem + 56} 308 {hem + 22} Z" fill="{gold}" '
+               f'opacity="0.92"/>')
+    out.append(f'<path d="M314 {hem - 14} Q540 {hem + 18} 766 {hem - 14}" '
+               f'fill="none" stroke="{gold}" stroke-width="5" opacity="0.55"/>')
+    out.append(f'<path d="M420 898 L660 898" stroke="{gold}" stroke-width="9" '
+               f'opacity="0.7"/>')
+    out.append(f'<path d="M420 898 C380 1040 336 1250 308 {hem} L308 {hem + 22} '
+               f'C344 1256 392 1050 436 906 Z" fill="{dark}" opacity="0.16"/>')
+    out.append(f'<path d="M660 898 C700 1040 744 1250 772 {hem}" fill="none" '
+               f'stroke="{light}" stroke-width="8" opacity="0.35"/>')
     return "\n".join(out)
 
 
 def pallu(cid: str, c: dict[str, object]) -> str:
-    """The saree drape: across the blouse to the right hip, then down."""
-    light = c["cloth_light"]
+    """Saree pallu: one band from the left shoulder across the chest to the
+    right hip, tucked into the waistband. Not clipped, so it can lie over the
+    shoulder and the blouse without breaking into pieces."""
+    cloth = str(c["cloth"])
     gold = str(c.get("gold") or "#D9A43C")
-    band = "M410 654 Q486 742 556 842 Q616 924 662 1006"
-    tail = "M662 1006 Q704 1180 714 1434"
-    return (f'<g id="pallu" clip-path="url(#sareeclip-{cid})">'
-            f'<path d="{band}" fill="none" stroke="{gold}" stroke-width="112" '
-            f'stroke-linecap="round"/>'
-            f'<path d="{band}" fill="none" stroke="{light}" stroke-width="92" '
-            f'stroke-linecap="round"/>'
-            f'<path d="{tail}" fill="none" stroke="{gold}" stroke-width="112" '
-            f'stroke-linecap="round"/>'
-            f'<path d="{tail}" fill="none" stroke="{light}" stroke-width="92" '
-            f'stroke-linecap="round"/></g>')
+    band = "M402 606 Q470 716 540 800 Q600 860 648 926"
+    return (f'<g id="pallu">'
+            f'<path d="{band}" fill="none" stroke="{gold}" stroke-width="104" '
+            f'stroke-linecap="butt"/>'
+            f'<path d="{band}" fill="none" stroke="{cloth}" stroke-width="90" '
+            f'stroke-linecap="butt"/>'
+            f'<path d="{band}" fill="none" stroke="{gold}" stroke-width="3" '
+            f'stroke-linecap="butt" opacity="0.5"/></g>')
+
+
+def dupatta(cid: str, c: dict[str, object]) -> str:
+    """Kurti dupatta: a band over the left shoulder across the chest to the
+    right hip, one end hanging past the kurti hem. Drawn unclipped so it drapes
+    over the sleeve without breaking into pieces."""
+    dup = str(c.get("dupatta") or c["cloth_light"])
+    edge = rc.mix(dup, "#FFFFFF", 0.45)
+    dark = rc.mix(dup, "#000000", 0.22)
+    band = "M400 604 Q460 714 532 800 Q584 856 618 900"
+    tail = "M618 894 Q636 1040 630 1252"
+    return (f'<g id="dupatta">'
+            f'<path d="{band}" fill="none" stroke="{dark}" stroke-width="74" '
+            f'stroke-linecap="butt"/>'
+            f'<path d="{band}" fill="none" stroke="{dup}" stroke-width="64" '
+            f'stroke-linecap="butt"/>'
+            f'<path d="{tail}" fill="none" stroke="{dark}" stroke-width="74" '
+            f'stroke-linecap="butt"/>'
+            f'<path d="{tail}" fill="none" stroke="{dup}" stroke-width="64" '
+            f'stroke-linecap="butt"/>'
+            f'<path d="M{540} 820 Q580 860 610 896" fill="none" '
+            f'stroke="{edge}" stroke-width="3" opacity="0.45"/>'
+            f'<path d="M594 1214 Q630 1226 664 1212" fill="none" '
+            f'stroke="{edge}" stroke-width="8" opacity="0.85"/></g>')
 
 
 def shoes(kind: str, c: dict[str, object]) -> str:
-    """Feet and footwear, top edge at y 1440, ground line at y 1540."""
+    """Front-view footwear: narrow at the ankle, widening into a rounded toe
+    box. Top edge 1388 sits under the trouser hem (1412); sole bottom 1526."""
     skin = str(c["skin"])
-    top = 1440
+    shade = str(c["skin_shadow"])
+    top = 1388
     out = []
-    for base in (378, 568):
+    for cx, tilt in ((455, -4), (625, 4)):
         if kind == "sandal":
-            x = base
-            out.append(f'<path d="M{x + 2} {top} Q{x + 56} {top - 10} '
-                       f'{x + 110} {top} L{x + 108} {top + 88} '
-                       f'Q{x + 56} {top + 102} {x + 6} {top + 88} Z" '
-                       f'fill="{skin}"/>')
-            out.append(f'<path d="M{x - 4} {top + 84} L{x + 114} {top + 84} '
-                       f'L{x + 110} {top + 100} L{x - 2} {top + 100} Z" '
-                       f'fill="#4A2E1A"/>')
-            out.append(f'<path d="M{x + 6} {top + 20} Q{x + 56} {top + 6} '
-                       f'{x + 104} {top + 20}" fill="none" '
-                       f'stroke="#7A4A2C" stroke-width="14" opacity="0.92" '
-                       f'stroke-linecap="round"/>')
-            out.append(f'<path d="M{x + 8} {top + 56} Q{x + 56} {top + 42} '
-                       f'{x + 102} {top + 56}" fill="none" '
-                       f'stroke="#7A4A2C" stroke-width="10" opacity="0.85" '
-                       f'stroke-linecap="round"/>')
+            out.append(f'<g transform="rotate({tilt} {cx} {top})">'
+                       f'<path d="M{cx - 36} {top} L{cx + 36} {top} '
+                       f'C{cx + 50} {top + 34} {cx + 56} {top + 74} '
+                       f'{cx + 52} {top + 100} Q{cx + 44} {top + 118} '
+                       f'{cx} {top + 118} Q{cx - 44} {top + 118} '
+                       f'{cx - 52} {top + 100} C{cx - 56} {top + 74} '
+                       f'{cx - 50} {top + 34} {cx - 36} {top} Z" '
+                       f'fill="{skin}"/>'
+                       f'<path d="M{cx - 40} {top + 14} L{cx - 46} '
+                       f'{top + 104}" stroke="{shade}" stroke-width="11" '
+                       f'opacity="0.22"/>'
+                       f'<path d="M{cx + 40} {top + 14} L{cx + 46} '
+                       f'{top + 104}" stroke="{shade}" stroke-width="11" '
+                       f'opacity="0.15"/>'
+                       # toe separations at the front, then the straps
+                       f'<path d="M{cx - 20} {top + 86} L{cx - 22} {top + 108} '
+                       f'M{cx + 2} {top + 88} L{cx + 2} {top + 110} '
+                       f'M{cx + 24} {top + 86} L{cx + 26} {top + 108}" '
+                       f'fill="none" stroke="{shade}" stroke-width="3.5" '
+                       f'opacity="0.45"/>'
+                       f'<path d="M{cx - 44} {top + 62} Q{cx} {top + 78} '
+                       f'{cx + 44} {top + 62}" fill="none" stroke="#7A4A2C" '
+                       f'stroke-width="11" stroke-linecap="round"/>'
+                       f'<path d="M{cx - 38} {top + 28} Q{cx} {top + 44} '
+                       f'{cx + 38} {top + 28}" fill="none" stroke="#7A4A2C" '
+                       f'stroke-width="10" stroke-linecap="round"/>'
+                       f'<path d="M{cx - 54} {top + 96} Q{cx} {top + 108} '
+                       f'{cx + 54} {top + 96} L{cx + 56} {top + 118} '
+                       f'Q{cx} {top + 138} {cx - 56} {top + 118} Z" '
+                       f'fill="#4A2E1A"/></g>')
         else:
-            x = base - 8
-            color = "#20242B" if kind == "formal" else "#2E4A6B"
-            sole = "#E8E4DA" if kind == "sneaker" else "#14171C"
-            out.append(f'<path d="M{x} {top} L{x + 132} {top} L{x + 132} '
-                       f'{top + 58} Q{x + 68} {top + 84} {x} {top + 58} Z" '
-                       f'fill="{color}"/>')
-            out.append(f'<path d="M{x} {top + 58} L{x + 132} {top + 58} '
-                       f'L{x + 130} {top + 80} Q{x + 64} {top + 100} {x + 2} '
-                       f'{top + 80} Z" fill="{sole}"/>')
+            color = "#23262C" if kind == "formal" else "#2E4A6B"
+            sole = "#101317" if kind == "formal" else "#EFEBE2"
+            hi = rc.mix(color, "#FFFFFF", 0.4)
+            out.append(f'<g transform="rotate({tilt} {cx} {top})">'
+                       # rounded ankle collar, then the flared toe box
+                       f'<clipPath id="shoe-{cx}"><path d="M{cx - 35} {top + 26} '
+                       f'Q{cx - 36} {top + 2} {cx - 16} {top} '
+                       f'L{cx + 16} {top} Q{cx + 36} {top + 2} '
+                       f'{cx + 35} {top + 26} C{cx + 48} {top + 52} '
+                       f'{cx + 56} {top + 78} {cx + 53} {top + 100} '
+                       f'Q{cx + 46} {top + 124} {cx} {top + 125} '
+                       f'Q{cx - 46} {top + 124} {cx - 53} {top + 100} '
+                       f'C{cx - 56} {top + 78} {cx - 48} {top + 52} '
+                       f'{cx - 35} {top + 26} Z"/></clipPath>'
+                       f'<path d="M{cx - 35} {top + 26} '
+                       f'Q{cx - 36} {top + 2} {cx - 16} {top} '
+                       f'L{cx + 16} {top} Q{cx + 36} {top + 2} '
+                       f'{cx + 35} {top + 26} C{cx + 48} {top + 52} '
+                       f'{cx + 56} {top + 78} {cx + 53} {top + 100} '
+                       f'Q{cx + 46} {top + 124} {cx} {top + 125} '
+                       f'Q{cx - 46} {top + 124} {cx - 53} {top + 100} '
+                       f'C{cx - 56} {top + 78} {cx - 48} {top + 52} '
+                       f'{cx - 35} {top + 26} Z" fill="{color}"/>'
+                       f'<g clip-path="url(#shoe-{cx})">'
+                       f'<path d="M{cx - 46} {top + 30} L{cx - 42} '
+                       f'{top + 108}" stroke="{rc.mix(color, "#000000", 0.45)}" '
+                       f'stroke-width="30" opacity="0.22"/></g>'
+                       f'<path d="M{cx - 53} {top + 104} Q{cx} {top + 112} '
+                       f'{cx + 53} {top + 104} L{cx + 52} {top + 124} '
+                       f'Q{cx} {top + 142} {cx - 52} {top + 124} Z" '
+                       f'fill="{sole}"/>'
+                       f'<path d="M{cx - 50} {top + 104} Q{cx} {top + 112} '
+                       f'{cx + 50} {top + 104}" fill="none" '
+                       f'stroke="{rc.mix(sole, "#FFFFFF", 0.3)}" '
+                       f'stroke-width="3" opacity="0.45"/>')
             if kind == "sneaker":
-                out.append(f'<path d="M{x + 12} {top + 22} L{x + 120} '
-                           f'{top + 22}" stroke="#F2EFE8" stroke-width="8" '
+                out.append(f'<path d="M{cx - 24} {top + 22} Q{cx} {top + 14} '
+                           f'{cx + 24} {top + 22} L{cx + 30} {top + 70} '
+                           f'Q{cx} {top + 80} {cx - 30} {top + 70} Z" '
+                           f'fill="#F2EFE8" opacity="0.95"/>'
+                           f'<path d="M{cx - 18} {top + 38} L{cx + 18} '
+                           f'{top + 38} M{cx - 20} {top + 52} L{cx + 20} '
+                           f'{top + 52} M{cx - 20} {top + 66} L{cx + 20} '
+                           f'{top + 66}" stroke="#BFC6D0" stroke-width="4" '
                            f'opacity="0.9"/>')
             else:
-                out.append(f'<path d="M{x + 16} {top + 8} L{x + 52} '
-                           f'{top + 18}" stroke="#5C6472" stroke-width="7" '
-                           f'opacity="0.7"/>')
+                # laces at the throat, a toecap seam and a lit toe
+                out.append(f'<path d="M{cx - 13} {top + 30} L{cx + 13} '
+                           f'{top + 30} M{cx - 15} {top + 44} L{cx + 15} '
+                           f'{top + 44} M{cx - 14} {top + 58} L{cx + 14} '
+                           f'{top + 58}" stroke="{hi}" stroke-width="4" '
+                           f'opacity="0.55"/>'
+                           f'<path d="M{cx - 44} {top + 84} Q{cx} {top + 98} '
+                           f'{cx + 44} {top + 84}" fill="none" stroke="{hi}" '
+                           f'stroke-width="3.5" opacity="0.35"/>'
+                           f'<path d="M{cx - 34} {top + 108} Q{cx} {top + 116} '
+                           f'{cx + 34} {top + 108}" fill="none" stroke="{hi}" '
+                           f'stroke-width="9" opacity="0.16"/>')
+            out.append('</g>')
     return "\n".join(out)
 
 
 # ------------------------------------------------------------------- arms
-def arms(c: dict[str, object], cid: str, pose: str) -> str:
-    """Sleeves hanging at the sides, hands at hip height."""
-    edge = rc.mix(str(c["cloth"]), str(c["cloth_shadow"]), 0.55)
-    paths = ["M356 700 Q342 830 350 930"]
+# shoulders sit inside the torso edge so the deltoid reads as part of the body
+SHOULDER_OFFSET = {"m": 132, "f": 118}
+ARM_WIDTHS = {"m": (46, 36, 23), "f": (40, 30, 21)}
+
+
+def arm_pose(pose: str, base: int) -> tuple[tuple[int, int], tuple[int, int]]:
+    """Return (right elbow, right wrist) for the given pose."""
     if pose == "wave":
-        paths.append("M726 706 Q788 650 772 578")
-    elif pose == "point":
-        paths.append("M722 706 Q800 664 840 610")
-    elif pose == "think":
-        paths.append("M724 712 Q640 700 586 664")
-    else:
-        paths.append("M724 700 Q738 830 730 930")
+        return (base + 92, 742), (base + 116, 606)
+    if pose == "point":
+        return (base + 78, 726), (base + 196, 668)
+    if pose == "think":
+        return (base - 44, 812), (base - 82, 700)
+    return (base + 16, 884), (base + 10, 992)
+
+
+def arm_joints(c: dict[str, object], pose: str):
+    sex = str(c.get("sex") or "m")
+    off = SHOULDER_OFFSET.get(sex, 140)
+    sl, sr = (540 - off, 690), (540 + off, 690)
+    relb, rwrist = arm_pose(pose, sr[0])
+    return (sl, (sl[0] - 16, 884), (sl[0] - 10, 992),
+            sr, relb, rwrist)
+
+
+def _joint_offsets(pts, widths):
+    """Inner/outer outline points for a 3-joint limb, outer away from x=540."""
+    ns = []
+    for i, p in enumerate(pts):
+        if i == 0:
+            a, b = pts[0], pts[1]
+        elif i == len(pts) - 1:
+            a, b = pts[-2], pts[-1]
+        else:
+            a, b = pts[i - 1], pts[i + 1]
+        dx, dy = b[0] - a[0], b[1] - a[1]
+        ln = math.hypot(dx, dy) or 1.0
+        nx, ny = dy / ln, -dx / ln
+        if abs(p[0] + nx - 540) < abs(p[0] - nx - 540):
+            nx, ny = -nx, -ny
+        ns.append((nx, ny))
+    outer = [(p[0] + n[0] * w, p[1] + n[1] * w)
+             for p, n, w in zip(pts, ns, widths)]
+    inner = [(p[0] - n[0] * w, p[1] - n[1] * w)
+             for p, n, w in zip(pts, ns, widths)]
+    return outer, inner
+
+
+def _curve(pts) -> str:
+    d = ""
+    for i in range(1, len(pts) - 1):
+        mx = (pts[i][0] + pts[i + 1][0]) / 2
+        my = (pts[i][1] + pts[i + 1][1]) / 2
+        d += f" Q{pts[i][0]:.0f} {pts[i][1]:.0f} {mx:.0f} {my:.0f}"
+    d += f" L{pts[-1][0]:.0f} {pts[-1][1]:.0f}"
+    return d
+
+
+def arm_shape(sh, el, wr, widths) -> str:
+    """Closed silhouette: rounded shoulder cap, inner edge, wrist, outer edge."""
+    outer, inner = _joint_offsets([sh, el, wr], widths)
+    d = f"M{outer[0][0]:.0f} {outer[0][1]:.0f}"
+    d += (f" Q{sh[0]:.0f} {sh[1] - widths[0] * 1.15:.0f} "
+          f"{inner[0][0]:.0f} {inner[0][1]:.0f}")
+    d += _curve(inner)
+    d += f" L{outer[2][0]:.0f} {outer[2][1]:.0f}"
+    d += _curve(list(reversed(outer)))
+    return d + " Z"
+
+
+def sleeves(cid: str, c: dict[str, object], pose: str, kind: str) -> str:
+    """Each arm is one filled silhouette drawn behind the torso, so the
+    shoulder merges into the body with no cap seam. Long sleeves are cloth to
+    the wrist; the saree blouse and kurti show a bare arm below a clipped
+    sleeve."""
+    cloth = str(c.get("blouse") or c["cloth"]) if kind == "saree" else c["cloth"]
+    light = str(c["cloth_light"])
+    dark = rc.mix(str(cloth), str(c["cloth_shadow"]), 0.55)
+    skin = str(c["skin"])
+    skin_dark = str(c["skin_shadow"])
+    sex = str(c.get("sex") or "m")
+    long_sleeve = kind not in ("saree", "kurti", "tee")
+    end_y = {"saree": 796, "kurti": 884}.get(kind, 0)
+    sl, el_l, wr_l, sr, el_r, wr_r = arm_joints(c, pose)
+    w_long = ARM_WIDTHS.get(sex, (46, 36, 23))
+    arms = (("l", sl, el_l, wr_l), ("r", sr, el_r, wr_r))
     out = []
-    for d in paths:
-        out.append(f'<path d="{d}" fill="none" stroke="{edge}" opacity="0.55" '
-                   f'stroke-width="104" stroke-linecap="round"/>')
-        out.append(f'<path d="{d}" fill="none" stroke="{c["cloth"]}" '
-                   f'stroke-width="94" stroke-linecap="round"/>')
+    for side, sh, el, wr in arms:
+        d = arm_shape(sh, el, wr, w_long)
+        sgn = -1 if side == "l" else 1
+        if long_sleeve:
+            out.append(f'<path d="{d}" fill="{cloth}"/>')
+            out.append(f'<path d="{d}" fill="none" '
+                       f'stroke="{rc.mix(str(cloth), "#000000", 0.3)}" '
+                       f'stroke-width="2.5" opacity="0.4"/>')
+            out.append(f'<clipPath id="armclip-{cid}-{side}"><path d="{d}"/>'
+                       f'</clipPath>')
+            out.append(f'<g clip-path="url(#armclip-{cid}-{side})">'
+                       f'<path d="M{sh[0] + sgn * 30} {sh[1]} L{wr[0] + sgn * 14} '
+                       f'{wr[1]}" stroke="{dark}" stroke-width="30" '
+                       f'opacity="0.26" filter="url(#b14-{cid})"/>'
+                       f'<path d="M{sh[0] + sgn * 18} {sh[1] + 60} '
+                       f'L{wr[0] - sgn * 6} {wr[1] - 40}" stroke="{light}" '
+                       f'stroke-width="18" opacity="0.28" '
+                       f'filter="url(#b14-{cid})"/>'
+                       f'<path d="M{el[0] - 30} {el[1]} L{el[0] + 30} '
+                       f'{el[1]}" stroke="{dark}" stroke-width="5" '
+                       f'opacity="0.22"/></g>')
+        else:
+            out.append(f'<path d="{d}" fill="{skin}"/>')
+            out.append(f'<path d="{d}" fill="none" stroke="{skin_dark}" '
+                       f'stroke-width="2.5" opacity="0.35"/>')
+            out.append(f'<clipPath id="armclip-{cid}-{side}"><path d="{d}"/>'
+                       f'</clipPath>')
+            out.append(f'<g clip-path="url(#armclip-{cid}-{side})">'
+                       f'<path d="M{sh[0] + sgn * 34} {sh[1]} L{wr[0] + sgn * 12} '
+                       f'{wr[1]}" stroke="{skin_dark}" stroke-width="24" '
+                       f'opacity="0.28" filter="url(#b14-{cid})"/></g>')
+            # sleeve end: a perpendicular cut part-way down the upper arm, so
+            # a raised arm gets the same short sleeve as a hanging one
+            ux, uy = el[0] - sh[0], el[1] - sh[1]
+            ln = math.hypot(ux, uy) or 1.0
+            ux, uy = ux / ln, uy / ln
+            frac = {"saree": 0.62, "kurti": 0.55, "tee": 0.52}.get(kind, 0.5)
+            ex, ey = sh[0] + ux * frac * ln, sh[1] + uy * frac * ln
+            nx, ny = -uy, ux
+            quad = (f"M{ex - nx * 260 - ux * 900:.0f} "
+                    f"{ey - ny * 260 - uy * 900:.0f} "
+                    f"L{ex - nx * 260:.0f} {ey - ny * 260:.0f} "
+                    f"L{ex + nx * 260:.0f} {ey + ny * 260:.0f} "
+                    f"L{ex + nx * 260 - ux * 900:.0f} "
+                    f"{ey + ny * 260 - uy * 900:.0f} Z")
+            out.append(f'<clipPath id="sleeve-{cid}-{side}">'
+                       f'<path d="{quad}"/></clipPath>')
+            out.append(f'<g clip-path="url(#sleeve-{cid}-{side})">'
+                       f'<g clip-path="url(#armclip-{cid}-{side})">'
+                       f'<path d="{d}" fill="{cloth}"/>'
+                       f'<path d="M{sh[0] + sgn * 22} {sh[1] + 30} '
+                       f'L{ex + sgn * 8} {ey - 40}" stroke="{light}" '
+                       f'stroke-width="20" opacity="0.3" '
+                       f'filter="url(#b14-{cid})"/></g></g>')
+            out.append(f'<g clip-path="url(#armclip-{cid}-{side})">'
+                       f'<path d="M{ex - nx * 70:.0f} {ey - ny * 70:.0f} '
+                       f'L{ex + nx * 70:.0f} {ey + ny * 70:.0f}" '
+                       f'stroke="{dark}" stroke-width="7" opacity="0.35" '
+                       f'stroke-linecap="round"/></g>')
     return "\n".join(out)
 
 
-def hands(c: dict[str, object], cid: str, pose: str) -> str:
-    """Hands hang at the sides: the bust hand art is turned upside down so the
-    fingers point down and the cuff sits at the sleeve.""" 
-    out = [f'<g transform="translate({HAND_L[0]} {HAND_L[1]}) rotate(180) '
-           f'scale({S})">{rc.hand_open(0, 0, 0, c, cid)}</g>']
-    if pose == "wave":
-        out.append(f'<g transform="translate(772 592) scale({S})">'
-                   f'{rc.hand_open(0, 0, 0, c, cid)}</g>')
-    elif pose == "point":
-        out.append(f'<g transform="translate(838 598) scale({S})">'
-                   f'{rc.hand_point(0, 0, 0, c, cid)}</g>')
-    else:
-        out.append(f'<g transform="translate({HAND_R[0]} {HAND_R[1]}) '
-                   f'rotate(180) scale({S})">{rc.hand_open(0, 0, 0, c, cid)}</g>')
-    return "".join(out)
+def hands(c: dict[str, object], cid: str, pose: str, kind: str) -> str:
+    """Hands follow the forearm line: hanging hands point down, a raised arm
+    points along the forearm. Long sleeves get a cuff laid across the wrist."""
+    cloth = str(c.get("blouse") or c["cloth"]) if kind == "saree" else c["cloth"]
+    hs = HAND_S
+    sl, el_l, wr_l, sr, el_r, wr_r = arm_joints(c, pose)
+    long_sleeve = kind not in ("saree", "kurti", "tee")
+
+    def ang(el, wr) -> float:
+        return math.degrees(math.atan2(wr[1] - el[1], wr[0] - el[0])) + 90
+
+    out = [f'<g transform="translate({wr_l[0]} {wr_l[1]}) '
+           f'rotate({ang(el_l, wr_l):.0f}) scale({-hs} {hs})">'
+           f'{rc.hand_open(0, 0, 0, c, cid, cuff=False)}</g>']
+    hand = rc.hand_point if pose == "point" else rc.hand_open
+    out.append(f'<g transform="translate({wr_r[0]} {wr_r[1]}) '
+               f'rotate({ang(el_r, wr_r):.0f}) scale({hs})">'
+               f'{hand(0, 0, 0, c, cid, cuff=False)}</g>')
+    gold = str(c.get("gold") or "")
+    for el, wr in ((el_l, wr_l), (el_r, wr_r)):
+        dx, dy = wr[0] - el[0], wr[1] - el[1]
+        ln = math.hypot(dx, dy) or 1.0
+        ux, uy = dx / ln, dy / ln
+        a = math.degrees(math.atan2(dy, dx))
+        if gold:
+            # thin bangles stacked on the wrist
+            for back, rx, ry, sw in ((30, 26, 9, 7), (44, 24, 8, 6)):
+                cx, cy = wr[0] - ux * back, wr[1] - uy * back
+                out.append(f'<ellipse cx="{cx:.0f}" cy="{cy:.0f}" rx="{rx}" '
+                           f'ry="{ry}" fill="none" stroke="{gold}" '
+                           f'stroke-width="{sw}" transform="rotate({a + 90:.0f} '
+                           f'{cx:.0f} {cy:.0f})"/>')
+    if long_sleeve:
+        for (el, wr), rot in (((el_l, wr_l), 0), ((el_r, wr_r), 0)):
+            dx, dy = wr[0] - el[0], wr[1] - el[1]
+            ln = math.hypot(dx, dy) or 1.0
+            ux, uy = dx / ln, dy / ln
+            cx, cy = wr[0] - ux * 26, wr[1] - uy * 26
+            a = math.degrees(math.atan2(dy, dx))
+            out.append(f'<ellipse cx="{cx:.0f}" cy="{cy:.0f}" rx="38" ry="13" '
+                       f'fill="{cloth}" transform="rotate({a:.0f} '
+                       f'{cx:.0f} {cy:.0f})"/>'
+                       f'<path d="M{cx - uy * 34:.0f} {cy + ux * 34:.0f} '
+                       f'L{cx + uy * 34:.0f} {cy - ux * 34:.0f}" '
+                       f'stroke="{rc.mix(str(cloth), "#000000", 0.3)}" '
+                       f'stroke-width="3" opacity="0.4"/>')
+    return "\n".join(out)
 
 
 # -------------------------------------------------------------- accessories
-def wrist_items(c: dict[str, object]) -> str:
-    """Watch on the wrist cuff (the gold cuff band comes from hand_open)."""
+def wrist_items(c: dict[str, object], pose: str) -> str:
     if not c.get("watch"):
         return ""
-    lx, ly = HAND_L[0], HAND_L[1] - 38
-    return (f'<g id="watch" transform="translate({lx} {ly})">'
-            f'<rect x="-19" y="-12" width="38" height="24" rx="6" '
-            f'fill="#20242B"/><circle cx="0" cy="0" r="7" fill="#E8E4DA"/>'
+    _, _, wr_l, _, _, _ = arm_joints(c, pose)
+    lx, ly = wr_l[0], wr_l[1] - 24
+    return (f'<g id="watch" transform="translate({lx} {ly}) rotate(-8)">'
+            f'<rect x="-18" y="-10" width="36" height="20" rx="5" '
+            f'fill="#20242B"/><circle cx="0" cy="0" r="6.5" fill="#E8E4DA"/>'
             f'<path d="M0 -3 L0 0 L3 2" stroke="#20242B" stroke-width="2" '
             f'fill="none"/></g>')
 
 
 def chest_jewellery(c: dict[str, object]) -> str:
-    if not c.get("bindi"):
+    if not c.get("necklace"):
         return ""
     gold = str(c.get("gold") or "#D9A43C")
-    return (f'<path d="M492 668 Q540 722 588 668" fill="none" stroke="{gold}" '
-            f'stroke-width="6" opacity="0.95" stroke-linecap="round"/>'
-            f'<circle cx="540" cy="720" r="9" fill="{gold}"/>')
+    pale = rc.mix(gold, "#FFFFFF", 0.45)
+    beads = "".join(f'<circle cx="{x}" cy="{y}" r="5" fill="{gold}"/>'
+                    for x, y in ((500, 706), (520, 730), (560, 730), (580, 706)))
+    return (f'<path d="M484 682 Q540 752 596 682" fill="none" stroke="{gold}" '
+            f'stroke-width="7" opacity="0.95" stroke-linecap="round"/>'
+            f'<path d="M498 688 Q540 740 582 688" fill="none" stroke="{pale}" '
+            f'stroke-width="3" opacity="0.85" stroke-linecap="round"/>'
+            f'{beads}'
+            f'<circle cx="540" cy="748" r="11" fill="{gold}"/>'
+            f'<circle cx="540" cy="748" r="5" fill="{pale}"/>')
 
 
 def forehead_mark(c: dict[str, object]) -> str:
     tilak = c.get("tilak")
     if not tilak:
         return ""
-    return (f'<g transform="{HEAD_ANCHOR}"><rect x="532" y="452" width="16" '
-            f'height="52" rx="8" fill="{tilak}" opacity="0.95"/></g>')
+    return (f'<g transform="{HEAD_ANCHOR}"><rect x="532" y="446" width="16" '
+            f'height="54" rx="8" fill="{tilak}" opacity="0.95"/></g>')
 
 
 # ------------------------------------------------------------------ markup
 def markup(char_id: str, expression: str = "neutral",
            pose: str = "idle") -> str:
     c = look(char_id)
+    sex = str(c.get("sex") or "m")
     kind = str(c.get("garment") or "shirt")
+    hem, flare = HEMS[kind], FLARE[kind]
     expr = rc.EXPR_ALIASES.get(expression, expression)
     if expr not in {"neutral", "smile", "surprised", "worried", "thinking"}:
         expr = "neutral"
-    parts = [rc.defs(char_id, c), body_defs(char_id, HEMS[kind], kind)]
-    if kind != "saree":
-        parts.append(trousers(c, kind))
+    parts = [rc.defs(char_id, c), body_defs(char_id, hem, flare, sex, kind)]
     parts.append(shoes(str(c.get("shoes") or "formal"), c))
+    if kind != "saree":
+        parts.append(trousers(char_id, c, kind))
     if kind == "saree":
-        parts.append(saree_skirt(c))
-    parts.append(f'<g transform="{HEAD_ANCHOR}">{rc.neck(char_id, c)}</g>')
+        parts.append(saree_skirt(char_id, c))
+    parts.append(neck_markup(c))
+    parts.append(f'<g transform="{HEAD_ANCHOR}">{rc.head(char_id, c, expr)}</g>')
+    # arms sit behind the torso so the shoulder is one continuous silhouette
+    parts.append(sleeves(char_id, c, pose, kind))
     parts.append(torso(char_id, c, kind))
+    parts.append(collar(c, kind))
     if kind == "saree":
         parts.append(pallu(char_id, c))
-    parts.append(arms(c, char_id, pose))
-    parts.append(hands(c, char_id, pose))
-    parts.append(wrist_items(c))
+    if kind == "kurti" and c.get("dupatta"):
+        parts.append(dupatta(char_id, c))
     parts.append(chest_jewellery(c))
+    parts.append(hands(c, char_id, pose, kind))
+    parts.append(wrist_items(c, pose))
     parts.append(forehead_mark(c))
-    parts.append(f'<g transform="{HEAD_ANCHOR}">{rc.head(char_id, c, expr)}'
-                 f'{rc.hair(char_id, c)}</g>')
+    parts.append(f'<g transform="{HEAD_ANCHOR}">{rc.hair(char_id, c)}</g>')
     return f'  <g id="fullbody">{"".join(parts)}</g>'
 
 

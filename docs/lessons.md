@@ -193,3 +193,4 @@ eck_shading are static pro layers, so an assertion that every named layer change
 ## 2026-12-07 - Office PC Python setup
 
 - **On this Office PC (user `sitewix_pro`), plain `python` is the Microsoft Store stub** (0-byte alias); use the full path `C:\Users\sitewix_pro\AppData\Local\Programs\Python\Python312\python.exe`. `winget` needs `--source winget --accept-source-agreements` to install without an interactive prompt; `--scope user` keeps it admin-free.
+- **The character studio writes `layered.svg`, `preview.png` and `qa-sheet.png` under `assets/characters/<id>/` and the self-tests rebuild them**, so those three are now gitignored while `rig.json`/`motion.json` stay tracked; lesson: before ignoring a generated path, run `git ls-files` on the pattern so no tracked file is silently hidden.

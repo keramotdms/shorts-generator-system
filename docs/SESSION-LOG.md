@@ -4,6 +4,28 @@ One entry per work session. Newest entry goes at the top.
 
 Backfilled from `git log` on 2026-11-24 using these known facts: **Home = toolchain setup (`fb84b29`)**, **Office = everything else**. No commit needed `PC: Unknown`.
 
+## 2026-12-07 | PC: Office | commit: 5173948
+
+### What was done
+
+- New Office PC (user `sitewix_pro`): cloned `shorts-generator-system`; `.env` has `PC_ROLE=office` (only that line read, not modified). Installed per-user Python 3.12.10 via winget (`--scope user`, winget source); PATH and the Windows app-execution aliases were not touched.
+- `health_check.py`: **98 PASS | 2 WARN | 0 BLOCKED | 2 INFO | 0 FAIL**. WARN = ffmpeg and ffprobe missing; INFO = edge-tts and pytrends optional on the Office PC.
+- `test_formats` PASS (96 skills, 169 outputs, 13 profiles); `test_chain` PASS (96 skills, exact paths); `test_no_template` PASS (55 implemented, 0 template skills).
+- `test_skills` **FAIL: 7 problem(s) in 96 skills** - 17 PASS + 30 BLOCKED (mostly ffmpeg); six self-tests failed (accessibility-safety-checker, bug-finder, copyright-policy-checker, platform-compliance-checker, script-tester, voiceover-tester) and the result count was 47 instead of 53.
+- Noted a mismatch with PC ROLES: on Office a missing ffmpeg/ffprobe is reported as WARN, not INFO (it is not a FAIL). Plain `python` still resolves to the 0-byte Store stub; the real interpreter works only by full path.
+
+### What is pending
+
+- Investigate the six failing `test_skills` self-tests and the 53-vs-47 result count.
+- Decide whether ffmpeg/ffprobe absence should be INFO instead of WARN on the Office PC.
+- Home still owes verdicts on video-005 characters + 60 s decision, video-004 visual/audio, video-002 voice.
+
+### Next step
+
+- Fix the 7 `test_skills` problems, then continue the Office text/skills/docs work.
+
+---
+
 ## 2026-12-05 | PC: Home | commit: 8656c30
 
 ### What was done

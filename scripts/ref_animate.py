@@ -275,11 +275,19 @@ def render_character(char_id: str) -> None:
     reels = TMP / char_id / "reels.txt"
     reels.write_text("".join(f"file '{c.as_posix()}'\n" for c in clips),
                      encoding="utf-8")
+    reel = TMP / char_id / "showreel.mp4"
     ffmpeg(["-f", "concat", "-safe", "0", "-i", str(reels),
             "-c:v", "libx264", "-preset", "slow", "-crf", "20",
-            "-pix_fmt", "yuv420p", "-movflags", "+faststart",
-            str(TMP / char_id / "showreel.mp4")])
+            "-pix_fmt", "yuv420p", "-movflags", "+faststart", str(reel)])
     print(f"REEL {Path('.tmp/anim', char_id, 'showreel.mp4').as_posix()}")
+    # clips are mp4, which this repo keeps out of git; publish them next to the
+    # committed sheet so they live with the project instead of the temp folder
+    pub = OUT / char_id
+    pub.mkdir(parents=True, exist_ok=True)
+    for clip in clips:
+        shutil.copyfile(clip, pub / clip.name)
+    shutil.copyfile(reel, pub / "showreel.mp4")
+    print(f"CLIPS {pub.relative_to(ROOT).as_posix()}")
     contact_sheet(char_id, rows)
 
 

@@ -144,8 +144,11 @@ CHARACTERS: dict[str, dict[str, object]] = {
 
 EXPR_ALIASES = {
     "happy": "smile", "smiling": "smile", "shock": "surprised",
-    "concerned": "worried", "think": "thinking",
+    "concerned": "worried", "think": "thinking", "sad": "worried",
+    "mad": "angry", "furious": "angry", "annoyed": "angry",
 }
+EXPRESSIONS = ("neutral", "smile", "surprised", "worried", "thinking",
+               "angry")
 POSE_ALIASES = {"stand": "idle", "waving": "wave", "pointing": "point"}
 
 # head and torso silhouettes (widest at the cheeks, small rounded chin)
@@ -406,8 +409,15 @@ def arms(c: dict[str, object], cid: str, pose: str) -> str:
 
 
 # -------------------------------------------------------------------- face
-def eyes(c: dict[str, object], cid: str, expr: str) -> str:
+def eyes(c: dict[str, object], cid: str, expr: str,
+         blink: float = 0.0) -> str:
+    """Eye whites, iris and crease. `blink` 0..1 drops a skin lid over the eye
+    (1 = shut), and an angry face keeps the lids 35% down."""
     iris_y = 566
+    lid = max(0.0, min(1.0, blink))
+    if expr == "angry":
+        lid = max(lid, 0.35)
+    top, bottom = 542.0, 602.0
     out = ""
     for cx in (478, 602):
         out += f"""
@@ -418,6 +428,15 @@ def eyes(c: dict[str, object], cid: str, expr: str) -> str:
     <path d="M{cx - 41} 568 Q{cx} 538 {cx + 41} 568" fill="none"
           stroke="{c['brow']}" stroke-width="6" stroke-linecap="round"
           opacity="0.9"/>"""
+        if lid > 0.02:
+            ly = top + (bottom - top) * lid
+            cy = (top + ly) / 2
+            ry = max(1.5, (ly - top) / 2 + 1.5)
+            out += f"""
+    <ellipse cx="{cx}" cy="{cy:.1f}" rx="43" ry="{ry:.1f}" fill="{c['skin']}"/>
+    <path d="M{cx - 42} {ly:.1f} Q{cx} {ly + 9 * lid:.1f} {cx + 42} {ly:.1f}"
+          fill="none" stroke="{c['brow']}" stroke-width="6"
+          stroke-linecap="round" opacity="0.9"/>"""
     return out
 
 
@@ -429,6 +448,7 @@ def brows(c: dict[str, object], expr: str) -> str:
         "surprised": ("M432 484 Q478 460 524 478", "M556 478 Q602 460 648 484"),
         "worried": ("M436 520 Q478 500 524 484", "M556 484 Q602 500 644 520"),
         "thinking": ("M432 486 Q478 466 524 480", "M556 508 Q602 494 644 512"),
+        "angry": ("M436 494 Q482 502 526 532", "M554 532 Q598 502 644 494"),
     }
     left, right = paths.get(expr, paths["neutral"])
     return f"""
@@ -438,9 +458,22 @@ def brows(c: dict[str, object], expr: str) -> str:
           stroke-linecap="round"/>"""
 
 
-def mouth(expr: str, c: dict[str, object]) -> str:
+def mouth(expr: str, c: dict[str, object], jaw: float = 0.0) -> str:
+    """`jaw` 0..1 opens the mouth for talking; 0 keeps the drawn expression."""
     dark = (str(c["lip"]) if c.get("lip")
             else mix(str(c["skin"]), "#4A2418", 0.85))
+    if jaw > 0.04:
+        w = 24 + 7 * jaw
+        h = 9 + 30 * jaw
+        cy = 694 + h * 0.35
+        return (f'<ellipse cx="540" cy="{cy:.1f}" rx="{w:.1f}" ry="{h:.1f}" '
+                f'fill="{dark}"/>'
+                f'<path d="M{540 - w * 0.55:.1f} {694 + h * 0.1:.1f} '
+                f'L{540 + w * 0.55:.1f} {694 + h * 0.1:.1f}" '
+                f'stroke="#FFFFFF" stroke-width="{2.5 + 2 * jaw:.1f}" '
+                f'opacity="0.9" stroke-linecap="round"/>'
+                f'<ellipse cx="540" cy="{694 + h * 1.05:.1f}" rx="{w * 0.6:.1f}" '
+                f'ry="{h * 0.35:.1f}" fill="{mix(dark, "#8C3A34", 0.55)}"/>')
     shapes = {
         "neutral": f'<path d="M508 694 Q540 704 572 694" fill="none" '
                    f'stroke="{dark}" stroke-width="9" stroke-linecap="round"/>',
@@ -453,6 +486,10 @@ def mouth(expr: str, c: dict[str, object]) -> str:
                    f'stroke="{dark}" stroke-width="9" stroke-linecap="round"/>',
         "thinking": f'<path d="M512 698 Q540 688 568 698" fill="none" '
                     f'stroke="{dark}" stroke-width="9" stroke-linecap="round"/>',
+        "angry": f'<path d="M504 696 Q540 706 576 696" fill="none" '
+                 f'stroke="{dark}" stroke-width="11" stroke-linecap="round"/>'
+                 f'<path d="M520 712 Q540 704 560 712" fill="none" '
+                 f'stroke="{dark}" stroke-width="5" opacity="0.7"/>',
     }
     return shapes.get(expr, shapes["neutral"])
 
@@ -686,7 +723,8 @@ def hair(cid: str, c: dict[str, object]) -> str:
   </g>{extra}"""
 
 
-def head(cid: str, c: dict[str, object], expr: str) -> str:
+def head(cid: str, c: dict[str, object], expr: str,
+         blink: float = 0.0, jaw: float = 0.0) -> str:
     blush = mix(str(c["skin"]), "#D9694A", 0.5)
     return f"""
   <g id="head">
@@ -712,11 +750,11 @@ def head(cid: str, c: dict[str, object], expr: str) -> str:
     {nose(c, cid)}
     {beard(c, expr)}
     {mustache(c)}
-    {'<g transform="translate(0,10)">' + mouth(expr, c) + '</g>'
-     if c.get("beard") else mouth(expr, c)}
+    {'<g transform="translate(0,10)">' + mouth(expr, c, jaw) + '</g>'
+     if c.get("beard") else mouth(expr, c, jaw)}
     {wrinkles(c)}
     {brows(c, expr)}
-    {eyes(c, cid, expr)}
+    {eyes(c, cid, expr, blink)}
     {glasses(c)}
     {adorn(c)}
   </g>"""
@@ -728,7 +766,7 @@ def markup(char_id: str, expression: str = "neutral", pose: str = "idle") -> str
         raise ValueError(f"unknown reference character: {char_id}")
     c = CHARACTERS[char_id]
     expr = EXPR_ALIASES.get(expression, expression)
-    if expr not in {"neutral", "smile", "surprised", "worried", "thinking"}:
+    if expr not in EXPRESSIONS:
         expr = "neutral"
     pose = POSE_ALIASES.get(pose, pose)
     if pose not in {"idle", "wave", "point", "think"}:

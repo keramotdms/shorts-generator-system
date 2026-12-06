@@ -551,13 +551,21 @@ def arm_pose(pose: str, base: int) -> tuple[tuple[int, int], tuple[int, int]]:
     return (base + 16, 884), (base + 10, 992)
 
 
-def arm_joints(c: dict[str, object], pose: str):
+def arm_joints(c: dict[str, object], pose: str, anim: dict | None = None):
+    """Shoulder, elbow and wrist for both arms. `anim` may override either arm
+    with absolute (elbow, wrist) points so a clip can animate a gesture."""
+    a = anim or {}
     sex = str(c.get("sex") or "m")
     off = SHOULDER_OFFSET.get(sex, 140)
     sl, sr = (540 - off, 690), (540 + off, 690)
     relb, rwrist = arm_pose(pose, sr[0])
-    return (sl, (sl[0] - 16, 884), (sl[0] - 10, 992),
-            sr, relb, rwrist)
+    left = ((sl[0] - 16, 884), (sl[0] - 10, 992))
+    right = (relb, rwrist)
+    if a.get("arm_l"):
+        left = a["arm_l"]
+    if a.get("arm_r"):
+        right = a["arm_r"]
+    return (sl, left[0], left[1], sr, right[0], right[1])
 
 
 def _joint_offsets(pts, widths):
@@ -605,7 +613,8 @@ def arm_shape(sh, el, wr, widths) -> str:
     return d + " Z"
 
 
-def sleeves(cid: str, c: dict[str, object], pose: str, kind: str) -> str:
+def sleeves(cid: str, c: dict[str, object], pose: str, kind: str,
+            anim: dict | None = None) -> str:
     """Each arm is one filled silhouette drawn behind the torso, so the
     shoulder merges into the body with no cap seam. Long sleeves are cloth to
     the wrist; the saree blouse and kurti show a bare arm below a clipped
@@ -618,7 +627,7 @@ def sleeves(cid: str, c: dict[str, object], pose: str, kind: str) -> str:
     sex = str(c.get("sex") or "m")
     long_sleeve = kind not in ("saree", "kurti", "tee")
     end_y = {"saree": 796, "kurti": 884}.get(kind, 0)
-    sl, el_l, wr_l, sr, el_r, wr_r = arm_joints(c, pose)
+    sl, el_l, wr_l, sr, el_r, wr_r = arm_joints(c, pose, anim)
     w_long = ARM_WIDTHS.get(sex, (46, 36, 23))
     arms = (("l", sl, el_l, wr_l), ("r", sr, el_r, wr_r))
     out = []
@@ -628,8 +637,8 @@ def sleeves(cid: str, c: dict[str, object], pose: str, kind: str) -> str:
         if long_sleeve:
             out.append(f'<path d="{d}" fill="{cloth}"/>')
             out.append(f'<path d="{d}" fill="none" '
-                       f'stroke="{rc.mix(str(cloth), "#000000", 0.3)}" '
-                       f'stroke-width="2.5" opacity="0.4"/>')
+                       f'stroke="{rc.mix(str(cloth), "#000000", 0.34)}" '
+                       f'stroke-width="3.5" opacity="0.55"/>')
             out.append(f'<clipPath id="armclip-{cid}-{side}"><path d="{d}"/>'
                        f'</clipPath>')
             out.append(f'<g clip-path="url(#armclip-{cid}-{side})">'
@@ -646,7 +655,7 @@ def sleeves(cid: str, c: dict[str, object], pose: str, kind: str) -> str:
         else:
             out.append(f'<path d="{d}" fill="{skin}"/>')
             out.append(f'<path d="{d}" fill="none" stroke="{skin_dark}" '
-                       f'stroke-width="2.5" opacity="0.35"/>')
+                       f'stroke-width="3" opacity="0.45"/>')
             out.append(f'<clipPath id="armclip-{cid}-{side}"><path d="{d}"/>'
                        f'</clipPath>')
             out.append(f'<g clip-path="url(#armclip-{cid}-{side})">'
@@ -684,30 +693,35 @@ def sleeves(cid: str, c: dict[str, object], pose: str, kind: str) -> str:
     return "\n".join(out)
 
 
-def hands(c: dict[str, object], cid: str, pose: str, kind: str) -> str:
+def hands(c: dict[str, object], cid: str, pose: str, kind: str,
+          anim: dict | None = None) -> str:
     """Hands follow the forearm line: hanging hands point down, a raised arm
     points along the forearm. Long sleeves get a cuff laid across the wrist."""
     cloth = str(c.get("blouse") or c["cloth"]) if kind == "saree" else c["cloth"]
     hs = HAND_S
-    sl, el_l, wr_l, sr, el_r, wr_r = arm_joints(c, pose)
+    sl, el_l, wr_l, sr, el_r, wr_r = arm_joints(c, pose, anim)
     long_sleeve = kind not in ("saree", "kurti", "tee")
 
     def ang(el, wr) -> float:
         return math.degrees(math.atan2(wr[1] - el[1], wr[0] - el[0])) + 90
 
-    out = [f'<g transform="translate({wr_l[0]} {wr_l[1]}) '
-           f'rotate({ang(el_l, wr_l):.0f}) scale({-hs} {hs})">'
-           f'{rc.hand_open(0, 0, 0, c, cid, cuff=False)}</g>']
-    hand = rc.hand_point if pose == "point" else rc.hand_open
-    out.append(f'<g transform="translate({wr_r[0]} {wr_r[1]}) '
-               f'rotate({ang(el_r, wr_r):.0f}) scale({hs})">'
-               f'{hand(0, 0, 0, c, cid, cuff=False)}</g>')
+    out: list[str] = []
     gold = str(c.get("gold") or "")
     for el, wr in ((el_l, wr_l), (el_r, wr_r)):
         dx, dy = wr[0] - el[0], wr[1] - el[1]
         ln = math.hypot(dx, dy) or 1.0
         ux, uy = dx / ln, dy / ln
         a = math.degrees(math.atan2(dy, dx))
+        if long_sleeve:
+            # cuff sits on the sleeve, behind the hand, so no line crosses a palm
+            cx, cy = wr[0] - ux * 26, wr[1] - uy * 26
+            out.append(f'<ellipse cx="{cx:.0f}" cy="{cy:.0f}" rx="30" ry="11" '
+                       f'fill="{cloth}" transform="rotate({a:.0f} '
+                       f'{cx:.0f} {cy:.0f})"/>'
+                       f'<path d="M{cx - uy * 30:.0f} {cy + ux * 30:.0f} '
+                       f'L{cx + uy * 30:.0f} {cy - ux * 30:.0f}" '
+                       f'stroke="{rc.mix(str(cloth), "#000000", 0.3)}" '
+                       f'stroke-width="3" opacity="0.35"/>')
         if gold:
             # thin bangles stacked on the wrist
             for back, rx, ry, sw in ((30, 26, 9, 7), (44, 24, 8, 6)):
@@ -716,28 +730,22 @@ def hands(c: dict[str, object], cid: str, pose: str, kind: str) -> str:
                            f'ry="{ry}" fill="none" stroke="{gold}" '
                            f'stroke-width="{sw}" transform="rotate({a + 90:.0f} '
                            f'{cx:.0f} {cy:.0f})"/>')
-    if long_sleeve:
-        for (el, wr), rot in (((el_l, wr_l), 0), ((el_r, wr_r), 0)):
-            dx, dy = wr[0] - el[0], wr[1] - el[1]
-            ln = math.hypot(dx, dy) or 1.0
-            ux, uy = dx / ln, dy / ln
-            cx, cy = wr[0] - ux * 26, wr[1] - uy * 26
-            a = math.degrees(math.atan2(dy, dx))
-            out.append(f'<ellipse cx="{cx:.0f}" cy="{cy:.0f}" rx="38" ry="13" '
-                       f'fill="{cloth}" transform="rotate({a:.0f} '
-                       f'{cx:.0f} {cy:.0f})"/>'
-                       f'<path d="M{cx - uy * 34:.0f} {cy + ux * 34:.0f} '
-                       f'L{cx + uy * 34:.0f} {cy - ux * 34:.0f}" '
-                       f'stroke="{rc.mix(str(cloth), "#000000", 0.3)}" '
-                       f'stroke-width="3" opacity="0.4"/>')
+    out.append(f'<g transform="translate({wr_l[0]} {wr_l[1]}) '
+               f'rotate({ang(el_l, wr_l):.0f}) scale({-hs} {hs})">'
+               f'{rc.hand_open(0, 0, 0, c, cid, cuff=False)}</g>')
+    hand = rc.hand_point if pose == "point" else rc.hand_open
+    out.append(f'<g transform="translate({wr_r[0]} {wr_r[1]}) '
+               f'rotate({ang(el_r, wr_r):.0f}) scale({hs})">'
+               f'{hand(0, 0, 0, c, cid, cuff=False)}</g>')
     return "\n".join(out)
 
 
 # -------------------------------------------------------------- accessories
-def wrist_items(c: dict[str, object], pose: str) -> str:
+def wrist_items(c: dict[str, object], pose: str,
+                anim: dict | None = None) -> str:
     if not c.get("watch"):
         return ""
-    _, _, wr_l, _, _, _ = arm_joints(c, pose)
+    _, _, wr_l, _, _, _ = arm_joints(c, pose, anim)
     lx, ly = wr_l[0], wr_l[1] - 24
     return (f'<g id="watch" transform="translate({lx} {ly}) rotate(-8)">'
             f'<rect x="-18" y="-10" width="36" height="20" rx="5" '
@@ -772,41 +780,61 @@ def forehead_mark(c: dict[str, object]) -> str:
 
 # ------------------------------------------------------------------ markup
 def markup(char_id: str, expression: str = "neutral",
-           pose: str = "idle") -> str:
+           pose: str = "idle", anim: dict | None = None) -> str:
+    """`anim` carries one animation frame:
+        bob        upper-body rise in px (feet stay planted)
+        figure     (dx, dy) shift of the whole figure, for a hop or a step
+        head       (dx, dy, degrees) head offset and tilt on the neck
+        blink      0..1 eyelid, jaw 0..1 mouth opening
+        arm_l      (elbow, wrist) absolute points for the left arm
+        arm_r      (elbow, wrist) absolute points for the right arm
+    """
+    a = dict(anim or {})
     c = look(char_id)
     sex = str(c.get("sex") or "m")
     kind = str(c.get("garment") or "shirt")
     hem, flare = HEMS[kind], FLARE[kind]
     expr = rc.EXPR_ALIASES.get(expression, expression)
-    if expr not in {"neutral", "smile", "surprised", "worried", "thinking"}:
+    if expr not in rc.EXPRESSIONS:
         expr = "neutral"
-    parts = [rc.defs(char_id, c), body_defs(char_id, hem, flare, sex, kind)]
-    parts.append(shoes(str(c.get("shoes") or "formal"), c))
+    bob = float(a.get("bob", 0.0))
+    fdx, fdy = a.get("figure", (0.0, 0.0))
+    hdx, hdy, hrot = a.get("head", (0.0, 0.0, 0.0))
+    blink = float(a.get("blink", 0.0))
+    jaw = float(a.get("jaw", 0.0))
+    head_tf = (f'translate({hdx:.2f} {hdy:.2f}) rotate({hrot:.2f} 540 618) '
+               f'{HEAD_ANCHOR}')
+    head = f'<g transform="{head_tf}">{rc.head(char_id, c, expr, blink, jaw)}</g>'
+    hair = f'<g transform="{head_tf}">{rc.hair(char_id, c)}</g>'
+
+    lower = [shoes(str(c.get("shoes") or "formal"), c)]
     if kind != "saree":
-        parts.append(trousers(char_id, c, kind))
+        lower.append(trousers(char_id, c, kind))
+    else:
+        lower.append(saree_skirt(char_id, c))
+    upper = [neck_markup(c), head,
+             # arms sit behind the torso so the shoulder is one silhouette
+             sleeves(char_id, c, pose, kind, a),
+             torso(char_id, c, kind),
+             collar(c, kind)]
     if kind == "saree":
-        parts.append(saree_skirt(char_id, c))
-    parts.append(neck_markup(c))
-    parts.append(f'<g transform="{HEAD_ANCHOR}">{rc.head(char_id, c, expr)}</g>')
-    # arms sit behind the torso so the shoulder is one continuous silhouette
-    parts.append(sleeves(char_id, c, pose, kind))
-    parts.append(torso(char_id, c, kind))
-    parts.append(collar(c, kind))
-    if kind == "saree":
-        parts.append(pallu(char_id, c))
+        upper.append(pallu(char_id, c))
     if kind == "kurti" and c.get("dupatta"):
-        parts.append(dupatta(char_id, c))
-    parts.append(chest_jewellery(c))
-    parts.append(hands(c, char_id, pose, kind))
-    parts.append(wrist_items(c, pose))
-    parts.append(forehead_mark(c))
-    parts.append(f'<g transform="{HEAD_ANCHOR}">{rc.hair(char_id, c)}</g>')
-    return f'  <g id="fullbody">{"".join(parts)}</g>'
+        upper.append(dupatta(char_id, c))
+    upper += [chest_jewellery(c),
+              hands(c, char_id, pose, kind, a),
+              wrist_items(c, pose, a),
+              forehead_mark(c), hair]
+    return (f'  <g id="fullbody" transform="translate({fdx:.2f} {fdy:.2f})">'
+            f'{rc.defs(char_id, c)}{body_defs(char_id, hem, flare, sex, kind)}'
+            f'<g id="lower">{"".join(lower)}</g>'
+            f'<g id="upper" transform="translate(0 {-bob:.2f})">'
+            f'{"".join(upper)}</g></g>')
 
 
 def frame_svg(char_id: str, expression: str = "neutral",
-              pose: str = "idle") -> str:
-    return b.wrap_svg(markup(char_id, expression, pose))
+              pose: str = "idle", anim: dict | None = None) -> str:
+    return b.wrap_svg(markup(char_id, expression, pose, anim))
 
 
 def main() -> int:

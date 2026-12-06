@@ -183,17 +183,17 @@ def pc_role() -> str:
     return role if role in {"home", "office"} else "unknown"
 
 
-def ffmpeg_executable() -> Path | None:
-    """FFMPEG_PATH setting first, then defaults.json, then PATH."""
+def _first_tool(*, env_var: str, config_key: str, name: str) -> Path | None:
+    """Env var, then defaults.json, then PATH. Missing configured paths are skipped."""
     candidates: list[str] = []
-    env_value = os.environ.get("FFMPEG_PATH", "").strip()
+    env_value = os.environ.get(env_var, "").strip()
     if env_value:
         candidates.append(env_value)
     defaults = read_json(DEFAULTS_PATH, required=False) or {}
-    config_value = defaults.get("ffmpeg_path")
+    config_value = defaults.get(config_key)
     if config_value:
         candidates.append(str(config_value))
-    found = shutil.which("ffmpeg")
+    found = shutil.which(name)
     if found:
         candidates.append(found)
     for value in candidates:
@@ -203,6 +203,25 @@ def ffmpeg_executable() -> Path | None:
         if path.is_file():
             return path
     return None
+
+
+def _sibling_tool(other: Path | None, name: str) -> Path | None:
+    """The tool that ships in the same folder as the other one (ffmpeg + ffprobe)."""
+    if other is None:
+        return None
+    candidate = other.parent / f"{name}{other.suffix}"
+    return candidate if candidate.is_file() else None
+
+
+def ffmpeg_executable() -> Path | None:
+    """FFMPEG_PATH, then defaults.json, then PATH, then ffprobe's folder."""
+    path = _first_tool(env_var="FFMPEG_PATH", config_key="ffmpeg_path", name="ffmpeg")
+    if path is None:
+        path = _sibling_tool(
+            _first_tool(env_var="FFPROBE_PATH", config_key="ffprobe_path", name="ffprobe"),
+            "ffmpeg",
+        )
+    return path
 
 
 def ffmpeg_status() -> tuple[str, str]:
@@ -235,25 +254,14 @@ def require_ffmpeg() -> Path:
 
 
 def ffprobe_executable() -> Path | None:
-    """FFPROBE_PATH setting first, then defaults.json, then PATH."""
-    candidates: list[str] = []
-    env_value = os.environ.get("FFPROBE_PATH", "").strip()
-    if env_value:
-        candidates.append(env_value)
-    defaults = read_json(DEFAULTS_PATH, required=False) or {}
-    config_value = defaults.get("ffprobe_path")
-    if config_value:
-        candidates.append(str(config_value))
-    found = shutil.which("ffprobe")
-    if found:
-        candidates.append(found)
-    for value in candidates:
-        path = Path(os.path.expandvars(value))
-        if not path.is_absolute():
-            path = ROOT / path
-        if path.is_file():
-            return path
-    return None
+    """FFPROBE_PATH, then defaults.json, then PATH, then ffmpeg's folder."""
+    path = _first_tool(env_var="FFPROBE_PATH", config_key="ffprobe_path", name="ffprobe")
+    if path is None:
+        path = _sibling_tool(
+            _first_tool(env_var="FFMPEG_PATH", config_key="ffmpeg_path", name="ffmpeg"),
+            "ffprobe",
+        )
+    return path
 
 
 def ffprobe_status() -> tuple[str, str]:

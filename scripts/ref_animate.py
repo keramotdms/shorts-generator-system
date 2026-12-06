@@ -26,9 +26,10 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "scripts"))
 import ref_fullbody as fb  # noqa: E402
+import skill_lib as lib  # noqa: E402
 import svg_scene_builder as b  # noqa: E402
 
-FFMPEG = shutil.which("ffmpeg")
+FFMPEG = lib.ffmpeg_executable()
 TMP = ROOT / ".tmp" / "anim"
 OUT = ROOT / "assets" / "characters" / "anim"
 FPS = 12

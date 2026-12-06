@@ -21,6 +21,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "scripts"))
 import ref_fullbody as fb  # noqa: E402
+import skill_lib as lib  # noqa: E402
 import svg_scene_builder as b  # noqa: E402
 
 FONT = ROOT / "assets/fonts/noto-sans-bengali/NotoSansBengali-Variable.ttf"
@@ -60,7 +61,7 @@ CAST: list[tuple[str, str, str, str, str]] = [
      "নীল শার্ট, ঘড়ি, জুতা", "neutral"),
 ]
 
-FFMPEG = shutil.which("ffmpeg")
+FFMPEG = lib.ffmpeg_executable()
 
 
 def esc(text: str) -> str:

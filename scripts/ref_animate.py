@@ -292,6 +292,12 @@ def render_character(char_id: str) -> None:
 
 
 def main() -> int:
+    # The Windows console uses a legacy code page and cannot encode the Bangla
+    # clip labels, which killed a render mid-run; keep logging readable instead.
+    try:
+        sys.stdout.reconfigure(encoding="utf-8", errors="replace")
+    except (AttributeError, ValueError):  # pragma: no cover - old Python
+        pass
     cast = [cid for cid in fb.rc.CHARACTERS]
     targets = sys.argv[1:] or ["ref-young"]
     for cid in targets:

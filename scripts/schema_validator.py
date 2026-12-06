@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
 """Tiny stdlib JSON Schema validator for the six project schemas.
 
-Supports: type, required, properties, items, enum, minLength, minimum,
-maximum, minItems, maxItems and pattern. No external packages.
+Supports: type, required, properties, items, enum, const, minLength, minimum,
+maximum, minItems, maxItems, pattern and if/then/else. No external packages.
 """
 
 from __future__ import annotations
@@ -46,6 +46,9 @@ def validate(instance: Any, schema: dict[str, Any], path: str = "$") -> list[str
     if "enum" in schema and instance not in schema["enum"]:
         errors.append(f"{path}: value {instance!r} not in {schema['enum']}")
 
+    if "const" in schema and instance != schema["const"]:
+        errors.append(f"{path}: value {instance!r} does not equal const {schema['const']!r}")
+
     if isinstance(instance, str):
         if "minLength" in schema and len(instance) < schema["minLength"]:
             errors.append(f"{path}: shorter than minLength {schema['minLength']}")
@@ -74,6 +77,12 @@ def validate(instance: Any, schema: dict[str, Any], path: str = "$") -> list[str
         for key, sub_schema in schema.get("properties", {}).items():
             if key in instance:
                 errors += validate(instance[key], sub_schema, f"{path}.{key}")
+
+    if "if" in schema:
+        matched = not validate(instance, schema["if"], path)
+        branch = schema.get("then" if matched else "else")
+        if branch:
+            errors += validate(instance, branch, path)
     return errors
 
 

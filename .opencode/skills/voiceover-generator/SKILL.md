@@ -53,6 +53,7 @@ Generates natural speech audio and word timings.
   "language": "bn",
   "title": "টাকা ছাড়াই সাইড হাসল",
   "hook": "আপনার পকেটে টাকা না থাকলেও শুরু করা যায়",
+  "video_type": "shorts",
   "total_duration_sec": 40,
   "scenes": [
     {

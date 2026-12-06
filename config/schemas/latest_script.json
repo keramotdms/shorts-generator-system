@@ -1,14 +1,16 @@
 {
   "$schema": "http://json-schema.org/draft-07/schema#",
   "$id": "latest_script.json",
-  "title": "Shorts script",
+  "title": "Video script",
+  "description": "A script is either a Short (video_type 'shorts', at most 130 s) or long-form (video_type 'long', at least 300 s).",
   "type": "object",
-  "required": ["language", "title", "hook", "total_duration_sec", "scenes"],
+  "required": ["language", "title", "hook", "video_type", "total_duration_sec", "scenes"],
   "properties": {
     "language": {"type": "string", "enum": ["bn", "en"]},
     "title": {"type": "string", "minLength": 3},
     "hook": {"type": "string", "minLength": 5},
-    "total_duration_sec": {"type": "number", "minimum": 30, "maximum": 60},
+    "video_type": {"type": "string", "enum": ["shorts", "long"]},
+    "total_duration_sec": {"type": "number", "minimum": 30},
     "scenes": {
       "type": "array",
       "minItems": 3,
@@ -25,9 +27,12 @@
             "maxItems": 2,
             "items": {"type": "string", "minLength": 1}
           },
-          "duration_sec": {"type": "number", "minimum": 1, "maximum": 15}
+          "duration_sec": {"type": "number", "minimum": 1, "maximum": 30}
         }
       }
     }
-  }
+  },
+  "if": {"properties": {"video_type": {"const": "long"}}, "required": ["video_type"]},
+  "then": {"properties": {"total_duration_sec": {"minimum": 300}}},
+  "else": {"properties": {"total_duration_sec": {"maximum": 130}}}
 }

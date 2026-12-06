@@ -85,6 +85,48 @@ def test_schemas() -> list[str]:
         problems = schema_validator.validate_file(name, target)
         if problems:
             errors.append(f"schema fixture {name}: " + "; ".join(problems))
+
+    # latest_script carries two modes: Shorts <=130 s, long-form >=300 s.
+    script_schema = schema_validator.load_schema("latest_script")
+
+    def script(total: float, video_type: str) -> dict:
+        return {
+            "language": "bn",
+            "title": "Title",
+            "hook": "Hook line",
+            "video_type": video_type,
+            "total_duration_sec": total,
+            "scenes": [
+                {
+                    "scene_number": i,
+                    "narration": "Line",
+                    "visual_prompt": "A valid visual prompt",
+                    "highlight_words": ["Line"],
+                    "duration_sec": 10,
+                }
+                for i in (1, 2, 3)
+            ],
+        }
+
+    for video_type, total, should_pass in (
+        ("shorts", 130, True),
+        ("shorts", 131, False),
+        ("long", 300, True),
+        ("long", 299, False),
+    ):
+        problems = schema_validator.validate(script(total, video_type), script_schema)
+        verb = "pass" if should_pass else "fail"
+        if bool(problems) == should_pass:
+            errors.append(
+                f"latest_script {video_type} {total}s: expected {verb}, "
+                f"got {problems or 'pass'}"
+            )
+
+    missing_type = script(480, "long")
+    del missing_type["video_type"]
+    if not schema_validator.validate(missing_type, script_schema):
+        errors.append("latest_script: missing video_type should fail")
+
     return errors
 
 

@@ -166,6 +166,23 @@ def style_context() -> dict[str, Any]:
     }
 
 
+def pc_role() -> str:
+    """PC_ROLE from the environment, then .env, then 'unknown'."""
+    role = os.environ.get("PC_ROLE", "").strip().lower()
+    if not role:
+        env_path = ROOT / ".env"
+        if env_path.is_file():
+            for line in env_path.read_text(encoding="utf-8", errors="replace").splitlines():
+                text = line.strip()
+                if "=" not in text or text.startswith("#"):
+                    continue
+                key, value = text.split("=", 1)
+                if key.strip() == "PC_ROLE":
+                    role = value.strip().strip('"').strip("'").lower()
+                    break
+    return role if role in {"home", "office"} else "unknown"
+
+
 def ffmpeg_executable() -> Path | None:
     """FFMPEG_PATH setting first, then defaults.json, then PATH."""
     candidates: list[str] = []

@@ -99,16 +99,17 @@ def main() -> int:
     passed = 0
     blocked = 0
 
-    def record_result(output: str) -> None:
+    def record_result(output: str) -> bool:
         nonlocal passed, blocked
         results = [line.strip() for line in output.splitlines()
                    if line.strip().startswith(("PASS ", "BLOCKED "))]
         if not results:
-            return
+            return False
         if results[-1].startswith("PASS "):
             passed += 1
         else:
             blocked += 1
+        return True
 
     for folder in sorted(SKILLS.iterdir()):
         if not folder.is_dir():
@@ -134,9 +135,11 @@ def main() -> int:
         )
         output = result.stdout.strip()
         print(output)
-        record_result(output)
+        recorded = record_result(output)
         if result.returncode != 0 and "BLOCKED" not in output:
             errors.append(f"{skill}: self-test failed: {output or result.stderr.strip()}")
+        elif not recorded:
+            errors.append(f"{skill}: self-test produced no PASS/BLOCKED result")
 
     svg_test = subprocess.run(
         [sys.executable, str(ROOT / "scripts" / "svg_scene_builder.py"), "--self-test"],
@@ -146,9 +149,11 @@ def main() -> int:
     )
     svg_output = svg_test.stdout.strip()
     print(svg_output)
-    record_result(svg_output)
+    svg_recorded = record_result(svg_output)
     if svg_test.returncode != 0 and "BLOCKED" not in svg_output:
         errors.append(f"svg-scene-builder: self-test failed: {svg_output or svg_test.stderr.strip()}")
+    elif not svg_recorded:
+        errors.append("svg-scene-builder: self-test produced no PASS/BLOCKED result")
 
     expected_results = len(script_backed) + 1
     if passed + blocked != expected_results:
@@ -160,7 +165,7 @@ def main() -> int:
         for error in errors:
             print(" - " + error)
         return 1
-    print(f"PASS: {checked} skills validated, {passed} self-tests passed, {blocked} blocked")
+    print(f"PASS: {checked} skills validated | {passed} PASS, {blocked} BLOCKED, 0 FAIL")
     return 0
 
 

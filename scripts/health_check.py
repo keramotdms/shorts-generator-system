@@ -190,21 +190,25 @@ def check_python() -> None:
 
 def check_ffmpeg() -> None:
     """Verify the configured ffmpeg actually executes (FFMPEG_PATH is honored)."""
+    optional = pc_role() == "office"
+    absent = "INFO" if optional else "WARN"
+    suffix = " (optional on office PC)" if optional else ""
+
     status, detail = lib.ffmpeg_status()
     if status == "OK":
         report("PASS", f"ffmpeg runs: {detail}")
     else:
-        report("WARN", f"ffmpeg {status}: {detail}")
+        report(absent, f"ffmpeg {status}: {detail}{suffix}")
 
     status, detail = lib.ffprobe_status()
     if status == "OK":
         report("PASS", f"ffprobe runs: {detail}")
     else:
-        report("WARN", f"ffprobe {status}: {detail}")
+        report(absent, f"ffprobe {status}: {detail}{suffix}")
 
 
-def ffmpeg_usable() -> tuple[bool, str]:
-    """True only when the configured ffmpeg actually executes."""
+def ffmpeg_usable() -> tuple[str, str]:
+    """Status and detail from the configured ffmpeg."""
     return lib.ffmpeg_status()
 
 
@@ -222,11 +226,14 @@ def check_blocked_skills() -> None:
     if not requires:
         return
     usable, detail = ffmpeg_usable()
-    if usable:
+    if usable == "OK":
         report("PASS", f"FFmpeg-required skills available: {len(requires)}")
         return
-    report("BLOCKED", f"{len(requires)} skills require ffmpeg and are BLOCKED (not FAIL): {detail}")
-    report("BLOCKED", "Blocked skills: " + ", ".join(requires))
+    report(
+        "INFO" if pc_role() == "office" else "BLOCKED",
+        f"{len(requires)} skills require ffmpeg and are BLOCKED (not FAIL): {detail}",
+    )
+    report("INFO" if pc_role() == "office" else "BLOCKED", "Blocked skills: " + ", ".join(requires))
 
 
 def check_dirs() -> None:

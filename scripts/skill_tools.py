@@ -935,6 +935,10 @@ def self_test(skill: str) -> int:
         print(f"PASS {skill}: {len(rigs)} studio rigs share one z-order and re-render identically")
         return 0
     elif skill in CHECKER_TARGETS:
+        probe_status, probe_detail = lib.ffprobe_status()
+        if probe_status == "MISSING" and lib.pc_role() == "office":
+            print(f"BLOCKED {skill}: ffprobe missing - {probe_detail}")
+            return 0
         for kind, schema_name, _stage, _pattern in CHECKER_TARGETS[skill]:
             if kind in ("json", "characters"):
                 lib.validate_schema(schema_name, VALID / f"{schema_name}.json")

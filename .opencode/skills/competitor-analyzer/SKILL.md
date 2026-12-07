@@ -35,7 +35,7 @@ Compare three locally noted competitor Shorts against our own format and return 
 # Comparison criteria
 
 1. Score each competitor 0–10 for hook clarity, number specificity and Bangla naturalness.
-2. Compare only Shorts between 30 and 60 seconds; longer videos are excluded with a reason.
+2. Compare only Shorts of 30-130 seconds; longer videos are excluded with a reason.
 3. Require at least three noted competitors; two or fewer is a WARN.
 4. Name the single lowest-scoring dimension of our own format as the gap to copy.
 5. Never invent view counts; cite only numbers written in the manual notes.
@@ -85,7 +85,7 @@ Schema: `config/schemas/analysis.json`
 
 # Steps
 
-1. Load the 30–60 second limit and language from project-memory before opening the notes.
+1. Load the 30-130 second Shorts limit and language from project-memory before opening the notes.
 2. Read research/competitor-notes.md and discard entries outside the length limit.
 3. Score the remaining entries on hook clarity, number specificity and Bangla naturalness.
 4. Compare the averages to our current style bible format and name one gap.

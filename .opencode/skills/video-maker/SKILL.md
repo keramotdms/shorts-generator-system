@@ -35,7 +35,7 @@ Renders vertical scene videos.
 
 # Steps
 1. Open `projects/<project>/05-scene/collection.json` and require matching `scene_images[]` and `scenes[]` arrays.
-2. For each image path, confirm the PNG exists at 1080x1920; stop on the first missing file.
+2. For each image path, confirm the PNG exists at the frame size for the project's `video_type` (1080x1920 for `shorts`, 1920x1080 for `long`); stop on the first missing file.
 3. Use the matching script scene's duration_sec, clamped to 1-15 seconds, when encoding the still into an MP4.
 4. Write each clip to the exact name in `scenes[]` under `projects/<project>/06-video/scenes/`.
 5. Probe every produced clip and save dimensions, duration and filenames to `projects/<project>/06-video/video-maker-report.json`.

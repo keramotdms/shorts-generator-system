@@ -36,8 +36,8 @@ Optimizes render settings and file size.
 - Format `json_utf8`: `projects/<project>/07-edit/render-export-optimizer.json`
 
 # Steps
-1. Take `projects/<project>/07-edit/captioned.mp4` as the source and read target length from `config/channel.json` through project-memory.
-2. Encode H.264 with CRF 23, preset veryfast, yuv420p and AAC audio; keep 1080x1920.
+1. Read `projects/<project>/02-script/latest_script.json` for `video_type`, then take `projects/<project>/07-edit/captioned.mp4` as the source.
+2. Encode H.264 High profile with CRF 23, preset veryfast, yuv420p and AAC 48 kHz. Keep 1080x1920 for `shorts` (at most 130 s); for `long` use 1920x1080 (at least 300 s) and never crop or upscale the source.
 3. Write the one canonical deliverable to `projects/<project>/08-final-test/final-video.mp4`; never create a second final file elsewhere.
 4. Probe the result and require one video stream, one audio stream and duration equal to the source within 0.20 seconds.
 5. Record source bytes, output bytes, codec settings and `canonical_path` in `projects/<project>/07-edit/render-export-optimizer.json`.

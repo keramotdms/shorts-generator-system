@@ -40,7 +40,7 @@ Shorten a rough cut by trimming two halves of the source video and concatenating
 2. Trim the source at its measured midpoint, keeping the first 45% and the segment starting at 50%.
 3. Target an output duration of about 90% of the input duration.
 4. Re-encode with libx264 preset veryfast and pixel format yuv420p for Shorts compatibility.
-5. Verify the result with ffprobe and require duration between 1 and 60 seconds.
+5. Verify the result with ffprobe and require 1-130 seconds for `shorts` or at least 300 seconds for `long`.
 
 # Output format (short example)
 

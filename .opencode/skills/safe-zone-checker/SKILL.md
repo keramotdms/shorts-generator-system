@@ -34,7 +34,7 @@ Checks captions stay inside platform safe zones.
 
 # Steps
 1. Load `projects/<project>/07-edit/captions.json` and validate it against the captions schema; reject any block whose `end` precedes its `start`.
-2. Probe `projects/<project>/07-edit/captioned.mp4` and record the real 1080x1920 frame size.
+2. Probe `projects/<project>/07-edit/captioned.mp4` and record the real frame size (1080x1920 for `shorts`, 1920x1080 for `long`).
 3. Reserve a 72 px left/right inset and a 180 px top/bottom inset; test every caption box against those margins.
 4. Mark a caption WARN when two Bengali lines exceed 32 characters per line; keep ৳ amounts intact.
 5. Write the margin measurements, WARN list and overall verdict to `projects/<project>/07-edit/safe-zone-checker.json`.

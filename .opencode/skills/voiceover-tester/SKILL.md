@@ -34,7 +34,7 @@ Checks voice clarity, speed and duration.
 
 # Steps
 1. Validate `projects/<project>/02-script/latest_script.json` and read its total_duration_sec.
-2. Probe `projects/<project>/03-voice/voiceover.mp3`; reject audio shorter than 30 seconds or longer than 60 seconds.
+2. Probe `projects/<project>/03-voice/voiceover.mp3` and read `video_type`; reject audio outside 30-130 seconds for `shorts` or below 300 seconds for `long`.
 3. Verify language `bn` metadata and flag misread Bengali numerals or spoken ৳ amounts in the listen notes.
 4. Compare word count against the 110-130 wpm Bangla range and mark too-fast delivery as WARN.
 5. Record measured seconds, WPM estimate and verdict in `projects/<project>/03-voice/voiceover-tester.json`.

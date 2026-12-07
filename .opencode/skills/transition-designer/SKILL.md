@@ -37,7 +37,7 @@ Designs scene transitions.
 1. Inspect adjacent shot boundaries in `projects/<project>/07-edit/rough-cut.mp4` using scene-change detection.
 2. Read the palette and tone from `config/style-bible.json`; use only those colours for an overlay wipe.
 3. Assign one of three classes — cut, fade or shape-wipe — and record the reason for each boundary.
-4. Keep every transition under 0.40 seconds so the 30-60 second runtime is preserved.
+4. Keep every transition under 0.40 seconds so the target runtime is preserved.
 5. Save frame numbers, chosen classes and duration budget to `projects/<project>/07-edit/transition-designer.json`.
 6. Re-open the report and assert the decision count equals the detected boundary count.
 

@@ -1,6 +1,7 @@
 # প্রথম ১ লাখ টাকা: ১২ মাসে জমানোর বাস্তব প্ল্যান
 
 - Language: `bn`
+- Type: long-form (`1920x1080`, at least 300 s)
 - Total: **480 s** (8:00)
 - Scenes: **38**
 

@@ -44,17 +44,17 @@ Turn `projects/<project>/02-script/latest_script.json` and `config/style-bible.j
 
 - Format `json_utf8`: `projects/<project>/05-scene/scenery-designer.json`
 - Format `svg_layered`: `assets/scenes/scenery/bedroom-night.svg`
-- Format `png_frame_1080x1920`: `assets/scenes/scenery/bedroom-night.png`
+- Format `png_frame`: `assets/scenes/scenery/bedroom-night.png`
 - Format `svg_layered`: `assets/scenes/scenery/study-desk.svg`
-- Format `png_frame_1080x1920`: `assets/scenes/scenery/study-desk.png`
+- Format `png_frame`: `assets/scenes/scenery/study-desk.png`
 - Format `svg_layered`: `assets/scenes/scenery/classroom.svg`
-- Format `png_frame_1080x1920`: `assets/scenes/scenery/classroom.png`
+- Format `png_frame`: `assets/scenes/scenery/classroom.png`
 - Format `svg_layered`: `assets/scenes/scenery/shop-interior.svg`
-- Format `png_frame_1080x1920`: `assets/scenes/scenery/shop-interior.png`
+- Format `png_frame`: `assets/scenes/scenery/shop-interior.png`
 - Format `svg_layered`: `assets/scenes/scenery/street-night.svg`
-- Format `png_frame_1080x1920`: `assets/scenes/scenery/street-night.png`
+- Format `png_frame`: `assets/scenes/scenery/street-night.png`
 - Format `svg_layered`: `assets/scenes/scenery/ceremony-hall.svg`
-- Format `png_frame_1080x1920`: `assets/scenes/scenery/ceremony-hall.png`
+- Format `png_frame`: `assets/scenes/scenery/ceremony-hall.png`
 
 # Output format (short example)
 ```json

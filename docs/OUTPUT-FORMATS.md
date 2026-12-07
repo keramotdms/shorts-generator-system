@@ -2,8 +2,10 @@
 
 One format profile per output. `config/output-formats.json` is the registry;
 `config/skill-contracts.json` binds every output path to exactly one profile.
-`scripts/format_validator.py` performs the checks. A skill may not write another
-format until its contract and SKILL.md Output section are changed first.
+`scripts/format_validator.py` performs the checks. A profile may declare
+`variants`; the validator selects one from the probed facts and merges its
+checks. A skill may not write another format until its contract and SKILL.md
+Output section are changed first.
 
 ## Profiles
 
@@ -13,15 +15,15 @@ format until its contract and SKILL.md Output section are changed first.
 | `markdown` | `.md` | utf-8 | no_bom=True, utf8=True, non_empty=True |
 | `jsonl` | `.jsonl` | utf-8 | valid_jsonl=True, no_bom=True, utf8=True |
 | `csv` | `.csv` | utf-8 | valid_csv=True, no_bom=True, utf8=True |
-| `mp3_voice` | `.mp3` | binary | ffprobe=True, container_in=['mp3'], audio_codec=mp3, sample_rate_in=[44100, 48000], channels_max=2, max_duration_sec=120 |
-| `wav_mix` | `.wav` | binary | ffprobe=True, container_in=['wav'], audio_codec_in=['pcm_s16le', 'pcm_s24le', 'pcm_f32le'], sample_rate=48000, channels_max=2, max_duration_sec=120 |
+| `mp3_voice` | `.mp3` | binary | ffprobe=True, container_in=['mp3'], audio_codec=mp3, sample_rate_in=[44100, 48000], channels_max=2; variant `shorts` (under 300 s) max_duration_sec=130, variant `long` (300 s or more) min_duration_sec=300 |
+| `wav_mix` | `.wav` | binary | ffprobe=True, container_in=['wav'], audio_codec_in=['pcm_s16le', 'pcm_s24le', 'pcm_f32le'], sample_rate=48000, channels_max=2; variant `shorts` (under 300 s) max_duration_sec=130, variant `long` (300 s or more) min_duration_sec=300 |
 | `srt` | `.srt` | utf-8 | valid_srt=True, no_bom=True, utf8=True |
 | `svg_layered` | `.svg` | utf-8 | valid_xml=True, root_svg=True, layer_groups_min=1, no_bom=True |
 | `png_transparent` | `.png` | binary | png_signature=True, width_min=1, height_min=1, alpha_allowed=True |
-| `png_frame_1080x1920` | `.png` | binary | png_signature=True, width=1080, height=1920, color_type_in=[2, 6] |
+| `png_frame` | `.png` | binary | png_signature=True, color_type_in=[2, 6]; variant `shorts-9x16` 1080x1920, variant `long-16x9` 1920x1080 |
 | `ttf_font` | `.ttf` | binary | font_signature=True |
-| `mp4_clip` | `.mp4` | binary | ffprobe=True, container=mp4, video_codec=h264, pixel_format=yuv420p, width=1080, height=1920, fps=30, audio_codec_in=['aac', 'none'], max_duration_sec=60 |
-| `mp4_final` | `.mp4` | binary | ffprobe=True, container=mp4, video_codec=h264, video_profile=High, pixel_format=yuv420p, width=1080, height=1920, fps=30, audio_codec=aac, audio_sample_rate=48000, faststart=True, max_duration_sec=60, max_duration_exclusive=True |
+| `mp4_clip` | `.mp4` | binary | ffprobe=True, container=mp4, video_codec=h264, pixel_format=yuv420p, fps=30, audio_codec_in=['aac', 'none']; variant `shorts-9x16` 1080x1920 max_duration_sec=130, variant `long-16x9` 1920x1080 |
+| `mp4_final` | `.mp4` | binary | ffprobe=True, container=mp4, video_codec=h264, video_profile=High, pixel_format=yuv420p, fps=30, audio_codec=aac, audio_sample_rate=48000, faststart=True; variant `shorts-9x16` 1080x1920 max_duration_sec=130, variant `long-16x9` 1920x1080 min_duration_sec=300 |
 
 ## Output path -> profile, writer and readers
 
@@ -50,17 +52,17 @@ format until its contract and SKILL.md Output section are changed first.
 | `assets/characters/mentor-01/preview.png` | `png_transparent` | character-designer | _(none in contracts)_ |
 | `assets/characters/props/props-sheet.png` | `png_transparent` | character-designer | _(none in contracts)_ |
 | `assets/characters/props/props-sheet.svg` | `svg_layered` | character-designer | _(none in contracts)_ |
-| `assets/scenes/scenery/bedroom-night.png` | `png_frame_1080x1920` | scenery-designer | _(none in contracts)_ |
+| `assets/scenes/scenery/bedroom-night.png` | `png_frame` | scenery-designer | _(none in contracts)_ |
 | `assets/scenes/scenery/bedroom-night.svg` | `svg_layered` | scenery-designer | _(none in contracts)_ |
-| `assets/scenes/scenery/ceremony-hall.png` | `png_frame_1080x1920` | scenery-designer | _(none in contracts)_ |
+| `assets/scenes/scenery/ceremony-hall.png` | `png_frame` | scenery-designer | _(none in contracts)_ |
 | `assets/scenes/scenery/ceremony-hall.svg` | `svg_layered` | scenery-designer | _(none in contracts)_ |
-| `assets/scenes/scenery/classroom.png` | `png_frame_1080x1920` | scenery-designer | _(none in contracts)_ |
+| `assets/scenes/scenery/classroom.png` | `png_frame` | scenery-designer | _(none in contracts)_ |
 | `assets/scenes/scenery/classroom.svg` | `svg_layered` | scenery-designer | _(none in contracts)_ |
-| `assets/scenes/scenery/shop-interior.png` | `png_frame_1080x1920` | scenery-designer | _(none in contracts)_ |
+| `assets/scenes/scenery/shop-interior.png` | `png_frame` | scenery-designer | _(none in contracts)_ |
 | `assets/scenes/scenery/shop-interior.svg` | `svg_layered` | scenery-designer | _(none in contracts)_ |
-| `assets/scenes/scenery/street-night.png` | `png_frame_1080x1920` | scenery-designer | _(none in contracts)_ |
+| `assets/scenes/scenery/street-night.png` | `png_frame` | scenery-designer | _(none in contracts)_ |
 | `assets/scenes/scenery/street-night.svg` | `svg_layered` | scenery-designer | _(none in contracts)_ |
-| `assets/scenes/scenery/study-desk.png` | `png_frame_1080x1920` | scenery-designer | _(none in contracts)_ |
+| `assets/scenes/scenery/study-desk.png` | `png_frame` | scenery-designer | _(none in contracts)_ |
 | `assets/scenes/scenery/study-desk.svg` | `svg_layered` | scenery-designer | _(none in contracts)_ |
 | `config/style-bible.json` | `json_utf8` | project-memory | branding-manager, character-designer, character-thinker-counter, color-grading-keeper, element-designer, intro-outro-manager, motion-graphic-editor, music-sfx-selector, narrator-voice, scenario-designer, stock-asset-finder, template-preset-manager, transition-designer, voiceover-organizer, watermark-logo-placer |
 | `projects/<project>/01-research/audience-persona-builder.json` | `json_utf8` | audience-persona-builder | copywriter, marketing-specialist |
@@ -112,17 +114,17 @@ format until its contract and SKILL.md Output section are changed first.
 | `projects/<project>/05-scene/element-designer.json` | `json_utf8` | element-designer | element-organizer |
 | `projects/<project>/05-scene/element-organizer.json` | `json_utf8` | element-organizer | animator |
 | `projects/<project>/05-scene/motion-graphic-designer.json` | `json_utf8` | motion-graphic-designer | scenario-designer |
-| `projects/<project>/05-scene/motion/mg-01.png` | `png_frame_1080x1920` | motion-graphic-designer | _(none in contracts)_ |
+| `projects/<project>/05-scene/motion/mg-01.png` | `png_frame` | motion-graphic-designer | _(none in contracts)_ |
 | `projects/<project>/05-scene/motion/mg-01.svg` | `svg_layered` | motion-graphic-designer | _(none in contracts)_ |
-| `projects/<project>/05-scene/motion/mg-02.png` | `png_frame_1080x1920` | motion-graphic-designer | _(none in contracts)_ |
+| `projects/<project>/05-scene/motion/mg-02.png` | `png_frame` | motion-graphic-designer | _(none in contracts)_ |
 | `projects/<project>/05-scene/motion/mg-02.svg` | `svg_layered` | motion-graphic-designer | _(none in contracts)_ |
-| `projects/<project>/05-scene/motion/mg-03.png` | `png_frame_1080x1920` | motion-graphic-designer | _(none in contracts)_ |
+| `projects/<project>/05-scene/motion/mg-03.png` | `png_frame` | motion-graphic-designer | _(none in contracts)_ |
 | `projects/<project>/05-scene/motion/mg-03.svg` | `svg_layered` | motion-graphic-designer | _(none in contracts)_ |
-| `projects/<project>/05-scene/motion/mg-04.png` | `png_frame_1080x1920` | motion-graphic-designer | _(none in contracts)_ |
+| `projects/<project>/05-scene/motion/mg-04.png` | `png_frame` | motion-graphic-designer | _(none in contracts)_ |
 | `projects/<project>/05-scene/motion/mg-04.svg` | `svg_layered` | motion-graphic-designer | _(none in contracts)_ |
-| `projects/<project>/05-scene/motion/mg-05.png` | `png_frame_1080x1920` | motion-graphic-designer | _(none in contracts)_ |
+| `projects/<project>/05-scene/motion/mg-05.png` | `png_frame` | motion-graphic-designer | _(none in contracts)_ |
 | `projects/<project>/05-scene/motion/mg-05.svg` | `svg_layered` | motion-graphic-designer | _(none in contracts)_ |
-| `projects/<project>/05-scene/motion/mg-06.png` | `png_frame_1080x1920` | motion-graphic-designer | _(none in contracts)_ |
+| `projects/<project>/05-scene/motion/mg-06.png` | `png_frame` | motion-graphic-designer | _(none in contracts)_ |
 | `projects/<project>/05-scene/motion/mg-06.svg` | `svg_layered` | motion-graphic-designer | _(none in contracts)_ |
 | `projects/<project>/05-scene/scene-plan.json` | `json_utf8` | scenario-designer | script-voice-character-collector, virtual-camera-planner |
 | `projects/<project>/05-scene/scenery-designer.json` | `json_utf8` | scenery-designer | scenario-designer |
@@ -195,9 +197,11 @@ format until its contract and SKILL.md Output section are changed first.
 
 ## Notes
 
-- `mp4_clip` covers scene clips, the rough cut and captioned video: H.264, yuv420p, 1080x1920, 30 fps.
-- `mp4_final` adds High profile, AAC 48 kHz, faststart `moov` atom and a duration under 60 s.
-- `png_transparent` covers character/scene renders; `png_frame_1080x1920` is the frame/thumbnail profile.
+- `mp4_clip` covers scene clips, the rough cut and captioned video: H.264, yuv420p, 30 fps. The `shorts-9x16` variant is 1080x1920 and at most 130 s; the `long-16x9` variant is 1920x1080 with no scene-level duration cap.
+- `mp4_final` adds High profile, AAC 48 kHz and faststart `moov`. The `shorts-9x16` variant is 1080x1920 and at most 130 s; the `long-16x9` variant is 1920x1080 and at least 300 s (5 minutes).
+- A profile with `variants` chooses one entry from the probed facts (`width`/`height` for PNG and video, or `duration_sec` for audio). A file that matches no variant fails with the list of accepted shapes.
+- `png_frame` covers both frames: `shorts-9x16` (1080x1920) and `long-16x9` (1920x1080).
+- `png_transparent` covers character/scene renders; `png_frame` is the frame/thumbnail profile.
 - `wav_mix`, `srt`, `csv` and `ttf_font` are defined for planned outputs; no current contract writes them yet.
 - On an office PC, an absent ffprobe produces INFO rather than FAIL for media profiles.
 - Style profiles are config inputs, not skill outputs: `config/style-profiles/<id>.json`, validated by `config/schemas/style-profile.json`. The legacy `assets/scenes/warm-desk-background.svg` and `assets/scenes/scene-warm-desk-smile.png` are kept as sample art but no contract writes them any more.

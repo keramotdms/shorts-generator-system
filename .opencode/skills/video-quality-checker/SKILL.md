@@ -33,7 +33,7 @@ Checks rendered scene quality.
 
 # Steps
 1. Enumerate MP4 files under `projects/<project>/06-video/scenes/` and probe each one individually.
-2. Require 1080x1920 pixels, yuv420p format and a duration from 1 to 15 seconds.
+2. Require the `video_type` frame (1080x1920 for `shorts`, 1920x1080 for `long`), yuv420p format and a scene duration from 1 to 15 seconds for `shorts` or 1 to 30 seconds for `long`.
 3. Reject a clip with a black first frame or an unexpected audio stream; note the exact filename.
 4. Compute average bitrate and flag any clip below 500 kbps as WARN.
 5. Write per-clip measurements and the worst-case verdict to `projects/<project>/06-video/video-quality-checker.json`.

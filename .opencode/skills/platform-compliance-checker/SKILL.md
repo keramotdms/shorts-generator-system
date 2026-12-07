@@ -31,9 +31,9 @@ Checks YouTube and Facebook rules.
 - Format `json_utf8`: `projects/<project>/08-final-test/platform-compliance-checker.json`
 
 # Steps
-1. Probe `projects/<project>/08-final-test/final-video.mp4` and confirm 1080x1920 frames with a 30-60 second runtime.
+1. Probe `projects/<project>/08-final-test/final-video.mp4` and read `video_type` from the script: `shorts` must be 1080x1920 and at most 130 s; `long` must be 1920x1080 and at least 300 s.
 2. Check the cover frame for captions inside the safe inset and record any crop risk.
-3. Verify H.264 video and AAC audio, the pair accepted by both YouTube Shorts and Facebook Reels.
+3. Verify H.264 video and AAC audio, the pair accepted by YouTube (Shorts at most 130 s, long-form 300 s or more) and Facebook Reels.
 4. Scan the script title for misleading claims and record any claim lacking a source as WARN.
 5. Write measured values, crop notes and an ALLOW/WARN/BLOCK verdict to `projects/<project>/08-final-test/platform-compliance-checker.json`.
 6. Assert the verdict string is one of those three allowed values.

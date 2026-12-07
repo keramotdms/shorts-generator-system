@@ -45,17 +45,17 @@ Turn `projects/<project>/02-script/latest_script.json`, `config/style-bible.json
 
 - Format `json_utf8`: `projects/<project>/05-scene/motion-graphic-designer.json`
 - Format `svg_layered`: `projects/<project>/05-scene/motion/mg-01.svg`
-- Format `png_frame_1080x1920`: `projects/<project>/05-scene/motion/mg-01.png`
+- Format `png_frame`: `projects/<project>/05-scene/motion/mg-01.png`
 - Format `svg_layered`: `projects/<project>/05-scene/motion/mg-02.svg`
-- Format `png_frame_1080x1920`: `projects/<project>/05-scene/motion/mg-02.png`
+- Format `png_frame`: `projects/<project>/05-scene/motion/mg-02.png`
 - Format `svg_layered`: `projects/<project>/05-scene/motion/mg-03.svg`
-- Format `png_frame_1080x1920`: `projects/<project>/05-scene/motion/mg-03.png`
+- Format `png_frame`: `projects/<project>/05-scene/motion/mg-03.png`
 - Format `svg_layered`: `projects/<project>/05-scene/motion/mg-04.svg`
-- Format `png_frame_1080x1920`: `projects/<project>/05-scene/motion/mg-04.png`
+- Format `png_frame`: `projects/<project>/05-scene/motion/mg-04.png`
 - Format `svg_layered`: `projects/<project>/05-scene/motion/mg-05.svg`
-- Format `png_frame_1080x1920`: `projects/<project>/05-scene/motion/mg-05.png`
+- Format `png_frame`: `projects/<project>/05-scene/motion/mg-05.png`
 - Format `svg_layered`: `projects/<project>/05-scene/motion/mg-06.svg`
-- Format `png_frame_1080x1920`: `projects/<project>/05-scene/motion/mg-06.png`
+- Format `png_frame`: `projects/<project>/05-scene/motion/mg-06.png`
 
 # Output format (short example)
 ```json
@@ -112,7 +112,7 @@ Turn `projects/<project>/02-script/latest_script.json`, `config/style-bible.json
 - `PROJECT=<project> python scripts/skill_tools.py motion-graphic-designer` → expected `PASS motion-graphic-designer: mg-01 <type> for scene N (…px, contrast …:1)` six times, `OUTPUT` lines for the 12 card files, then `PASS motion-graphic-designer: 6 hero cards over N scenes`.
 - Open `projects/<project>/05-scene/motion/mg-01.png` and one other card: the Bangla must read as real glyphs (not empty boxes), the panel must stay clear of the top 220px and bottom 420px bands, and the icon must match the card type.
 - `python scripts/schema_validator.py plan projects/<project>/05-scene/motion-graphic-designer.json` → expected no errors.
-- `python scripts/format_validator.py projects/<project>/05-scene/motion/mg-01.png png_frame_1080x1920` → expected `PASS`.
+- `python scripts/format_validator.py projects/<project>/05-scene/motion/mg-01.png png_frame` → expected `PASS`.
 - Checklist: context came from project-memory; no hex outside the style bible; no generated file lands inside a skill folder; `projects/_template/05-scene/motion/` is regenerated output and is not committed.
 
 # Depends on / feeds into

@@ -37,7 +37,7 @@ Plan local crops and caption adjustments for reposting one finished Short to two
 1. Plan at most two additional platforms beyond the primary one.
 2. Keep the 9:16 layout for Reels-style feeds and never stretch to 16:9.
 3. Move captions inward by 5% of width for platforms with right-side controls.
-4. Keep the original 30–60 second duration; do not add intro cards.
+4. Keep the source duration and aspect ratio; do not add intro cards.
 5. List only platforms present in config/channel.json.
 
 # Output format (short example)

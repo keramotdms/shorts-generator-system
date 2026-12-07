@@ -35,7 +35,7 @@ Finds bugs in the final video.
 # Steps
 1. Probe `projects/<project>/08-final-test/final-video.mp4` and reject a file with no moov atom, no video stream or zero duration.
 2. Read the attack notes in `projects/<project>/08-final-test/red-team.json` and `ruthless-team.json`; carry unresolved items forward.
-3. Check pixel dimensions, codec names and byte size against the 1080x1920 Shorts target.
+3. Check pixel dimensions, codec names and byte size against the `video_type` target (1080x1920 Shorts, 1920x1080 long-form).
 4. Rank findings as FAIL, WARN or INFO with the exact evidence path proving each one.
 5. Write the ranked list and final gate verdict to `projects/<project>/08-final-test/bug-finder.json`.
 6. Re-open the JSON and assert every FAIL entry has a non-empty evidence field.

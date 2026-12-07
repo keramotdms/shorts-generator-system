@@ -22,6 +22,46 @@ def split_paths(value: str) -> list[str]:
     return [part.strip() for part in value.split(" + ") if part.strip()]
 
 
+def test_variants(errors: list[str]) -> None:
+    """Media profiles pick a variant from probed facts, not from the path name."""
+    sys.path.insert(0, str(ROOT / "scripts"))
+    import format_validator
+
+    profiles = json.loads(FORMATS.read_text(encoding="utf-8")).get("profiles", {})
+
+    def choose(profile: str, facts: dict) -> dict | None:
+        return format_validator.select_variant(profiles[profile].get("variants", []), facts)
+
+    cases = [
+        ("mp4_final", {"width": 1080, "height": 1920, "duration_sec": 60}, "shorts-9x16"),
+        ("mp4_final", {"width": 1920, "height": 1080, "duration_sec": 480}, "long-16x9"),
+        ("mp4_final", {"width": 1280, "height": 720, "duration_sec": 480}, None),
+        ("mp4_clip", {"width": 1920, "height": 1080, "duration_sec": 15}, "long-16x9"),
+        ("mp4_clip", {"width": 1080, "height": 1920, "duration_sec": 15}, "shorts-9x16"),
+        ("mp3_voice", {"duration_sec": 46}, "shorts"),
+        ("mp3_voice", {"duration_sec": 480}, "long"),
+        ("wav_mix", {"duration_sec": 46}, "shorts"),
+        ("wav_mix", {"duration_sec": 480}, "long"),
+        ("png_frame", {"width": 1080, "height": 1920}, "shorts-9x16"),
+        ("png_frame", {"width": 1920, "height": 1080}, "long-16x9"),
+        ("png_frame", {"width": 1280, "height": 720}, None),
+    ]
+    for profile, facts, expected in cases:
+        variant = choose(profile, facts)
+        actual = variant.get("id") if variant else None
+        if actual != expected:
+            errors.append(f"{profile} {facts}: selected {actual!r}, expected {expected!r}")
+
+    shorts = choose("mp4_final", {"width": 1080, "height": 1920, "duration_sec": 60}) or {}
+    long = choose("mp4_final", {"width": 1920, "height": 1080, "duration_sec": 480}) or {}
+    if shorts.get("checks", {}).get("max_duration_sec") != 130:
+        errors.append("mp4_final shorts variant: expected a 130 s maximum")
+    if long.get("checks", {}).get("min_duration_sec") != 300:
+        errors.append("mp4_final long variant: expected a 300 s minimum")
+    if profiles.get("mp3_voice", {}).get("variants", [{}])[0].get("checks", {}).get("max_duration_sec") != 130:
+        errors.append("mp3_voice shorts variant: expected a 130 s maximum")
+
+
 def main() -> int:
     errors: list[str] = []
     contracts = json.loads(CONTRACTS.read_text(encoding="utf-8"))
@@ -87,6 +127,8 @@ def main() -> int:
     for path, values in sorted(by_path.items()):
         if len(values) > 1:
             errors.append(f"conflicting formats for {path}: {sorted(values)}")
+
+    test_variants(errors)
 
     print(f"Format audit: {len(skills)} skills, {total_outputs} outputs, {len(profiles)} profiles")
     if errors:

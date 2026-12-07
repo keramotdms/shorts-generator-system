@@ -652,17 +652,17 @@
       "format": {
         "projects/<project>/05-scene/scenery-designer.json": "json_utf8",
         "assets/scenes/scenery/bedroom-night.svg": "svg_layered",
-        "assets/scenes/scenery/bedroom-night.png": "png_frame_1080x1920",
+        "assets/scenes/scenery/bedroom-night.png": "png_frame",
         "assets/scenes/scenery/study-desk.svg": "svg_layered",
-        "assets/scenes/scenery/study-desk.png": "png_frame_1080x1920",
+        "assets/scenes/scenery/study-desk.png": "png_frame",
         "assets/scenes/scenery/classroom.svg": "svg_layered",
-        "assets/scenes/scenery/classroom.png": "png_frame_1080x1920",
+        "assets/scenes/scenery/classroom.png": "png_frame",
         "assets/scenes/scenery/shop-interior.svg": "svg_layered",
-        "assets/scenes/scenery/shop-interior.png": "png_frame_1080x1920",
+        "assets/scenes/scenery/shop-interior.png": "png_frame",
         "assets/scenes/scenery/street-night.svg": "svg_layered",
-        "assets/scenes/scenery/street-night.png": "png_frame_1080x1920",
+        "assets/scenes/scenery/street-night.png": "png_frame",
         "assets/scenes/scenery/ceremony-hall.svg": "svg_layered",
-        "assets/scenes/scenery/ceremony-hall.png": "png_frame_1080x1920"
+        "assets/scenes/scenery/ceremony-hall.png": "png_frame"
       }
     },
     "motion-graphic-designer": {
@@ -679,17 +679,17 @@
       "format": {
         "projects/<project>/05-scene/motion-graphic-designer.json": "json_utf8",
         "projects/<project>/05-scene/motion/mg-01.svg": "svg_layered",
-        "projects/<project>/05-scene/motion/mg-01.png": "png_frame_1080x1920",
+        "projects/<project>/05-scene/motion/mg-01.png": "png_frame",
         "projects/<project>/05-scene/motion/mg-02.svg": "svg_layered",
-        "projects/<project>/05-scene/motion/mg-02.png": "png_frame_1080x1920",
+        "projects/<project>/05-scene/motion/mg-02.png": "png_frame",
         "projects/<project>/05-scene/motion/mg-03.svg": "svg_layered",
-        "projects/<project>/05-scene/motion/mg-03.png": "png_frame_1080x1920",
+        "projects/<project>/05-scene/motion/mg-03.png": "png_frame",
         "projects/<project>/05-scene/motion/mg-04.svg": "svg_layered",
-        "projects/<project>/05-scene/motion/mg-04.png": "png_frame_1080x1920",
+        "projects/<project>/05-scene/motion/mg-04.png": "png_frame",
         "projects/<project>/05-scene/motion/mg-05.svg": "svg_layered",
-        "projects/<project>/05-scene/motion/mg-05.png": "png_frame_1080x1920",
+        "projects/<project>/05-scene/motion/mg-05.png": "png_frame",
         "projects/<project>/05-scene/motion/mg-06.svg": "svg_layered",
-        "projects/<project>/05-scene/motion/mg-06.png": "png_frame_1080x1920"
+        "projects/<project>/05-scene/motion/mg-06.png": "png_frame"
       }
     },
     "scenario-designer": {

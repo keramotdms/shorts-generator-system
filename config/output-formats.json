@@ -4,6 +4,7 @@
   "notes": [
     "One named profile per output format. A skill output declares exactly one profile in config/skill-contracts.json.",
     "The same output path must always resolve to the same profile, no matter which skill writes it.",
+    "A profile may declare `variants`; the validator selects one from the probed facts (width/height for frames and video, duration for audio) and merges its `checks` over the profile `checks`. A file that matches no variant fails with the accepted shapes.",
     "Checks are performed by scripts/format_validator.py using ffprobe for media and the Python standard library for text/SVG/PNG."
   ],
   "profiles": {
@@ -55,9 +56,20 @@
         "container_in": ["mp3"],
         "audio_codec": "mp3",
         "sample_rate_in": [44100, 48000],
-        "channels_max": 2,
-        "max_duration_sec": 120
-      }
+        "channels_max": 2
+      },
+      "variants": [
+        {
+          "id": "shorts",
+          "when": {"max_duration_exclusive": 300},
+          "checks": {"max_duration_sec": 130}
+        },
+        {
+          "id": "long",
+          "when": {"min_duration_sec": 300},
+          "checks": {"min_duration_sec": 300}
+        }
+      ]
     },
     "wav_mix": {
       "extension": ".wav",
@@ -67,9 +79,20 @@
         "container_in": ["wav"],
         "audio_codec_in": ["pcm_s16le", "pcm_s24le", "pcm_f32le"],
         "sample_rate": 48000,
-        "channels_max": 2,
-        "max_duration_sec": 120
-      }
+        "channels_max": 2
+      },
+      "variants": [
+        {
+          "id": "shorts",
+          "when": {"max_duration_exclusive": 300},
+          "checks": {"max_duration_sec": 130}
+        },
+        {
+          "id": "long",
+          "when": {"min_duration_sec": 300},
+          "checks": {"min_duration_sec": 300}
+        }
+      ]
     },
     "srt": {
       "extension": ".srt",
@@ -102,15 +125,25 @@
         "alpha_allowed": true
       }
     },
-    "png_frame_1080x1920": {
+    "png_frame": {
       "extension": ".png",
       "encoding": "binary",
       "checks": {
         "png_signature": true,
-        "width": 1080,
-        "height": 1920,
         "color_type_in": [2, 6]
-      }
+      },
+      "variants": [
+        {
+          "id": "shorts-9x16",
+          "when": {"width": 1080, "height": 1920},
+          "checks": {}
+        },
+        {
+          "id": "long-16x9",
+          "when": {"width": 1920, "height": 1080},
+          "checks": {}
+        }
+      ]
     },
     "ttf_font": {
       "extension": ".ttf",
@@ -127,12 +160,21 @@
         "container": "mp4",
         "video_codec": "h264",
         "pixel_format": "yuv420p",
-        "width": 1080,
-        "height": 1920,
         "fps": 30,
-        "audio_codec_in": ["aac", "none"],
-        "max_duration_sec": 60
-      }
+        "audio_codec_in": ["aac", "none"]
+      },
+      "variants": [
+        {
+          "id": "shorts-9x16",
+          "when": {"width": 1080, "height": 1920},
+          "checks": {"max_duration_sec": 130}
+        },
+        {
+          "id": "long-16x9",
+          "when": {"width": 1920, "height": 1080},
+          "checks": {}
+        }
+      ]
     },
     "mp4_final": {
       "extension": ".mp4",
@@ -143,15 +185,23 @@
         "video_codec": "h264",
         "video_profile": "High",
         "pixel_format": "yuv420p",
-        "width": 1080,
-        "height": 1920,
         "fps": 30,
         "audio_codec": "aac",
         "audio_sample_rate": 48000,
-        "faststart": true,
-        "max_duration_sec": 60,
-        "max_duration_exclusive": true
-      }
+        "faststart": true
+      },
+      "variants": [
+        {
+          "id": "shorts-9x16",
+          "when": {"width": 1080, "height": 1920},
+          "checks": {"max_duration_sec": 130}
+        },
+        {
+          "id": "long-16x9",
+          "when": {"width": 1920, "height": 1080},
+          "checks": {"min_duration_sec": 300}
+        }
+      ]
     }
   }
 }

@@ -111,13 +111,19 @@
     "video": {
       "length_sec": [
         30,
-        60
+        130
       ],
       "aspect_ratio": "9:16",
-      "resolution": "1080x1920"
+      "resolution": "1080x1920",
+      "long": {
+        "min_length_sec": 300,
+        "aspect_ratio": "16:9",
+        "resolution": "1920x1080"
+      }
     },
     "platforms": [
       "YouTube Shorts",
+      "YouTube",
       "Facebook Reels"
     ]
   }

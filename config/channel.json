@@ -3,12 +3,17 @@
   "language": "bn",
   "audience_location": "Bangladesh / Bangla-speaking",
   "video": {
-    "length_sec": [30, 60],
+    "length_sec": [30, 130],
     "aspect_ratio": "9:16",
-    "resolution": "1080x1920"
+    "resolution": "1080x1920",
+    "long": {
+      "min_length_sec": 300,
+      "aspect_ratio": "16:9",
+      "resolution": "1920x1080"
+    }
   },
   "editing_tool": "FFmpeg + Python",
-  "platforms": ["YouTube Shorts", "Facebook Reels"],
+  "platforms": ["YouTube Shorts", "YouTube", "Facebook Reels"],
   "brand": {
     "name": "TO BE DECIDED",
     "watermark_position": "top_left",

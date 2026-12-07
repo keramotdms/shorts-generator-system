@@ -247,7 +247,87 @@ def _check_font(path: Path, errors: list[str]) -> None:
         errors.append("missing TrueType/OpenType font signature")
 
 
-def _check_media(path: Path, profile: str, checks: dict[str, Any], errors: list[str], infos: list[str]) -> None:
+def _png_size(path: Path) -> tuple[int, int] | None:
+    with path.open("rb") as handle:
+        header = handle.read(24)
+    if len(header) < 24 or not header.startswith(PNG_SIGNATURE):
+        return None
+    return int.from_bytes(header[16:20], "big"), int.from_bytes(header[20:24], "big")
+
+
+def probe_facts(path: Path, checks: dict[str, Any], data: dict[str, Any] | None = None) -> dict[str, Any]:
+    """Size and/or duration used to choose one profile variant."""
+    if checks.get("png_signature"):
+        size = _png_size(path)
+        return {} if size is None else {"width": size[0], "height": size[1]}
+    if checks.get("ffprobe"):
+        if data is None:
+            data = probe(path)
+        videos = _streams(data, "video")
+        video = videos[0] if videos else {}
+        return {
+            "duration_sec": _duration(data),
+            "width": video.get("width"),
+            "height": video.get("height"),
+            "fps": _fps(video),
+        }
+    return {}
+
+
+def variant_matches(when: dict[str, Any], facts: dict[str, Any]) -> bool:
+    for key, expected in when.items():
+        if key == "min_duration_sec":
+            actual = facts.get("duration_sec")
+            if actual is None or float(actual) < float(expected):
+                return False
+        elif key == "max_duration_sec":
+            actual = facts.get("duration_sec")
+            if actual is None or float(actual) > float(expected):
+                return False
+        elif key == "max_duration_exclusive":
+            actual = facts.get("duration_sec")
+            if actual is None or float(actual) >= float(expected):
+                return False
+        elif key in {"width", "height"}:
+            if facts.get(key) is None or int(facts[key]) != int(expected):
+                return False
+        elif key == "fps":
+            if facts.get("fps") is None or float(facts["fps"]) != float(expected):
+                return False
+        else:
+            raise lib.SkillError(f"unknown variant condition {key!r}")
+    return True
+
+
+def select_variant(variants: list[dict[str, Any]], facts: dict[str, Any]) -> dict[str, Any] | None:
+    """First variant whose `when` conditions all match the probed facts."""
+    for variant in variants:
+        if variant_matches(variant.get("when", {}), facts):
+            return variant
+    return None
+
+
+def _variant_message(profile: str, variants: list[dict[str, Any]], facts: dict[str, Any]) -> str:
+    seen: list[str] = []
+    if "duration_sec" in facts:
+        seen.append(f"duration {float(facts['duration_sec']):.2f}s")
+    if facts.get("width") and facts.get("height"):
+        seen.append(f"{int(facts['width'])}x{int(facts['height'])}")
+    allowed = "; ".join(
+        f"{variant.get('id', '?')} ({', '.join(f'{key}={value}' for key, value in variant.get('when', {}).items())})"
+        for variant in variants
+    )
+    return f"{profile}: {', '.join(seen) or 'file'} matches no variant; expected one of {allowed}"
+
+
+def _check_media(
+    path: Path,
+    profile: str,
+    checks: dict[str, Any],
+    errors: list[str],
+    infos: list[str],
+    data: dict[str, Any] | None = None,
+) -> None:
     if not checks.get("ffprobe"):
         return
     if ffprobe_executable() is None:
@@ -257,11 +337,12 @@ def _check_media(path: Path, profile: str, checks: dict[str, Any], errors: list[
         else:
             errors.append(message + " (required on home PC)")
         return
-    try:
-        data = probe(path)
-    except (lib.SkillError, OSError, subprocess.SubprocessError, json.JSONDecodeError) as exc:
-        errors.append(str(exc))
-        return
+    if data is None:
+        try:
+            data = probe(path)
+        except (lib.SkillError, OSError, subprocess.SubprocessError, json.JSONDecodeError) as exc:
+            errors.append(str(exc))
+            return
 
     containers = _container(data)
     expected_container = checks.get("container")
@@ -335,10 +416,15 @@ def _check_media(path: Path, profile: str, checks: dict[str, Any], errors: list[
             errors.append(f"{audio.get('channels')} channels, maximum {channels_max}")
 
     maximum = checks.get("max_duration_sec")
+    duration = _duration(data)
+    minimum = checks.get("min_duration_sec")
+    if minimum:
+        floor = float(minimum)
+        if duration < floor:
+            errors.append(f"duration {duration:.2f}s is below the {floor:g}s minimum")
     if maximum:
-        duration = _duration(data)
         limit = float(maximum)
-        if duration > limit or (profile == "mp4_final" and checks.get("max_duration_exclusive") and duration >= limit):
+        if duration > limit or (checks.get("max_duration_exclusive") and duration >= limit):
             errors.append(f"duration {duration:.2f}s exceeds {limit:g}s")
 
 
@@ -356,6 +442,29 @@ def validate_file(path: Path, profile: str) -> tuple[list[str], list[str]]:
     expected = entry.get("extension")
     if expected and path.suffix.lower() != expected:
         errors.append(f"extension {path.suffix or '<none>'}, expected {expected}")
+
+    probed: dict[str, Any] | None = None
+    variants = entry.get("variants")
+    if isinstance(variants, list) and variants:
+        facts: dict[str, Any] = {}
+        if checks.get("ffprobe") and ffprobe_executable() is None:
+            # Without ffprobe the mode cannot be detected; _check_media only INFOs.
+            checks = {**checks, **variants[0].get("checks", {})}
+        else:
+            try:
+                if checks.get("ffprobe"):
+                    probed = probe(path)
+                facts = probe_facts(path, checks, probed)
+            except (lib.SkillError, OSError, subprocess.SubprocessError, json.JSONDecodeError) as exc:
+                return [str(exc)], []
+            if facts:
+                chosen = select_variant(variants, facts)
+                if chosen is None:
+                    return [_variant_message(profile, variants, facts)], []
+                checks = {**checks, **chosen.get("checks", {})}
+            # A PNG without a readable header keeps the base checks so _check_png
+            # reports the missing signature rather than a variant mismatch.
+
     if checks.get("valid_json"):
         _check_json(path, errors)
     if checks.get("valid_jsonl"):
@@ -374,7 +483,7 @@ def validate_file(path: Path, profile: str) -> tuple[list[str], list[str]]:
         errors.append("file is empty")
     if checks.get("no_bom") and not (checks.get("valid_json") or checks.get("valid_jsonl") or checks.get("valid_csv") or checks.get("valid_srt") or checks.get("valid_xml")):
         _text(path, errors, check_bom=True, check_utf8=False)
-    _check_media(path, profile, checks, errors, infos)
+    _check_media(path, profile, checks, errors, infos, probed)
     return errors, infos
 
 

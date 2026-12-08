@@ -7,6 +7,7 @@ import argparse
 import asyncio
 import json
 import re
+import subprocess
 import sys
 from pathlib import Path
 from typing import Any
@@ -17,6 +18,15 @@ except ImportError:
     sys.exit("edge-tts is not installed. Install it with: pip install edge-tts")
 
 ROOT = Path(__file__).resolve().parent.parent
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+
+import skill_lib as lib  # noqa: E402
+
+OUTPUT_RATE = 44100
+OUTPUT_CHANNELS = 1
+OUTPUT_BITRATE = "96k"
+
 DEFAULT_SCRIPT = ROOT / "scripts" / "latest_script.json"
 FALLBACK_SCRIPT = ROOT / "projects" / "_template" / "02-script" / "latest_script.json"
 
@@ -47,11 +57,19 @@ def load_script(path: Path) -> tuple[dict[str, Any], Path]:
 
 
 def build_segments(data: dict[str, Any]) -> list[dict[str, Any]]:
-    """Turn the hook and scene narrations into ordered spoken segments."""
+    """Turn the hook and scene narrations into ordered spoken segments.
+
+    A script may repeat the hook verbatim as scene 1 (the repo's own rule allows
+    that), and speaking both would say the opening line twice. When they match
+    after normalisation the hook is dropped and scene 1 carries the line.
+    """
     segments: list[dict[str, Any]] = []
 
     hook = str(data.get("hook", "")).strip()
-    if hook:
+    first_narration = ""
+    if data["scenes"]:
+        first_narration = str(data["scenes"][0].get("narration", "")).strip()
+    if hook and normalize(hook) != normalize(first_narration):
         segments.append({"scene_number": 0, "label": "hook", "text": hook})
 
     for index, scene in enumerate(data["scenes"], start=1):
@@ -249,6 +267,48 @@ def parse_args() -> argparse.Namespace:
     return parser.parse_args()
 
 
+def normalize_audio(audio_path: Path) -> tuple[int, int]:
+    """Re-encode to the mp3_voice profile rate/channel count when needed.
+
+    edge-tts streams its own 24 kHz mono mp3, which is not what the declared
+    ``mp3_voice`` profile accepts, so the file is resampled once with ffmpeg.
+    """
+    ffprobe = lib.ffprobe_executable()
+    if ffprobe is None:
+        raise SystemExit("FAIL ffprobe not found; cannot verify the voiceover stream")
+    probe = subprocess.run(
+        [
+            str(ffprobe), "-v", "error", "-select_streams", "a:0",
+            "-show_entries", "stream=sample_rate,channels",
+            "-of", "default=noprint_wrappers=1:nokey=1", str(audio_path),
+        ],
+        capture_output=True, text=True, check=False,
+    )
+    values = [line.strip() for line in probe.stdout.splitlines() if line.strip()]
+    if len(values) < 2:
+        raise SystemExit(f"FAIL could not read the stream of {audio_path}: {probe.stderr.strip()[-200:]}")
+    rate, channels = int(values[0]), int(values[1])
+    if rate == OUTPUT_RATE and channels == OUTPUT_CHANNELS:
+        return rate, channels
+
+    ffmpeg = lib.require_ffmpeg()
+    temp = audio_path.with_name(audio_path.stem + ".normalized.mp3")
+    result = subprocess.run(
+        [
+            str(ffmpeg), "-y", "-hide_banner", "-loglevel", "error",
+            "-i", str(audio_path),
+            "-ar", str(OUTPUT_RATE), "-ac", str(OUTPUT_CHANNELS),
+            "-c:a", "libmp3lame", "-b:a", OUTPUT_BITRATE, str(temp),
+        ],
+        capture_output=True, text=True, check=False,
+    )
+    if result.returncode != 0 or not temp.is_file():
+        temp.unlink(missing_ok=True)
+        raise SystemExit(f"FAIL resample to {OUTPUT_RATE} Hz mono: {result.stderr.strip()[-300:]}")
+    temp.replace(audio_path)
+    return OUTPUT_RATE, OUTPUT_CHANNELS
+
+
 def main() -> None:
     args = parse_args()
     script_path = args.script
@@ -284,6 +344,8 @@ def main() -> None:
 
     captions = asyncio.run(synthesize(combined_text, voice, expected, audio_path))
 
+    sample_rate, channels = normalize_audio(audio_path)
+
     total_duration = mp3_duration_seconds(audio_path)
     if total_duration <= 0 and captions:
         total_duration = max(item["end"] for item in captions)
@@ -292,6 +354,8 @@ def main() -> None:
         "language": language,
         "gender": args.gender,
         "voice": voice,
+        "sample_rate": sample_rate,
+        "channels": channels,
         "script_file": display_path(script_path),
         "audio_file": display_path(audio_path),
         "total_duration_sec": round(total_duration, 3),
@@ -312,7 +376,7 @@ def main() -> None:
         handle.write("\n")
 
     print(f"Voice: {voice} ({language}, {args.gender})")
-    print(f"Audio: {audio_path}")
+    print(f"Audio: {audio_path} ({sample_rate} Hz, {channels} channel)")
     print(f"Captions: {captions_path}")
     print(f"Caption events: {len(captions)}")
     print(f"Total audio duration: {total_duration:.3f} seconds")

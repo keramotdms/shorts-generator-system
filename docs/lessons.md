@@ -136,9 +136,11 @@
 ## 2026-11-26 - Pro character detail and cast
 
 - **uild_design() appends a candidate suffix to every id.** Reusing it for cast members produced mentor-01-candidate-03 folders, so the cast report looked for mentor-01 and crashed. Fix: reset id to the cast id after building the design. Lesson: a builder that names candidates must not be trusted to name final deliverables.
-- **Not every layer varies by expression.** im_light, inner_shadow, ear_shading and 
+- **Not every layer varies by expression.** 
+im_light, inner_shadow, ear_shading and 
 eck_shading are static pro layers, so an assertion that every named layer changes per expression failed. Lesson: assert expression variation only on expression layers, and separately assert the static shading layers exist.
-- **A detail level is additive, not a repaint.** Moving creator-01 from ich to pro re-ran the old brief through preserve_creator_identity() and kept role, palette, outfit and proportions byte-identical while the layer count rose from 31 to 40. Lesson: compare the locked identity fields in the self-test before trusting a "new look".
+- **A detail level is additive, not a repaint.** Moving creator-01 from 
+ich to pro re-ran the old brief through preserve_creator_identity() and kept role, palette, outfit and proportions byte-identical while the layer count rose from 31 to 40. Lesson: compare the locked identity fields in the self-test before trusting a "new look".
 - **The visible difference between rich and pro is subtle by design.** Outline variation, rim light, ear/neck shading, weave and extra hair strands read at full size but almost vanish in a thumbnail. Lesson: keep a side-by-side compare-rich-pro.png so the reviewer can judge the change without opening the SVG.
 ## 2026-11-28 - scenery-designer background plates
 
@@ -195,3 +197,11 @@ eck_shading are static pro layers, so an assertion that every named layer change
 - **On this Office PC (user `sitewix_pro`), plain `python` is the Microsoft Store stub** (0-byte alias); use the full path `C:\Users\sitewix_pro\AppData\Local\Programs\Python\Python312\python.exe`. `winget` needs `--source winget --accept-source-agreements` to install without an interactive prompt; `--scope user` keeps it admin-free.
 - **The character studio writes `layered.svg`, `preview.png` and `qa-sheet.png` under `assets/characters/<id>/` and the self-tests rebuild them**, so those three are now gitignored while `rig.json`/`motion.json` stay tracked; lesson: before ignoring a generated path, run `git ls-files` on the pattern so no tracked file is silently hidden.
 - **FFmpeg 9.1 installed per-user on this Office PC and both `ffmpeg.exe` and `ffprobe.exe` run with exit 0**, so the "winget ffmpeg is blocked by Application Control" note comes from the Home PC, not this one; the installer added `%LOCALAPPDATA%\Microsoft\WinGet\Packages\Gyan.FFmpeg_Microsoft.Winget.Source_8wekyb3d8bbwe\ffmpeg-9.1-full_build\bin` to the user PATH, so plain `ffmpeg` resolves in a new terminal, but `config/defaults.json` still points `ffmpeg_path` at the Home `.venv` imageio binary, so health_check needs the new PATH (or `FFMPEG_PATH`) to see it.
+
+## 2026-12-09 - video-007 voice on the Office PC
+
+- **python -m pip works on this Office PC now that the user allowed installs.** edge-tts 7.4.2 went in fine; pytrends installed too but pandas dies at import with ImportError: DLL load failed ... Application Control policy has blocked this file (pandas/_libs/tslibs/tzconversion). Lesson: the block is on unsigned native DLLs, so no pandas version will fix it; 	rend_finder.py already catches the import error and skips that source, so Google Trends stays a Home-PC task. Never touch the Windows policy.
+- **generate_audio.build_segments spoke the hook twice whenever the hook equalled scene 1.** video-006 and video-007 both repeat the hook verbatim as scene 1, so the opening line would have been voiced twice and every scene boundary would shift. Fix: skip the hook segment when 
+ormalize(hook) == normalize(scene[0].narration); 	ests/test_audio_segments.py pins it.
+- **edge-tts streams 24kHz mono, the mp3_voice profile accepts only 44100/48000 Hz.** The raw take failed ormat_validator (sample rate 24000). generate_audio.py now resamples once to 44100 Hz mono 96k with ffmpeg and records sample_rate/channels in captions.json.
+- **Planned scene durations are estimates until the voice exists.** video-007 planned 128 s across 14 scenes; Pradeep rendered 113.06 s, and scene 1 came out at 5.5 s against a planned 11 s. Lesson: the timeline must come from captions.json scene_boundaries, not from the script's duration_sec.

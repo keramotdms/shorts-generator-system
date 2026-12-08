@@ -126,11 +126,46 @@ Use the handover skill with PROJECT=my-video. Verify projects/my-video/08-final-
 
 Expected: `ready: true`. If any asset is missing, handover writes both files but exits non-zero and lists the exact missing paths; fix them and repeat.
 
+## Shortcut: voiceover + SRT → captioned video
+
+Use this when you already have a recorded voiceover and a subtitle file and do
+not need the animated scene pipeline. It burns the Bengali subtitles with
+libass and the fonts in `assets/fonts/`, then validates the result against the
+`mp4_final` profile.
+
+Input:
+
+- a voiceover audio file (`.mp3`, `.wav`, `.m4a`)
+- an SRT file: UTF-8, no BOM, `-->` timestamps
+- a background: `color:0xRRGGBB`, a still image, or a looping video clip
+
+Output: `projects/<project>/08-final-test/final-video.mp4` (or `--out <path>`).
+
+```powershell
+$env:PROJECT="my-video"
+python scripts\make_captioned_video.py `
+  --voice projects\my-video\03-voice\voiceover.mp3 `
+  --srt   projects\my-video\03-voice\captions.srt `
+  --background color:0x1e2a38
+```
+
+- `--mode auto` (default) picks the shape from the audio duration: 1080x1920
+  and at most 130 s for shorts, 1920x1080 and at least 300 s for long-form.
+  Audio between 130 s and 300 s fails, because it fits neither profile.
+- `--font` defaults to `Hind Siliguri`; `--crf`/`--preset` control x264 quality.
+- A wrong duration, a BOM, a malformed timestamp or a missing font fails before
+  or after rendering instead of shipping a broken file.
+
+This path skips the scene pipeline: the video is your audio plus burned
+captions over one background. Real 2D scenes still need
+`projects/<project>/05-scene/collection.json` and its PNGs/clips.
+
 ## Testing the whole system (no real media needed)
 
 ```powershell
 python tests\smoke\run_dummy_pipeline.py
 python tests\test_skills.py
+python tests\test_captioned_video.py
 python scripts\health_check.py
 ```
 

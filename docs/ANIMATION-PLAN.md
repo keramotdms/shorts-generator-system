@@ -144,10 +144,36 @@ Adding keys to the style profile is a config change, so it lands with Step 2.
 
 | Item | Why |
 |---|---|
-| `projects/<project>/03-voice/voiceover.mp3` | scene durations and caption timing hang off the real audio |
 | cast per role (e.g. video-007: brother -> `ref-brother`, narrator -> `ref-young`, father -> `ref-father`) | the compositor needs one character id per speaker |
 | decision: reuse the six existing plates, or draw new ones (village tea stall, hospital corridor, old printing press) | video-007's script needs three plates that do not exist |
 | a yes/no on the new style-profile keys in section 5 | they change `config/style-profiles/explainer-limited.json` |
+
+The voiceover is no longer on this list: video-007 now has
+`03-voice/voiceover.mp3` (bn-BD-PradeepNeural, 44.1 kHz mono, 113.06 s) and
+`03-voice/captions.json` (260 word events, 14 scene boundaries).
+
+### Measured timeline for video-007 (real voice, not the plan)
+
+| Scene | 1 | 2 | 3 | 4 | 5 | 6 | 7 |
+|---|---|---|---|---|---|---|---|
+| script `duration_sec` | 11.0 | 12.0 | 11.0 | 8.0 | 10.0 | 9.0 | 10.0 |
+| speech in `captions.json` | 5.50 | 8.15 | 8.79 | 7.12 | 8.77 | 8.42 | 6.76 |
+| screen time (to next start) | 6.50 | 9.15 | 9.80 | 8.10 | 9.73 | 9.40 | 7.73 |
+
+| Scene | 8 | 9 | 10 | 11 | 12 | 13 | 14 |
+|---|---|---|---|---|---|---|---|
+| script `duration_sec` | 11.0 | 9.0 | 9.0 | 8.0 | 5.0 | 7.0 | 8.0 |
+| speech in `captions.json` | 7.94 | 7.33 | 7.46 | 7.32 | 4.75 | 4.58 | 6.21 |
+| screen time (to next start) | 8.88 | 8.31 | 8.46 | 8.29 | 5.75 | 5.59 | 7.28 |
+
+Total: script planned 128 s, the voice speaks 99.11 s, the file is 113.06 s
+because edge-tts drops ~1 s of silence at every sentence end (13 gaps of
+0.94-1.01 s). So **screen time per scene = next scene start - this scene start**,
+and the last scene runs to `total_duration_sec`. Reading `duration_sec` from the
+script would stretch every clip ~25 % too long.
+
+Consequence for Step 2: the compositor takes its duration from
+`captions.json` `scene_boundaries`, never from `latest_script.json`.
 
 ## 9. Effort estimate
 

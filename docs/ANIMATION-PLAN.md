@@ -4,8 +4,8 @@ Goal: turn a locked script into scene clips that actually move — layered backg
 parallax, a controlled camera push/pan, and a character standing in the scene — using
 only what is already installed (FFmpeg, Microsoft Edge, Python stdlib).
 
-Status: **plan only.** Nothing in this document is built yet except the probes listed
-under "Proven today".
+Status: **step 1 built and tested.** Steps 2-4 are still plan only. Nothing in this
+document needs a new install.
 
 ## 1. What "2.5D" means here
 
@@ -46,17 +46,31 @@ So the missing piece is **composition logic**, not tooling.
 
 ## 4. Build order (one step, then stop for OK)
 
-### Step 1 — transparent + layered rasterizer
+### Step 1 — transparent + layered rasterizer — DONE
 `scripts/svg_scene_builder.py`
 
-- add `transparent: bool = False` to `svg_to_png`, passing
-  `--default-background-color=00000000` only when true (current callers unchanged);
-- add `split_layers(plate_svg, out_dir)` that writes one PNG per `bg-*` group at
-  overscan size, preserving alpha;
-- self-test: render `ref-brother` transparent and assert `pix_fmt=rgba` and corner
-  alpha `0`; split `study-desk.svg` and assert four PNGs existing and non-empty.
+- `svg_to_png(..., transparent=False, width=WIDTH, height=HEIGHT)` adds
+  `--default-background-color=00000000` only when transparent, and checks the
+  produced size against the requested size;
+- `split_layers(plate_svg, out_dir, overscan=1.4)` copies `<defs>` into every layer
+  and writes one transparent PNG per `bg-*` group, refusing a plate that lacks any
+  of the four layers and naming the layer that is missing;
+- `png_has_alpha()` reads the PNG colour type so the test can prove alpha instead
+  of assuming it;
+- new CLI: `split-layers --plate <svg> --out-dir <dir> [--overscan 1.4]` and
+  `character ... --transparent`.
 
 Test: `python scripts/svg_scene_builder.py --self-test`
+
+```
+PASS svg-scene-builder: 3 expressions, background and scene validated
+PASS svg-scene-builder: PNG 1080x1920 rendered with installed Edge
+PASS svg-scene-builder: transparent character render carries an alpha channel
+PASS svg-scene-builder: 4 plate layers split at 1.2x, upper layers transparent
+```
+
+Measured on `study-desk.svg` at 1.4x: four PNGs at 1512x2688, `bg-base` opaque by
+design (`rgb24`), `bg-props`/`bg-bokeh`/`bg-vignette` `rgba`.
 
 ### Step 2 — `scripts/scene_compositor.py`
 Reads one `scene-plan.json` scene and writes one `06-video/scenes/scene_NNN.mp4`.

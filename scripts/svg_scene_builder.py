@@ -330,7 +330,20 @@ def write_svg(path: Path, content: str) -> Path:
     return path
 
 
-def svg_to_png(svg_path: Path, png_path: Path) -> Path:
+def svg_to_png(
+    svg_path: Path,
+    png_path: Path,
+    *,
+    transparent: bool = False,
+    width: int = WIDTH,
+    height: int = HEIGHT,
+) -> Path:
+    """Rasterize one SVG.
+
+    ``transparent`` leaves the page background unpainted, so a character PNG can be
+    composited over a scene plate. ``width``/``height`` render above the base frame
+    size for overscan, which keeps a camera push-in from upscaling the artwork.
+    """
     edge = edge_executable()
     if edge is None:
         raise lib.SkillError(
@@ -341,24 +354,105 @@ def svg_to_png(svg_path: Path, png_path: Path) -> Path:
     profile = Path(tempfile.mkdtemp(prefix="svg-builder-", dir=str(temp_root)))
     png_absolute = png_path.resolve()
     lib.ensure(png_absolute)
+    command = [
+        str(edge), "--headless=new", "--disable-gpu", "--hide-scrollbars",
+        "--no-first-run", "--disable-extensions", "--force-device-scale-factor=1",
+    ]
+    if transparent:
+        command.append("--default-background-color=00000000")
+    command += [
+        f"--user-data-dir={profile}",
+        f"--screenshot={png_absolute}",
+        f"--window-size={width},{height}",
+        svg_path.resolve().as_uri(),
+    ]
     try:
-        result = subprocess.run([
-            str(edge), "--headless=new", "--disable-gpu", "--hide-scrollbars",
-            "--no-first-run", "--disable-extensions", "--force-device-scale-factor=1",
-            f"--user-data-dir={profile}",
-            f"--screenshot={png_absolute}",
-            f"--window-size={WIDTH},{HEIGHT}",
-            svg_path.resolve().as_uri(),
-        ], capture_output=True, text=True, timeout=120)
+        result = subprocess.run(command, capture_output=True, text=True, timeout=180)
     finally:
         shutil.rmtree(profile, ignore_errors=True)
     if result.returncode != 0 or not png_path.is_file():
         detail = (result.stderr or result.stdout).strip()[-300:]
         raise lib.SkillError(f"SVG to PNG conversion failed: {detail}")
     size = png_size(png_path)
-    if size != (WIDTH, HEIGHT):
-        raise lib.SkillError(f"Unexpected PNG size {size}, expected {(WIDTH, HEIGHT)}")
+    if size != (width, height):
+        raise lib.SkillError(f"Unexpected PNG size {size}, expected {(width, height)}")
     return png_path
+
+
+SVG_NS = "http://www.w3.org/2000/svg"
+LAYER_IDS = ("bg-base", "bg-props", "bg-bokeh", "bg-vignette")
+
+
+def png_has_alpha(path: Path) -> bool:
+    """True when the PNG colour type carries an alpha channel (type 6 or 4)."""
+    data = path.read_bytes()[:26]
+    if len(data) < 26 or data[:8] != b"\x89PNG\r\n\x1a\n":
+        raise lib.SkillError(f"Not a PNG file: {lib.relative(path)}")
+    return data[25] in (4, 6)
+
+
+def split_layers(plate_svg: Path, out_dir: Path, overscan: float = 1.0) -> dict[str, Path]:
+    """Rasterize each ``bg-*`` group of a scene plate into its own transparent PNG.
+
+    The plate stays one authored SVG; this only separates its depth layers so the
+    compositor can parallax them. Gradients and filters live in ``<defs>`` and are
+    copied into every layer, otherwise a layer would lose its sky or blur.
+    """
+    if not plate_svg.is_file():
+        raise lib.SkillError(f"Missing plate: {lib.relative(plate_svg)}")
+    if overscan < 1.0:
+        raise lib.SkillError(f"overscan must be 1.0 or more, got {overscan}")
+    ElementTree.register_namespace("", SVG_NS)
+    root = ElementTree.parse(plate_svg).getroot()
+    view_box = root.get("viewBox")
+    if view_box:
+        parts = view_box.replace(",", " ").split()
+        if len(parts) != 4:
+            raise lib.SkillError(f"{lib.relative(plate_svg)} has an unreadable viewBox: {view_box}")
+        _, _, plate_width, plate_height = (float(value) for value in parts)
+    else:
+        plate_width, plate_height = float(WIDTH), float(HEIGHT)
+    defs = root.findall(f"{{{SVG_NS}}}defs")
+    groups = {
+        child.get("id"): child
+        for child in root.findall(f"{{{SVG_NS}}}g")
+        if (child.get("id") or "").startswith("bg-")
+    }
+    missing = [layer for layer in LAYER_IDS if layer not in groups]
+    if missing:
+        found = sorted(groups) or ["none"]
+        raise lib.SkillError(
+            f"{lib.relative(plate_svg)} is missing layer(s) {missing}; "
+            f"found {found}. Parallax needs one group per layer."
+        )
+    width = round(plate_width * overscan)
+    height = round(plate_height * overscan)
+    base_name = plate_svg.stem
+    out_dir.mkdir(parents=True, exist_ok=True)
+    written: dict[str, Path] = {}
+    for layer in LAYER_IDS:
+        svg = ElementTree.Element(
+            f"{{{SVG_NS}}}svg",
+            {
+                "width": str(width),
+                "height": str(height),
+                "viewBox": f"0 0 {plate_width:g} {plate_height:g}",
+            },
+        )
+        for definition in defs:
+            svg.append(definition)
+        svg.append(groups[layer])
+        target_svg = write_svg(
+            out_dir / f"{base_name}-{layer}.svg", ElementTree.tostring(svg, encoding="unicode")
+        )
+        written[layer] = svg_to_png(
+            target_svg,
+            out_dir / f"{base_name}-{layer}.png",
+            transparent=True,
+            width=width,
+            height=height,
+        )
+    return written
 
 
 def emit_pair(svg_path: Path, content: str, label: str) -> tuple[Path, Path]:
@@ -373,11 +467,26 @@ def cmd_character(args: argparse.Namespace) -> int:
     character = load_character(Path(args.character))
     expression = normalize_choice(args.expression, EXPRESSION_ALIASES, "neutral")
     pose = normalize_choice(args.pose, POSE_ALIASES, "idle")
-    emit_pair(
+    svg = write_svg(
         Path(args.out).with_suffix(".svg"),
         character_svg(character, expression, pose),
-        f"character {character['id']} expression={expression} pose={pose}",
     )
+    png = svg_to_png(svg, Path(args.out).with_suffix(".png"), transparent=args.transparent)
+    lib.ok(
+        "svg-scene-builder",
+        f"character {character['id']} expression={expression} pose={pose}"
+        + (" transparent" if args.transparent else ""),
+        svg,
+    )
+    print(f"OUTPUT {lib.relative(png)}")
+    return 0
+
+
+def cmd_split_layers(args: argparse.Namespace) -> int:
+    layers = split_layers(Path(args.plate), Path(args.out_dir), overscan=args.overscan)
+    for layer, png in layers.items():
+        print(f"OUTPUT {layer} {lib.relative(png)}")
+    lib.ok("svg-scene-builder", f"{len(layers)} plate layers rasterized", Path(args.plate))
     return 0
 
 
@@ -460,6 +569,28 @@ def self_test() -> int:
     assert infer_pose("point at a notebook") == "point"
     print("PASS svg-scene-builder: 3 expressions, background and scene validated")
     print(f"PASS svg-scene-builder: PNG {WIDTH}x{HEIGHT} rendered with installed Edge")
+
+    character_png = target / "character-transparent.png"
+    transparent_png = svg_to_png(target / "smile.svg", character_png, transparent=True)
+    opaque_png = svg_to_png(target / "smile.svg", target / "character-opaque.png")
+    assert png_has_alpha(transparent_png), "transparent character render has no alpha channel"
+    assert not png_has_alpha(opaque_png), "opaque render unexpectedly carries alpha"
+    print("PASS svg-scene-builder: transparent character render carries an alpha channel")
+
+    plate = ROOT / "assets" / "scenes" / "scenery" / "study-desk.svg"
+    if plate.is_file():
+        layers = split_layers(plate, target / "layers", overscan=1.2)
+        assert sorted(layers) == sorted(LAYER_IDS), sorted(layers)
+        for layer, path in layers.items():
+            assert png_size(path) == (round(WIDTH * 1.2), round(HEIGHT * 1.2)), (layer, png_size(path))
+            ElementTree.parse(path.with_suffix(".svg"))
+        # bg-base paints the whole frame on purpose, so only the upper layers must
+        # keep alpha; the rest need it or they would hide everything behind them.
+        for layer in ("bg-props", "bg-bokeh", "bg-vignette"):
+            assert png_has_alpha(layers[layer]), f"{layer} layer lost its alpha"
+        print(f"PASS svg-scene-builder: {len(layers)} plate layers split at 1.2x, upper layers transparent")
+    else:
+        print(f"INFO svg-scene-builder: {lib.relative(plate)} missing, layer split not exercised")
     return 0
 
 
@@ -473,6 +604,11 @@ def build_parser() -> argparse.ArgumentParser:
     character.add_argument("--expression", default="neutral")
     character.add_argument("--pose", default="idle")
     character.add_argument("--out", required=True, help="output base path without extension")
+    character.add_argument(
+        "--transparent",
+        action="store_true",
+        help="leave the page background unpainted so the PNG can be composited",
+    )
 
     scene = sub.add_parser("scene", help="draw a character on a described background")
     scene.add_argument("--character", required=True)
@@ -482,8 +618,21 @@ def build_parser() -> argparse.ArgumentParser:
     scene.add_argument("--out", required=True, help="output base path without extension")
     scene.add_argument("--background-out", help="also write a background-only pair here")
 
+    layers = sub.add_parser(
+        "split-layers", help="rasterize a plate's bg-* groups into separate transparent PNGs"
+    )
+    layers.add_argument("--plate", required=True, help="scene plate SVG with bg-* groups")
+    layers.add_argument("--out-dir", required=True, help="folder for the layer SVG/PNG pairs")
+    layers.add_argument(
+        "--overscan",
+        type=float,
+        default=1.4,
+        help="render scale for camera moves; 1.0 is the base frame size",
+    )
+
     sub.add_parser("sample", help="write the sample assets into assets/")
     return parser
+
 
 
 def main(argv: list[str] | None = None) -> int:
@@ -495,6 +644,8 @@ def main(argv: list[str] | None = None) -> int:
         return cmd_character(args)
     if args.command == "scene":
         return cmd_scene(args)
+    if args.command == "split-layers":
+        return cmd_split_layers(args)
     if args.command == "sample":
         return cmd_sample(args)
     parser.error("a command or --self-test is required")

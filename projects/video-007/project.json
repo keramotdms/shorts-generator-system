@@ -1,0 +1,18 @@
+{
+  "project": "video-007",
+  "name": "যে হাত পথ আগলায়",
+  "status": "in-production",
+  "niche": "Personal finance / side hustles",
+  "language": "bn",
+  "audience_location": "Bangladesh / Bangla-speaking",
+  "style_profile": "explainer-limited",
+  "cast": ["ref-young", "ref-brother", "ref-father"],
+  "voice_source": "tts",
+  "video": {
+    "length_sec": [30, 130],
+    "aspect_ratio": "9:16",
+    "resolution": "1080x1920"
+  },
+  "pipeline_state": "pipeline-state.json",
+  "note": "First story-driven Short. Cast ids map a role to a drawn character: ref-young is the narrator (আমি), ref-brother is বড় ভাই, ref-father is বাবা."
+}

@@ -12,6 +12,7 @@ from typing import Any
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 
+import caption_layout
 import skill_lib as lib
 
 FIXTURES = lib.ROOT / "tests" / "fixtures"
@@ -154,6 +155,29 @@ def font_file() -> Path | None:
     return next((path for path in system_candidates if path.is_file()), None)
 
 
+def style_profile() -> dict[str, Any]:
+    """The style profile this project renders with.
+
+    `project.json` names it; a project without one falls back to the plan, then
+    to `explainer-limited`, so older projects keep working.
+    """
+    name = ""
+    project_path = lib.project_dir() / "project.json"
+    if project_path.is_file():
+        name = str(lib.read_json(project_path).get("style_profile", ""))
+    if not name:
+        plan_path = lib.stage(5, "scene-plan.json")
+        if plan_path.is_file():
+            name = str(lib.read_json(plan_path).get("style_profile", ""))
+    name = name or "explainer-limited"
+    path = lib.CONFIG_DIR / "style-profiles" / f"{name}.json"
+    if not path.is_file():
+        raise lib.SkillError(
+            f"Unknown style profile '{name}': expected {lib.relative(path)}"
+        )
+    return lib.read_json(path)
+
+
 def cmd_project_memory(args: argparse.Namespace) -> None:
     channel = lib.load_channel()
     bible = {
@@ -261,6 +285,9 @@ def cmd_caption_maker(args: argparse.Namespace) -> None:
     captions = data.get("captions", []) if isinstance(data, dict) else data
     if not isinstance(captions, list) or not captions:
         raise lib.SkillError(f"No caption events found in {lib.relative(source)}")
+    profile = style_profile()
+    numbers = caption_layout.style_numbers(profile, 1920, 1080)
+    zone = profile["captions"]["safe_zone"]
     safe: list[dict[str, Any]] = []
     for item in captions:
         text = str(item.get("text", "")).strip()
@@ -272,8 +299,13 @@ def cmd_caption_maker(args: argparse.Namespace) -> None:
                 "start": float(item.get("start", 0)),
                 "end": float(item.get("end", 0)),
                 "scene_number": int(item.get("scene_number", 0)),
-                "safe_zone": {"x": 0.08, "y": 0.12, "width": 0.84, "height": 0.24},
-                "max_chars_per_line": 18,
+                "safe_zone": {
+                    "x": numbers["margin_lr"] / 1080,
+                    "y": (1920 - zone["bottom"]) / 1920,
+                    "width": (1080 - 2 * numbers["margin_lr"]) / 1080,
+                    "height": zone["bottom"] / 1920,
+                },
+                "max_chars_per_line": int(profile["captions"]["phrase_max_chars"]),
             }
         )
     result = dict(data) if isinstance(data, dict) else {}
@@ -341,13 +373,18 @@ def cmd_safe_zone(args: argparse.Namespace) -> None:
     lib.validate_schema("captions", source)
     captions = lib.read_json(source)
     items = captions.get("captions", []) if isinstance(captions, dict) else captions
+    profile = style_profile()
+    limits = profile["captions"]
+    max_chars = int(limits.get("phrase_max_chars", 18))
     problems: list[dict[str, Any]] = []
     for index, item in enumerate(items):
         zone = item.get("safe_zone", {})
         if zone.get("x", 0) < 0.05 or zone.get("y", 0) < 0.08:
             problems.append({"index": index, "reason": "caption outside safe zone"})
-        if len(str(item.get("text", ""))) > 40:
-            problems.append({"index": index, "reason": "caption too long"})
+        if len(str(item.get("text", ""))) > max_chars * 2:
+            problems.append(
+                {"index": index, "reason": f"caption longer than {max_chars * 2} characters"}
+            )
     video = lib.stage(7, "captioned.mp4")
     if not video.is_file():
         video = lib.stage(7, "rough-cut.mp4")
@@ -358,10 +395,18 @@ def cmd_safe_zone(args: argparse.Namespace) -> None:
         resolution = {"width": summary["width"], "height": summary["height"]}
         if summary["width"] != 1080 or summary["height"] != 1920:
             problems.append({"index": -1, "reason": "video is not 1080x1920"})
+        # Draw the caption band the profile allows, in real pixels.
+        numbers = caption_layout.style_numbers(profile, summary["height"], summary["width"])
+        top = int(profile["captions"]["safe_zone"]["top"])
+        band_h = summary["height"] - top - numbers["margin_v"]
         preview = lib.stage(7, "safe-zone-preview.png")
         ffmpeg_run([
             "-i", str(video),
-            "-vf", "drawbox=x=86:y=230:w=907:h=461:color=red@0.35:t=3",
+            "-vf", (
+                f"drawbox=x={numbers['margin_lr']}:y={top}:"
+                f"w={summary['width'] - 2 * numbers['margin_lr']}:h={band_h}:"
+                "color=red@0.35:t=3"
+            ),
             "-frames:v", "1", str(preview),
         ])
     report = {
@@ -438,6 +483,20 @@ def music_input() -> Path | None:
 
 
 def cmd_video_maker(skill: str, args: argparse.Namespace) -> None:
+    plan_path = lib.stage(5, "scene-plan.json")
+    if plan_path.is_file():
+        # A scene plan means the project wants 2.5D clips: layers, camera and
+        # character. projects without a plan keep the flat still renderer below.
+        import scene_compositor
+
+        results = scene_compositor.compose(lib.project_name(), all_scenes=True)
+        report = lib.write_json(
+            lib.stage(6, f"{skill}-report.json"),
+            {"status": "PASS", "mode": "2.5d", "scenes": results},
+        )
+        lib.ok(skill, f"{len(results)} animated scene clips rendered from scene-plan.json", report)
+        return
+
     collection_path = lib.stage(5, "collection.json")
     collection = lib.read_json(collection_path)
     script = collection.get("script", {}) if isinstance(collection, dict) else {}
@@ -483,10 +542,22 @@ def cmd_rough_cut(skill: str, args: argparse.Namespace) -> None:
     list_file = lib.ensure(lib.stage(7, f"{skill}-inputs.txt"))
     list_file.write_text("".join(f"file '{path.as_posix()}'\n" for path in scenes), encoding="utf-8")
     output = lib.stage(7, "rough-cut.mp4")
-    ffmpeg_run([
-        "-f", "concat", "-safe", "0", "-i", str(list_file),
-        "-c", "copy", "-avoid_negative_ts", "make_zero", str(output),
-    ])
+    voice = lib.stage(3, "voiceover.mp3")
+    if voice.is_file():
+        # Scene clips are silent by design; the narration is laid on the cut here so
+        # every later step already has audio.
+        ffmpeg_run([
+            "-f", "concat", "-safe", "0", "-i", str(list_file),
+            "-i", str(voice),
+            "-map", "0:v", "-map", "1:a",
+            "-c:v", "copy", "-c:a", "aac", "-b:a", "128k", "-ar", "48000",
+            "-shortest", "-movflags", "+faststart", str(output),
+        ])
+    else:
+        ffmpeg_run([
+            "-f", "concat", "-safe", "0", "-i", str(list_file),
+            "-c", "copy", "-avoid_negative_ts", "make_zero", str(output),
+        ])
     summary = probe_summary(output)
     report = lib.write_json(lib.stage(7, f"{skill}-report.json"), summary)
     lib.ok(skill, f"rough cut assembled from {len(scenes)} scenes", report)
@@ -506,30 +577,54 @@ def cmd_caption_burn_in(skill: str, args: argparse.Namespace) -> None:
     items = data.get("captions", []) if isinstance(data, dict) else data
     if not items:
         raise lib.SkillError("No caption events found for burn-in")
-    srt = lib.ensure(lib.stage(7, "captions.srt"))
-    blocks = []
-    for index, item in enumerate(items, start=1):
-        start = float(item.get("start", 0))
-        end = float(item.get("end", start + 0.8))
-        text = str(item.get("text", "")).strip()
-        if text:
-            blocks.append(f"{index}\n{srt_time(start)} --> {srt_time(end)}\n{text}\n")
-    srt.write_text("\n".join(blocks), encoding="utf-8")
-    srt_arg = Path(lib.relative(srt)).as_posix()
-    output = lib.stage(7, "captioned.mp4")
-    fontsdir = ""
+
+    summary = probe_summary(video)
+    width, height = int(summary["width"]), int(summary["height"])
+    profile = style_profile()
+    phrases = caption_layout.group_words(items, profile)
+    if not phrases:
+        raise lib.SkillError("No caption phrases could be grouped from captions.json")
+
     chosen_font = font_file()
-    if chosen_font is not None and chosen_font.is_relative_to(lib.ROOT / "assets" / "fonts"):
+    if chosen_font is None:
+        raise lib.SkillError("No caption font found in assets/fonts; captions would be boxes")
+    font_name = "Noto Sans Bengali" if "NotoSansBengali" in chosen_font.name else chosen_font.stem
+
+    ass_path = lib.ensure(lib.stage(7, "captions.ass"))
+    ass_path.write_text(
+        caption_layout.build_ass(phrases, profile, width, height, font_name),
+        encoding="utf-8",
+    )
+
+    fontsdir = ""
+    if chosen_font.is_relative_to(lib.ROOT / "assets" / "fonts"):
         fontsdir = f":fontsdir={chosen_font.parent.relative_to(lib.ROOT).as_posix()}"
+
+    output = lib.stage(7, "captioned.mp4")
     ffmpeg_run([
         "-i", str(video),
-        "-vf", f"subtitles=filename={srt_arg}:force_style='FontName=Noto Sans Bengali,FontSize=44,Alignment=2,MarginV=220'{fontsdir}",
-        "-c:v", "libx264", "-preset", "veryfast", "-crf", "23", "-c:a", "copy", str(output),
+        "-vf", f"subtitles=filename={ass_path.relative_to(lib.ROOT).as_posix()}{fontsdir}",
+        "-c:v", "libx264", "-preset", "veryfast", "-crf", "20",
+        "-pix_fmt", "yuv420p", "-c:a", "copy", str(output),
     ])
-    summary = probe_summary(output)
+    result = probe_summary(output)
     report_path = lib.contract_output(skill, filename=f"{skill}.json") or lib.stage(7, f"{skill}.json")
-    report = lib.write_json(report_path, {**summary, "captions": len(blocks)})
-    lib.ok(skill, f"{len(blocks)} captions burned into video", report)
+    report = lib.write_json(
+        report_path,
+        {
+            **result,
+            "captions": len(items),
+            "phrases": len(phrases),
+            "font": font_name,
+            "font_px": caption_layout.style_numbers(profile, height, width)["font_px"],
+            "style_profile": profile.get("id"),
+        },
+    )
+    lib.ok(
+        skill,
+        f"{len(phrases)} caption phrases ({len(items)} words) burned into video",
+        report,
+    )
 
 
 def cmd_format_converter(skill: str, args: argparse.Namespace) -> None:

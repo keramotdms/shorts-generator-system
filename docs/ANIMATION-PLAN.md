@@ -4,8 +4,10 @@ Goal: turn a locked script into scene clips that actually move — layered backg
 parallax, a controlled camera push/pan, and a character standing in the scene — using
 only what is already installed (FFmpeg, Microsoft Edge, Python stdlib).
 
-Status: **step 1 built and tested.** Steps 2-4 are still plan only. Nothing in this
-document needs a new install.
+Status: **steps 1-5 built and tested; video-007 renders 14 animated clips, a
+rough cut with the narration and a captioned 113 s MP4.** The remaining gap is
+content (three plates) plus the polish listed in section 7. Nothing here needs a
+new install.
 
 ## 1. What "2.5D" means here
 
@@ -72,48 +74,105 @@ PASS svg-scene-builder: 4 plate layers split at 1.2x, upper layers transparent
 Measured on `study-desk.svg` at 1.4x: four PNGs at 1512x2688, `bg-base` opaque by
 design (`rgb24`), `bg-props`/`bg-bokeh`/`bg-vignette` `rgba`.
 
-### Step 2 — `scripts/scene_compositor.py`
+### Step 2 — `scripts/scene_compositor.py` — DONE
 Reads one `scene-plan.json` scene and writes one `06-video/scenes/scene_NNN.mp4`.
 
-- inputs: `05-scene/collection.json`, `05-scene/scene-plan.json`, plate layers,
-  character PNG, optional motion card;
-- output is `mp4_clip` (shorts 1080x1920 <= 130 s, long 1920x1080), 30 fps,
-  H.264, no audio (audio arrives in the rough cut), deterministic;
-- refuses to run if the plate has no `bg-*` layers, the character PNG is missing,
-  or the scene duration is outside 1-15 s, naming the exact path.
+- inputs: `05-scene/scene-plan.json`, `05-scene/collection.json` (for the visual
+  prompt that picks the expression), `project.json`, the style profile, the plate
+  SVG and the cast id in `speaker`;
+- `build_spec()` is a pure function: it turns one plan entry into frame count,
+  per-layer zoom/pan, character scale, floor line and grade numbers, so the maths
+  is unit tested without FFmpeg;
+- the plate is split once per project, then each layer gets `zoompan` with its own
+  speed (`bg-base` slowest, `bg-bokeh` fastest, `bg-vignette` locked to the screen);
+- the character PNG is rendered transparent once per expression/pose, measured with
+  FFmpeg's `bbox` filter, and placed so its feet sit on
+  `character_motion.floor_y_pct`; it breathes with `breathing_pct` / `bob_period_sec`;
+- output is `mp4_clip` (Shorts 1080x1920, long 1920x1080), 30 fps, H.264
+  `yuv420p`, no audio — the voiceover joins in the rough cut;
+- refuses with the exact value when: the scene is outside 1-15 s, the grade id is
+  unknown, the speaker is not a cast id, the shot type has no scale entry, the
+  camera move is bigger than `background.overscan_pct`, or the plate has no `bg-*`
+  groups / the wrong aspect ratio.
 
-Test: `python scripts/scene_compositor.py --self-test` renders a 2 s clip from
-`study-desk` + `ref-brother` and probes duration, size and fps; plus a golden-frame
-check that the corners carry plate colour (no black overscan edges).
+Test: `python scripts/scene_compositor.py --self-test`
 
-### Step 3 — wire it in
-- `scene-plan` schema: duration limit becomes mode-aware (`shorts` <= 130,
-  `long` >= 300), matching `latest_script`;
-- `cmd_video_maker`: if `scene-plan.json` exists, delegate to the compositor;
-  otherwise keep today's still behaviour so older projects still render;
-- resolution and fps come from `config/defaults.json` / `project.json`, never
-  hardcoded.
+```
+PASS scene-compositor: deeper layers move faster, vignette stays in screen space
+PASS scene-compositor: 5 invalid plans refused with the offending value named
+PASS scene-compositor: a plate without bg-* groups is refused
+PASS scene-compositor: 2.00s clip is 1080x1920 h264/yuv420p at 30.0 fps with no audio
+PASS scene-compositor: character overlay changes the frame (PSNR 19.4 dB)
+PASS scene-compositor: all four corners carry plate colour at 0.05s, 1.0s and 1.95s
+```
 
-Test: `python tests/test_formats.py`, `python tests/test_chain.py`,
-`python scripts/skill_tools.py video-maker --self-test`.
+Measured speed on this PC: a 9.8 s scene renders in about 37 s (four layers,
+character, 30 fps), so a 113 s Short is roughly 8 minutes.
+
+### Step 3 — wire it in — DONE
+- `scene-plan` schema: `total_duration_sec` is mode-aware — a 9:16 plan allows up
+  to 130 s, a 1920x1080 plan must reach 300 s (same if/then/else shape as
+  `latest_script`);
+- `cmd_video_maker`: when `05-scene/scene-plan.json` exists it delegates to the
+  compositor and writes `06-video/video-maker-report.json` with `mode: 2.5d`;
+  projects without a plan keep the old still-image renderer;
+- resolution and fps come from `project.json` and the style profile, not from a
+  hardcoded `scale=1080:1920`.
+
+Test: `python tests/test_scene_compositor.py` (12 rules), `python tests/test_formats.py`,
+`python tests/test_chain.py`, `python tests/test_no_template.py`.
 
 ### Step 4 — first real video
-Blocked on inputs from you (see section 8).
+Scene plan, project file and collection for video-007 exist and all 14 clips
+render (`06-video/scenes/scene_001..014.mp4`, 113.0 s total), the rough cut
+carries the narration, and `07-edit/captioned.mp4` is 1080x1920, 30 fps, with
+the captions burned in. What is still missing is content, not code: three plates
+that match the story (village tea stall, hospital corridor, old printing press).
+
+### Step 5 — captions that are readable (`scripts/caption_layout.py`) — DONE
+The first burn-in drew 293 px letters near the top of the frame: libass lays an
+SRT out on a 288-line virtual canvas, so `FontSize` and `MarginV` are not pixels.
+The burn-in now writes an ASS file with `PlayResX`/`PlayResY` set to the real
+frame, so both numbers are pixels.
+
+- `group_words()` joins the word timings into 2-5 word phrases (profile
+  `words_per_caption`), breaking on an 18-character cap, a scene cut, or a pause
+  over 0.45 s. One word per caption would flash ~4 times a second.
+- one `Dialogue` line per spoken word, so the current word is highlighted with
+  the profile's `highlight_colors`; a dark brand colour is lightened until it
+  reads on a dark frame.
+- the band comes from the profile: `safe_zone.bottom` 420 px, `side` 72 px,
+  `font_size_pct` 0.054. Measured on a real frame: the longest 18-character
+  phrase is 816 px wide (936 px available) and covers 72.7-78.0 % of the height,
+  inside the profile's `y_pct` `[72, 80]`.
+
+Test: `python tests/test_caption_layout.py` (12 rules).
+
+Known limit: the caption band ends just above the plate's dark floor strip, so a
+caption can overlap the character's shoes. That is deliberate — the bottom
+420 px are the platform's own UI area.
 
 ## 5. Numbers come from config, never from code
 
-| Value | Source today | Needed |
+| Value | Source | Status |
 |---|---|---|
-| push-in speed | `style-profiles/explainer-limited.json` -> `camera.push_in_pct_per_sec` `[0.5, 1.0]` | read as-is |
-| pan cap | `camera.pan_pct_per_sec_max` `0.2` | read as-is |
-| soft cut length | `cuts.soft_frames` `[3, 7]` | read as-is |
-| breathing bob | `character_motion.breathing_pct` `0.5` | read as-is |
-| overscan | not present | add `background.overscan_pct: 12` |
-| layer parallax | not present | add `background.parallax_pct: {props: 4, bokeh: 8}` |
-| character scale per shot | not present | add `character_motion.scale_by_shot` |
-| grade | `grades[]` (`warm-red`, `night-blue`, `golden`) | read as-is |
-
-Adding keys to the style profile is a config change, so it lands with Step 2.
+| push-in speed | `camera.push_in_pct_per_sec` `[0.5, 1.0]` | read |
+| pan cap | `camera.pan_pct_per_sec_max` `0.2` | read |
+| soft cut length | `cuts.soft_frames` `[3, 7]` | read |
+| breathing bob | `character_motion.breathing_pct` `0.5` | read |
+| overscan | `background.overscan_pct` `12` | added |
+| layer parallax | `background.parallax_pct` base 0 / props 4 / bokeh 8 | added |
+| screen-space layer | `background.screen_layers` `["bg-vignette"]` | added |
+| character scale per shot | `character_motion.scale_by_shot` | added |
+| floor line | `character_motion.floor_y_pct` `0.80` | added |
+| bob period | `character_motion.bob_period_sec` `3.2` | added |
+| caption font size | `captions.font_size_pct` `0.054` of the frame height | added |
+| caption outline | `captions.outline_pct` `0.05` of the font size | added |
+| caption phrase length | `captions.words_per_caption` `[2, 5]`, `phrase_max_chars` `18` | read / added |
+| caption pause break | `captions.phrase_gap_break_sec` `0.45` | added |
+| caption safe zone | `captions.safe_zone` top 220 / bottom 420 / side 72 | read |
+| caption highlight | `captions.highlight_colors[0]` `#F2C14E` | read |
+| grade | `grades[]` (`warm-red`, `night-blue`, `golden`) | read |
 
 ## 6. Verification
 
@@ -146,7 +205,6 @@ Adding keys to the style profile is a config change, so it lands with Step 2.
 |---|---|
 | cast per role (e.g. video-007: brother -> `ref-brother`, narrator -> `ref-young`, father -> `ref-father`) | the compositor needs one character id per speaker |
 | decision: reuse the six existing plates, or draw new ones (village tea stall, hospital corridor, old printing press) | video-007's script needs three plates that do not exist |
-| a yes/no on the new style-profile keys in section 5 | they change `config/style-profiles/explainer-limited.json` |
 
 The voiceover is no longer on this list: video-007 now has
 `03-voice/voiceover.mp3` (bn-BD-PradeepNeural, 44.1 kHz mono, 113.06 s) and

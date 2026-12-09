@@ -87,13 +87,17 @@ def normalize_choice(value: str | None, aliases: dict[str, str], default: str) -
 
 def infer_expression(description: str) -> str:
     lowered = description.lower()
-    if any(word in lowered for word in ("surpris", "shock", "wow", "অবাক")):
+    if any(word in lowered for word in ("surpris", "shock", "wow", "অবাক", "চমকে")):
         return "surprised"
-    if any(word in lowered for word in ("worried", "problem", "empty", "চিন্তা")):
+    if any(word in lowered for word in ("worried", "problem", "empty", "চিন্তা", "দুশ্চিন্তা")):
         return "worried"
-    if any(word in lowered for word in ("idea", "plan", "notebook", "ধাপ", "পরিকল্পনা")):
+    if any(word in lowered for word in ("sad", "tear", "cry", "grief", "কষ্ট", "কান্না", "দুঃখ")):
+        return "sad"
+    if any(word in lowered for word in ("angry", "furious", "shout", "রাগ", "চিৎকার")):
+        return "angry"
+    if any(word in lowered for word in ("idea", "plan", "notebook", "ধাপ", "পরিকল্পনা", "ভাবছি")):
         return "thinking"
-    if any(word in lowered for word in ("smile", "happy", "success", "start", "খুশি")):
+    if any(word in lowered for word in ("smil", "happy", "success", "start", "খুশি", "হাসি")):
         return "smile"
     return "neutral"
 

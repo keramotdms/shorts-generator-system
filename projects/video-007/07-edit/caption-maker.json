@@ -1,0 +1,12 @@
+{
+  "path": "projects\\video-007\\07-edit\\captioned.mp4",
+  "width": 1080,
+  "height": 1920,
+  "duration_sec": 112.992021,
+  "has_audio": true,
+  "captions": 260,
+  "phrases": 97,
+  "font": "Noto Sans Bengali",
+  "font_px": 104,
+  "style_profile": "explainer-limited"
+}

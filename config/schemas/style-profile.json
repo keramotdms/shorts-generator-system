@@ -78,6 +78,20 @@
         "hold_frame_pct": {
           "type": "array", "minItems": 2, "maxItems": 2,
           "items": {"type": "integer", "minimum": 0, "maximum": 100}
+        },
+        "bob_period_sec": {"type": "number", "minimum": 0.5, "maximum": 10},
+        "floor_y_pct": {"type": "number", "minimum": 0, "maximum": 1},
+        "scale_by_shot": {
+          "type": "object",
+          "required": ["wide", "medium", "closeup"],
+          "properties": {
+            "wide": {"type": "number", "minimum": 0.2, "maximum": 3},
+            "medium": {"type": "number", "minimum": 0.2, "maximum": 3},
+            "closeup": {"type": "number", "minimum": 0.2, "maximum": 3},
+            "insert": {"type": "number", "minimum": 0.2, "maximum": 3},
+            "two-shot": {"type": "number", "minimum": 0.2, "maximum": 3},
+            "over-shoulder": {"type": "number", "minimum": 0.2, "maximum": 3}
+          }
         }
       }
     },
@@ -128,7 +142,11 @@
         "fade_frames": {
           "type": "array", "minItems": 2, "maxItems": 2,
           "items": {"type": "integer", "minimum": 0, "maximum": 30}
-        }
+        },
+        "font_size_pct": {"type": "number", "minimum": 0.01, "maximum": 0.15},
+        "outline_pct": {"type": "number", "minimum": 0, "maximum": 0.3},
+        "phrase_max_chars": {"type": "integer", "minimum": 6, "maximum": 40},
+        "phrase_gap_break_sec": {"type": "number", "minimum": 0.1, "maximum": 2}
       }
     },
     "title_plaque": {
@@ -179,7 +197,22 @@
           "type": "array", "minItems": 2, "maxItems": 2,
           "items": {"type": "integer", "minimum": 0, "maximum": 100}
         },
-        "bokeh": {"type": "boolean"}
+        "bokeh": {"type": "boolean"},
+        "overscan_pct": {"type": "number", "minimum": 0, "maximum": 50},
+        "screen_layers": {
+          "type": "array",
+          "items": {"type": "string", "minLength": 3}
+        },
+        "parallax_pct": {
+          "type": "object",
+          "required": ["bg-base", "bg-props", "bg-bokeh", "bg-vignette"],
+          "properties": {
+            "bg-base": {"type": "number", "minimum": 0, "maximum": 50},
+            "bg-props": {"type": "number", "minimum": 0, "maximum": 50},
+            "bg-bokeh": {"type": "number", "minimum": 0, "maximum": 50},
+            "bg-vignette": {"type": "number", "minimum": 0, "maximum": 50}
+          }
+        }
       }
     },
     "audio": {

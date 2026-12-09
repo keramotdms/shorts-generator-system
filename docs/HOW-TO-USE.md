@@ -80,15 +80,62 @@ Use the video-maker skill with PROJECT=my-video. Render projects/my-video/06-vid
 
 If this prints `BLOCKED video-maker: ffmpeg ...`, leave it — the block is reported, not failed. Everything else can continue.
 
+### Animated scenes (2.5D)
+
+When `projects/my-video/05-scene/scene-plan.json` exists you can render moving clips instead
+of stills. The scene plan is written by the scenario-designer and must take its `start`/`end`
+from `03-voice/captions.json` (`scene_boundaries`), never from the script's `duration_sec`.
+
+```powershell
+python scripts\scene_compositor.py --project my-video --scene 3
+python scripts\scene_compositor.py --project my-video --all
+python scripts\format_validator.py projects\my-video\06-video\scenes\scene_003.mp4 mp4_clip
+```
+
+- input: `05-scene/scene-plan.json`, `05-scene/collection.json`, `project.json`,
+  `config/style-profiles/<style_profile>.json`, the plate SVG and the cast id in `speaker`;
+- output: `06-video/scenes/scene_NNN.mp4` — 1080x1920 (Shorts) or 1920x1080 (long form),
+  30 fps, H.264, `yuv420p`, no audio (the voiceover joins in the rough cut);
+- the plate's four depth layers move at different speeds, the camera pushes in by
+  `camera.push_in_pct`, the character stands on the floor with a breathing bob and the
+  grade shifts warm/cool from `grades[]`.
+
+It refuses, with the exact path or value, when the plate is missing a `bg-*` layer, the
+`speaker` is not a cast id, the grade is unknown, the camera move is larger than
+`background.overscan_pct`, or the scene is shorter than 1 s / longer than 15 s.
+
+Test it: `python scripts\scene_compositor.py --self-test`
+
 ## 6. Edit
 
 ```text
 Use the rough-cut-assembler skill with PROJECT=my-video. Assemble projects/my-video/06-video/scenes/ into projects/my-video/07-edit/rough-cut.mp4.
 ```
 
+If `03-voice/voiceover.mp3` exists the narration is laid on the cut in the same
+step (`-c:v copy`, AAC 128k), so every later step already has audio.
+
 ```text
-Use the caption-maker skill with PROJECT=my-video. Produce projects/my-video/07-edit/captions.json.
+Use the caption-maker skill with PROJECT=my-video. Produce projects/my-video/07-edit/captions.json and burn projects/my-video/07-edit/captioned.mp4.
 ```
+
+`caption-maker` reads the word timings, joins them into 2-5 word phrases and
+writes `07-edit/captions.ass`, then burns it. The numbers come from the style
+profile's `captions` block, so nothing is hardcoded to 1080x1920:
+
+| Number | Where it comes from |
+|---|---|
+| font size | `font_size_pct` (0.054 of the frame height = 104 px on 1080x1920) |
+| outline | `outline_pct` (0.05 of the font size) |
+| side margin | `safe_zone.side` (72 px) |
+| bottom margin | `safe_zone.bottom` (420 px, the platform's own UI area) |
+| words per caption | `words_per_caption` `[2, 5]`, `phrase_max_chars` 18 |
+| pause break | `phrase_gap_break_sec` 0.45 s |
+| highlight colour | `highlight_colors[0]`, lightened only if it is too dark to read |
+
+An ASS file is used instead of SRT because libass lays SRT out on a 288-line
+canvas: `FontSize=44` on a 1920 px frame becomes about 293 real pixels and
+`MarginV=220` jumps to the top of the screen.
 
 ```text
 Use the safe-zone-checker skill with PROJECT=my-video. Validate projects/my-video/07-edit/captions.json and write projects/my-video/07-edit/safe-zone-checker.json.

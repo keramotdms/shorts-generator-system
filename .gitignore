@@ -99,6 +99,11 @@ Thumbs.db
 # ===== Regenerable scene SVG sources (compose.py rewrites them) =====
 projects/*/05-scene/stills/*.svg
 
+# ===== Regenerable edit intermediates (caption-maker rebuilds them) =====
+projects/*/07-edit/captions.ass
+projects/*/07-edit/safe-zone-preview.png
+projects/*/07-edit/*-inputs.txt
+
 # ===== Regenerable character studio art (self-tests rebuild it) =====
 assets/characters/*/layered.svg
 assets/characters/*/preview.png

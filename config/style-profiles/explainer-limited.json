@@ -29,7 +29,17 @@
     "brow": "expression-driven",
     "mouth_source": "captions",
     "breathing_pct": 0.5,
-    "hold_frame_pct": [50, 60]
+    "hold_frame_pct": [50, 60],
+    "bob_period_sec": 3.2,
+    "floor_y_pct": 0.80,
+    "scale_by_shot": {
+      "wide": 0.86,
+      "medium": 1.0,
+      "closeup": 1.18,
+      "insert": 1.0,
+      "two-shot": 0.82,
+      "over-shoulder": 1.06
+    }
   },
   "shot_types": ["wide", "medium", "closeup", "insert", "two-shot"],
   "ui_templates": ["hook-question", "info-card", "quote-card", "end-question"],
@@ -43,7 +53,11 @@
     "position": "bottom_center",
     "y_pct": [72, 80],
     "safe_zone": {"top": 220, "bottom": 420, "side": 72},
-    "fade_frames": [2, 3]
+    "fade_frames": [2, 3],
+    "font_size_pct": 0.054,
+    "outline_pct": 0.05,
+    "phrase_max_chars": 18,
+    "phrase_gap_break_sec": 0.45
   },
   "title_plaque": {
     "enabled": true,
@@ -68,7 +82,15 @@
   "background": {
     "blur_std_dev": [10, 16],
     "vignette_pct": [15, 30],
-    "bokeh": true
+    "bokeh": true,
+    "overscan_pct": 12,
+    "screen_layers": ["bg-vignette"],
+    "parallax_pct": {
+      "bg-base": 0,
+      "bg-props": 4,
+      "bg-bokeh": 8,
+      "bg-vignette": 0
+    }
   },
   "audio": {
     "target_lufs": -14,

@@ -1,0 +1,419 @@
+{
+  "version": 1,
+  "project": "video-007",
+  "style_profile": "explainer-limited",
+  "format": {
+    "width": 1080,
+    "height": 1920,
+    "fps": 30
+  },
+  "total_duration_sec": 113.058,
+  "scenes": [
+    {
+      "scene_number": 1,
+      "start": 0.0,
+      "end": 6.6,
+      "speaker": "ref-young",
+      "shot_type": "wide",
+      "scene_plate": "assets/scenes/scenery/street-night.svg",
+      "grade": "night-blue",
+      "ui_template": "hook-question",
+      "cut": {
+        "type": "hard",
+        "soft_frames": 0
+      },
+      "camera": {
+        "push_in_pct": 4.6,
+        "pan_pct": 1.3
+      },
+      "motion": {
+        "tilt_deg": 0,
+        "yaw_deg": 0,
+        "blink_sec": 4,
+        "hold_frames": 20
+      },
+      "captions": {
+        "first_index": 0,
+        "last_index": 16,
+        "change_sec": 1.5
+      }
+    },
+    {
+      "scene_number": 2,
+      "start": 6.6,
+      "end": 15.75,
+      "speaker": "ref-young",
+      "shot_type": "closeup",
+      "scene_plate": "assets/scenes/scenery/bedroom-night.svg",
+      "grade": "warm-red",
+      "ui_template": "quote-card",
+      "cut": {
+        "type": "soft",
+        "soft_frames": 5
+      },
+      "camera": {
+        "push_in_pct": 6.4,
+        "pan_pct": 1.8
+      },
+      "motion": {
+        "tilt_deg": 0,
+        "yaw_deg": 0,
+        "blink_sec": 4,
+        "hold_frames": 20
+      },
+      "captions": {
+        "first_index": 17,
+        "last_index": 38,
+        "change_sec": 1.5
+      }
+    },
+    {
+      "scene_number": 3,
+      "start": 15.75,
+      "end": 25.55,
+      "speaker": "ref-brother",
+      "shot_type": "medium",
+      "scene_plate": "assets/scenes/scenery/shop-interior.svg",
+      "grade": "golden",
+      "ui_template": "info-card",
+      "cut": {
+        "type": "hard",
+        "soft_frames": 0
+      },
+      "camera": {
+        "push_in_pct": 6.9,
+        "pan_pct": 2.0
+      },
+      "motion": {
+        "tilt_deg": 0,
+        "yaw_deg": 0,
+        "blink_sec": 4,
+        "hold_frames": 20
+      },
+      "captions": {
+        "first_index": 39,
+        "last_index": 62,
+        "change_sec": 1.5
+      }
+    },
+    {
+      "scene_number": 4,
+      "start": 25.55,
+      "end": 33.65,
+      "speaker": "ref-young",
+      "shot_type": "medium",
+      "scene_plate": "assets/scenes/scenery/street-night.svg",
+      "grade": "golden",
+      "ui_template": "quote-card",
+      "cut": {
+        "type": "soft",
+        "soft_frames": 5
+      },
+      "camera": {
+        "push_in_pct": 5.7,
+        "pan_pct": 1.6
+      },
+      "motion": {
+        "tilt_deg": 0,
+        "yaw_deg": 0,
+        "blink_sec": 4,
+        "hold_frames": 20
+      },
+      "captions": {
+        "first_index": 63,
+        "last_index": 80,
+        "change_sec": 1.5
+      }
+    },
+    {
+      "scene_number": 5,
+      "start": 33.65,
+      "end": 43.375,
+      "speaker": "ref-young",
+      "shot_type": "wide",
+      "scene_plate": "assets/scenes/scenery/study-desk.svg",
+      "grade": "night-blue",
+      "ui_template": "info-card",
+      "cut": {
+        "type": "hard",
+        "soft_frames": 0
+      },
+      "camera": {
+        "push_in_pct": 6.8,
+        "pan_pct": 1.9
+      },
+      "motion": {
+        "tilt_deg": 0,
+        "yaw_deg": 0,
+        "blink_sec": 4,
+        "hold_frames": 20
+      },
+      "captions": {
+        "first_index": 81,
+        "last_index": 103,
+        "change_sec": 1.5
+      }
+    },
+    {
+      "scene_number": 6,
+      "start": 43.375,
+      "end": 52.775,
+      "speaker": "ref-brother",
+      "shot_type": "medium",
+      "scene_plate": "assets/scenes/scenery/study-desk.svg",
+      "grade": "night-blue",
+      "ui_template": "info-card",
+      "cut": {
+        "type": "hard",
+        "soft_frames": 0
+      },
+      "camera": {
+        "push_in_pct": 6.6,
+        "pan_pct": 1.9
+      },
+      "motion": {
+        "tilt_deg": 0,
+        "yaw_deg": 0,
+        "blink_sec": 4,
+        "hold_frames": 20
+      },
+      "captions": {
+        "first_index": 104,
+        "last_index": 122,
+        "change_sec": 1.5
+      }
+    },
+    {
+      "scene_number": 7,
+      "start": 52.775,
+      "end": 60.5,
+      "speaker": "ref-young",
+      "shot_type": "closeup",
+      "scene_plate": "assets/scenes/scenery/street-night.svg",
+      "grade": "night-blue",
+      "ui_template": "info-card",
+      "cut": {
+        "type": "hard",
+        "soft_frames": 0
+      },
+      "camera": {
+        "push_in_pct": 5.4,
+        "pan_pct": 1.5
+      },
+      "motion": {
+        "tilt_deg": 0,
+        "yaw_deg": 0,
+        "blink_sec": 4,
+        "hold_frames": 20
+      },
+      "captions": {
+        "first_index": 123,
+        "last_index": 140,
+        "change_sec": 1.5
+      }
+    },
+    {
+      "scene_number": 8,
+      "start": 60.5,
+      "end": 69.375,
+      "speaker": "ref-young",
+      "shot_type": "medium",
+      "scene_plate": "assets/scenes/scenery/bedroom-night.svg",
+      "grade": "warm-red",
+      "ui_template": "info-card",
+      "cut": {
+        "type": "hard",
+        "soft_frames": 0
+      },
+      "camera": {
+        "push_in_pct": 6.2,
+        "pan_pct": 1.8
+      },
+      "motion": {
+        "tilt_deg": 0,
+        "yaw_deg": 0,
+        "blink_sec": 4,
+        "hold_frames": 20
+      },
+      "captions": {
+        "first_index": 141,
+        "last_index": 162,
+        "change_sec": 1.5
+      }
+    },
+    {
+      "scene_number": 9,
+      "start": 69.375,
+      "end": 77.688,
+      "speaker": "ref-young",
+      "shot_type": "wide",
+      "scene_plate": "assets/scenes/scenery/bedroom-night.svg",
+      "grade": "night-blue",
+      "ui_template": "info-card",
+      "cut": {
+        "type": "hard",
+        "soft_frames": 0
+      },
+      "camera": {
+        "push_in_pct": 5.8,
+        "pan_pct": 1.7
+      },
+      "motion": {
+        "tilt_deg": 0,
+        "yaw_deg": 0,
+        "blink_sec": 4,
+        "hold_frames": 20
+      },
+      "captions": {
+        "first_index": 163,
+        "last_index": 182,
+        "change_sec": 1.5
+      }
+    },
+    {
+      "scene_number": 10,
+      "start": 77.688,
+      "end": 86.15,
+      "speaker": "ref-young",
+      "shot_type": "insert",
+      "scene_plate": "assets/scenes/scenery/study-desk.svg",
+      "grade": "night-blue",
+      "ui_template": "info-card",
+      "cut": {
+        "type": "hard",
+        "soft_frames": 0
+      },
+      "camera": {
+        "push_in_pct": 5.9,
+        "pan_pct": 1.7
+      },
+      "motion": {
+        "tilt_deg": 0,
+        "yaw_deg": 0,
+        "blink_sec": 4,
+        "hold_frames": 20
+      },
+      "captions": {
+        "first_index": 183,
+        "last_index": 200,
+        "change_sec": 1.5
+      }
+    },
+    {
+      "scene_number": 11,
+      "start": 86.15,
+      "end": 94.438,
+      "speaker": "ref-brother",
+      "shot_type": "closeup",
+      "scene_plate": "assets/scenes/scenery/study-desk.svg",
+      "grade": "night-blue",
+      "ui_template": "info-card",
+      "cut": {
+        "type": "soft",
+        "soft_frames": 5
+      },
+      "camera": {
+        "push_in_pct": 5.8,
+        "pan_pct": 1.7
+      },
+      "motion": {
+        "tilt_deg": 0,
+        "yaw_deg": 0,
+        "blink_sec": 4,
+        "hold_frames": 20
+      },
+      "captions": {
+        "first_index": 201,
+        "last_index": 219,
+        "change_sec": 1.5
+      }
+    },
+    {
+      "scene_number": 12,
+      "start": 94.438,
+      "end": 100.188,
+      "speaker": "ref-young",
+      "shot_type": "closeup",
+      "scene_plate": "assets/scenes/scenery/bedroom-night.svg",
+      "grade": "night-blue",
+      "ui_template": "info-card",
+      "cut": {
+        "type": "hard",
+        "soft_frames": 0
+      },
+      "camera": {
+        "push_in_pct": 4.0,
+        "pan_pct": 1.2
+      },
+      "motion": {
+        "tilt_deg": 0,
+        "yaw_deg": 0,
+        "blink_sec": 4,
+        "hold_frames": 20
+      },
+      "captions": {
+        "first_index": 220,
+        "last_index": 229,
+        "change_sec": 1.5
+      }
+    },
+    {
+      "scene_number": 13,
+      "start": 100.188,
+      "end": 105.775,
+      "speaker": "ref-young",
+      "shot_type": "medium",
+      "scene_plate": "assets/scenes/scenery/bedroom-night.svg",
+      "grade": "golden",
+      "ui_template": "info-card",
+      "cut": {
+        "type": "hard",
+        "soft_frames": 0
+      },
+      "camera": {
+        "push_in_pct": 3.9,
+        "pan_pct": 1.1
+      },
+      "motion": {
+        "tilt_deg": 0,
+        "yaw_deg": 0,
+        "blink_sec": 4,
+        "hold_frames": 20
+      },
+      "captions": {
+        "first_index": 230,
+        "last_index": 242,
+        "change_sec": 1.5
+      }
+    },
+    {
+      "scene_number": 14,
+      "start": 105.775,
+      "end": 113.058,
+      "speaker": "ref-brother",
+      "shot_type": "medium",
+      "scene_plate": "assets/scenes/scenery/bedroom-night.svg",
+      "grade": "golden",
+      "ui_template": "end-question",
+      "cut": {
+        "type": "soft",
+        "soft_frames": 5
+      },
+      "camera": {
+        "push_in_pct": 5.1,
+        "pan_pct": 1.5
+      },
+      "motion": {
+        "tilt_deg": 0,
+        "yaw_deg": 0,
+        "blink_sec": 4,
+        "hold_frames": 20
+      },
+      "captions": {
+        "first_index": 243,
+        "last_index": 259,
+        "change_sec": 1.5
+      }
+    }
+  ]
+}

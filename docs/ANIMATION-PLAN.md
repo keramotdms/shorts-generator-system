@@ -124,10 +124,12 @@ Test: `python tests/test_scene_compositor.py` (12 rules), `python tests/test_for
 
 ### Step 4 — first real video
 Scene plan, project file and collection for video-007 exist and all 14 clips
-render (`06-video/scenes/scene_001..014.mp4`, 113.0 s total), the rough cut
+render (`06-video/scenes/scene_001..014.mp4`, 113.03 s total), the rough cut
 carries the narration, and `07-edit/captioned.mp4` is 1080x1920, 30 fps, with
-the captions burned in. What is still missing is content, not code: three plates
-that match the story (village tea stall, hospital corridor, old printing press).
+the captions burned in and `+faststart` for upload. Four story plates were
+drawn for this script (village-rain, tea-stall-dawn, press-room,
+hospital-corridor), so the picture now matches the narration instead of
+reusing a night street for a monsoon village.
 
 ### Step 5 — captions that are readable (`scripts/caption_layout.py`) — DONE
 The first burn-in drew 293 px letters near the top of the frame: libass lays an
@@ -192,6 +194,10 @@ caption can overlap the character's shoes. That is deliberate — the bottom
   that is Level 4, not this plan.
 - **Parallax only works on 4-layer plates.** `projects/video-004/05-scene/svg/*.svg`
   are flat single-layer `1920x1080`; they can zoom but cannot parallax.
+- **Story plates are drawn, not generated.** `scenery-designer` still produces the
+  six palette-fitted library plates. A story that needs a place outside that set
+  (a village path, a hospital) needs a new SVG authored by hand; the layer split
+  and the alpha check are what keep it honest.
 - **Plates are 1080x1920 only.** A 1920x1080 long-form video needs the plates
   re-rendered at 16:9; same for the character PNGs.
 - **One character per scene** in Step 2. Two-shots need a second overlay slot and
@@ -204,9 +210,31 @@ caption can overlap the character's shoes. That is deliberate — the bottom
 | Item | Why |
 |---|---|
 | cast per role (e.g. video-007: brother -> `ref-brother`, narrator -> `ref-young`, father -> `ref-father`) | the compositor needs one character id per speaker |
-| decision: reuse the six existing plates, or draw new ones (village tea stall, hospital corridor, old printing press) | video-007's script needs three plates that do not exist |
 
-The voiceover is no longer on this list: video-007 now has
+The plates are no longer on this list. video-007 needed a rain-soaked village
+path, a tea stall at dawn, a hospital corridor and an old press room, so four
+story plates were drawn in the same flat-vector language and split into the same
+four parallax layers:
+
+| Plate | Used by |
+|---|---|
+| `assets/scenes/scenery/village-rain.svg` | scenes 1, 2, 6, 7 |
+| `assets/scenes/scenery/tea-stall-dawn.svg` | scenes 3, 4 |
+| `assets/scenes/scenery/press-room.svg` | scene 5 |
+| `assets/scenes/scenery/hospital-corridor.svg` | scenes 12, 13, 14 |
+
+They are authored assets, not `scenery-designer` output: that skill still
+generates exactly its six palette-fitted plates. These four are hand-drawn to
+match a specific story, and `svg_scene_builder.split_layers()` proves each one
+carries `bg-base`, `bg-props`, `bg-bokeh`, `bg-vignette` and that the three upper
+layers keep alpha. To reuse them, point `scene_plate` at the file — the
+compositor checks the plate exists and the layers split.
+
+The remaining six scenes reuse the existing library plates (bedroom-night,
+study-desk), because they are close-up or insert shots where the background is
+mostly dark and the story is carried by the character.
+
+The voiceover is no longer on this list either: video-007 has
 `03-voice/voiceover.mp3` (bn-BD-PradeepNeural, 44.1 kHz mono, 113.06 s) and
 `03-voice/captions.json` (260 word events, 14 scene boundaries).
 

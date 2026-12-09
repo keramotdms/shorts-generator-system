@@ -605,7 +605,8 @@ def cmd_caption_burn_in(skill: str, args: argparse.Namespace) -> None:
         "-i", str(video),
         "-vf", f"subtitles=filename={ass_path.relative_to(lib.ROOT).as_posix()}{fontsdir}",
         "-c:v", "libx264", "-preset", "veryfast", "-crf", "20",
-        "-pix_fmt", "yuv420p", "-c:a", "copy", str(output),
+        "-pix_fmt", "yuv420p", "-c:a", "copy",
+        "-movflags", "+faststart", str(output),
     ])
     result = probe_summary(output)
     report_path = lib.contract_output(skill, filename=f"{skill}.json") or lib.stage(7, f"{skill}.json")

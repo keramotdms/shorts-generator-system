@@ -1,0 +1,62 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="1920" viewBox="0 0 1080 1920">
+<defs>
+<linearGradient id="sky-village-rain" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8C9490"/><stop offset="1" stop-color="#4E5754"/></linearGradient>
+<radialGradient id="vig-village-rain" cx="0.5" cy="0.42" r="0.80"><stop offset="0.42" stop-color="#141E24" stop-opacity="0"/><stop offset="0.74" stop-color="#141E24" stop-opacity="0.15"/><stop offset="1" stop-color="#141E24" stop-opacity="0.36"/></radialGradient>
+<filter id="dof-village-rain" x="-40%" y="-40%" width="180%" height="180%" color-interpolation-filters="sRGB"><feGaussianBlur stdDeviation="12.0"/></filter>
+</defs>
+<g id="bg-base">
+<rect x="0" y="0" width="1080" height="1920" fill="url(#sky-village-rain)"/>
+<rect x="0" y="1210" width="1080" height="290" fill="#57605C"/>
+<rect x="0" y="1500" width="1080" height="420" fill="#2F3532"/>
+<rect x="0" y="1488" width="1080" height="12" fill="#46504C"/>
+</g>
+<g id="bg-props">
+<rect x="-40" y="880" width="330" height="620" fill="#2A2F2C"/>
+<polygon points="-70,884 300,884 268,796 4,796" fill="#3B4340"/>
+<polygon points="-70,884 300,884 296,904 -66,904" fill="#2F3735"/>
+<rect x="34" y="960" width="96" height="88" rx="6" fill="#C9BFA8"/>
+<rect x="52" y="960" width="8" height="88" fill="#2A2F2C"/>
+<rect x="34" y="1000" width="96" height="8" fill="#2A2F2C"/>
+<rect x="176" y="1160" width="96" height="340" rx="6" fill="#1F2422"/>
+<circle cx="258" cy="1330" r="7" fill="#8E9A94"/>
+<rect x="800" y="900" width="330" height="600" fill="#2A2F2C"/>
+<polygon points="784,904 1140,904 1112,816 816,816" fill="#3B4340"/>
+<polygon points="784,904 1140,904 1140,924 784,924" fill="#2F3735"/>
+<rect x="852" y="980" width="92" height="86" rx="6" fill="#3F4A46"/>
+<rect x="980" y="980" width="92" height="86" rx="6" fill="#C9BFA8"/>
+<rect x="864" y="1180" width="94" height="320" rx="6" fill="#1F2422"/>
+<circle cx="880" cy="1340" r="7" fill="#8E9A94"/>
+<polygon points="470,1210 610,1210 780,1500 300,1500" fill="#3A423E"/>
+<polygon points="492,1210 588,1210 700,1500 380,1500" fill="#333B38" fill-opacity="0.75"/>
+<ellipse cx="360" cy="1600" rx="150" ry="30" fill="#4A5450" fill-opacity="0.55"/>
+<ellipse cx="740" cy="1660" rx="180" ry="34" fill="#4A5450" fill-opacity="0.45"/>
+<rect x="120" y="1180" width="14" height="320" fill="#222926"/>
+<rect x="112" y="1160" width="30" height="30" rx="4" fill="#2A322E"/>
+<circle cx="127" cy="1150" r="16" fill="#D8C48E"/>
+<polygon points="96,1170 158,1170 240,1500 14,1500" fill="#D8C48E" fill-opacity="0.10"/>
+<rect x="900" y="1180" width="14" height="320" fill="#222927"/>
+<rect x="892" y="1160" width="30" height="30" rx="4" fill="#2A322E"/>
+<circle cx="907" cy="1150" r="16" fill="#D8C48E"/>
+<polygon points="876,1170 938,1170 1020,1500 794,1500" fill="#D8C48E" fill-opacity="0.10"/>
+<g stroke="#C9D3D0" stroke-opacity="0.16" stroke-width="3">
+<line x1="60" y1="120" x2="30" y2="300"/><line x1="180" y1="40" x2="150" y2="220"/>
+<line x1="300" y1="150" x2="270" y2="330"/><line x1="430" y1="60" x2="400" y2="240"/>
+<line x1="560" y1="180" x2="530" y2="360"/><line x1="690" y1="90" x2="660" y2="270"/>
+<line x1="820" y1="200" x2="790" y2="380"/><line x1="950" y1="70" x2="920" y2="250"/>
+<line x1="1040" y1="300" x2="1010" y2="480"/><line x1="140" y1="560" x2="110" y2="740"/>
+<line x1="380" y1="480" x2="350" y2="660"/><line x1="620" y1="600" x2="590" y2="780"/>
+<line x1="860" y1="500" x2="830" y2="680"/><line x1="240" y1="880" x2="210" y2="1060"/>
+<line x1="700" y1="820" x2="670" y2="1000"/><line x1="980" y1="900" x2="950" y2="1080"/>
+</g>
+</g>
+<g id="bg-bokeh">
+<circle cx="140" cy="1120" r="88" fill="#D8C48E" filter="url(#dof-village-rain)" fill-opacity="0.22"/>
+<circle cx="930" cy="1090" r="80" fill="#D8C48E" filter="url(#dof-village-rain)" fill-opacity="0.20"/>
+<circle cx="540" cy="700" r="70" fill="#9CB0AA" filter="url(#dof-village-rain)" fill-opacity="0.22"/>
+<circle cx="880" cy="1600" r="66" fill="#9CB0AA" filter="url(#dof-village-rain)" fill-opacity="0.18"/>
+</g>
+<g id="bg-vignette">
+<rect x="0" y="0" width="1080" height="1920" fill="url(#vig-village-rain)"/>
+</g>
+</svg>

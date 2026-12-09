@@ -56,6 +56,11 @@ Turn `projects/<project>/02-script/latest_script.json` and `config/style-bible.j
 - Format `svg_layered`: `assets/scenes/scenery/ceremony-hall.svg`
 - Format `png_frame`: `assets/scenes/scenery/ceremony-hall.png`
 
+Story-specific plates (for example `assets/scenes/scenery/village-rain.svg`) are
+authored assets that reuse the same four layer ids. This skill does not generate
+them, so they are not listed as outputs above; `svg_scene_builder.split_layers()`
+is what proves such a plate is usable.
+
 # Output format (short example)
 ```json
 {

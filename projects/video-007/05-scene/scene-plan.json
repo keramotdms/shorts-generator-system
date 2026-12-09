@@ -15,7 +15,7 @@
       "end": 6.6,
       "speaker": "ref-young",
       "shot_type": "wide",
-      "scene_plate": "assets/scenes/scenery/street-night.svg",
+      "scene_plate": "assets/scenes/scenery/village-rain.svg",
       "grade": "night-blue",
       "ui_template": "hook-question",
       "cut": {
@@ -44,8 +44,8 @@
       "end": 15.75,
       "speaker": "ref-young",
       "shot_type": "closeup",
-      "scene_plate": "assets/scenes/scenery/bedroom-night.svg",
-      "grade": "warm-red",
+      "scene_plate": "assets/scenes/scenery/village-rain.svg",
+      "grade": "night-blue",
       "ui_template": "quote-card",
       "cut": {
         "type": "soft",
@@ -73,7 +73,7 @@
       "end": 25.55,
       "speaker": "ref-brother",
       "shot_type": "medium",
-      "scene_plate": "assets/scenes/scenery/shop-interior.svg",
+      "scene_plate": "assets/scenes/scenery/tea-stall-dawn.svg",
       "grade": "golden",
       "ui_template": "info-card",
       "cut": {
@@ -102,7 +102,7 @@
       "end": 33.65,
       "speaker": "ref-young",
       "shot_type": "medium",
-      "scene_plate": "assets/scenes/scenery/street-night.svg",
+      "scene_plate": "assets/scenes/scenery/tea-stall-dawn.svg",
       "grade": "golden",
       "ui_template": "quote-card",
       "cut": {
@@ -131,8 +131,8 @@
       "end": 43.375,
       "speaker": "ref-young",
       "shot_type": "wide",
-      "scene_plate": "assets/scenes/scenery/study-desk.svg",
-      "grade": "night-blue",
+      "scene_plate": "assets/scenes/scenery/press-room.svg",
+      "grade": "warm-red",
       "ui_template": "info-card",
       "cut": {
         "type": "hard",
@@ -160,8 +160,8 @@
       "end": 52.775,
       "speaker": "ref-brother",
       "shot_type": "medium",
-      "scene_plate": "assets/scenes/scenery/study-desk.svg",
-      "grade": "night-blue",
+      "scene_plate": "assets/scenes/scenery/village-rain.svg",
+      "grade": "warm-red",
       "ui_template": "info-card",
       "cut": {
         "type": "hard",
@@ -189,7 +189,7 @@
       "end": 60.5,
       "speaker": "ref-young",
       "shot_type": "closeup",
-      "scene_plate": "assets/scenes/scenery/street-night.svg",
+      "scene_plate": "assets/scenes/scenery/village-rain.svg",
       "grade": "night-blue",
       "ui_template": "info-card",
       "cut": {
@@ -246,7 +246,7 @@
       "start": 69.375,
       "end": 77.688,
       "speaker": "ref-young",
-      "shot_type": "wide",
+      "shot_type": "medium",
       "scene_plate": "assets/scenes/scenery/bedroom-night.svg",
       "grade": "night-blue",
       "ui_template": "info-card",
@@ -334,7 +334,7 @@
       "end": 100.188,
       "speaker": "ref-young",
       "shot_type": "closeup",
-      "scene_plate": "assets/scenes/scenery/bedroom-night.svg",
+      "scene_plate": "assets/scenes/scenery/hospital-corridor.svg",
       "grade": "night-blue",
       "ui_template": "info-card",
       "cut": {
@@ -363,7 +363,7 @@
       "end": 105.775,
       "speaker": "ref-young",
       "shot_type": "medium",
-      "scene_plate": "assets/scenes/scenery/bedroom-night.svg",
+      "scene_plate": "assets/scenes/scenery/hospital-corridor.svg",
       "grade": "golden",
       "ui_template": "info-card",
       "cut": {
@@ -392,7 +392,7 @@
       "end": 113.058,
       "speaker": "ref-brother",
       "shot_type": "medium",
-      "scene_plate": "assets/scenes/scenery/bedroom-night.svg",
+      "scene_plate": "assets/scenes/scenery/hospital-corridor.svg",
       "grade": "golden",
       "ui_template": "end-question",
       "cut": {

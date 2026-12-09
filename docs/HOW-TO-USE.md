@@ -104,6 +104,14 @@ It refuses, with the exact path or value, when the plate is missing a `bg-*` lay
 `speaker` is not a cast id, the grade is unknown, the camera move is larger than
 `background.overscan_pct`, or the scene is shorter than 1 s / longer than 15 s.
 
+Where plates come from: `scenery-designer` generates the six palette-fitted library
+plates. A story that happens somewhere else needs its own SVG in
+`assets/scenes/scenery/` — video-007 added `village-rain.svg`, `tea-stall-dawn.svg`,
+`press-room.svg` and `hospital-corridor.svg`. Keep the same four layer ids
+(`bg-base`, `bg-props`, `bg-bokeh`, `bg-vignette`); `svg_scene_builder.split_layers()`
+rasterises them and refuses a plate that is missing one, and `tests/test_scene_compositor.py`
+covers the rule.
+
 Test it: `python scripts\scene_compositor.py --self-test`
 
 ## 6. Edit

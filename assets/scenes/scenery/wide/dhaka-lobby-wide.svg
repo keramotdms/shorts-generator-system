@@ -1,0 +1,61 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1920" height="1080" viewBox="0 0 1920 1080">
+<defs>
+<linearGradient id="sky-dhaka-lobby-wide" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#B7C4CB"/><stop offset="1" stop-color="#D3DBDF"/></linearGradient>
+<radialGradient id="vig-dhaka-lobby-wide" cx="0.5" cy="0.46" r="0.78"><stop offset="0.44" stop-color="#141E24" stop-opacity="0"/><stop offset="0.76" stop-color="#141E24" stop-opacity="0.16"/><stop offset="1" stop-color="#141E24" stop-opacity="0.42"/></radialGradient>
+<filter id="dof-dhaka-lobby-wide" x="-45%" y="-45%" width="190%" height="190%" color-interpolation-filters="sRGB"><feGaussianBlur stdDeviation="16"/></filter>
+</defs>
+<g id="bg-base">
+
+<rect x="0" y="0" width="1920" height="1080" fill="url(#sky-dhaka-lobby-wide)"/>
+<rect x="0" y="0" width="1920" height="90" fill="#7C888E"/>
+<rect x="0" y="760" width="1920" height="320" fill="#8A9298"/>
+<rect x="0" y="760" width="1920" height="16" fill="#9BA3A8"/>
+<polygon points="0,1080 1920,1080 1500,776 420,776" fill="#959DA2" fill-opacity="0.55"/>
+<g stroke="#AEB6BB" stroke-width="4" stroke-opacity="0.6">
+<line x1="0" y1="880" x2="1920" y2="880"/><line x1="0" y1="950" x2="1920" y2="950"/>
+<line x1="0" y1="1020" x2="1920" y2="1020"/>
+</g>
+<rect x="0" y="806" width="1920" height="10" fill="#B7BFC3" fill-opacity="0.4"/>
+
+</g>
+<g id="bg-props">
+
+<rect x="1120" y="90" width="800" height="672" fill="#B9CBD4"/>
+<g fill="#9FB6C1">
+<rect x="1140" y="110" width="180" height="300"/><rect x="1330" y="110" width="180" height="300"/>
+<rect x="1520" y="110" width="180" height="300"/><rect x="1710" y="110" width="180" height="300"/>
+<rect x="1140" y="430" width="180" height="300"/><rect x="1330" y="430" width="180" height="300"/>
+<rect x="1520" y="430" width="180" height="300"/><rect x="1710" y="430" width="180" height="300"/>
+</g>
+<g fill="#42545E" fill-opacity="0.85">
+<rect x="1160" y="250" width="60" height="420"/><rect x="1240" y="180" width="70" height="490"/>
+<rect x="1350" y="290" width="56" height="380"/><rect x="1430" y="200" width="76" height="470"/>
+<rect x="1540" y="260" width="64" height="410"/><rect x="1630" y="170" width="72" height="500"/>
+<rect x="1730" y="300" width="58" height="370"/><rect x="1810" y="230" width="70" height="440"/>
+</g>
+<g stroke="#8A9AA3" stroke-width="14">
+<line x1="1320" y1="96" x2="1320" y2="756"/><line x1="1510" y1="96" x2="1510" y2="756"/>
+<line x1="1700" y1="96" x2="1700" y2="756"/><line x1="1128" y1="418" x2="1912" y2="418"/>
+</g>
+<rect x="60" y="560" width="600" height="220" rx="8" fill="#5E6A70"/>
+<rect x="60" y="540" width="620" height="26" rx="6" fill="#7C888E"/>
+<rect x="110" y="600" width="470" height="120" fill="#738086" fill-opacity="0.8"/>
+<rect x="120" y="612" width="220" height="14" rx="4" fill="#E3DED4" fill-opacity="0.7"/>
+<rect x="120" y="642" width="160" height="14" rx="4" fill="#E3DED4" fill-opacity="0.45"/>
+<g stroke="#3B4340" stroke-width="10">
+<rect x="520" y="700" width="24" height="120"/><rect x="516" y="680" width="34" height="26" rx="4"/>
+</g>
+<path d="M532 680 C500 640 470 660 486 610 C520 626 536 648 532 680" fill="#6B7A71"/>
+<rect x="880" y="120" width="60" height="640" fill="#96A2A8"/>
+<rect x="860" y="96" width="100" height="34" rx="4" fill="#B7BFC3"/>
+<rect x="0" y="920" width="1920" height="8" fill="#742C2A" fill-opacity="0.35"/>
+
+</g>
+<g id="bg-bokeh">
+<circle cx="300" cy="660" r="110" fill="#E3DED4" filter="url(#dof-dhaka-lobby-wide)" fill-opacity="0.14"/><circle cx="1500" cy="300" r="130" fill="#DCE8EE" filter="url(#dof-dhaka-lobby-wide)" fill-opacity="0.18"/><circle cx="960" cy="240" r="90" fill="#E7EEF2" filter="url(#dof-dhaka-lobby-wide)" fill-opacity="0.12"/>
+</g>
+<g id="bg-vignette">
+<rect x="0" y="0" width="1920" height="1080" fill="url(#vig-dhaka-lobby-wide)"/>
+</g>
+</svg>

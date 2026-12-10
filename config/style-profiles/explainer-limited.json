@@ -32,6 +32,7 @@
     "hold_frame_pct": [50, 60],
     "bob_period_sec": 3.2,
     "floor_y_pct": 0.80,
+    "scale_reference_height": 1920,
     "scale_by_shot": {
       "wide": 0.86,
       "medium": 1.0,
@@ -52,7 +53,10 @@
     "text_color": "#FFFFFF",
     "position": "bottom_center",
     "y_pct": [72, 80],
-    "safe_zone": {"top": 220, "bottom": 420, "side": 72},
+    "safe_zone": {
+      "top": 220, "bottom": 420, "side": 72,
+      "top_pct": 0.1146, "bottom_pct": 0.2188, "side_pct": 0.0667
+    },
     "fade_frames": [2, 3],
     "font_size_pct": 0.054,
     "outline_pct": 0.05,

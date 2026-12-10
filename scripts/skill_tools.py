@@ -179,6 +179,20 @@ def style_profile() -> dict[str, Any]:
     return lib.read_json(path)
 
 
+def expected_resolution(profile: dict[str, Any]) -> tuple[int, int]:
+    """The frame size this project plans, read from project.json then the profile."""
+    project_path = lib.project_dir() / "project.json"
+    raw = ""
+    if project_path.is_file():
+        raw = str(((lib.read_json(project_path).get("video") or {}).get("resolution")) or "")
+    if "x" in raw:
+        left, right = raw.lower().split("x", 1)
+        if left.isdigit() and right.isdigit():
+            return int(left), int(right)
+    fmt = profile.get("format") or {}
+    return int(fmt.get("width", 1080)), int(fmt.get("height", 1920))
+
+
 def cmd_project_memory(args: argparse.Namespace) -> None:
     channel = lib.load_channel()
     bible = {
@@ -287,7 +301,9 @@ def cmd_caption_maker(args: argparse.Namespace) -> None:
     if not isinstance(captions, list) or not captions:
         raise lib.SkillError(f"No caption events found in {lib.relative(source)}")
     profile = style_profile()
-    numbers = caption_layout.style_numbers(profile, 1920, 1080)
+    summary = probe_summary(rough_cut)
+    width, height = int(summary["width"]), int(summary["height"])
+    numbers = caption_layout.style_numbers(profile, height, width)
     zone = profile["captions"]["safe_zone"]
     safe: list[dict[str, Any]] = []
     for item in captions:
@@ -301,10 +317,10 @@ def cmd_caption_maker(args: argparse.Namespace) -> None:
                 "end": float(item.get("end", 0)),
                 "scene_number": int(item.get("scene_number", 0)),
                 "safe_zone": {
-                    "x": numbers["margin_lr"] / 1080,
-                    "y": (1920 - zone["bottom"]) / 1920,
-                    "width": (1080 - 2 * numbers["margin_lr"]) / 1080,
-                    "height": zone["bottom"] / 1920,
+                    "x": numbers["margin_lr"] / width,
+                    "y": (height - numbers["margin_v"]) / height,
+                    "width": (width - 2 * numbers["margin_lr"]) / width,
+                    "height": numbers["margin_v"] / height,
                 },
                 "max_chars_per_line": int(profile["captions"]["phrase_max_chars"]),
             }
@@ -389,16 +405,30 @@ def cmd_safe_zone(args: argparse.Namespace) -> None:
     video = lib.stage(7, "captioned.mp4")
     if not video.is_file():
         video = lib.stage(7, "rough-cut.mp4")
+    # The frame the project promised, so a 9:16 Short and a 16:9 long-form are
+    # both judged against their own plan instead of one hardcoded size.
+    expected = expected_resolution(profile)
     preview = None
     resolution: dict[str, Any] = {}
     if video.is_file():
         summary = probe_summary(video)
         resolution = {"width": summary["width"], "height": summary["height"]}
-        if summary["width"] != 1080 or summary["height"] != 1920:
-            problems.append({"index": -1, "reason": "video is not 1080x1920"})
+        if (summary["width"], summary["height"]) != expected:
+            problems.append(
+                {
+                    "index": -1,
+                    "reason": f"video is {summary['width']}x{summary['height']}, "
+                    f"the project plans {expected[0]}x{expected[1]}",
+                }
+            )
         # Draw the caption band the profile allows, in real pixels.
         numbers = caption_layout.style_numbers(profile, summary["height"], summary["width"])
-        top = int(profile["captions"]["safe_zone"]["top"])
+        zone = profile["captions"]["safe_zone"]
+        top = (
+            round(summary["height"] * float(zone["top_pct"]))
+            if zone.get("top_pct") is not None
+            else int(zone["top"])
+        )
         band_h = summary["height"] - top - numbers["margin_v"]
         preview = lib.stage(7, "safe-zone-preview.png")
         ffmpeg_run([

@@ -35,14 +35,31 @@ def _caption_block(profile: dict[str, Any]) -> dict[str, Any]:
 
 
 def style_numbers(profile: dict[str, Any], height: int, width: int) -> dict[str, int]:
-    """Font size, outline and margins in real pixels for this frame size."""
+    """Font size, outline and margins in real pixels for this frame size.
+
+    The safe-zone fractions are what actually place the captions, so the same
+    profile lands at the same relative spot on a 1080x1920 Short and on a
+    1920x1080 long-form frame. The absolute ``side``/``bottom`` pixels stay in
+    the profile as the 9:16 reference values and are only used when a profile
+    predates the fractions.
+    """
     block = _caption_block(profile)
     zone = block.get("safe_zone") or {}
     font_px = round(height * float(block.get("font_size_pct", DEFAULT_FONT_SIZE_PCT)))
     if font_px < 8:
         raise ValueError(f"caption font size {font_px}px is too small to read")
-    side = int(zone.get("side", round(width * 0.0667)))
-    bottom = int(zone.get("bottom", round(height * 0.219)))
+    side_pct = zone.get("side_pct")
+    bottom_pct = zone.get("bottom_pct")
+    side = (
+        round(width * float(side_pct))
+        if side_pct is not None
+        else int(zone.get("side", round(width * 0.0667)))
+    )
+    bottom = (
+        round(height * float(bottom_pct))
+        if bottom_pct is not None
+        else int(zone.get("bottom", round(height * 0.219)))
+    )
     outline = max(2, round(font_px * float(block.get("outline_pct", 0.05))))
     return {
         "font_px": font_px,

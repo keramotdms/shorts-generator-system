@@ -108,6 +108,20 @@ def test_shot_scale_comes_from_profile() -> None:
     assert wide["character"]["scale"] < close["character"]["scale"]
 
 
+def test_character_scale_follows_frame_height() -> None:
+    """A 16:9 frame must not render the figure twice its own height."""
+    motion = profile()["character_motion"]
+    reference = float(motion["scale_reference_height"])
+    short = comp.build_spec(scene(shot_type="medium"), profile(), 1080, 1920, 30)
+    wide = comp.build_spec(scene(shot_type="medium"), profile(), 1920, 1080, 30)
+    assert short["character"]["scale"] == motion["scale_by_shot"]["medium"], short["character"]
+    expected = motion["scale_by_shot"]["medium"] * 1080 / reference
+    assert abs(wide["character"]["scale"] - expected) < 1e-9, wide["character"]
+    # The feet stay on the floor line of whichever frame is rendered.
+    assert abs(short["character"]["floor_y"] - 1920 * motion["floor_y_pct"]) < 0.01
+    assert abs(wide["character"]["floor_y"] - 1080 * motion["floor_y_pct"]) < 0.01
+
+
 def test_character_placement_puts_feet_on_the_floor() -> None:
     spec = comp.build_spec(scene(), profile(), 1080, 1920, 30)
     bbox = {"x1": 357, "x2": 722, "y1": 391, "y2": 1520}
@@ -184,6 +198,7 @@ def main() -> int:
         ("unknown grade names the known grades", test_unknown_grade_lists_known_ones),
         ("unknown speaker names the cast", test_unknown_speaker_lists_cast),
         ("shot scale comes from the style profile", test_shot_scale_comes_from_profile),
+        ("character scale is re-based on the frame height", test_character_scale_follows_frame_height),
         ("character feet land on the floor line", test_character_placement_puts_feet_on_the_floor),
         ("grade filter reflects warmth and contrast", test_grade_filter_reflects_warmth),
         ("a 113 s Short plan passes, 131 s fails", test_short_plan_allows_130_seconds),

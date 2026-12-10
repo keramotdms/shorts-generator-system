@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1920" height="1080" viewBox="0 0 1920 1080">
+<defs>
+<linearGradient id="sky-living-room-wide" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5E4A3E"/><stop offset="1" stop-color="#3C2C24"/></linearGradient>
+<radialGradient id="vig-living-room-wide" cx="0.5" cy="0.46" r="0.78"><stop offset="0.44" stop-color="#141E24" stop-opacity="0"/><stop offset="0.76" stop-color="#141E24" stop-opacity="0.16"/><stop offset="1" stop-color="#141E24" stop-opacity="0.42"/></radialGradient>
+<filter id="dof-living-room-wide" x="-45%" y="-45%" width="190%" height="190%" color-interpolation-filters="sRGB"><feGaussianBlur stdDeviation="16"/></filter>
+</defs>
+<g id="bg-base">
+
+<rect x="0" y="0" width="1920" height="1080" fill="url(#sky-living-room-wide)"/>
+<rect x="0" y="800" width="1920" height="280" fill="#3A2A22"/>
+<rect x="0" y="800" width="1920" height="12" fill="#54382C"/>
+<g stroke="#472B21" stroke-width="5" stroke-opacity="0.6">
+<line x1="0" y1="890" x2="1920" y2="890"/><line x1="0" y1="980" x2="1920" y2="980"/>
+</g>
+<ellipse cx="960" cy="960" rx="560" ry="90" fill="#742C2A" fill-opacity="0.22"/>
+
+</g>
+<g id="bg-props">
+
+<rect x="40" y="600" width="640" height="220" rx="18" fill="#742C2A"/>
+<rect x="60" y="560" width="600" height="70" rx="16" fill="#8B3A36"/>
+<rect x="90" y="586" width="240" height="34" rx="12" fill="#742C2A" fill-opacity="0.55"/>
+<rect x="380" y="586" width="240" height="34" rx="12" fill="#742C2A" fill-opacity="0.55"/>
+<rect x="80" y="812" width="26" height="60" fill="#3B2721"/>
+<rect x="614" y="812" width="26" height="60" fill="#3B2721"/>
+<rect x="1300" y="420" width="470" height="300" rx="10" fill="#1F2422"/>
+<rect x="1320" y="440" width="430" height="260" rx="6" fill="#0F171C"/>
+<rect x="1380" y="700" width="40" height="80" fill="#2A2F2C"/>
+<rect x="1650" y="700" width="40" height="80" fill="#2A2F2C"/>
+<rect x="1500" y="300" width="120" height="120" rx="8" fill="#8A7458"/>
+<circle cx="1560" cy="330" r="26" fill="#D8C48E" fill-opacity="0.5"/>
+<rect x="1530" y="360" width="60" height="42" fill="#E3DED4" fill-opacity="0.35"/>
+<circle cx="760" cy="250" r="64" fill="none" stroke="#AC7D56" stroke-width="12"/>
+<line x1="760" y1="250" x2="760" y2="212" stroke="#AC7D56" stroke-width="7"/>
+<line x1="760" y1="250" x2="792" y2="264" stroke="#AC7D56" stroke-width="7"/>
+<rect x="1180" y="700" width="90" height="110" rx="8" fill="#5A3524"/>
+<rect x="1194" y="676" width="28" height="30" rx="4" fill="#E3DED4"/>
+<rect x="1236" y="684" width="24" height="22" rx="4" fill="#E3DED4"/>
+<g stroke="#47211B" stroke-width="12" stroke-linecap="round">
+<line x1="1760" y1="180" x2="1860" y2="300"/><line x1="1860" y1="180" x2="1760" y2="300"/>
+</g>
+<rect x="1760" y="300" width="120" height="180" fill="#141E24" fill-opacity="0.55"/>
+<rect x="1840" y="120" width="60" height="700" fill="#47211B" fill-opacity="0.35"/>
+
+</g>
+<g id="bg-bokeh">
+<circle cx="1520" cy="330" r="90" fill="#D8C48E" filter="url(#dof-living-room-wide)" fill-opacity="0.22"/><circle cx="1810" cy="240" r="80" fill="#A9BFC9" filter="url(#dof-living-room-wide)" fill-opacity="0.12"/><circle cx="960" cy="620" r="120" fill="#742C2A" filter="url(#dof-living-room-wide)" fill-opacity="0.1"/>
+</g>
+<g id="bg-vignette">
+<rect x="0" y="0" width="1920" height="1080" fill="url(#vig-living-room-wide)"/>
+</g>
+</svg>

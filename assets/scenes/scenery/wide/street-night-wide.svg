@@ -1,0 +1,63 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1920" height="1080" viewBox="0 0 1920 1080">
+<defs>
+<linearGradient id="sky-street-night-wide" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#141E24"/><stop offset="1" stop-color="#0B1216"/></linearGradient>
+<radialGradient id="vig-street-night-wide" cx="0.5" cy="0.46" r="0.78"><stop offset="0.44" stop-color="#141E24" stop-opacity="0"/><stop offset="0.76" stop-color="#141E24" stop-opacity="0.16"/><stop offset="1" stop-color="#141E24" stop-opacity="0.42"/></radialGradient>
+<filter id="dof-street-night-wide" x="-45%" y="-45%" width="190%" height="190%" color-interpolation-filters="sRGB"><feGaussianBlur stdDeviation="16"/></filter>
+</defs>
+<g id="bg-base">
+
+<rect x="0" y="0" width="1920" height="1080" fill="url(#sky-street-night-wide)"/>
+<rect x="0" y="700" width="1920" height="140" fill="#232C33"/>
+<rect x="0" y="800" width="1920" height="280" fill="#1B242A"/>
+<polygon points="0,1080 1920,1080 1360,800 560,800" fill="#25303A"/>
+<g stroke="#3A4A56" stroke-width="4" stroke-opacity="0.7">
+<line x1="620" y1="800" x2="120" y2="1080"/><line x1="900" y1="800" x2="700" y2="1080"/>
+<line x1="1100" y1="800" x2="1300" y2="1080"/><line x1="1340" y1="800" x2="1700" y2="1080"/>
+</g>
+
+</g>
+<g id="bg-props">
+
+<g fill="#26313A">
+<rect x="0" y="360" width="300" height="340"/><rect x="320" y="440" width="200" height="260"/>
+<rect x="1450" y="380" width="250" height="320"/><rect x="1720" y="300" width="200" height="400"/>
+</g>
+<g fill="#D8C48E" fill-opacity="0.5">
+<rect x="60" y="430" width="60" height="70"/><rect x="160" y="430" width="60" height="70"/>
+<rect x="1480" y="450" width="70" height="80"/><rect x="1600" y="450" width="70" height="80"/>
+<rect x="1750" y="380" width="60" height="70"/><rect x="1840" y="380" width="60" height="70"/>
+</g>
+<rect x="700" y="180" width="440" height="54" rx="6" fill="#742C2A"/>
+<rect x="700" y="180" width="440" height="54" rx="6" fill="none" stroke="#F2C14E" stroke-width="4" stroke-opacity="0.5"/>
+<g fill="#E3DED4" fill-opacity="0.5">
+<rect x="722" y="198" width="64" height="8" rx="4"/>
+<rect x="800" y="198" width="96" height="8" rx="4"/>
+<rect x="908" y="198" width="52" height="8" rx="4"/>
+<rect x="722" y="214" width="118" height="6" rx="3"/>
+<rect x="856" y="214" width="86" height="6" rx="3"/>
+</g>
+<rect x="900" y="240" width="14" height="460" fill="#3A4A56"/>
+<rect x="880" y="690" width="60" height="120" rx="8" fill="#2E3A44"/>
+<circle cx="907" cy="248" r="22" fill="#D8C48E"/>
+<polygon points="880,270 934,270 1020,700 790,700" fill="#D8C48E" fill-opacity="0.12"/>
+<g stroke="#6B7A71" stroke-width="6">
+<circle cx="380" cy="868" r="54" fill="none"/><circle cx="500" cy="868" r="54" fill="none"/>
+<line x1="380" y1="814" x2="500" y2="814"/><line x1="340" y1="868" x2="440" y2="812"/>
+</g>
+<rect x="1380" y="800" width="180" height="80" rx="10" fill="#2E3A44"/>
+<ellipse cx="1470" cy="800" rx="90" ry="22" fill="#3B4340"/>
+<g stroke="#F2C14E" stroke-opacity="0.35" stroke-width="10" stroke-linecap="round">
+<line x1="1160" y1="880" x2="1160" y2="1000"/><line x1="1420" y1="900" x2="1420" y2="1020"/>
+<line x1="1720" y1="870" x2="1720" y2="990"/>
+</g>
+<g stroke="#C9D3D0" stroke-opacity="0.16" stroke-width="3"><line x1="21" y1="60" x2="-13" y2="180"/><line x1="94" y1="187" x2="60" y2="344"/><line x1="167" y1="314" x2="133" y2="508"/><line x1="240" y1="441" x2="206" y2="582"/><line x1="313" y1="568" x2="279" y2="746"/><line x1="386" y1="695" x2="352" y2="820"/><line x1="459" y1="82" x2="425" y2="244"/><line x1="532" y1="209" x2="498" y2="408"/><line x1="605" y1="336" x2="571" y2="482"/><line x1="678" y1="463" x2="644" y2="646"/><line x1="751" y1="590" x2="717" y2="720"/><line x1="824" y1="717" x2="790" y2="884"/><line x1="897" y1="104" x2="863" y2="308"/><line x1="970" y1="231" x2="936" y2="382"/><line x1="1043" y1="358" x2="1009" y2="546"/><line x1="1116" y1="485" x2="1082" y2="620"/><line x1="1189" y1="612" x2="1155" y2="784"/><line x1="1262" y1="739" x2="1228" y2="948"/><line x1="1335" y1="126" x2="1301" y2="282"/><line x1="1408" y1="253" x2="1374" y2="446"/><line x1="1481" y1="380" x2="1447" y2="520"/><line x1="1554" y1="507" x2="1520" y2="684"/><line x1="1627" y1="634" x2="1593" y2="758"/><line x1="1700" y1="761" x2="1666" y2="922"/><line x1="1773" y1="148" x2="1739" y2="346"/><line x1="1846" y1="275" x2="1812" y2="420"/><line x1="1919" y1="402" x2="1885" y2="584"/><line x1="32" y1="529" x2="-2" y2="658"/><line x1="105" y1="656" x2="71" y2="822"/><line x1="178" y1="783" x2="144" y2="986"/></g>
+
+</g>
+<g id="bg-bokeh">
+<circle cx="907" cy="240" r="100" fill="#D8C48E" filter="url(#dof-street-night-wide)" fill-opacity="0.28"/><circle cx="760" cy="196" r="80" fill="#742C2A" filter="url(#dof-street-night-wide)" fill-opacity="0.18"/><circle cx="1520" cy="480" r="90" fill="#F2C14E" filter="url(#dof-street-night-wide)" fill-opacity="0.14"/>
+</g>
+<g id="bg-vignette">
+<rect x="0" y="0" width="1920" height="1080" fill="url(#vig-street-night-wide)"/>
+</g>
+</svg>

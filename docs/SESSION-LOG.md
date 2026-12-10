@@ -4,6 +4,24 @@ One entry per work session. Newest entry goes at the top.
 
 Backfilled from `git log` on 2026-11-24 using these known facts: **Home = toolchain setup (`fb84b29`)**, **Office = everything else**. No commit needed `PC: Unknown`.
 
+## 2026-12-11 | PC: unknown (asked) | commit: PENDING
+
+### What was done
+
+- Built `video-008` end to end as the first **16:9 long-form** (1920x1080, 7:03 / 423.2 s) from the creator's own recorded narration: 48 animated scenes, rough cut with voice, burned Bangla captions, final export and handover.
+- Made the pipeline resolution-aware instead of 9:16-only: `character_motion.scale_reference_height` re-bases the character scale on the frame height, `captions.safe_zone.side_pct`/`bottom_pct` place the caption band by fraction, and safe-zone-checker compares against `project.json`'s planned resolution. `tests/test_scene_compositor.py` and `tests/test_caption_layout.py` stayed green and gained a 1920x1080 rule.
+- Authored the 16:9 plate library (`assets/scenes/scenery/wide/`, 11 places, SVG + 1920x1080 PNG, four parallax layers) from `scripts/authored_wide_plates.py`, with `tests/test_wide_plates.py` pinning viewBox, layer order and raster size; both files added to the health check.
+- Scene boundaries and word timings measured from `03-voice/voiceover.srt` (125 cues -> 48 scenes, 1,061 word events, 407 caption phrases), never from planned durations.
+
+### What is pending
+
+- Nothing on this video beyond the upload itself; `video-008` has no music bed and no thumbnail yet.
+- The vertical (Shorts) cut of the same story is not built - this project is long-form only.
+
+### Next step
+
+- Watch the exported file once end to end, then upload `08-final-test/final-video.mp4` with the title and description from `09-description/description.md`.
+
 ## 2026-12-07 | PC: Office | commit: 5173948
 
 ### What was done

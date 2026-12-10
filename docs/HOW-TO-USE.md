@@ -105,12 +105,21 @@ It refuses, with the exact path or value, when the plate is missing a `bg-*` lay
 `background.overscan_pct`, or the scene is shorter than 1 s / longer than 15 s.
 
 Where plates come from: `scenery-designer` generates the six palette-fitted library
-plates. A story that happens somewhere else needs its own SVG in
+plates, all drawn for 1080x1920. A story that happens somewhere else needs its own SVG in
 `assets/scenes/scenery/` — video-007 added `village-rain.svg`, `tea-stall-dawn.svg`,
 `press-room.svg` and `hospital-corridor.svg`. Keep the same four layer ids
 (`bg-base`, `bg-props`, `bg-bokeh`, `bg-vignette`); `svg_scene_builder.split_layers()`
 rasterises them and refuses a plate that is missing one, and `tests/test_scene_compositor.py`
 covers the rule.
+
+Long form (1920x1080) cannot reuse those: the compositor refuses a plate whose
+`viewBox` is not the project's frame. `scripts/authored_wide_plates.py` therefore
+authors the 16:9 library in `assets/scenes/scenery/wide/` — eleven places, each as
+`.svg` plus a 1920x1080 `.png`, all with the same four layer ids. Run it with
+`python scripts\authored_wide_plates.py` (add `--only <name>` for one plate);
+`tests/test_wide_plates.py` pins the viewBox size, the layer order and the raster size.
+Note the file stem is the cache key for `.tmp/scene-compositor/layers/`, which is why
+the wide plates carry a `-wide` suffix instead of shadowing the vertical ones.
 
 Test it: `python scripts\scene_compositor.py --self-test`
 
@@ -135,11 +144,17 @@ profile's `captions` block, so nothing is hardcoded to 1080x1920:
 |---|---|
 | font size | `font_size_pct` (0.054 of the frame height = 104 px on 1080x1920) |
 | outline | `outline_pct` (0.05 of the font size) |
-| side margin | `safe_zone.side` (72 px) |
-| bottom margin | `safe_zone.bottom` (420 px, the platform's own UI area) |
+| side margin | `safe_zone.side_pct` (0.0667 of the width = 72 px on 1080x1920) |
+| bottom margin | `safe_zone.bottom_pct` (0.2188 of the height = 420 px, the platform's own UI area) |
 | words per caption | `words_per_caption` `[2, 5]`, `phrase_max_chars` 18 |
 | pause break | `phrase_gap_break_sec` 0.45 s |
 | highlight colour | `highlight_colors[0]`, lightened only if it is too dark to read |
+
+The margins are fractions of the frame, so the same profile lands at the same
+relative spot on a 1080x1920 Short and on a 1920x1080 long-form frame. The
+absolute `safe_zone.side` / `safe_zone.bottom` / `safe_zone.top` pixels stay in
+the profile as the 9:16 reference values, and are only used when a profile
+predates the `*_pct` keys.
 
 An ASS file is used instead of SRT because libass lays SRT out on a 288-line
 canvas: `FontSize=44` on a 1920 px frame becomes about 293 real pixels and

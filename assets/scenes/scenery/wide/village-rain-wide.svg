@@ -1,0 +1,60 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1920" height="1080" viewBox="0 0 1920 1080">
+<defs>
+<linearGradient id="sky-village-rain-wide" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8C9490"/><stop offset="1" stop-color="#4E5754"/></linearGradient>
+<radialGradient id="vig-village-rain-wide" cx="0.5" cy="0.46" r="0.78"><stop offset="0.44" stop-color="#141E24" stop-opacity="0"/><stop offset="0.76" stop-color="#141E24" stop-opacity="0.16"/><stop offset="1" stop-color="#141E24" stop-opacity="0.42"/></radialGradient>
+<filter id="dof-village-rain-wide" x="-45%" y="-45%" width="190%" height="190%" color-interpolation-filters="sRGB"><feGaussianBlur stdDeviation="16"/></filter>
+</defs>
+<g id="bg-base">
+
+<rect x="0" y="0" width="1920" height="1080" fill="url(#sky-village-rain-wide)"/>
+<rect x="0" y="618" width="1920" height="120" fill="#4C5551"/>
+<polygon points="0,600 120,548 260,592 400,536 560,596 720,552 900,604 1080,548 1260,600 1440,544 1600,596 1760,552 1920,600 1920,760 0,760" fill="#3F4844"/>
+<rect x="0" y="740" width="1920" height="340" fill="#2F3532"/>
+<rect x="0" y="732" width="1920" height="12" fill="#46504C"/>
+<polygon points="700,1080 1220,1080 1080,740 840,740" fill="#3A423E"/>
+<polygon points="760,1080 1160,1080 1060,740 880,740" fill="#333B38" fill-opacity="0.7"/>
+
+</g>
+<g id="bg-props">
+
+<rect x="-40" y="430" width="470" height="330" fill="#2A2F2C"/>
+<polygon points="-70,436 470,436 428,346 6,346" fill="#3B4340"/>
+<polygon points="-70,436 470,436 464,458 -64,458" fill="#2F3735"/>
+<rect x="40" y="510" width="130" height="112" rx="6" fill="#C9BFA8"/>
+<rect x="62" y="510" width="10" height="112" fill="#2A2F2C"/>
+<rect x="40" y="562" width="130" height="10" fill="#2A2F2C"/>
+<rect x="250" y="700" width="120" height="60" rx="6" fill="#1F2422"/>
+<rect x="1500" y="400" width="470" height="360" fill="#2A2F2C"/>
+<polygon points="1480,406 1980,406 1938,316 1512,316" fill="#3B4340"/>
+<polygon points="1480,406 1980,406 1980,428 1480,428" fill="#2F3735"/>
+<rect x="1570" y="480" width="126" height="108" rx="6" fill="#3F4A46"/>
+<rect x="1740" y="480" width="126" height="108" rx="6" fill="#C9BFA8"/>
+<rect x="1690" y="700" width="130" height="60" rx="6" fill="#1F2422"/>
+<rect x="480" y="700" width="16" height="150" fill="#222926"/>
+<rect x="470" y="676" width="36" height="34" rx="5" fill="#2A322E"/>
+<circle cx="488" cy="664" r="18" fill="#D8C48E"/>
+<polygon points="452,688 524,688 600,880 380,880" fill="#D8C48E" fill-opacity="0.10"/>
+<rect x="1380" y="712" width="16" height="138" fill="#222926"/>
+<rect x="1370" y="688" width="36" height="34" rx="5" fill="#2A322E"/>
+<circle cx="1388" cy="676" r="18" fill="#D8C48E"/>
+<polygon points="1352,700 1424,700 1500,880 1280,880" fill="#D8C48E" fill-opacity="0.10"/>
+<ellipse cx="640" cy="960" rx="190" ry="34" fill="#4A5450" fill-opacity="0.55"/>
+<ellipse cx="1300" cy="1010" rx="210" ry="36" fill="#4A5450" fill-opacity="0.45"/>
+<g stroke="#3B4340" stroke-width="9">
+<line x1="90" y1="800" x2="620" y2="800"/><line x1="90" y1="858" x2="620" y2="858"/>
+</g>
+<g fill="#2A2F2C">
+<rect x="120" y="770" width="16" height="130"/><rect x="250" y="770" width="16" height="130"/>
+<rect x="380" y="770" width="16" height="130"/><rect x="510" y="770" width="16" height="130"/>
+</g>
+<g stroke="#C9D3D0" stroke-opacity="0.18" stroke-width="3"><line x1="21" y1="60" x2="-13" y2="180"/><line x1="94" y1="187" x2="60" y2="344"/><line x1="167" y1="314" x2="133" y2="508"/><line x1="240" y1="441" x2="206" y2="582"/><line x1="313" y1="568" x2="279" y2="746"/><line x1="386" y1="695" x2="352" y2="820"/><line x1="459" y1="822" x2="425" y2="984"/><line x1="532" y1="109" x2="498" y2="308"/><line x1="605" y1="236" x2="571" y2="382"/><line x1="678" y1="363" x2="644" y2="546"/><line x1="751" y1="490" x2="717" y2="620"/><line x1="824" y1="617" x2="790" y2="784"/><line x1="897" y1="744" x2="863" y2="948"/><line x1="970" y1="871" x2="936" y2="1022"/><line x1="1043" y1="158" x2="1009" y2="346"/><line x1="1116" y1="285" x2="1082" y2="420"/><line x1="1189" y1="412" x2="1155" y2="584"/><line x1="1262" y1="539" x2="1228" y2="748"/><line x1="1335" y1="666" x2="1301" y2="822"/><line x1="1408" y1="793" x2="1374" y2="986"/><line x1="1481" y1="80" x2="1447" y2="220"/><line x1="1554" y1="207" x2="1520" y2="384"/><line x1="1627" y1="334" x2="1593" y2="458"/><line x1="1700" y1="461" x2="1666" y2="622"/><line x1="1773" y1="588" x2="1739" y2="786"/><line x1="1846" y1="715" x2="1812" y2="860"/></g>
+
+</g>
+<g id="bg-bokeh">
+<circle cx="500" cy="690" r="96" fill="#D8C48E" filter="url(#dof-village-rain-wide)" fill-opacity="0.2"/><circle cx="1390" cy="700" r="88" fill="#D8C48E" filter="url(#dof-village-rain-wide)" fill-opacity="0.18"/><circle cx="960" cy="520" r="78" fill="#A9BFC9" filter="url(#dof-village-rain-wide)" fill-opacity="0.16"/>
+</g>
+<g id="bg-vignette">
+<rect x="0" y="0" width="1920" height="1080" fill="url(#vig-village-rain-wide)"/>
+</g>
+</svg>

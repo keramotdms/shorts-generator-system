@@ -1,0 +1,25 @@
+{
+  "project": "video-008",
+  "name": "যে হাত পথ আগলায়, সে-ই অনেক সময় খাদ ঢেকে রাখে",
+  "status": "in-production",
+  "niche": "Personal finance / side hustles",
+  "language": "bn",
+  "audience_location": "Bangladesh / Bangla-speaking",
+  "style_profile": "explainer-limited",
+  "cast": [
+    "ref-young",
+    "ref-brother",
+    "ref-father"
+  ],
+  "voice_source": "recorded",
+  "video": {
+    "length_sec": [
+      300,
+      600
+    ],
+    "aspect_ratio": "16:9",
+    "resolution": "1920x1080"
+  },
+  "pipeline_state": "pipeline-state.json",
+  "note": "Long-form 16:9 version of video-008. Narration is the creator's own recorded voice; scene boundaries and word timings are measured from 03-voice/voiceover.srt, not from planned durations. ref-young is the narrator, ref-brother is his elder brother, ref-father is their father."
+}

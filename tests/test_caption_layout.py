@@ -96,6 +96,18 @@ def test_font_size_is_real_pixels() -> None:
     assert shorts["margin_v"] == data["captions"]["safe_zone"]["bottom"]
 
 
+def test_safe_zone_is_a_fraction_of_the_frame() -> None:
+    """The caption band must sit at the same relative spot on both aspects."""
+    data = profile()
+    zone = data["captions"]["safe_zone"]
+    tall = cl.style_numbers(data, 1920, 1080)
+    wide = cl.style_numbers(data, 1080, 1920)
+    assert abs(tall["margin_v"] / 1920 - zone["bottom_pct"]) < 0.002, tall
+    assert abs(wide["margin_v"] / 1080 - zone["bottom_pct"]) < 0.002, wide
+    assert abs(tall["margin_lr"] / 1080 - zone["side_pct"]) < 0.002, tall
+    assert abs(wide["margin_lr"] / 1920 - zone["side_pct"]) < 0.002, wide
+
+
 def test_ass_carries_the_frame_size() -> None:
     data = profile()
     text = cl.build_ass(cl.group_words(chain(["এক", "দুই"]), data), data, 1080, 1920, "Noto Sans Bengali")
@@ -153,6 +165,7 @@ def main() -> int:
         ("phrases break at a pause", test_phrase_breaks_at_a_pause),
         ("font size is real pixels, scaled per frame", test_font_size_is_real_pixels),
         ("the ASS file carries the frame size", test_ass_carries_the_frame_size),
+        ("the caption band sits at the same fraction on both aspects", test_safe_zone_is_a_fraction_of_the_frame),
         ("every word gets a line and the highlight moves", test_each_word_gets_a_line_and_the_highlight_moves),
         ("timestamps are ASS shaped", test_timestamps_are_ass_shaped),
         ("colours convert to ASS byte order", test_colours_convert_to_bgr_order),

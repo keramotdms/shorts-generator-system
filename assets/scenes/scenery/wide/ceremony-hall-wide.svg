@@ -1,0 +1,59 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1920" height="1080" viewBox="0 0 1920 1080">
+<defs>
+<linearGradient id="sky-ceremony-hall-wide" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1E2A34"/><stop offset="1" stop-color="#141E24"/></linearGradient>
+<radialGradient id="vig-ceremony-hall-wide" cx="0.5" cy="0.46" r="0.78"><stop offset="0.44" stop-color="#141E24" stop-opacity="0"/><stop offset="0.76" stop-color="#141E24" stop-opacity="0.16"/><stop offset="1" stop-color="#141E24" stop-opacity="0.42"/></radialGradient>
+<filter id="dof-ceremony-hall-wide" x="-45%" y="-45%" width="190%" height="190%" color-interpolation-filters="sRGB"><feGaussianBlur stdDeviation="16"/></filter>
+</defs>
+<g id="bg-base">
+
+<rect x="0" y="0" width="1920" height="1080" fill="url(#sky-ceremony-hall-wide)"/>
+<rect x="0" y="760" width="1920" height="320" fill="#3A2E28"/>
+<rect x="0" y="752" width="1920" height="12" fill="#54413A"/>
+<ellipse cx="960" cy="980" rx="620" ry="80" fill="#742C2A" fill-opacity="0.20"/>
+
+</g>
+<g id="bg-props">
+
+<path d="M0 300 Q960 470 1920 300" stroke="#3A4A56" stroke-width="4" fill="none"/>
+<g fill="#F2C14E">
+<circle cx="180" cy="342" r="9"/><circle cx="360" cy="372" r="9"/><circle cx="540" cy="396" r="9"/>
+<circle cx="720" cy="412" r="9"/><circle cx="900" cy="420" r="9"/><circle cx="1080" cy="418" r="9"/>
+<circle cx="1260" cy="406" r="9"/><circle cx="1440" cy="386" r="9"/><circle cx="1620" cy="358" r="9"/>
+<circle cx="1800" cy="326" r="9"/>
+</g>
+<rect x="120" y="520" width="380" height="240" rx="10" fill="#47211B"/>
+<rect x="150" y="470" width="320" height="60" rx="8" fill="#5C3B2C"/>
+<g fill="#E3DED4" fill-opacity="0.8">
+<ellipse cx="200" cy="540" rx="34" ry="14"/><ellipse cx="290" cy="540" rx="34" ry="14"/>
+<ellipse cx="380" cy="540" rx="34" ry="14"/><ellipse cx="470" cy="540" rx="30" ry="14"/>
+</g>
+<g fill="#AC7D56">
+<ellipse cx="200" cy="590" rx="30" ry="12"/><ellipse cx="290" cy="590" rx="30" ry="12"/>
+<ellipse cx="380" cy="590" rx="30" ry="12"/>
+</g>
+<rect x="1180" y="640" width="620" height="30" rx="6" fill="#6B4A34"/>
+<rect x="1220" y="670" width="22" height="150" fill="#4A3226"/>
+<rect x="1740" y="670" width="22" height="150" fill="#4A3226"/>
+<g fill="#E3DED4" fill-opacity="0.75">
+<rect x="1240" y="600" width="40" height="40" rx="6"/><rect x="1300" y="590" width="40" height="50" rx="6"/>
+<rect x="1360" y="600" width="40" height="40" rx="6"/><rect x="1420" y="586" width="40" height="54" rx="6"/>
+</g>
+<rect x="800" y="120" width="12" height="120" fill="#3A4A56"/>
+<polygon points="740,240 884,240 860,360 764,360" fill="#AC7D56" fill-opacity="0.85"/>
+<polygon points="760,250 864,250 846,348 778,348" fill="#F2C14E" fill-opacity="0.35"/>
+<rect x="1100" y="150" width="12" height="100" fill="#3A4A56"/>
+<polygon points="1052,250 1160,250 1142,342 1070,342" fill="#AC7D56" fill-opacity="0.8"/>
+<polygon points="1068,258 1144,258 1130,334 1082,334" fill="#F2C14E" fill-opacity="0.3"/>
+<g stroke="#AC7D56" stroke-width="10" stroke-linecap="round">
+<line x1="1700" y1="700" x2="1700" y2="880"/><line x1="1780" y1="700" x2="1780" y2="880"/>
+</g>
+
+</g>
+<g id="bg-bokeh">
+<circle cx="960" cy="420" r="150" fill="#F2C14E" filter="url(#dof-ceremony-hall-wide)" fill-opacity="0.2"/><circle cx="812" cy="300" r="90" fill="#F2C14E" filter="url(#dof-ceremony-hall-wide)" fill-opacity="0.22"/><circle cx="1106" cy="296" r="80" fill="#F2C14E" filter="url(#dof-ceremony-hall-wide)" fill-opacity="0.2"/><circle cx="300" cy="560" r="80" fill="#D8C48E" filter="url(#dof-ceremony-hall-wide)" fill-opacity="0.12"/>
+</g>
+<g id="bg-vignette">
+<rect x="0" y="0" width="1920" height="1080" fill="url(#vig-ceremony-hall-wide)"/>
+</g>
+</svg>

@@ -182,6 +182,13 @@ def build_spec(
             f"character. Known ids: {sorted(ref_fullbody.rc.CHARACTERS)}"
         )
 
+    # The character PNG is always drawn on the profile's reference frame, so the
+    # planned scale has to be re-based on the real frame height. On a 1080x1920
+    # Short this multiplier is 1.0 and nothing changes; on 1920x1080 it keeps the
+    # figure at the same fraction of the frame instead of twice its height.
+    reference_height = float(motion.get("scale_reference_height", height))
+    height_scale = height / reference_height if reference_height else 1.0
+
     description = f"{visual_prompt} {scene.get('speaker', '')}"
     expression = builder.infer_expression(description)
     pose = builder.infer_pose(description)
@@ -204,7 +211,7 @@ def build_spec(
             "id": speaker,
             "expression": expression,
             "pose": pose,
-            "scale": float(scales[shot_type]),
+            "scale": float(scales[shot_type]) * height_scale,
             "bob_amp": height * float(motion.get("breathing_pct", 0)) / 100,
             "bob_period": float(motion.get("bob_period_sec", 3.2)),
             "floor_y": height * float(motion.get("floor_y_pct", 0.8)),

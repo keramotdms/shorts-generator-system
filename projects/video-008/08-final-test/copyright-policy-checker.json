@@ -1,0 +1,498 @@
+{
+  "skill": "copyright-policy-checker",
+  "status": "PASS",
+  "problems": [],
+  "details": {
+    "latest_script.json": {
+      "language": "bn",
+      "title": "যে হাত পথ আগলায়, সে-ই অনেক সময় খাদ ঢেকে রাখে",
+      "hook": "চার বছর ধরে আমি বিশ্বাস করতাম, আমার জীবনের সবচেয়ে বড় প্রতিদ্বন্দ্বী আর কেউ নয়, আমার নিজের বড় ভাই। যে হাত পথ আগলায়, সে-ই অনেক সময় খাদ ঢেকে রাখে।",
+      "video_type": "long",
+      "total_duration_sec": 423.2,
+      "scenes": [
+        {
+          "scene_number": 1,
+          "narration": "চার বছর ধরে আমি বিশ্বাস করতাম, আমার জীবনের সবচেয়ে বড় প্রতিদ্বন্দ্বী আর কেউ নয়, আমার নিজের বড় ভাই। যে হাত পথ আগলায়, সে-ই অনেক সময় খাদ ঢেকে রাখে।",
+          "visual_prompt": "Wide shot of ref-young in village rain, night-blue grade, flat 2D vector, 16:9",
+          "highlight_words": [
+            "বিশ্বাস",
+            "জীবনের"
+          ],
+          "duration_sec": 11.087
+        },
+        {
+          "scene_number": 2,
+          "narration": "কিন্তু এই কথাটার আসল ওজন আমি সেদিন বুঝেছিলাম, যেদিন ভাইয়ের পুরোনো কাঠের সিন্দুকের তালা ভাঙলাম।",
+          "visual_prompt": "Insert shot of ref-young in bedroom night, night-blue grade, flat 2D vector, 16:9",
+          "highlight_words": [
+            "কিন্তু",
+            "কথাটার"
+          ],
+          "duration_sec": 5.973
+        },
+        {
+          "scene_number": 3,
+          "narration": "মানুষ অনেক সময় সামনে দাঁড়িয়ে থাকা মানুষটাকে শত্রু ভেবে বসে, কারণ সে দূর থেকে দেখতে পায় যে গর্তটা ঠিক কোথায়।",
+          "visual_prompt": "Medium shot of ref-young in street night, night-blue grade, flat 2D vector, 16:9",
+          "highlight_words": [
+            "দাঁড়িয়ে",
+            "মানুষটাকে"
+          ],
+          "duration_sec": 7.497
+        },
+        {
+          "scene_number": 4,
+          "narration": "চার বছর আগে আমি যখন ঢাকায় বড় কর্পোরেট চুক্তির পেছনে ছুটছিলাম, তখন ভাইয়ের প্রতিটি সতর্কবার্তা আমার কাছে মনে হতো এক একটা শেকল।",
+          "visual_prompt": "Medium shot of ref-young in dhaka lobby, golden grade, flat 2D vector, 16:9",
+          "highlight_words": [
+            "ঢাকায়",
+            "কর্পোরেট"
+          ],
+          "duration_sec": 8.108
+        },
+        {
+          "scene_number": 5,
+          "narration": "আমি ভাবতাম, সে হয়তো নিজের গণ্ডি ছাড়তে পারছে না বলে আমাকেও আটকে রাখতে চাইছে।",
+          "visual_prompt": "Close-up of ref-young in dhaka lobby, golden grade, flat 2D vector, 16:9",
+          "highlight_words": [
+            "ভাবতাম",
+            "ছাড়তে"
+          ],
+          "duration_sec": 6.458
+        },
+        {
+          "scene_number": 6,
+          "narration": "কিন্তু সত্যিটা যে এতটা গভীর আর নিঃস্বার্থ হতে পারে, তা আমি তখন কল্পনাও করতে পারিনি।",
+          "visual_prompt": "Medium shot of ref-young in study desk, warm-red grade, flat 2D vector, 16:9",
+          "highlight_words": [
+            "কিন্তু",
+            "সত্যিটা"
+          ],
+          "duration_sec": 5.973
+        },
+        {
+          "scene_number": 7,
+          "narration": "ছোটবেলা থেকেই ভাই ছিল খুব মাপা কথার মানুষ, আর আমি ছিলাম অস্থির, সবকিছু দ্রুত বদলে ফেলতে চাওয়া এক তরুণ।",
+          "visual_prompt": "Two-shot of ref-young in village rain, golden grade, flat 2D vector, 16:9",
+          "highlight_words": [
+            "ছোটবেলা",
+            "অস্থির"
+          ],
+          "duration_sec": 7.193
+        },
+        {
+          "scene_number": 8,
+          "narration": "আমার মাথায় সবসময় ছুটত নতুন পরিকল্পনা, দ্রুত এগিয়ে যাওয়ার তাড়া আর নিজের পরিচয়ের লড়াই।",
+          "visual_prompt": "Close-up of ref-young in study desk, warm-red grade, flat 2D vector, 16:9",
+          "highlight_words": [
+            "মাথায়",
+            "সবসময়"
+          ],
+          "duration_sec": 5.668
+        },
+        {
+          "scene_number": 9,
+          "narration": "অন্যদিকে ভাই ছিল ধৈর্য আর নীরবতার প্রতীক— হাজার কথার মাঝেও সে খুব কম কথা বলত, কিন্তু যেটুকু বলত তার ভেতরে একটা অদ্ভুত স্থিরতা থাকত।",
+          "visual_prompt": "Medium shot of ref-brother in tea stall, golden grade, flat 2D vector, 16:9",
+          "highlight_words": [
+            "অন্যদিকে",
+            "নীরবতার"
+          ],
+          "duration_sec": 8.967
+        },
+        {
+          "scene_number": 10,
+          "narration": "আমাদের শৈশবের সবচেয়ে সুন্দর স্মৃতিগুলো জড়িয়ে আছে বৃষ্টির সকাল আর পুকুরপাড়ের চায়ের দোকানে।",
+          "visual_prompt": "Wide shot of ref-young in village rain, golden grade, flat 2D vector, 16:9",
+          "highlight_words": [
+            "আমাদের",
+            "শৈশবের"
+          ],
+          "duration_sec": 5.114
+        },
+        {
+          "scene_number": 11,
+          "narration": "আকাশে কালো মেঘ জমলেই ভাই ছাতা খুলে আমার মাথার ওপর ধরত, নিজের কাঁধ ভিজিয়ে আমাকে শুকনো রাখত।",
+          "visual_prompt": "Two-shot of ref-brother in village rain, golden grade, flat 2D vector, 16:9",
+          "highlight_words": [
+            "ভিজিয়ে"
+          ],
+          "duration_sec": 6.583
+        },
+        {
+          "scene_number": 12,
+          "narration": "পুকুরপাড়ের সেই ছোট্ট চায়ের দোকানে বেঞ্চে বসে ভাই নিজের কাপ থেকে অর্ধেক গরম চা ঢেলে আমার হাতে দিত।",
+          "visual_prompt": "Two-shot of ref-brother in tea stall, golden grade, flat 2D vector, 16:9",
+          "highlight_words": [
+            "পুকুরপাড়ের",
+            "চায়ের"
+          ],
+          "duration_sec": 6.888
+        },
+        {
+          "scene_number": 13,
+          "narration": "সেদিন বুঝতাম না, চা ঢেলে দেওয়ার মতো সহজ কাজটার ভেতরেও কতখানি ভাগ করে নেওয়ার মানসিকতা লুকিয়ে থাকে।",
+          "visual_prompt": "Insert shot of ref-brother in tea stall, golden grade, flat 2D vector, 16:9",
+          "highlight_words": [
+            "বুঝতাম",
+            "দেওয়ার"
+          ],
+          "duration_sec": 7.803
+        },
+        {
+          "scene_number": 14,
+          "narration": "আমাদের সম্পর্কটা কখনোই খুব উচ্চকিত ছিল না। তর্ক বা কোলাহল ছিল না, ছিল এক ধরনের চুপচাপ ভরসা।",
+          "visual_prompt": "Medium shot of ref-young in village rain, golden grade, flat 2D vector, 16:9",
+          "highlight_words": [
+            "আমাদের",
+            "সম্পর্কটা"
+          ],
+          "duration_sec": 7.483
+        },
+        {
+          "scene_number": 15,
+          "narration": "আমি জানতাম, বিপদে পড়লে ভাই পাশে থাকবে, আর ভাই জানত, আমি নিজের মতো করে ছুটতে ভালোবাসি। সেই সম্পর্কটা ছিল সহজ, সরল আর নির্ভার।",
+          "visual_prompt": "Wide shot of ref-young in tea stall, golden grade, flat 2D vector, 16:9",
+          "highlight_words": [
+            "জানতাম",
+            "ভালোবাসি"
+          ],
+          "duration_sec": 9.562
+        },
+        {
+          "scene_number": 16,
+          "narration": "বাবা অবসর নেওয়ার পর সংসারের দায়িত্বের হিসাবটা হঠাৎ বদলে গেল। অবসরের পর যখন প্রথম মাসের বাড়িভাড়া আর বকেয়া বিলের চাপ একসাথে সামনে এল, তখনই টের পেলাম সংসার চালানো কতটা কঠিন।",
+          "visual_prompt": "Wide shot of ref-father in living room, warm-red grade, flat 2D vector, 16:9",
+          "highlight_words": [
+            "নেওয়ার",
+            "সংসারের"
+          ],
+          "duration_sec": 11.697
+        },
+        {
+          "scene_number": 17,
+          "narration": "বাবা নিজের হাতের প্রিয় পুরোনো রিস্টওয়াচটাও নীরবে বিক্রি করে দিয়েছিলেন, যাতে মাসের শুরুতেই টানাটানিটা চোখে না লাগে।",
+          "visual_prompt": "Insert shot of ref-father in living room, warm-red grade, flat 2D vector, 16:9",
+          "highlight_words": [
+            "প্রিয়",
+            "পুরোনো"
+          ],
+          "duration_sec": 6.583
+        },
+        {
+          "scene_number": 18,
+          "narration": "ঠিক সেই সময়েই আমি ঢাকায় একটা বড় কর্পোরেট চুক্তির সুযোগ পেলাম— যেটা আমার ক্যারিয়ারের মোড় ঘুরিয়ে দিতে পারত বলে আমি বিশ্বাস করতাম।",
+          "visual_prompt": "Medium shot of ref-young in dhaka lobby, golden grade, flat 2D vector, 16:9",
+          "highlight_words": [
+            "সময়েই",
+            "ঢাকায়"
+          ],
+          "duration_sec": 8.107
+        },
+        {
+          "scene_number": 19,
+          "narration": "একই সময়ে ভাই সিদ্ধান্ত নিল, সে শহরের বাইরে পুরোনো প্রেসের কাজটাই ধরে রাখবে। কিন্তু কিছুদিনের মধ্যেই প্রেসের যন্ত্রপাতি আর কাগজের খরচ সামলানো কঠিন হয়ে উঠল;",
+          "visual_prompt": "Wide shot of ref-brother in press room, night-blue grade, flat 2D vector, 16:9",
+          "highlight_words": [
+            "সিদ্ধান্ত",
+            "পুরোনো"
+          ],
+          "duration_sec": 9.022
+        },
+        {
+          "scene_number": 20,
+          "narration": "যেদিন পুরোনো প্রেসটা চিরতরে বন্ধ হয়ে গেল, সেদিন ভাই নিজের হাতের স্বপ্ন আর দিনের পর দিন গড়া কাজটাকে চুপচাপ গুটিয়ে নিল। তবু সে কোনো অভিযোগ করেনি, শুধু সংসারের হাল ধরার বাস্তবতা মেনে নিয়েছিল।",
+          "visual_prompt": "Medium shot of ref-brother in press room, night-blue grade, flat 2D vector, 16:9",
+          "highlight_words": [
+            "পুরোনো",
+            "প্রেসটা"
+          ],
+          "duration_sec": 13.346
+        },
+        {
+          "scene_number": 21,
+          "narration": "সমস্যা শুরু হলো তখনই, যখন আমি আমার চুক্তি ও নতুন কাজের পরিকল্পনা নিয়ে এগোতে চাইলাম। আমি খেয়াল করলাম, আমার প্রতিটি বড় পদক্ষেপে ভাই কেমন যেন বেঁকে বসছে।",
+          "visual_prompt": "Two-shot of ref-young in living room, warm-red grade, flat 2D vector, 16:9",
+          "highlight_words": [
+            "সমস্যা",
+            "চুক্তি"
+          ],
+          "duration_sec": 10.962
+        },
+        {
+          "scene_number": 22,
+          "narration": "কখনো সে বলছে, এই চুক্তিতে এত তাড়াহুড়ো কোরো না। কখনো বলছে, কাগজপত্রগুলো আরেকবার ভালো করে যাচাই করো।",
+          "visual_prompt": "Close-up of ref-brother in living room, warm-red grade, flat 2D vector, 16:9",
+          "highlight_words": [
+            "চুক্তিতে",
+            "তাড়াহুড়ো"
+          ],
+          "duration_sec": 7.483
+        },
+        {
+          "scene_number": 23,
+          "narration": "প্রথম দিকে ভেবেছিলাম, হয়তো এমনিই সাবধান করছে। কিন্তু দিন যত যেতে লাগল, তার এই সতর্কতাগুলো আমার কাছে অহেতুক বাধা বলে মনে হতে লাগল।",
+          "visual_prompt": "Medium shot of ref-young in study desk, warm-red grade, flat 2D vector, 16:9",
+          "highlight_words": [
+            "ভেবেছিলাম",
+            "সাবধান"
+          ],
+          "duration_sec": 9.563
+        },
+        {
+          "scene_number": 24,
+          "narration": "ধীরে ধীরে আমার মনের ভেতরে একটা তিক্ত ধারণা শিকড় গাড়তে শুরু করল। আমি ভাবতে লাগলাম, ভাই নিজে বড় শহরের ঝুঁকি নিতে ভয় পায় বলেই আমাকেও আটকে রাখতে চায়।",
+          "visual_prompt": "Medium shot of ref-young in bedroom night, night-blue grade, flat 2D vector, 16:9",
+          "highlight_words": [
+            "গাড়তে",
+            "লাগলাম"
+          ],
+          "duration_sec": 11.571
+        },
+        {
+          "scene_number": 25,
+          "narration": "একদিন জরুরি প্রয়োজনে ভাইকে বারবার ফোন করলাম, কিন্তু ওপাশ থেকে কোনো সাড়া এল না— আর আমার মনে হলো, সে ইচ্ছাকৃতভাবেই আমাকে দূরে রাখছে।",
+          "visual_prompt": "Insert shot of ref-young in study desk, night-blue grade, flat 2D vector, 16:9",
+          "highlight_words": [
+            "প্রয়োজনে",
+            "বারবার"
+          ],
+          "duration_sec": 8.663
+        },
+        {
+          "scene_number": 26,
+          "narration": "কাজের অগ্রগতি যখন থমকে যেত বা কোনো কাগজ আটকে থাকত, তখন আমি সব দোষ ভাইয়ের ওপর চাপাতাম। তার শান্ত স্বভাবকে আমার কাছে মনে হতো উদাসীনতা, আর তার প্রশ্নগুলোকে মনে হতো অবিশ্বাস।",
+          "visual_prompt": "Medium shot of ref-young in study desk, warm-red grade, flat 2D vector, 16:9",
+          "highlight_words": [
+            "অগ্রগতি",
+            "ভাইয়ের"
+          ],
+          "duration_sec": 12.251
+        },
+        {
+          "scene_number": 27,
+          "narration": "আমরা একই ছাদের নিচে বা একই পরিবারের অংশ হয়েও ধীরে ধীরে দুজন ভিন্ন মেরুতে সরে যেতে লাগলাম।",
+          "visual_prompt": "Wide shot of ref-young in living room, warm-red grade, flat 2D vector, 16:9",
+          "highlight_words": [
+            "পরিবারের",
+            "মেরুতে"
+          ],
+          "duration_sec": 6.583
+        },
+        {
+          "scene_number": 28,
+          "narration": "একদিন সন্ধ্যাবেলা কথা কাটাকাটির এক পর্যায়ে আমি আর নিজেকে ধরে রাখতে পারলাম না। রাগের মাথায় ভাইকে সরাসরি বলেই বসলাম,",
+          "visual_prompt": "Two-shot of ref-young in living room, warm-red grade, flat 2D vector, 16:9",
+          "highlight_words": [
+            "সন্ধ্যাবেলা",
+            "কাটাকাটির"
+          ],
+          "duration_sec": 7.192
+        },
+        {
+          "scene_number": 29,
+          "narration": "তুমি নিজের সীমা দিয়ে আমার ভবিষ্যৎটাকে টেনে নামাচ্ছ। কথাটা বলার পর ঘরের ভেতর যেন একটা ভারী নীরবতা নেমে এল।",
+          "visual_prompt": "Close-up of ref-young in living room, warm-red grade, flat 2D vector, 16:9",
+          "highlight_words": [
+            "ভবিষ্যৎটাকে",
+            "নামাচ্ছ"
+          ],
+          "duration_sec": 8.093
+        },
+        {
+          "scene_number": 30,
+          "narration": "ভাই কোনো তর্ক করল না। একটা কড়া জবাবও দিল না। শুধু মাথা নিচু করে চুপচাপ বসে রইল, যেন আঘাতটা সে নিজের ভেতরেই হজম করে নিল।",
+          "visual_prompt": "Close-up of ref-brother in living room, warm-red grade, flat 2D vector, 16:9",
+          "highlight_words": [
+            "চুপচাপ",
+            "আঘাতটা"
+          ],
+          "duration_sec": 11.322
+        },
+        {
+          "scene_number": 31,
+          "narration": "সেই মুহূর্তের পর আমিও জেদ আর অভিমানে ভাইয়ের সাথে কথা বলা বন্ধ করে দিলাম।",
+          "visual_prompt": "Medium shot of ref-young in bedroom night, night-blue grade, flat 2D vector, 16:9",
+          "highlight_words": [
+            "মুহূর্তের",
+            "অভিমানে"
+          ],
+          "duration_sec": 6.154
+        },
+        {
+          "scene_number": 32,
+          "narration": "ঈদের দিনও সেই দূরত্ব ঘোচেনি। বাড়ির সবাই ব্যস্ত থাকলেও আমাদের মধ্যে একটাও কথা হয়নি, কেউ কাউকে এগিয়ে এসে ডাকেনি।",
+          "visual_prompt": "Wide shot of ref-young in ceremony hall, golden grade, flat 2D vector, 16:9",
+          "highlight_words": [
+            "দূরত্ব",
+            "ঘোচেনি"
+          ],
+          "duration_sec": 8.342
+        },
+        {
+          "scene_number": 33,
+          "narration": "আমাদের মাঝের দূরত্বটা আর শুধু কথার রইল না, সেটা হয়ে উঠল এক কঠিন নীরবতা। কয়েক মাস এভাবেই কেটে গেল। আমাদের কথা বন্ধ, সম্পর্ক শীতল।",
+          "visual_prompt": "Medium shot of ref-young in ceremony hall, night-blue grade, flat 2D vector, 16:9",
+          "highlight_words": [
+            "আমাদের",
+            "দূরত্বটা"
+          ],
+          "duration_sec": 11.018
+        },
+        {
+          "scene_number": 34,
+          "narration": "ঠিক তখনই একদিন খবর এল, ভাই হঠাৎ গুরুতর অসুস্থ হয়ে হাসপাতালে ভর্তি হয়েছে। খবরটা শুনে বুকের ভেতরটা কেমন যেন কেঁপে উঠল; অভিমানের দেয়াল মুহূর্তেই ভেঙে পড়ল দুশ্চিন্তার সামনে।",
+          "visual_prompt": "Medium shot of ref-young in street night, night-blue grade, flat 2D vector, 16:9",
+          "highlight_words": [
+            "গুরুতর",
+            "অসুস্থ"
+          ],
+          "duration_sec": 11.086
+        },
+        {
+          "scene_number": 35,
+          "narration": "হাসপাতালে পৌঁছে করিডোরে দাঁড়িয়ে অপেক্ষা করছিলাম। কিছুক্ষণ পর ডাক্তার বেরিয়ে এসে গম্ভীর মুখে বললেন, অতিরিক্ত মানসিক চাপ আর দীর্ঘদিনের অবহেলায় তার শরীরে বড় ধরনের ধাক্কা লেগেছে,",
+          "visual_prompt": "Wide shot of ref-young in hospital corridor, night-blue grade, flat 2D vector, 16:9",
+          "highlight_words": [
+            "হাসপাতালে",
+            "করিডোরে"
+          ],
+          "duration_sec": 9.577
+        },
+        {
+          "scene_number": 36,
+          "narration": "এখন সুস্থ হতে সময় লাগবে। ডাক্তারের কথা শুনে হাত-পা যেন ঠান্ডা হয়ে গেল।",
+          "visual_prompt": "Medium shot of ref-young in hospital corridor, night-blue grade, flat 2D vector, 16:9",
+          "highlight_words": [
+            "ডাক্তারের",
+            "হাত-পা"
+          ],
+          "duration_sec": 6.263
+        },
+        {
+          "scene_number": 37,
+          "narration": "হাসপাতালে ছুটোছুটির মাঝে ভাইয়ের ঘর গোছাতে গিয়ে পুরোনো কাঠের সিন্দুকের নিচে লুকানো একটি ফাইল পেলাম। সিন্দুকের তালা ভেঙে যখন ফাইলটা খুললাম, তখন ভেতরের কাগজপত্রগুলো দেখে আমার পায়ের তলার মাটি সরে যাওয়ার মতো অবস্থা হলো।",
+          "visual_prompt": "Insert shot of ref-young in bedroom night, night-blue grade, flat 2D vector, 16:9",
+          "highlight_words": [
+            "হাসপাতালে",
+            "ছুটোছুটির"
+          ],
+          "duration_sec": 13.347
+        },
+        {
+          "scene_number": 38,
+          "narration": "সেখানে ছিল সেই পুরোনো কর্পোরেট চুক্তির নথি, কয়েকটা আইনি নোটিশের কপি আর ব্যাংকের কিছু পুরোনো লেনদেনের কাগজ। কাগজগুলো পড়তে পড়তে প্রতিটি টুকরো জোড়া লাগতে শুরু করল।",
+          "visual_prompt": "Close-up of ref-young in bedroom night, warm-red grade, flat 2D vector, 16:9",
+          "highlight_words": [
+            "সেখানে",
+            "পুরোনো"
+          ],
+          "duration_sec": 10.477
+        },
+        {
+          "scene_number": 39,
+          "narration": "যে চুক্তিটা আটকে যাওয়ায় আমি দিনের পর দিন ভাইকে দোষারোপ করছিলাম, সেটার আড়ালে আসলে বড় ধরনের প্রতারণা ও আইনি দায় লুকিয়ে ছিল। চুক্তির ওই একটা ধারায় লেখা ছিল—সই করলেই দায়টা আমার, লাভটা তাদের।",
+          "visual_prompt": "Medium shot of ref-young in bedroom night, warm-red grade, flat 2D vector, 16:9",
+          "highlight_words": [
+            "চুক্তিটা",
+            "যাওয়ায়"
+          ],
+          "duration_sec": 12.611
+        },
+        {
+          "scene_number": 40,
+          "narration": "ভাই সেই বিপদটা অনেক আগেই আঁচ করেছিল। সে কাউকে কিছু না জানিয়ে, কোনো কৃতিত্ব না নিয়ে, নীরবে নিজের সঞ্চয় ভেঙে সেই আইনি ও আর্থিক ঝামেলা সামলে নিয়েছিল। সে চেয়েছিল আমি যেন কোনো কলঙ্ক বা ক্ষতির বোঝা ছাড়া নিরাপদে এগোতে পারি,",
+          "visual_prompt": "Wide shot of ref-brother in living room, warm-red grade, flat 2D vector, 16:9",
+          "highlight_words": [
+            "বিপদটা",
+            "করেছিল"
+          ],
+          "duration_sec": 14.995
+        },
+        {
+          "scene_number": 41,
+          "narration": "এমনকি সেই সত্যটা গোপন রাখার জন্য নিজের ওপর আসা সমস্ত ভুল বোঝাবুঝি আর অপমানও সে মাথা পেতে নিয়েছিল।",
+          "visual_prompt": "Close-up of ref-brother in living room, warm-red grade, flat 2D vector, 16:9",
+          "highlight_words": [
+            "সত্যটা",
+            "বোঝাবুঝি"
+          ],
+          "duration_sec": 6.887
+        },
+        {
+          "scene_number": 42,
+          "narration": "হাসপাতালের করিডোরে দাঁড়িয়ে ফাইলটা বুকে চেপে ধরলাম। চারপাশের মানুষের কোলাহল, হুইলচেয়ারের শব্দ আর ব্যস্ততা— সবকিছু যেন দূরে সরে গেল, আর বুকের ভেতরটা কেমন যেন ফাঁকা হয়ে গেল।",
+          "visual_prompt": "Medium shot of ref-young in hospital corridor, night-blue grade, flat 2D vector, 16:9",
+          "highlight_words": [
+            "হাসপাতালের",
+            "করিডোরে"
+          ],
+          "duration_sec": 10.782
+        },
+        {
+          "scene_number": 43,
+          "narration": "এতদিন যাকে আমি প্রতিদ্বন্দ্বী বা বাধা ভেবেছিলাম, সে আসলে আমার অগোচরে এক বিশাল পাহাড়ের মতো দাঁড়িয়ে ছিল।",
+          "visual_prompt": "Wide shot of ref-young in hospital corridor, golden grade, flat 2D vector, 16:9",
+          "highlight_words": [
+            "প্রতিদ্বন্দ্বী",
+            "ভেবেছিলাম"
+          ],
+          "duration_sec": 6.583
+        },
+        {
+          "scene_number": 44,
+          "narration": "পরদিন সকালে ভাইয়ের কেবিনে ঢুকলাম। হাসপাতালের সাদা বিছানায় শুয়ে থাকা মানুষটার চেহারায় ক্লান্তির ছাপ স্পষ্ট, তবু মুখে এক অদ্ভুত প্রশান্তি।",
+          "visual_prompt": "Wide shot of ref-brother in hospital cabin, golden grade, flat 2D vector, 16:9",
+          "highlight_words": [
+            "ভাইয়ের",
+            "কেবিনে"
+          ],
+          "duration_sec": 8.648
+        },
+        {
+          "scene_number": 45,
+          "narration": "আমি পাশে বসে তার হাতে এক কাপ গরম চা এগিয়ে দিলাম, ঠিক যেমনটা সে একদিন বৃষ্টির সকালে পুকুরপাড়ের চায়ের দোকানে আমাকে দিয়েছিল। ভাই ক্লান্ত চোখে আমার দিকে তাকাল, কিছুক্ষণ চুপ করে থেকে হালকা হাসল।",
+          "visual_prompt": "Two-shot of ref-young in hospital cabin, golden grade, flat 2D vector, 16:9",
+          "highlight_words": [
+            "এগিয়ে",
+            "যেমনটা"
+          ],
+          "duration_sec": 12.915
+        },
+        {
+          "scene_number": 46,
+          "narration": "সেই ক্ষীণ হাসির ভেতরে কোনো অভিযোগ ছিল না, ছিল শুধু পুরোনো দিনের সেই চুপচাপ ভরসা। ঘর থেকে বেরোতে বেরোতে আবারও চোখ গেল সেই পুরোনো কাঠের সিন্দুকের দিকে—",
+          "visual_prompt": "Medium shot of ref-brother in hospital cabin, golden grade, flat 2D vector, 16:9",
+          "highlight_words": [
+            "অভিযোগ",
+            "পুরোনো"
+          ],
+          "duration_sec": 9.882
+        },
+        {
+          "scene_number": 47,
+          "narration": "যেটা একসময় রহস্যের মতো তালাবদ্ধ ছিল, আজ যেন সেখানে নীরব কৃতজ্ঞতার আলো জমে আছে।",
+          "visual_prompt": "Insert shot of ref-young in bedroom night, golden grade, flat 2D vector, 16:9",
+          "highlight_words": [
+            "একসময়",
+            "রহস্যের"
+          ],
+          "duration_sec": 5.668
+        },
+        {
+          "scene_number": 48,
+          "narration": "তখন আমি নিঃশব্দে বুঝে নিলাম— যে হাত পথ আগলায়, সে-ই অনেক সময় খাদ ঢেকে রাখে।",
+          "visual_prompt": "Wide shot of ref-young in village rain, golden grade, flat 2D vector, 16:9",
+          "highlight_words": [
+            "নিঃশব্দে",
+            "আগলায়"
+          ],
+          "duration_sec": 5.17
+        }
+      ]
+    },
+    "description.md": {
+      "bytes": 2308
+    }
+  }
+}

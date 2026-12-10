@@ -1,0 +1,159 @@
+{
+  "skill": "copyright-policy-checker",
+  "status": "PASS",
+  "problems": [],
+  "details": {
+    "latest_script.json": {
+      "language": "bn",
+      "title": "যে হাত পথ আগলায়",
+      "hook": "চার বছর ধরে আমি বিশ্বাস করতাম, আমার সবচেয়ে বড় প্রতিদ্বন্দ্বী আর কেউ নয় — আমার নিজের বড় ভাই।",
+      "video_type": "shorts",
+      "total_duration_sec": 128,
+      "scenes": [
+        {
+          "scene_number": 1,
+          "narration": "চার বছর ধরে আমি বিশ্বাস করতাম, আমার সবচেয়ে বড় প্রতিদ্বন্দ্বী আর কেউ নয় — আমার নিজের বড় ভাই।",
+          "visual_prompt": "Vertical 9:16 cinematic 2D animation: two brothers standing apart on a rain-soaked village path, the elder in a simple shirt, the younger in a city jacket; cold grey-green light, visible distance between them.",
+          "highlight_words": [
+            "প্রতিদ্বন্দ্বী",
+            "বড় ভাই"
+          ],
+          "duration_sec": 11
+        },
+        {
+          "scene_number": 2,
+          "narration": "যে হাত পথ আগলায়, সে-ই অনেক সময় খাদ ঢেকে রাখে। এই কথার আসল ওজন বুঝলাম সেদিন, যেদিন ভাইয়ের পুরোনো সিন্দুকের তালা ভাঙলাম।",
+          "visual_prompt": "Close-up of an old wooden chest with a rusted lock under a monsoon eave; a young man's hand reaching for the lock; rain streaks in the foreground.",
+          "highlight_words": [
+            "খাদ ঢেকে",
+            "তালা ভাঙলাম"
+          ],
+          "duration_sec": 12
+        },
+        {
+          "scene_number": 3,
+          "narration": "ভাই ছিল মাপা কথার, আমি অস্থির। প্রতি বর্ষার সকালে সে ছাতার নিচে আমাকে পুকুরপাড়ের চায়ের দোকানে বসাত, নিজের কাপ থেকে অর্ধেক চা ঢেলে দিত।",
+          "visual_prompt": "A village tea stall beside a pond at monsoon dawn; the elder brother holds an umbrella over the younger and pours half his tea into the younger's cup; steam and rain.",
+          "highlight_words": [
+            "মাপা কথার",
+            "অর্ধেক চা"
+          ],
+          "duration_sec": 11
+        },
+        {
+          "scene_number": 4,
+          "narration": "আমাদের সম্পর্ক ছিল চুপচাপ ভরসার — কথা কম, কিন্তু টান গভীর। কেউ কিছু না বলেও একে অন্যের পাশে থাকতাম।",
+          "visual_prompt": "Two silhouettes under a tin roof, shoulders touching, tea glasses in hand; soft green light and falling rain; quiet trust.",
+          "highlight_words": [
+            "চুপচাপ ভরসার",
+            "টান"
+          ],
+          "duration_sec": 8
+        },
+        {
+          "scene_number": 5,
+          "narration": "বাবা অবসর নেওয়ার পর সংসারের দায়িত্ব বদলে গেল, সব হিসাব বদলে গেল। আমি ঢাকায় বড় কর্পোরেট চুক্তির পথে, ভাই শহরের বাইরে পুরোনো প্রেসে।",
+          "visual_prompt": "Split scene: a Dhaka corporate lobby with a thick contract file, then an old printing press with ink-stained machines; the younger brother in the city, the elder at the press.",
+          "highlight_words": [
+            "দায়িত্ব",
+            "কর্পোরেট চুক্তি"
+          ],
+          "duration_sec": 10
+        },
+        {
+          "scene_number": 6,
+          "narration": "তখন থেকেই আমার প্রতিটি পদক্ষেপে ভাই বেঁকে বসত — বলত, তাড়াহুড়ো কোরো না, কাগজপত্র যাচাই করো। শুনতে লাগত অবিশ্বাসের মতো।",
+          "visual_prompt": "The elder brother in a doorway raising a hand in caution; the younger brother holding a contract, impatient; a faint wall-shaped shadow between them.",
+          "highlight_words": [
+            "বেঁকে বসত",
+            "যাচাই"
+          ],
+          "duration_sec": 9
+        },
+        {
+          "scene_number": 7,
+          "narration": "মনে হতে লাগল, নিজে ঝুঁকি নিতে ভয় পায় বলেই আমাকে আটকে রাখছে। তার চোখে আমার উন্নতিটাই বুঝি অসহ্য।",
+          "visual_prompt": "The younger brother looking at his brother as an obstacle; rain-streaked window and a darkening sky; the elder's reflection small and distant.",
+          "highlight_words": [
+            "ঝুঁকি",
+            "অসহ্য"
+          ],
+          "duration_sec": 10
+        },
+        {
+          "scene_number": 8,
+          "narration": "একদিন রাগের মাথায় বললাম, তুমি নিজের সীমা দিয়ে আমার ভবিষ্যৎ টেনে নামাচ্ছ। ভাই জবাব দিল না, শুধু মাথা নিচু করে বসে রইল।",
+          "visual_prompt": "The younger brother shouting with a pointed finger in a dim living room; the elder brother sitting with his head bowed, hands folded, a cold cup of tea beside him.",
+          "highlight_words": [
+            "নিজের সীমা",
+            "মাথা নিচু"
+          ],
+          "duration_sec": 11
+        },
+        {
+          "scene_number": 9,
+          "narration": "কয়েক মাস পর ভাই গুরুতর অসুস্থ হয়ে হাসপাতালে ভর্তি হলো। ওর ঘর গোছাতে গিয়ে সিন্দুকের নিচে একটা লুকানো ফাইল পেলাম।",
+          "visual_prompt": "A quiet bedroom being cleaned; an old wooden chest pulled from under the bed; a dusty file slipping out; pale hospital-blue light from the window.",
+          "highlight_words": [
+            "অসুস্থ",
+            "লুকানো ফাইল"
+          ],
+          "duration_sec": 9
+        },
+        {
+          "scene_number": 10,
+          "narration": "ভেতরে সেই চুক্তির নথি, আইনি নোটিশ, ব্যাংকের লেনদেন — তবু নথি অক্ষত ছিল। আড়ালে ছিল প্রতারণা আর আইনি দায়।",
+          "visual_prompt": "Close-up of the open file: a contract, a legal notice and bank statements under a single lamp; the younger brother's trembling hands; red-inked clauses.",
+          "highlight_words": [
+            "প্রতারণা",
+            "আইনি দায়"
+          ],
+          "duration_sec": 9
+        },
+        {
+          "scene_number": 11,
+          "narration": "ভাই নীরবে নিজের সঞ্চয় ভেঙে ঝামেলা সামলে নিয়েছিল, যাতে আমার ক্যারিয়ারে কলঙ্ক না লাগে। এত কিছু সে আমাকে বলেনি।",
+          "visual_prompt": "An emptied savings passbook and a bank ledger beside the file; the elder brother's sacrifice revealed in shadow; muted gold and grey.",
+          "highlight_words": [
+            "সঞ্চয়",
+            "কলঙ্ক"
+          ],
+          "duration_sec": 8
+        },
+        {
+          "scene_number": 12,
+          "narration": "হাসপাতালের করিডোরে কাগজগুলো বুকে চেপে ধরলাম। বুকটা ফাঁকা হয়ে গেল।",
+          "visual_prompt": "Hospital corridor at night; the younger brother clutching the papers to his chest, eyes wet; pale blue walls and a long empty hallway.",
+          "highlight_words": [
+            "করিডোরে",
+            "ফাঁকা"
+          ],
+          "duration_sec": 5
+        },
+        {
+          "scene_number": 13,
+          "narration": "পরদিন ভাইয়ের হাতে গরম চা এগিয়ে দিলাম — যেমনটা সে একদিন বৃষ্টির সকালে দিয়েছিল।",
+          "visual_prompt": "Morning light through hospital blinds; the younger brother offering a cup of hot tea to the elder, mirroring the monsoon tea-stall memory.",
+          "highlight_words": [
+            "গরম চা",
+            "বৃষ্টির সকালে"
+          ],
+          "duration_sec": 7
+        },
+        {
+          "scene_number": 14,
+          "narration": "ভাই ক্লান্ত হেসে বলল, ভালো আছি। আর আমি বুঝলাম — যে হাত পথ আগলায়, সে-ই খাদ ঢেকে রাখে।",
+          "visual_prompt": "The elder brother holding the cup with both hands, a tired smile; the younger brother sitting close; sunrise over the hospital balcony; the old chest small in the foreground.",
+          "highlight_words": [
+            "পথ আগলায়",
+            "খাদ ঢেকে"
+          ],
+          "duration_sec": 8
+        }
+      ]
+    },
+    "description.md": {
+      "bytes": 958
+    }
+  }
+}

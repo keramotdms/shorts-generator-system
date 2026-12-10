@@ -1,0 +1,15 @@
+{
+  "skill": "character-qa-tester",
+  "status": "PASS",
+  "problems": [],
+  "details": {
+    "characters": [
+      "assets\\characters\\creator-01\\character.json",
+      "assets\\characters\\creator-01-candidate-01\\character.json",
+      "assets\\characters\\creator-01-candidate-02\\character.json",
+      "assets\\characters\\creator-01-candidate-03\\character.json",
+      "assets\\characters\\learner-01\\character.json",
+      "assets\\characters\\mentor-01\\character.json"
+    ]
+  }
+}

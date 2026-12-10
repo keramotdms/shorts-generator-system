@@ -1,0 +1,38 @@
+{
+  "skill": "consistency-guardian",
+  "status": "PASS",
+  "problems": [],
+  "details": {
+    "characters": [
+      "assets\\characters\\creator-01\\character.json",
+      "assets\\characters\\creator-01-candidate-01\\character.json",
+      "assets\\characters\\creator-01-candidate-02\\character.json",
+      "assets\\characters\\creator-01-candidate-03\\character.json",
+      "assets\\characters\\learner-01\\character.json",
+      "assets\\characters\\mentor-01\\character.json"
+    ],
+    "videos": [
+      {
+        "path": "projects\\video-007\\06-video\\scenes\\scene_001.mp4",
+        "width": 1080,
+        "height": 1920,
+        "duration_sec": 6.6,
+        "has_audio": false
+      },
+      {
+        "path": "projects\\video-007\\06-video\\scenes\\scene_002.mp4",
+        "width": 1080,
+        "height": 1920,
+        "duration_sec": 9.133333,
+        "has_audio": false
+      },
+      {
+        "path": "projects\\video-007\\06-video\\scenes\\scene_003.mp4",
+        "width": 1080,
+        "height": 1920,
+        "duration_sec": 9.8,
+        "has_audio": false
+      }
+    ]
+  }
+}

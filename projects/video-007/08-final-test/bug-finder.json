@@ -1,0 +1,14 @@
+{
+  "skill": "bug-finder",
+  "status": "PASS",
+  "problems": [],
+  "details": {
+    "final-video.mp4": {
+      "path": "projects\\video-007\\08-final-test\\final-video.mp4",
+      "width": 1080,
+      "height": 1920,
+      "duration_sec": 112.992021,
+      "has_audio": true
+    }
+  }
+}

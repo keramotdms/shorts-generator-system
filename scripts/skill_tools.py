@@ -13,6 +13,7 @@ from typing import Any
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 
 import caption_layout
+import format_validator
 import skill_lib as lib
 
 FIXTURES = lib.ROOT / "tests" / "fixtures"
@@ -32,9 +33,9 @@ CHECKER_TARGETS = {
         ("audio", None, 3, "voiceover.mp3"),
     ],
     "bug-finder": [("video", None, 8, "final-video.mp4")],
-    "character-qa-tester": [("characters", "character", 0, "*.json")],
+    "character-qa-tester": [("characters", "character", 0, "*/character.json")],
     "consistency-guardian": [
-        ("characters", "character", 0, "*.json"),
+        ("characters", "character", 0, "*/character.json"),
         ("videos", None, 6, "scenes/*.mp4"),
     ],
     "copyright-policy-checker": [
@@ -781,10 +782,10 @@ def cmd_checker(skill: str, args: argparse.Namespace) -> None:
     details: dict[str, Any] = {}
     for kind, schema_name, stage_number, pattern in CHECKER_TARGETS[skill]:
         if kind == "characters":
-            target = lib.ROOT / "assets" / "characters" / pattern
-            matches = sorted(target.parent.glob(target.name))
+            base = lib.ROOT / "assets" / "characters"
+            matches = sorted(base.glob(pattern))
             if not matches:
-                problems.append(lib.relative(target))
+                problems.append(lib.relative(base / pattern))
                 continue
             for path in matches:
                 lib.validate_schema(schema_name, path)
@@ -812,10 +813,11 @@ def cmd_checker(skill: str, args: argparse.Namespace) -> None:
         elif kind == "video":
             summary = probe_summary(target)
             details[pattern] = summary
-            if summary["width"] != 1080 or summary["height"] != 1920:
-                problems.append(f"{lib.relative(target)}: expected 1080x1920")
-            if not (1 <= summary["duration_sec"] <= 60):
-                problems.append(f"{lib.relative(target)}: duration outside 1-60 s")
+            # The limits live in the output profile, never here: a Short may run
+            # to 130 s, a 16:9 long-form video starts at 300 s.
+            profile = "mp4_final" if stage_number == 8 else "mp4_clip"
+            errors, _infos = format_validator.validate_file(target, profile)
+            problems.extend(f"{lib.relative(target)}: {error}" for error in errors)
     report_path = lib.contract_output(skill, filename=f"{skill}.json") or lib.stage(8, f"{skill}-report.json")
     report = lib.write_json(report_path, {
         "skill": skill, "status": "FAIL" if problems else "PASS",

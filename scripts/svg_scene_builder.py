@@ -385,6 +385,10 @@ def svg_to_png(
 
 SVG_NS = "http://www.w3.org/2000/svg"
 LAYER_IDS = ("bg-base", "bg-props", "bg-bokeh", "bg-vignette")
+# Optional fifth group: furniture the character stands/sits behind. It is drawn
+# after the actors, so a tea-stall counter or a hospital bed rail can occlude a
+# standing figure and make a seated two-shot read correctly.
+FOREGROUND_ID = "fg-occluders"
 
 
 def png_has_alpha(path: Path) -> bool:
@@ -421,6 +425,7 @@ def split_layers(plate_svg: Path, out_dir: Path, overscan: float = 1.0) -> dict[
         child.get("id"): child
         for child in root.findall(f"{{{SVG_NS}}}g")
         if (child.get("id") or "").startswith("bg-")
+        or child.get("id") == FOREGROUND_ID
     }
     missing = [layer for layer in LAYER_IDS if layer not in groups]
     if missing:
@@ -434,7 +439,8 @@ def split_layers(plate_svg: Path, out_dir: Path, overscan: float = 1.0) -> dict[
     base_name = plate_svg.stem
     out_dir.mkdir(parents=True, exist_ok=True)
     written: dict[str, Path] = {}
-    for layer in LAYER_IDS:
+    order = list(LAYER_IDS) + ([FOREGROUND_ID] if FOREGROUND_ID in groups else [])
+    for layer in order:
         svg = ElementTree.Element(
             f"{{{SVG_NS}}}svg",
             {

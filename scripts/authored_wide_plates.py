@@ -57,8 +57,8 @@ SKY_DAWN_DEEP = "#8E6C4A"
 PAPER = "#D9D3C6"
 
 
-def _svg(name: str, body: dict[str, str]) -> str:
-    """Wrap the four layer groups in one plate with its gradients and filter."""
+def _svg(name: str, body: dict[str, str], fg: str = "") -> str:
+    """Wrap the four layer groups (and an optional foreground) in one plate."""
     sky = body["sky"]
     vignette_id = f"vig-{name}"
     return (
@@ -83,7 +83,8 @@ def _svg(name: str, body: dict[str, str]) -> str:
         f'<g id="bg-vignette">\n'
         f'<rect x="0" y="0" width="{WIDTH}" height="{HEIGHT}" fill="url(#{vignette_id})"/>\n'
         "</g>\n"
-        "</svg>\n"
+        + (f'<g id="fg-occluders">\n{fg}\n</g>\n' if fg else "")
+        + "</svg>\n"
     )
 
 
@@ -201,18 +202,6 @@ def tea_stall(name: str = "tea-stall-wide") -> str:
 <g stroke="{CREAM}" stroke-opacity="0.35" stroke-width="6" stroke-linecap="round">
 <path d="M1392 608 C1380 586 1410 576 1398 554"/><path d="M1420 610 C1412 590 1436 580 1426 562"/>
 </g>
-<rect x="1260" y="750" width="360" height="18" rx="4" fill="#8A7458"/>
-<rect x="1280" y="768" width="16" height="112" fill="#5A4632"/>
-<rect x="1580" y="768" width="16" height="112" fill="#5A4632"/>
-<rect x="120" y="700" width="16" height="160" fill="{BROWN}"/>
-<rect x="380" y="700" width="16" height="160" fill="{BROWN}"/>
-<rect x="100" y="686" width="320" height="16" rx="4" fill="#8A7458"/>
-<g stroke="{BROWN}" stroke-width="8" stroke-linecap="round">
-<line x1="180" y1="540" x2="180" y2="700"/><line x1="300" y1="556" x2="300" y2="700"/>
-</g>
-<g fill="#5C6B63" fill-opacity="0.6">
-<rect x="60" y="780" width="120" height="8" rx="4"/><rect x="200" y="806" width="150" height="8" rx="4"/>
-</g>
 <g stroke="#8FA090" stroke-width="6" stroke-linecap="round">
 <path d="M980 700 C960 660 990 640 972 606"/><path d="M1010 706 C996 670 1024 650 1008 620"/>
 </g>
@@ -220,13 +209,38 @@ def tea_stall(name: str = "tea-stall-wide") -> str:
 <rect x="1188" y="480" width="8" height="30" fill="{BROWN}"/>
 {_rain(18, 60, 700, opacity=0.12)}
 """
+    fg = f"""
+<rect x="0" y="792" width="{WIDTH}" height="288" fill="{BROWN}"/>
+<rect x="0" y="782" width="{WIDTH}" height="18" rx="4" fill="#8A5A3C"/>
+<g stroke="#5A2F22" stroke-opacity="0.4" stroke-width="4">
+<line x1="0" y1="890" x2="{WIDTH}" y2="890"/>
+<line x1="0" y1="980" x2="{WIDTH}" y2="980"/>
+<line x1="640" y1="800" x2="640" y2="1080"/>
+<line x1="1340" y1="800" x2="1340" y2="1080"/>
+</g>
+<g>
+<rect x="470" y="726" width="54" height="64" rx="6" fill="{CREAM}"/>
+<rect x="466" y="718" width="62" height="10" rx="4" fill="#B9AF9A"/>
+<ellipse cx="497" cy="724" rx="27" ry="7" fill="#8A5A3A"/>
+<path d="M524 738 Q546 740 542 758 Q538 770 522 768" fill="none" stroke="{CREAM}" stroke-width="9"/>
+<rect x="1310" y="730" width="50" height="60" rx="6" fill="{CREAM}"/>
+<rect x="1306" y="722" width="58" height="10" rx="4" fill="#B9AF9A"/>
+<ellipse cx="1335" cy="728" rx="25" ry="6" fill="#8A5A3A"/>
+<g stroke="#FFFFFF" stroke-opacity="0.5" stroke-width="4" stroke-linecap="round">
+<path d="M487 710 C479 692 498 686 490 668"/><path d="M505 710 C499 694 514 688 508 672"/>
+<path d="M1325 714 C1317 696 1336 690 1328 672"/>
+</g>
+<ellipse cx="900" cy="780" rx="74" ry="14" fill="#C9BFA8"/>
+<ellipse cx="900" cy="774" rx="54" ry="10" fill="#E3DED4"/>
+</g>
+"""
     bokeh = (
         _glow(name, 1200, 480, 84, LAMP, 0.24)
         + _glow(name, 1403, 610, 66, "#F6D9A6", 0.20)
         + _glow(name, 260, 760, 70, LAMP, 0.12)
     )
     return _svg(name, {"sky": (SKY_DAWN, SKY_DAWN_DEEP), "base": base,
-                       "props": props, "bokeh": bokeh})
+                       "props": props, "bokeh": bokeh}, fg)
 
 
 def study_desk(name: str = "study-desk-wide") -> str:
@@ -625,41 +639,241 @@ def hospital_corridor(name: str = "hospital-corridor-wide") -> str:
 
 
 def hospital_cabin(name: str = "hospital-cabin-wide") -> str:
+    """A side-on cabin: real bed, headboard, pillow, IV stand and morning light.
+
+    The bed body sits in ``fg-occluders`` so a full-body cast member dropped in
+    at hip height reads as sitting up under the blanket instead of standing
+    behind a white slab. The blanket curves over a lap and a pair of knees, so
+    the empty space under it never reads as missing legs.
+    """
     base = f"""
 <rect x="0" y="0" width="{WIDTH}" height="{HEIGHT}" fill="url(#sky-{name})"/>
-<rect x="0" y="800" width="{WIDTH}" height="280" fill="#9DAEB2"/>
-<rect x="0" y="792" width="{WIDTH}" height="10" fill="#B7C6CA"/>
-<polygon points="0,1080 1920,1080 1300,800 620,800" fill="#A8B8BC"/>
+<rect x="0" y="796" width="{WIDTH}" height="284" fill="#A2B6BA"/>
+<rect x="0" y="796" width="{WIDTH}" height="14" fill="#C4D4D7"/>
+<rect x="0" y="810" width="{WIDTH}" height="10" fill="#8FA4A8" fill-opacity="0.55"/>
+<rect x="24" y="140" width="900" height="656" rx="18" fill="#DDEAEC" fill-opacity="0.7"/>
+<path d="M1430 760 L1900 760 L1920 1060 L1300 1060 Z" fill="{GOLD}" fill-opacity="0.12"/>
 """
     props = f"""
-<rect x="60" y="560" width="760" height="150" rx="10" fill="#E7EEF0"/>
-<rect x="60" y="540" width="760" height="40" rx="8" fill="#F1F6F7"/>
-<rect x="120" y="470" width="200" height="70" rx="12" fill="#F1F6F7"/>
-<rect x="100" y="620" width="680" height="70" rx="10" fill="#A9C4C9"/>
-<rect x="80" y="710" width="20" height="150" fill="#8A9BA0"/>
-<rect x="780" y="710" width="20" height="150" fill="#8A9BA0"/>
-<rect x="880" y="300" width="12" height="510" fill="#8A9BA0"/>
-<rect x="830" y="270" width="100" height="26" rx="8" fill="#B7C6CA"/>
-<rect x="856" y="300" width="46" height="130" rx="10" fill="#DDEAEC" fill-opacity="0.85"/>
-<rect x="1240" y="600" width="260" height="60" rx="10" fill="#B7C6CA"/>
-<rect x="1250" y="660" width="20" height="180" fill="#8A9BA0"/>
-<rect x="1470" y="660" width="20" height="180" fill="#8A9BA0"/>
-<rect x="1260" y="520" width="220" height="80" rx="12" fill="#C9D6DA"/>
-<rect x="1560" y="160" width="330" height="420" rx="6" fill="#EAF4F7"/>
-<rect x="1560" y="160" width="330" height="420" rx="6" fill="none" stroke="#B7C6CA" stroke-width="16"/>
-<line x1="1725" y1="168" x2="1725" y2="572" stroke="#B7C6CA" stroke-width="10"/>
-<circle cx="1650" cy="320" r="44" fill="{LAMP}" fill-opacity="0.75"/>
-<polygon points="1560,580 1890,580 1920,900 1420,900" fill="{GOLD}" fill-opacity="0.10"/>
-<path d="M1180 140 C1180 140 1240 200 1240 260 L1120 260 C1120 200 1180 140 1180 140" fill="#DDEAEC" fill-opacity="0.55"/>
-<rect x="1100" y="120" width="16" height="700" fill="#8A9BA0" fill-opacity="0.5"/>
+<rect x="40" y="420" width="130" height="380" rx="16" fill="#C4D8DC"/>
+<rect x="40" y="420" width="130" height="380" rx="16" fill="none" stroke="#9DB4B8" stroke-width="6"/>
+<line x1="74" y1="452" x2="74" y2="790" stroke="#AFC6CA" stroke-width="4"/>
+<line x1="136" y1="452" x2="136" y2="790" stroke="#AFC6CA" stroke-width="4"/>
+<rect x="168" y="556" width="272" height="246" rx="46" fill="#FAFCFC"/>
+<rect x="168" y="556" width="272" height="246" rx="46" fill="none" stroke="#BCD0D3" stroke-width="5"/>
+<path d="M204 636 Q304 666 404 636" stroke="#D9E6E8" stroke-width="7" fill="none" opacity="0.9"/>
+<rect x="1490" y="170" width="410" height="470" rx="8" fill="#F3FAFB"/>
+<rect x="1490" y="170" width="410" height="470" rx="8" fill="none" stroke="#B0C5C9" stroke-width="18"/>
+<line x1="1695" y1="184" x2="1695" y2="626" stroke="#B0C5C9" stroke-width="12"/>
+<circle cx="1600" cy="310" r="46" fill="{GOLD}" fill-opacity="0.4"/>
+<circle cx="1600" cy="310" r="74" fill="{GOLD}" fill-opacity="0.10"/>
+<rect x="196" y="330" width="12" height="566" fill="#7F9599"/>
+<path d="M202 332 Q202 300 172 300" fill="none" stroke="#7F9599" stroke-width="12" stroke-linecap="round"/>
+<rect x="134" y="300" width="78" height="152" rx="12" fill="#E9F4F4" fill-opacity="0.95"/>
+<rect x="134" y="300" width="78" height="152" rx="12" fill="none" stroke="#AFC6CA" stroke-width="4"/>
+<rect x="144" y="362" width="58" height="80" rx="6" fill="#C6E0DE"/>
+<line x1="174" y1="452" x2="174" y2="562" stroke="#AFC6CA" stroke-width="5"/>
+<rect x="158" y="558" width="32" height="16" rx="4" fill="#AFC6CA"/>
+<rect x="144" y="892" width="116" height="14" rx="7" fill="#7F9599"/>
+<circle cx="160" cy="916" r="12" fill="#6B8286"/>
+<circle cx="244" cy="916" r="12" fill="#6B8286"/>
+<rect x="1128" y="700" width="152" height="142" rx="18" fill="#C2D4D7"/>
+<rect x="1128" y="700" width="152" height="142" rx="18" fill="none" stroke="#A2B9BD" stroke-width="5"/>
+<rect x="1114" y="838" width="180" height="26" rx="10" fill="#D2E0E2"/>
+<rect x="1126" y="864" width="16" height="110" fill="#8FA5A9"/>
+<rect x="1266" y="864" width="16" height="110" fill="#8FA5A9"/>
+<line x1="1148" y1="756" x2="1260" y2="756" stroke="#DCE8EA" stroke-width="8" opacity="0.85"/>
+<rect x="1570" y="760" width="190" height="24" rx="8" fill="#C2D4D7"/>
+<rect x="1570" y="760" width="190" height="24" rx="8" fill="none" stroke="#A2B9BD" stroke-width="4"/>
+<rect x="1584" y="784" width="14" height="150" fill="#8FA5A9"/>
+<rect x="1732" y="784" width="14" height="150" fill="#8FA5A9"/>
+<rect x="1622" y="700" width="54" height="62" rx="8" fill="#CFE0E2"/>
+<path d="M1649 702 C1644 660 1634 640 1622 624" fill="none" stroke="#6E8C6A" stroke-width="5"/>
+<path d="M1649 702 C1654 662 1666 646 1680 632" fill="none" stroke="#6E8C6A" stroke-width="5"/>
+<circle cx="1622" cy="620" r="14" fill="#C9796E"/>
+<circle cx="1682" cy="628" r="12" fill="#D9A15C"/>
+<circle cx="1652" cy="600" r="11" fill="#C9796E" fill-opacity="0.85"/>
+<circle cx="1348" cy="248" r="46" fill="#F1F7F8" stroke="#A2B9BD" stroke-width="8"/>
+<path d="M1348 222 L1348 248 L1368 260" stroke="#7F9599" stroke-width="6" fill="none" stroke-linecap="round"/>
+<rect x="268" y="196" width="84" height="84" rx="14" fill="#EAF3F4" stroke="#A2B9BD" stroke-width="6"/>
+<path d="M298 216 L298 260 M276 238 L320 238" stroke="#3F7A74" stroke-width="14" stroke-linecap="round"/>
+"""
+    fg = f"""
+<rect x="752" y="650" width="62" height="300" rx="14" fill="#D2E0E2" stroke="#A2B9BD" stroke-width="6"/>
+<g transform="rotate(-6 783 744)">
+<rect x="746" y="700" width="66" height="88" rx="6" fill="#F6FAFA" stroke="#AFC6CA" stroke-width="4"/>
+<path d="M758 720 L798 720 M758 738 L792 738 M758 756 L784 756" stroke="#8FA5A9" stroke-width="4"/>
+</g>
+<path d="M150 792 Q150 742 190 742 L300 742 Q380 726 450 734 Q560 746 700 766 Q760 776 792 794 L792 902 L150 902 Z" fill="#B7D2C9"/>
+<path d="M172 754 L300 750 Q382 736 450 744 Q560 756 700 776 Q764 786 790 800" stroke="#CBE2D8" stroke-width="24" fill="none" stroke-linecap="round"/>
+<path d="M166 776 L300 772 Q382 758 450 766 Q560 778 698 798 Q760 808 790 822" stroke="#A9C2BC" stroke-width="4" fill="none" opacity="0.85"/>
+<path d="M336 800 C332 840 336 872 342 900" stroke="#A9C2BC" stroke-width="6" fill="none" opacity="0.75"/>
+<path d="M556 818 C552 850 556 878 562 902" stroke="#A9C2BC" stroke-width="6" fill="none" opacity="0.75"/>
+<path d="M166 896 L788 896" stroke="#8FA5A9" stroke-width="4" opacity="0.5"/>
+<rect x="140" y="900" width="660" height="34" fill="#EDF4F5"/>
+<rect x="140" y="900" width="660" height="34" fill="none" stroke="#AFC2C4" stroke-width="4"/>
+<rect x="124" y="932" width="692" height="22" rx="10" fill="#8FA5A9"/>
+<rect x="168" y="954" width="26" height="60" fill="#7F9599"/>
+<rect x="744" y="954" width="26" height="60" fill="#7F9599"/>
+<circle cx="181" cy="1022" r="13" fill="#6B8286"/>
+<circle cx="757" cy="1022" r="13" fill="#6B8286"/>
 """
     bokeh = (
-        _glow(name, 1650, 320, 120, GOLD, 0.26)
-        + _glow(name, 430, 640, 100, "#FFFFFF", 0.14)
-        + _glow(name, 1400, 300, 90, MIST, 0.12)
+        _glow(name, 1600, 320, 150, GOLD, 0.18)
+        + _glow(name, 300, 700, 120, "#FFFFFF", 0.10)
     )
-    return _svg(name, {"sky": ("#E1EAEC", "#C3D2D6"), "base": base,
+    return _svg(name, {"sky": ("#E7F1F2", "#C6D8DB"), "base": base,
+                       "props": props, "bokeh": bokeh}, fg)
+
+
+def old_chest_insert(name: str = "old-chest-insert") -> str:
+    """Insert plate: the wooden chest, lid thrown back, papers inside.
+
+    Used for the hook, the discovery and the closing gratitude beat, so the
+    object that carries the story is seen three times in three different lights.
+    """
+    base = f"""
+<rect x="0" y="0" width="{WIDTH}" height="{HEIGHT}" fill="url(#sky-{name})"/>
+<rect x="0" y="812" width="{WIDTH}" height="268" fill="#2A2523"/>
+<rect x="0" y="806" width="{WIDTH}" height="10" fill="#3A332F"/>
+<path d="M0 1080 L1920 1080 L1560 806 320 806 Z" fill="#332C28" fill-opacity="0.85"/>
+<ellipse cx="960" cy="1006" rx="620" ry="44" fill="#151110" opacity="0.55"/>
+<circle cx="1500" cy="230" r="140" fill="{LAMP}" fill-opacity="0.10"/>
+<circle cx="1500" cy="230" r="76" fill="{LAMP}" fill-opacity="0.16"/>
+"""
+    props = f"""
+<g id="chest">
+<path d="M520 620 L1400 620 L1370 470 L550 470 Z" fill="#946B4A"/>
+<path d="M520 620 L1400 620 L1370 470 L550 470 Z" fill="none" stroke="#4A3122" stroke-width="8"/>
+<g stroke="#7A563B" stroke-width="6" opacity="0.8">
+<line x1="548" y1="512" x2="1372" y2="512"/>
+<line x1="544" y1="560" x2="1376" y2="560"/>
+</g>
+<rect x="640" y="478" width="24" height="138" fill="#3E3630"/>
+<rect x="1256" y="478" width="24" height="138" fill="#3E3630"/>
+<path d="M400 720 L520 620 L1400 620 L1520 720 Z" fill="#2E2118"/>
+<path d="M400 720 L520 620 L1400 620 L1520 720 Z" fill="none" stroke="#4A3122" stroke-width="7"/>
+<g transform="rotate(-4 900 690)">
+<path d="M690 722 L760 606 L1150 606 L1100 722 Z" fill="#F3EFE4"/>
+<g stroke="#B9AF9A" stroke-width="4" opacity="0.75">
+<path d="M742 636 L1082 636"/><path d="M734 660 L1074 660"/>
+<path d="M726 684 L1066 684"/><path d="M718 708 L1058 708"/>
+</g>
+</g>
+<g transform="rotate(6 1200 680)">
+<path d="M1130 722 L1180 612 L1330 612 L1300 722 Z" fill="#E8E0CF"/>
+<path d="M1160 640 L1300 640 M1152 668 L1292 668" stroke="#BFB39C" stroke-width="4"/>
+</g>
+<path d="M980 722 L1030 640 L1120 640 L1100 722 Z" fill="#F7F3E8"/>
+<rect x="400" y="720" width="1120" height="280" rx="6" fill="#7A563B"/>
+<g stroke="#6A4830" stroke-width="5" opacity="0.8">
+<line x1="406" y1="800" x2="1514" y2="800"/>
+<line x1="406" y1="884" x2="1514" y2="884"/>
+<line x1="406" y1="950" x2="1514" y2="950"/>
+</g>
+<rect x="400" y="720" width="1120" height="280" rx="6" fill="none" stroke="#4A3122" stroke-width="9"/>
+<rect x="418" y="720" width="30" height="280" fill="#3E3630"/>
+<rect x="1472" y="720" width="30" height="280" fill="#3E3630"/>
+<rect x="946" y="720" width="30" height="280" fill="#3E3630" opacity="0.55"/>
+<rect x="930" y="716" width="62" height="52" rx="6" fill="#B7A98E"/>
+<rect x="930" y="716" width="62" height="52" rx="6" fill="none" stroke="#8A7A5A" stroke-width="4"/>
+<g transform="rotate(-8 961 800)">
+<rect x="932" y="766" width="58" height="62" rx="8" fill="#C9A24A"/>
+<rect x="932" y="766" width="58" height="62" rx="8" fill="none" stroke="#8A6A2A" stroke-width="5"/>
+<path d="M944 766 C944 738 976 736 978 762" fill="none" stroke="#8A6A2A" stroke-width="7"/>
+<path d="M946 794 L976 794" stroke="#8A6A2A" stroke-width="6"/>
+</g>
+<path d="M1230 760 Q1310 776 1400 768" fill="none" stroke="#4A3122" stroke-width="8" stroke-linecap="round"/>
+</g>
+<g fill="#B9AF9A" opacity="0.65">
+<circle cx="640" cy="400" r="5"/><circle cx="720" cy="340" r="4"/>
+<circle cx="1180" cy="392" r="5"/><circle cx="1320" cy="452" r="4"/>
+<circle cx="880" cy="300" r="3"/>
+</g>
+"""
+    bokeh = (
+        _glow(name, 1500, 250, 170, GOLD, 0.18)
+        + _glow(name, 480, 520, 120, TAN, 0.12)
+    )
+    return _svg(name, {"sky": ("#3A2C24", "#1C1714"), "base": base,
                        "props": props, "bokeh": bokeh})
+
+
+def documents_insert(name: str = "documents-insert") -> str:
+    """Insert plate: the papers from the chest spread on a table."""
+    base = f"""
+<rect x="0" y="0" width="{WIDTH}" height="{HEIGHT}" fill="#5E4330"/>
+<g stroke="#6E4F39" stroke-width="8" opacity="0.55">
+<line x1="0" y1="200" x2="1920" y2="200"/>
+<line x1="0" y1="430" x2="1920" y2="430"/>
+<line x1="0" y1="700" x2="1920" y2="700"/>
+<line x1="0" y1="960" x2="1920" y2="960"/>
+</g>
+<circle cx="1480" cy="180" r="260" fill="{LAMP}" fill-opacity="0.10"/>
+<circle cx="1480" cy="180" r="150" fill="{LAMP}" fill-opacity="0.10"/>
+"""
+    props = f"""
+<g transform="rotate(-6 760 560)">
+<rect x="300" y="330" width="620" height="800" rx="4" fill="#F3EFE4"/>
+<g fill="#B9AF9A" opacity="0.75">
+<rect x="350" y="380" width="520" height="16" rx="4"/>
+<rect x="350" y="420" width="470" height="12" rx="4"/>
+<rect x="350" y="452" width="500" height="12" rx="4"/>
+<rect x="350" y="484" width="430" height="12" rx="4"/>
+<rect x="350" y="540" width="520" height="16" rx="4"/>
+<rect x="350" y="580" width="490" height="12" rx="4"/>
+<rect x="350" y="612" width="510" height="12" rx="4"/>
+<rect x="350" y="644" width="380" height="12" rx="4"/>
+<rect x="350" y="700" width="520" height="16" rx="4"/>
+<rect x="350" y="740" width="460" height="12" rx="4"/>
+<rect x="350" y="772" width="500" height="12" rx="4"/>
+<rect x="350" y="804" width="320" height="12" rx="4"/>
+</g>
+<rect x="340" y="860" width="180" height="180" rx="90" fill="none" stroke="#8E2A2E" stroke-width="10" opacity="0.65"/>
+<path d="M380 950 L420 990 L500 900" stroke="#8E2A2E" stroke-width="12" fill="none" opacity="0.55"/>
+</g>
+<g transform="rotate(8 1180 600)">
+<rect x="1060" y="300" width="520" height="700" rx="4" fill="#EDE7D9"/>
+<g fill="#B3A892" opacity="0.7">
+<rect x="1100" y="350" width="430" height="14" rx="4"/>
+<rect x="1100" y="386" width="380" height="10" rx="4"/>
+<rect x="1100" y="414" width="410" height="10" rx="4"/>
+<rect x="1100" y="442" width="350" height="10" rx="4"/>
+</g>
+<path d="M1100 520 L1490 520" stroke="#8E2A2E" stroke-width="8" opacity="0.7"/>
+<rect x="1100" y="560" width="430" height="120" fill="#8E2A2E" fill-opacity="0.12"/>
+<g fill="#B3A892" opacity="0.7">
+<rect x="1120" y="590" width="380" height="10" rx="4"/>
+<rect x="1120" y="618" width="340" height="10" rx="4"/>
+<rect x="1120" y="646" width="360" height="10" rx="4"/>
+</g>
+<g fill="#B3A892" opacity="0.7">
+<rect x="1100" y="740" width="400" height="10" rx="4"/>
+<rect x="1100" y="768" width="330" height="10" rx="4"/>
+</g>
+<circle cx="1420" cy="900" r="54" fill="#8E2A2E" fill-opacity="0.75"/>
+<circle cx="1420" cy="900" r="38" fill="#742C2A" fill-opacity="0.8"/>
+</g>
+<g transform="rotate(-14 620 930)">
+<rect x="440" y="880" width="360" height="240" rx="6" fill="#E8E0CF"/>
+<rect x="440" y="880" width="360" height="240" rx="6" fill="none" stroke="#C9BFA8" stroke-width="4"/>
+<g fill="#A89C86" opacity="0.8">
+<rect x="478" y="920" width="280" height="12" rx="4"/>
+<rect x="478" y="950" width="240" height="10" rx="4"/>
+<rect x="478" y="978" width="260" height="10" rx="4"/>
+</g>
+</g>
+<rect x="930" y="790" width="26" height="240" rx="12" fill="#2A2523" transform="rotate(22 943 910)"/>
+<ellipse cx="980" cy="1010" rx="64" ry="18" fill="#3A332F" opacity="0.5"/>
+"""
+    bokeh = (
+        _glow(name, 1480, 200, 220, GOLD, 0.16)
+        + _glow(name, 600, 300, 120, TAN, 0.10)
+    )
+    return _svg(name, {"sky": ("#7A5B41", "#3A2A1E"), "base": base,
+                       "props": props, "bokeh": bokeh})
+
+
 
 
 PLATES = {
@@ -674,6 +888,8 @@ PLATES = {
     "bedroom-night-wide": bedroom_night,
     "hospital-corridor-wide": hospital_corridor,
     "hospital-cabin-wide": hospital_cabin,
+    "old-chest-insert": old_chest_insert,
+    "documents-insert": documents_insert,
 }
 
 

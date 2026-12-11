@@ -69,6 +69,27 @@
               "last_index": {"type": "integer", "minimum": 0},
               "change_sec": {"type": "number", "minimum": 0.3, "maximum": 5}
             }
+          },
+          "actors": {
+            "type": "array",
+            "description": "Cast in the shot, left to right. An explicit empty list renders the plate with no figure.",
+            "items": {
+              "type": "object",
+              "required": ["id"],
+              "properties": {
+                "id": {"type": "string", "minLength": 1},
+                "outfit": {"type": "string"},
+                "expression": {"type": "string"},
+                "pose": {"type": "string"},
+                "motion": {"type": "string"},
+                "x": {"type": "number", "minimum": 0, "maximum": 1},
+                "facing": {"type": "string", "enum": ["left", "right"]},
+                "foot_y_pct": {"type": "number", "minimum": 0, "maximum": 2},
+                "scale": {"type": "number", "minimum": 0.1, "maximum": 4},
+                "enter": {"type": "number", "minimum": 0, "maximum": 10},
+                "exit": {"type": "number", "minimum": 0, "maximum": 10}
+              }
+            }
           }
         }
       }

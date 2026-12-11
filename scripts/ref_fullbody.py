@@ -32,6 +32,8 @@ S = 0.40
 HEAD_Y = 648
 HEAD_ANCHOR = f"translate(540 {HEAD_Y}) scale({S}) translate(-540 -972)"
 HAND_S = 0.46
+FIGURE_CX = 540          # the body is drawn around this x in the 1080 frame
+SOLE_Y = 1526            # bottom of the shoes; the compositor pins this to the floor
 
 SHOULDER_Y = 664
 WAIST_Y = 888
@@ -101,13 +103,57 @@ EXTRAS: dict[str, dict[str, object]] = {
 
 # hem (y) and extra hem width for each garment
 HEMS = {"panjabi": 1216, "kurti": 1150, "shirt": 1028, "tee": 1014,
-        "saree": 852, "suit": 1078}
-FLARE = {"panjabi": 22, "kurti": 16, "shirt": 4, "tee": 4, "saree": 0, "suit": 2}
+        "saree": 852, "suit": 1078, "coat": 1166}
+FLARE = {"panjabi": 22, "kurti": 16, "shirt": 4, "tee": 4, "saree": 0,
+         "suit": 2, "coat": 18}
+
+# Project casts live in projects/<project>/04-character/cast.json. Registering
+# one adds its ids to ref_character.CHARACTERS and keeps each outfit as a named
+# override, so the scene plan can say "brother / press" without a colour here.
+OUTFITS: dict[str, dict[str, dict[str, object]]] = {}
 
 
-def look(char_id: str) -> dict[str, object]:
+def register_cast(path: Path) -> dict[str, object]:
+    """Merge a project cast file into the global character tables (idempotent)."""
+    import json
+
+    data = json.loads(Path(path).read_text(encoding="utf-8"))
+    characters = data.get("characters") if isinstance(data, dict) else None
+    if not isinstance(characters, dict):
+        raise SystemExit(f"{path}: expected a 'characters' object")
+    for char_id, entry in characters.items():
+        if not isinstance(entry, dict):
+            raise SystemExit(f"{path}: character '{char_id}' must be an object")
+        source = str(entry.get("head") or char_id)
+        if source not in rc.CHARACTERS:
+            raise SystemExit(f"{path}: '{char_id}' points at unknown head '{source}'")
+        base = dict(rc.CHARACTERS[source])
+        base.update(entry.get("look") or {})
+        # An outfit is a full look override; store it without mutating the base.
+        outfits = {}
+        for outfit_id, outfit in (entry.get("outfits") or {}).items():
+            merged = dict(base)
+            merged.update(outfit if isinstance(outfit, dict) else {})
+            outfits[str(outfit_id)] = merged
+        rc.CHARACTERS[char_id] = base
+        EXTRAS[char_id] = dict(entry.get("look") or {})
+        OUTFITS[char_id] = outfits
+        if not outfits:
+            OUTFITS[char_id] = {"default": dict(base)}
+    return data
+
+
+def look(char_id: str, outfit: str | None = None) -> dict[str, object]:
     base = dict(rc.CHARACTERS[char_id])
-    base.update(EXTRAS[char_id])
+    base.update(EXTRAS.get(char_id, {}))
+    if outfit:
+        choices = OUTFITS.get(char_id) or {}
+        if outfit not in choices:
+            raise SystemExit(
+                f"Character '{char_id}' has no outfit '{outfit}'. "
+                f"Known: {sorted(choices)}"
+            )
+        base.update(choices[outfit])
     base["bindi"] = ""          # no forehead dot on any full-body character
     return base
 
@@ -193,6 +239,10 @@ def collar(c: dict[str, object], kind: str) -> str:
     if kind == "suit":
         return (f'<path d="M486 592 L540 600 L594 592 L600 640 L540 664 '
                 f'L480 640 Z" fill="#F4F2EE" stroke="{dark}" stroke-width="4"/>')
+    if kind == "coat":
+        return (f'<path d="M488 592 L540 606 L592 592 L598 632 L540 660 '
+                f'L482 632 Z" fill="{light}" stroke="{dark}" stroke-width="4" '
+                f'stroke-linejoin="round"/>')
     if kind == "saree":
         blouse = str(c.get("blouse") or cloth)
         return (f'<path d="M474 596 Q540 664 606 596" fill="none" '
@@ -267,6 +317,47 @@ def torso(cid: str, c: dict[str, object], kind: str) -> str:
                 out.append(f'<circle cx="534" cy="{by}" r="6" fill="{dark}"/>')
         out.append(f'<rect x="{540 + 52}" y="820" width="86" height="64" '
                    f'rx="8" fill="{dark}" opacity="0.22"/>')
+        if c.get("tie"):
+            tie = str(c["tie"])
+            out.append(f'<path d="M528 618 L552 618 L556 650 L540 662 L524 650 Z" '
+                       f'fill="{rc.mix(tie, "#000000", 0.35)}"/>')
+            out.append(f'<path d="M540 658 L558 676 L550 780 L540 796 L530 780 '
+                       f'L522 676 Z" fill="{tie}"/>')
+            out.append(f'<path d="M540 668 L540 786" '
+                       f'stroke="{rc.mix(tie, "#000000", 0.35)}" stroke-width="4" '
+                       f'opacity="0.5"/>')
+    elif kind == "coat":
+        inner = str(c.get("inner") or "#3F7A74")
+        # the scrub tunic shows through the open neckline, so a white coat on a
+        # patient-white frame still reads as staff instead of a passer-by
+        out.append(f'<path d="M492 600 L540 836 L588 600 Z" fill="{inner}"/>')
+        out.append(f'<path d="M492 600 L540 836 L588 600" fill="none" '
+                   f'stroke="{rc.mix(inner, "#000000", 0.3)}" stroke-width="4" '
+                   f'opacity="0.5"/>')
+        out.append(f'<path d="M540 704 L540 {hem - 8}" fill="none" '
+                   f'stroke="{dark}" stroke-width="7" opacity="0.55"/>')
+        out.append(f'<path d="M470 596 L540 728 L510 800 L432 640 Z" '
+                   f'fill="{light}" stroke="{dark}" stroke-width="4" '
+                   f'stroke-linejoin="round"/>')
+        out.append(f'<path d="M610 596 L540 728 L570 800 L648 640 Z" '
+                   f'fill="{light}" stroke="{dark}" stroke-width="4" '
+                   f'stroke-linejoin="round"/>')
+        out.append(f'<path d="M470 596 L540 728" stroke="{light}" '
+                   f'stroke-width="6" opacity="0.55"/>'
+                   f'<path d="M610 596 L540 728" stroke="{light}" '
+                   f'stroke-width="6" opacity="0.55"/>')
+        # breast pocket with a pen, then the two hip pockets
+        out.append(f'<rect x="600" y="780" width="80" height="60" rx="8" '
+                   f'fill="none" stroke="{dark}" stroke-width="5" opacity="0.65"/>')
+        out.append(f'<rect x="616" y="760" width="9" height="32" rx="4" '
+                   f'fill="{inner}"/>')
+        for px in (376, 604):
+            out.append(f'<rect x="{px}" y="946" width="104" height="88" rx="10" '
+                       f'fill="none" stroke="{dark}" stroke-width="5" '
+                       f'opacity="0.5"/>')
+        out.append(f'<path d="M{540 - hw - flare + 30} {hem - 14} '
+                   f'Q540 {hem + 4} {540 + hw + flare - 30} {hem - 14}" '
+                   f'fill="none" stroke="{dark}" stroke-width="7" opacity="0.45"/>')
     elif kind == "tee":
         out.append(f'<path d="M{540 - ww + 6} 900 Q540 936 {540 + ww - 6} 900" '
                    f'fill="none" stroke="{dark}" stroke-width="5" '
@@ -625,7 +716,10 @@ def sleeves(cid: str, c: dict[str, object], pose: str, kind: str,
     skin = str(c["skin"])
     skin_dark = str(c["skin_shadow"])
     sex = str(c.get("sex") or "m")
-    long_sleeve = kind not in ("saree", "kurti", "tee")
+    long_sleeve = (
+        kind not in ("saree", "kurti", "tee")
+        and str(c.get("sleeve") or "") != "short"
+    )
     end_y = {"saree": 796, "kurti": 884}.get(kind, 0)
     sl, el_l, wr_l, sr, el_r, wr_r = arm_joints(c, pose, anim)
     w_long = ARM_WIDTHS.get(sex, (46, 36, 23))
@@ -700,7 +794,10 @@ def hands(c: dict[str, object], cid: str, pose: str, kind: str,
     cloth = str(c.get("blouse") or c["cloth"]) if kind == "saree" else c["cloth"]
     hs = HAND_S
     sl, el_l, wr_l, sr, el_r, wr_r = arm_joints(c, pose, anim)
-    long_sleeve = kind not in ("saree", "kurti", "tee")
+    long_sleeve = (
+        kind not in ("saree", "kurti", "tee")
+        and str(c.get("sleeve") or "") != "short"
+    )
 
     def ang(el, wr) -> float:
         return math.degrees(math.atan2(wr[1] - el[1], wr[0] - el[0])) + 90
@@ -737,7 +834,76 @@ def hands(c: dict[str, object], cid: str, pose: str, kind: str,
     out.append(f'<g transform="translate({wr_r[0]} {wr_r[1]}) '
                f'rotate({ang(el_r, wr_r):.0f}) scale({hs})">'
                f'{hand(0, 0, 0, c, cid, cuff=False)}</g>')
+    prop = str((anim or {}).get("prop") or "")
+    if not prop and pose in ("cup", "file", "phone"):
+        prop = pose
+    if prop:
+        out.append(prop_markup(prop, wr_r))
     return "\n".join(out)
+
+
+def prop_markup(prop: str, wrist: tuple[int, int]) -> str:
+    """Hand props drawn at the right wrist so they follow the gesture."""
+    x, y = wrist
+    if prop == "cup":
+        return (
+            f'<g transform="translate({x} {y - 26})">'
+            f'<path d="M-26 -18 L26 -18 L20 30 Q0 40 -20 30 Z" fill="#F3EFE4" '
+            f'stroke="#B9AF9A" stroke-width="3"/>'
+            f'<path d="M26 -8 Q46 -6 42 12 Q38 24 22 22" fill="none" '
+            f'stroke="#F3EFE4" stroke-width="9"/>'
+            f'<ellipse cx="0" cy="-18" rx="26" ry="7" fill="#8A5A3A"/>'
+            f'<g stroke="#FFFFFF" stroke-opacity="0.55" stroke-width="4" '
+            f'stroke-linecap="round"><path d="M-8 -34 C-16 -52 4 -58 -4 -74"/>'
+            f'<path d="M10 -34 C4 -50 20 -56 14 -70"/></g></g>'
+        )
+    if prop == "file":
+        return (
+            f'<g transform="translate({x} {y - 40}) rotate(-6)">'
+            f'<rect x="-52" y="-58" width="104" height="118" rx="4" '
+            f'fill="#D8C9A6" stroke="#A38F68" stroke-width="3"/>'
+            f'<rect x="-40" y="-44" width="66" height="8" rx="2" fill="#8C7A58"/>'
+            f'<rect x="-40" y="-28" width="80" height="5" rx="2" fill="#B4A383"/>'
+            f'<rect x="-40" y="-16" width="72" height="5" rx="2" fill="#B4A383"/>'
+            f'<rect x="-40" y="-4" width="52" height="5" rx="2" fill="#B4A383"/>'
+            f'<circle cx="34" cy="42" r="9" fill="#8E2A2E"/></g>'
+        )
+    if prop == "phone":
+        return (
+            f'<g transform="translate({x} {y - 18}) rotate(12)">'
+            f'<rect x="-16" y="-30" width="32" height="60" rx="6" '
+            f'fill="#20242B" stroke="#4A505C" stroke-width="2"/>'
+            f'<rect x="-12" y="-24" width="24" height="42" rx="3" '
+            f'fill="#8FA6AE" fill-opacity="0.55"/></g>'
+        )
+    if prop == "watch":
+        return (
+            f'<g transform="translate({x} {y - 12}) rotate(-8)">'
+            f'<rect x="-16" y="-34" width="32" height="20" rx="6" fill="#6B4A2E"/>'
+            f'<rect x="-16" y="14" width="32" height="22" rx="6" fill="#6B4A2E"/>'
+            f'<circle cx="0" cy="0" r="22" fill="#E8D9A8" stroke="#B08A3E" '
+            f'stroke-width="5"/><circle cx="0" cy="0" r="15" fill="#F7F1DE"/>'
+            f'<path d="M0 -9 L0 0 L6 5" stroke="#3A342C" stroke-width="3" '
+            f'fill="none" stroke-linecap="round"/></g>'
+        )
+    if prop == "umbrella":
+        top = -430
+        return (
+            f'<g transform="translate({x} {y})">'
+            f'<line x1="0" y1="0" x2="0" y2="{top + 30}" '
+            f'stroke="#4A3A2C" stroke-width="8"/>'
+            f'<path d="M-420 {top + 30} Q0 {top - 160} 420 {top + 30} '
+            f'Q310 {top + 84} 210 {top + 30} '
+            f'Q105 {top + 84} 0 {top + 30} '
+            f'Q-105 {top + 84} -210 {top + 30} '
+            f'Q-310 {top + 84} -420 {top + 30} Z" '
+            f'fill="#2F4B57" stroke="#1D3138" stroke-width="4"/>'
+            f'<path d="M0 {top - 120} L0 {top + 40}" '
+            f'stroke="#223A43" stroke-width="4" opacity="0.5"/>'
+            f'<path d="M0 0 Q-2 26 -22 26" fill="none" stroke="#4A3A2C" '
+            f'stroke-width="8" stroke-linecap="round"/></g>'
+        )
+    return ""
 
 
 # -------------------------------------------------------------- accessories
@@ -779,8 +945,24 @@ def forehead_mark(c: dict[str, object]) -> str:
 
 
 # ------------------------------------------------------------------ markup
+def stethoscope(c: dict[str, object]) -> str:
+    """A stethoscope over the coat, so the doctor is readable in one glance."""
+    tube = str(c.get("stet_tube") or "#2B3238")
+    metal = str(c.get("stet_metal") or "#B9C3C8")
+    return (
+        f'<g fill="none" stroke="{tube}" stroke-width="9" stroke-linecap="round">'
+        f'<path d="M498 650 C486 724 496 802 520 848"/>'
+        f'<path d="M582 650 C594 724 584 802 560 848"/>'
+        f'</g>'
+        f'<circle cx="540" cy="862" r="22" fill="{metal}" stroke="#7E8A90" '
+        f'stroke-width="5"/>'
+        f'<circle cx="540" cy="862" r="9" fill="#7E8A90"/>'
+    )
+
+
 def markup(char_id: str, expression: str = "neutral",
-           pose: str = "idle", anim: dict | None = None) -> str:
+           pose: str = "idle", anim: dict | None = None,
+           outfit: str | None = None) -> str:
     """`anim` carries one animation frame:
         bob        upper-body rise in px (feet stay planted)
         figure     (dx, dy) shift of the whole figure, for a hop or a step
@@ -788,9 +970,10 @@ def markup(char_id: str, expression: str = "neutral",
         blink      0..1 eyelid, jaw 0..1 mouth opening
         arm_l      (elbow, wrist) absolute points for the left arm
         arm_r      (elbow, wrist) absolute points for the right arm
+        prop       cup / file / phone drawn at the right wrist
     """
     a = dict(anim or {})
-    c = look(char_id)
+    c = look(char_id, outfit)
     sex = str(c.get("sex") or "m")
     kind = str(c.get("garment") or "shirt")
     hem, flare = HEMS[kind], FLARE[kind]
@@ -821,8 +1004,10 @@ def markup(char_id: str, expression: str = "neutral",
         upper.append(pallu(char_id, c))
     if kind == "kurti" and c.get("dupatta"):
         upper.append(dupatta(char_id, c))
-    upper += [chest_jewellery(c),
-              hands(c, char_id, pose, kind, a),
+    upper += [chest_jewellery(c)]
+    if kind == "coat" and c.get("stethoscope"):
+        upper.append(stethoscope(c))
+    upper += [hands(c, char_id, pose, kind, a),
               wrist_items(c, pose, a),
               forehead_mark(c), hair]
     return (f'  <g id="fullbody" transform="translate({fdx:.2f} {fdy:.2f})">'
@@ -833,8 +1018,25 @@ def markup(char_id: str, expression: str = "neutral",
 
 
 def frame_svg(char_id: str, expression: str = "neutral",
-              pose: str = "idle", anim: dict | None = None) -> str:
-    return b.wrap_svg(markup(char_id, expression, pose, anim))
+              pose: str = "idle", anim: dict | None = None,
+              outfit: str | None = None, shadow: bool = False) -> str:
+    body = markup(char_id, expression, pose, anim, outfit)
+    if shadow:
+        body = ground_shadow() + body
+    return b.wrap_svg(body)
+
+
+def ground_shadow() -> str:
+    """Soft contact shadow under the soles, drawn once per animation frame."""
+    return (
+        '<defs><radialGradient id="ground-shadow" cx="50%" cy="50%" r="50%">'
+        '<stop offset="0%" stop-color="#2B2B33" stop-opacity="0.20"/>'
+        '<stop offset="55%" stop-color="#2B2B33" stop-opacity="0.11"/>'
+        '<stop offset="100%" stop-color="#2B2B33" stop-opacity="0"/>'
+        "</radialGradient></defs>"
+        f'<ellipse cx="{FIGURE_CX}" cy="{SOLE_Y - 6}" rx="290" ry="46" '
+        'fill="url(#ground-shadow)"/>'
+    )
 
 
 def main() -> int:

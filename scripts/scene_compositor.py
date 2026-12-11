@@ -30,6 +30,7 @@ from typing import Any
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 
+import actor_animation  # noqa: E402
 import ref_fullbody  # noqa: E402
 import skill_lib as lib  # noqa: E402
 import svg_scene_builder as builder  # noqa: E402
@@ -174,24 +175,80 @@ def build_spec(
         )
 
     speaker = str(scene.get("speaker", "")).strip()
-    if not speaker:
-        raise lib.SkillError(f"Scene {scene.get('scene_number')} has an empty speaker")
-    if speaker not in ref_fullbody.rc.CHARACTERS:
+    raw_actors = scene.get("actors")
+    if not isinstance(raw_actors, list):
+        if not speaker:
+            raise lib.SkillError(f"Scene {scene.get('scene_number')} has an empty speaker")
+        raw_actors = [{"id": speaker}]
+    elif not raw_actors and not speaker:
         raise lib.SkillError(
-            f"Scene {scene.get('scene_number')} casts '{speaker}', which is not a "
-            f"character. Known ids: {sorted(ref_fullbody.rc.CHARACTERS)}"
+            f"Scene {scene.get('scene_number')} has no actors and no speaker"
         )
 
-    # The character PNG is always drawn on the profile's reference frame, so the
+    # The cast PNG is drawn on the profile's 1920-tall reference frame, so the
     # planned scale has to be re-based on the real frame height. On a 1080x1920
-    # Short this multiplier is 1.0 and nothing changes; on 1920x1080 it keeps the
-    # figure at the same fraction of the frame instead of twice its height.
+    # Short this multiplier is 1.0; on 1920x1080 it keeps a figure at the same
+    # fraction of the frame instead of twice its height.
     reference_height = float(motion.get("scale_reference_height", height))
     height_scale = height / reference_height if reference_height else 1.0
 
-    description = f"{visual_prompt} {scene.get('speaker', '')}"
-    expression = builder.infer_expression(description)
-    pose = builder.infer_pose(description)
+    description = f"{visual_prompt} {speaker}"
+    inferred_expression = builder.infer_expression(description)
+    inferred_pose = builder.infer_pose(description)
+
+    actors: list[dict[str, Any]] = []
+    for index, entry in enumerate(raw_actors):
+        if not isinstance(entry, dict):
+            raise lib.SkillError(
+                f"Scene {scene.get('scene_number')} actor {index + 1} must be an object"
+            )
+        actor_id = str(entry.get("id") or speaker).strip()
+        if not actor_id:
+            raise lib.SkillError(
+                f"Scene {scene.get('scene_number')} actor {index + 1} has no id"
+            )
+        if actor_id not in ref_fullbody.rc.CHARACTERS:
+            raise lib.SkillError(
+                f"Scene {scene.get('scene_number')} casts '{actor_id}', which is not a "
+                f"character. Known ids: {sorted(ref_fullbody.rc.CHARACTERS)}"
+            )
+        outfit = str(entry.get("outfit") or "").strip()
+        known_outfits = ref_fullbody.OUTFITS.get(actor_id) or {}
+        if outfit and outfit not in known_outfits:
+            raise lib.SkillError(
+                f"Scene {scene.get('scene_number')} dresses '{actor_id}' in '{outfit}', "
+                f"which is not in the cast. Known: {sorted(known_outfits)}"
+            )
+        if not outfit and known_outfits:
+            outfit = "default" if "default" in known_outfits else sorted(known_outfits)[0]
+        actor_motion = str(entry.get("motion") or "idle").strip()
+        if actor_motion not in actor_animation.MOTIONS:
+            raise lib.SkillError(
+                f"Scene {scene.get('scene_number')} asks for motion '{actor_motion}'. "
+                f"Known: {sorted(actor_animation.MOTIONS)}"
+            )
+        floor_pct = float(entry.get("foot_y_pct", motion.get("floor_y_pct", 0.8)))
+        actor_scale = (
+            float(scales[shot_type])
+            * height_scale
+            * float(entry.get("scale", 1))
+        )
+        actors.append(
+            {
+                "id": actor_id,
+                "outfit": outfit,
+                "expression": str(entry.get("expression") or inferred_expression),
+                "pose": str(entry.get("pose") or inferred_pose),
+                "motion": actor_motion,
+                "scale": actor_scale,
+                "x_pct": float(entry.get("x", 0.5)),
+                "facing": str(entry.get("facing") or "right"),
+                "enter": max(0.0, float(entry.get("enter", 0))),
+                "exit": max(0.0, float(entry.get("exit", 0))),
+                "foot_y": height * floor_pct,
+                "floor_y": height * float(motion.get("floor_y_pct", 0.8)),
+            }
+        )
 
     return {
         "scene_number": int(scene.get("scene_number", 0)),
@@ -207,14 +264,19 @@ def build_spec(
         "overscan": overscan,
         "overscan_pct": overscan_pct,
         "layers": layers,
+        "actors": actors,
+        "foreground": {
+            "zoom": 1 + push_pct / 100 * (1 + float(parallax.get(builder.FOREGROUND_ID, 0)) / 100),
+            "pan_pct": pan_pct * (1 + float(parallax.get(builder.FOREGROUND_ID, 0)) / 100),
+        },
         "character": {
-            "id": speaker,
-            "expression": expression,
-            "pose": pose,
-            "scale": float(scales[shot_type]) * height_scale,
+            "id": actors[0]["id"] if actors else speaker,
+            "expression": actors[0]["expression"] if actors else "",
+            "pose": actors[0]["pose"] if actors else "",
+            "scale": actors[0]["scale"] if actors else 0.0,
             "bob_amp": height * float(motion.get("breathing_pct", 0)) / 100,
             "bob_period": float(motion.get("bob_period_sec", 3.2)),
-            "floor_y": height * float(motion.get("floor_y_pct", 0.8)),
+            "floor_y": actors[0]["floor_y"] if actors else height * float(motion.get("floor_y_pct", 0.8)),
         },
         "grade": {
             "id": grade_id,
@@ -238,14 +300,20 @@ def character_placement(spec: dict[str, Any], bbox: dict[str, int]) -> dict[str,
 
 # --------------------------------------------------------------- assets
 def plate_layers(plate: Path, overscan_pct: float, width: int, height: int) -> dict[str, Path]:
-    """Rasterize the plate's four depth groups once and reuse them until it changes."""
+    """Rasterize the plate's depth groups once and reuse them until it changes."""
     cache = CACHE_DIR / "layers" / f"{plate.stem}-{overscan_pct:g}"
     expected = {layer: cache / f"{plate.stem}-{layer}.png" for layer in LAYER_IDS}
+    foreground = cache / f"{plate.stem}-{builder.FOREGROUND_ID}.png"
     manifest = cache / "manifest.json"
     stamp = {"mtime_ns": plate.stat().st_mtime_ns, "size": plate.stat().st_size}
     if manifest.is_file() and all(path.is_file() for path in expected.values()):
         if lib.read_json(manifest, required=False) == stamp:
+            if foreground.is_file():
+                expected[builder.FOREGROUND_ID] = foreground
             return expected
+    # The plate changed (or was never split): drop stale layers, including a
+    # foreground that a previous version of the plate may have had.
+    shutil.rmtree(cache, ignore_errors=True)
     overscan = 1 + overscan_pct / 100
     layers = builder.split_layers(plate, cache, overscan=overscan)
     (layer_w, layer_h) = builder.png_size(next(iter(layers.values())))
@@ -334,10 +402,31 @@ def grade_filter(grade: dict[str, Any]) -> str:
     )
 
 
+def actor_placement(actor: dict[str, Any], crop: dict[str, int],
+                    width: int) -> dict[str, float]:
+    """Map an animated loop's crop box onto the frame for one actor.
+
+    The loop is cropped out of the 1080x1920 drawing frame, but the figure is
+    still drawn at the same canvas coordinates inside that crop, so the known
+    sole point (``FIGURE_CX``, ``SOLE_Y``) gives an exact anchor without
+    measuring a bounding box per frame.
+    """
+    scale = float(actor["scale"])
+    anchor_x = ref_fullbody.FIGURE_CX - crop["x"]
+    if actor["facing"] == "left":
+        anchor_x = crop["width"] - anchor_x
+    anchor_y = ref_fullbody.SOLE_Y - crop["y"]
+    return {
+        "scale": scale,
+        "x": float(actor["x_pct"]) * width - anchor_x * scale,
+        "y": float(actor["foot_y"]) - anchor_y * scale,
+    }
+
+
 def build_command(
     spec: dict[str, Any],
     layers: dict[str, Path],
-    character_png_path: Path | None,
+    actor_clips: list[dict[str, Any]],
     out: Path,
 ) -> list[str]:
     fps = spec["fps"]
@@ -346,6 +435,13 @@ def build_command(
     for index, layer_id in enumerate(LAYER_IDS):
         inputs += ["-loop", "1", "-framerate", str(fps), "-i", str(layers[layer_id])]
         filters.append(layer_filter(spec, index))
+    next_index = len(LAYER_IDS)
+
+    fg_path = layers.get(builder.FOREGROUND_ID)
+    fg_index = next_index
+    if fg_path is not None:
+        inputs += ["-loop", "1", "-framerate", str(fps), "-i", str(fg_path)]
+        next_index += 1
 
     width, height = spec["width"], spec["height"]
     chain = "[L0]"
@@ -354,24 +450,48 @@ def build_command(
         filters.append(f"{chain}[L{index}]overlay=format=auto[{out_label}]")
         chain = f"[{out_label}]"
 
-    if character_png_path is not None:
-        bbox = alpha_bbox(character_png_path)
-        place = character_placement(spec, bbox)
+    for number, (actor, meta) in enumerate(zip(spec["actors"], actor_clips)):
+        place = actor_placement(actor, meta["crop"], width)
         scale = place["scale"]
-        character_motion = spec["character"]
-        bob = (
-            f"{place['y']:.2f}+{character_motion['bob_amp']:.2f}"
-            f"*sin(2*PI*t/{character_motion['bob_period']:g})"
-        )
-        inputs += ["-loop", "1", "-framerate", str(fps), "-i", str(character_png_path)]
+        duration = float(spec["duration_sec"])
+        fades = []
+        if actor["enter"] > 0:
+            fades.append(f"fade=t=in:st=0:d={actor['enter']:.2f}:alpha=1")
+        if actor["exit"] > 0:
+            start = max(0.0, duration - actor["exit"])
+            fades.append(f"fade=t=out:st={start:.2f}:d={actor['exit']:.2f}:alpha=1")
+        prep = "hflip," if actor["facing"] == "left" else ""
+        fade = ("," + ",".join(fades)) if fades else ""
+        clip_label = f"A{number}"
         filters.append(
-            f"[{len(LAYER_IDS)}:v]scale=iw*{scale:.4f}:ih*{scale:.4f}:flags=lanczos,"
-            f"setsar=1[CH]"
+            f"[{next_index}:v]{prep}scale=iw*{scale:.4f}:ih*{scale:.4f}:flags=lanczos,"
+            f"setsar=1{fade}[{clip_label}]"
         )
+        out_label = f"VA{number}"
         filters.append(
-            f"{chain}[CH]overlay=x={place['x']:.2f}:y='{bob}':format=auto[VC]"
+            f"{chain}[{clip_label}]overlay=x={place['x']:.2f}:y={place['y']:.2f}"
+            f":format=auto[{out_label}]"
         )
-        chain = "[VC]"
+        chain = f"[{out_label}]"
+        inputs += ["-stream_loop", "-1", "-i", str(meta["path_abs"])]
+        next_index += 1
+
+    if fg_path is not None:
+        foreground = spec["foreground"]
+        zoom = float(foreground["zoom"])
+        pan_px = float(foreground["pan_pct"]) / 100 * width * spec["overscan"]
+        if abs(zoom - 1) < 1e-9 and not pan_px:
+            filters.append(f"[{fg_index}:v]scale={width}:{height},setsar=1[FG]")
+        else:
+            zoom_expr = f"1+{zoom - 1:.6f}*on/{spec['frames']}"
+            x_expr = f"iw/2-(iw/zoom)/2+{pan_px:.3f}*on/{spec['frames']}"
+            y_expr = "ih/2-(ih/zoom)/2"
+            filters.append(
+                f"[{fg_index}:v]zoompan=z='{zoom_expr}':x='{x_expr}':y='{y_expr}'"
+                f":d=1:s={width}x{height}:fps={fps},setsar=1[FG]"
+            )
+        filters.append(f"{chain}[FG]overlay=format=auto[VF]")
+        chain = "[VF]"
 
     filters.append(f"{chain}{grade_filter(spec['grade'])},format=yuv420p,setsar=1[v]")
 
@@ -400,15 +520,17 @@ def render_scene(
     layers = plate_layers(
         plate, spec["overscan_pct"], spec["width"], spec["height"]
     )
-    character_path = None
+    actor_clips: list[dict[str, Any]] = []
     if with_character:
-        character_path = character_png(
-            spec["character"]["id"],
-            spec["character"]["expression"],
-            spec["character"]["pose"],
-        )
+        for actor in spec.get("actors") or []:
+            meta = actor_animation.render_loop(
+                actor["id"], actor["outfit"], actor["expression"], actor["motion"]
+            )
+            meta = dict(meta)
+            meta["path_abs"] = ROOT / str(meta["path"])
+            actor_clips.append(meta)
     lib.ensure(out)
-    args = build_command(spec, layers, character_path, out)
+    args = build_command(spec, layers, actor_clips, out)
     result = lib.run([str(ffmpeg), *args], check=False)
     if result.returncode != 0 or not out.is_file():
         raise lib.SkillError(
@@ -475,6 +597,9 @@ def compose(project: str, scene_number: int | None = None, *,
     plan_path = project_dir / "05-scene" / "scene-plan.json"
     plan = lib.read_json(plan_path)
     lib.validate_schema("scene-plan", plan_path)
+    cast_path = project_dir / "04-character" / "cast.json"
+    if cast_path.is_file():
+        ref_fullbody.register_cast(cast_path)
 
     profile = load_profile(str(project_json.get("style_profile") or DEFAULT_PROFILE))
     width, height = resolution_of(project_json, profile)

@@ -44,18 +44,6 @@
 <g stroke="#E3DED4" stroke-opacity="0.35" stroke-width="6" stroke-linecap="round">
 <path d="M1392 608 C1380 586 1410 576 1398 554"/><path d="M1420 610 C1412 590 1436 580 1426 562"/>
 </g>
-<rect x="1260" y="750" width="360" height="18" rx="4" fill="#8A7458"/>
-<rect x="1280" y="768" width="16" height="112" fill="#5A4632"/>
-<rect x="1580" y="768" width="16" height="112" fill="#5A4632"/>
-<rect x="120" y="700" width="16" height="160" fill="#47211B"/>
-<rect x="380" y="700" width="16" height="160" fill="#47211B"/>
-<rect x="100" y="686" width="320" height="16" rx="4" fill="#8A7458"/>
-<g stroke="#47211B" stroke-width="8" stroke-linecap="round">
-<line x1="180" y1="540" x2="180" y2="700"/><line x1="300" y1="556" x2="300" y2="700"/>
-</g>
-<g fill="#5C6B63" fill-opacity="0.6">
-<rect x="60" y="780" width="120" height="8" rx="4"/><rect x="200" y="806" width="150" height="8" rx="4"/>
-</g>
 <g stroke="#8FA090" stroke-width="6" stroke-linecap="round">
 <path d="M980 700 C960 660 990 640 972 606"/><path d="M1010 706 C996 670 1024 650 1008 620"/>
 </g>
@@ -69,5 +57,32 @@
 </g>
 <g id="bg-vignette">
 <rect x="0" y="0" width="1920" height="1080" fill="url(#vig-tea-stall-wide)"/>
+</g>
+<g id="fg-occluders">
+
+<rect x="0" y="792" width="1920" height="288" fill="#47211B"/>
+<rect x="0" y="782" width="1920" height="18" rx="4" fill="#8A5A3C"/>
+<g stroke="#5A2F22" stroke-opacity="0.4" stroke-width="4">
+<line x1="0" y1="890" x2="1920" y2="890"/>
+<line x1="0" y1="980" x2="1920" y2="980"/>
+<line x1="640" y1="800" x2="640" y2="1080"/>
+<line x1="1340" y1="800" x2="1340" y2="1080"/>
+</g>
+<g>
+<rect x="470" y="726" width="54" height="64" rx="6" fill="#E3DED4"/>
+<rect x="466" y="718" width="62" height="10" rx="4" fill="#B9AF9A"/>
+<ellipse cx="497" cy="724" rx="27" ry="7" fill="#8A5A3A"/>
+<path d="M524 738 Q546 740 542 758 Q538 770 522 768" fill="none" stroke="#E3DED4" stroke-width="9"/>
+<rect x="1310" y="730" width="50" height="60" rx="6" fill="#E3DED4"/>
+<rect x="1306" y="722" width="58" height="10" rx="4" fill="#B9AF9A"/>
+<ellipse cx="1335" cy="728" rx="25" ry="6" fill="#8A5A3A"/>
+<g stroke="#FFFFFF" stroke-opacity="0.5" stroke-width="4" stroke-linecap="round">
+<path d="M487 710 C479 692 498 686 490 668"/><path d="M505 710 C499 694 514 688 508 672"/>
+<path d="M1325 714 C1317 696 1336 690 1328 672"/>
+</g>
+<ellipse cx="900" cy="780" rx="74" ry="14" fill="#C9BFA8"/>
+<ellipse cx="900" cy="774" rx="54" ry="10" fill="#E3DED4"/>
+</g>
+
 </g>
 </svg>

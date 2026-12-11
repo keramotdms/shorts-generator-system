@@ -93,7 +93,8 @@
       "bg-base": 0,
       "bg-props": 4,
       "bg-bokeh": 8,
-      "bg-vignette": 0
+      "bg-vignette": 0,
+      "fg-occluders": 2
     }
   },
   "audio": {

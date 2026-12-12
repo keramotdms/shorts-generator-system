@@ -169,8 +169,12 @@ def build_ass(phrases: list[list[dict[str, Any]]], profile: dict[str, Any],
     base = _hex_to_ass(str(block.get("text_color", "#FFFFFF")))
     colours = block.get("highlight_colors") or ["#F2C14E"]
     highlight = _hex_to_ass(_readable_colour(str(colours[0])))
-    fade = block.get("fade_frames") or [0, 0]
-    fade_ms = max(0, round(int(fade[0]) / 30 * 1000)) if int(fade[0]) else 0
+    fade = list(block.get("fade_frames") or [0, 0])
+    fade_in_ms = max(0, round(int(fade[0]) / 30 * 1000)) if int(fade[0]) else 0
+    fade_out_ms = (
+        max(0, round(int(fade[1]) / 30 * 1000))
+        if len(fade) > 1 and int(fade[1]) else 0
+    )
 
     lines = [
         "[Script Info]",
@@ -207,7 +211,13 @@ def build_ass(phrases: list[list[dict[str, Any]]], profile: dict[str, Any],
                 else:
                     parts.append(other["text"])
             text = " ".join(parts)
-            effect = f"{{\\fad({fade_ms},{fade_ms})}}" if fade_ms else ""
+            # Fade only the phrase, never each word: word lines touch end-to-start,
+            # so a per-word fade leaves a transparent frame at every boundary.
+            fade_in = fade_in_ms if index == 0 else 0
+            fade_out = fade_out_ms if index == len(phrase) - 1 else 0
+            effect = (
+                f"{{\\fad({fade_in},{fade_out})}}" if fade_in or fade_out else ""
+            )
             lines.append(
                 f"Dialogue: 0,{ass_time(begin)},{ass_time(finish)},Cap,,0,0,0,,{effect}{text}"
             )

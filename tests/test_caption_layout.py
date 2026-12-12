@@ -130,6 +130,18 @@ def test_each_word_gets_a_line_and_the_highlight_moves() -> None:
     assert dialogue[2].count(highlight) == 1, dialogue[2]
 
 
+def test_fades_only_at_phrase_edges() -> None:
+    data = profile()
+    phrases = cl.group_words(chain(["এক", "দুই", "তিন"]), data)
+    text = cl.build_ass(phrases, data, 1080, 1920, "Noto Sans Bengali")
+    dialogue = [line for line in text.splitlines() if line.startswith("Dialogue:")]
+    fade_in = round(data["captions"]["fade_frames"][0] / 30 * 1000)
+    fade_out = round(data["captions"]["fade_frames"][1] / 30 * 1000)
+    assert f"\\fad({fade_in},0)" in dialogue[0], dialogue[0]
+    assert "\\fad" not in dialogue[1], dialogue[1]
+    assert f"\\fad(0,{fade_out})" in dialogue[-1], dialogue[-1]
+
+
 def test_timestamps_are_ass_shaped() -> None:
     assert cl.ass_time(0) == "0:00:00.00"
     assert cl.ass_time(12.345) == "0:00:12.34"
@@ -167,6 +179,7 @@ def main() -> int:
         ("the ASS file carries the frame size", test_ass_carries_the_frame_size),
         ("the caption band sits at the same fraction on both aspects", test_safe_zone_is_a_fraction_of_the_frame),
         ("every word gets a line and the highlight moves", test_each_word_gets_a_line_and_the_highlight_moves),
+        ("fades only at phrase edges", test_fades_only_at_phrase_edges),
         ("timestamps are ASS shaped", test_timestamps_are_ass_shaped),
         ("colours convert to ASS byte order", test_colours_convert_to_bgr_order),
         ("the highlight colour stays readable", test_highlight_stays_readable),

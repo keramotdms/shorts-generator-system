@@ -1,0 +1,396 @@
+{
+  "version": 1,
+  "project": "video-009",
+  "style_profile": "explainer-limited",
+  "format": {
+    "width": 1080,
+    "height": 1920,
+    "fps": 30
+  },
+  "total_duration_sec": 58.096,
+  "scenes": [
+    {
+      "scene_number": 1,
+      "start": 0.0,
+      "end": 9.488,
+      "speaker": "brother",
+      "shot_type": "two-shot",
+      "scene_plate": "assets/scenes/scenery/village-rain.svg",
+      "grade": "night-blue",
+      "ui_template": "hook-question",
+      "cut": {
+        "type": "hard",
+        "soft_frames": 0
+      },
+      "camera": {
+        "push_in_pct": 4.8,
+        "pan_pct": 0.9
+      },
+      "motion": {
+        "tilt_deg": 0,
+        "yaw_deg": 0,
+        "blink_sec": 4,
+        "hold_frames": 20
+      },
+      "captions": {
+        "first_index": 0,
+        "last_index": 20,
+        "change_sec": 1.5
+      },
+      "actors": [
+        {
+          "id": "brother",
+          "outfit": "village",
+          "expression": "neutral",
+          "motion": "umbrella",
+          "x": 0.4,
+          "facing": "right"
+        },
+        {
+          "id": "narrator",
+          "outfit": "village",
+          "expression": "worried",
+          "motion": "idle",
+          "x": 0.62,
+          "facing": "left"
+        }
+      ]
+    },
+    {
+      "scene_number": 2,
+      "start": 9.488,
+      "end": 15.675,
+      "speaker": "narrator",
+      "shot_type": "medium",
+      "scene_plate": "assets/scenes/scenery/study-desk.svg",
+      "grade": "golden",
+      "ui_template": "quote-card",
+      "cut": {
+        "type": "hard",
+        "soft_frames": 0
+      },
+      "camera": {
+        "push_in_pct": 3.4,
+        "pan_pct": 0.7
+      },
+      "motion": {
+        "tilt_deg": 0,
+        "yaw_deg": 0,
+        "blink_sec": 4,
+        "hold_frames": 20
+      },
+      "captions": {
+        "first_index": 21,
+        "last_index": 35,
+        "change_sec": 1.5
+      },
+      "actors": [
+        {
+          "id": "narrator",
+          "outfit": "dhaka",
+          "expression": "neutral",
+          "motion": "file",
+          "x": 0.42,
+          "facing": "right"
+        },
+        {
+          "id": "brother",
+          "outfit": "village",
+          "expression": "worried",
+          "motion": "explain",
+          "x": 0.64,
+          "facing": "left"
+        }
+      ]
+    },
+    {
+      "scene_number": 3,
+      "start": 15.675,
+      "end": 21.962,
+      "speaker": "narrator",
+      "shot_type": "closeup",
+      "scene_plate": "assets/scenes/scenery/street-night.svg",
+      "grade": "night-blue",
+      "ui_template": "quote-card",
+      "cut": {
+        "type": "hard",
+        "soft_frames": 0
+      },
+      "camera": {
+        "push_in_pct": 3.6,
+        "pan_pct": 0.8
+      },
+      "motion": {
+        "tilt_deg": 0,
+        "yaw_deg": 0,
+        "blink_sec": 4,
+        "hold_frames": 20
+      },
+      "captions": {
+        "first_index": 36,
+        "last_index": 48,
+        "change_sec": 1.5
+      },
+      "actors": [
+        {
+          "id": "narrator",
+          "outfit": "dhaka",
+          "expression": "worried",
+          "motion": "phone",
+          "x": 0.5,
+          "facing": "right"
+        }
+      ]
+    },
+    {
+      "scene_number": 4,
+      "start": 21.962,
+      "end": 27.45,
+      "speaker": "narrator",
+      "shot_type": "medium",
+      "scene_plate": "assets/scenes/scenery/bedroom-night.svg",
+      "grade": "warm-red",
+      "ui_template": "quote-card",
+      "cut": {
+        "type": "hard",
+        "soft_frames": 0
+      },
+      "camera": {
+        "push_in_pct": 3.2,
+        "pan_pct": 0.7
+      },
+      "motion": {
+        "tilt_deg": 0,
+        "yaw_deg": 0,
+        "blink_sec": 4,
+        "hold_frames": 20
+      },
+      "captions": {
+        "first_index": 49,
+        "last_index": 61,
+        "change_sec": 1.5
+      },
+      "actors": [
+        {
+          "id": "narrator",
+          "outfit": "dhaka",
+          "expression": "angry",
+          "motion": "angry",
+          "x": 0.4,
+          "facing": "right"
+        },
+        {
+          "id": "brother",
+          "outfit": "village",
+          "expression": "sad",
+          "motion": "idle",
+          "x": 0.66,
+          "facing": "left"
+        }
+      ]
+    },
+    {
+      "scene_number": 5,
+      "start": 27.45,
+      "end": 32.55,
+      "speaker": "brother",
+      "shot_type": "closeup",
+      "scene_plate": "assets/scenes/scenery/bedroom-night.svg",
+      "grade": "night-blue",
+      "ui_template": "quote-card",
+      "cut": {
+        "type": "hard",
+        "soft_frames": 0
+      },
+      "camera": {
+        "push_in_pct": 2.8,
+        "pan_pct": 0.6
+      },
+      "motion": {
+        "tilt_deg": 0,
+        "yaw_deg": 0,
+        "blink_sec": 4,
+        "hold_frames": 20
+      },
+      "captions": {
+        "first_index": 62,
+        "last_index": 72,
+        "change_sec": 1.5
+      },
+      "actors": [
+        {
+          "id": "brother",
+          "outfit": "village",
+          "expression": "sad",
+          "motion": "sad",
+          "x": 0.5,
+          "facing": "right"
+        }
+      ]
+    },
+    {
+      "scene_number": 6,
+      "start": 32.55,
+      "end": 38.862,
+      "speaker": "narrator",
+      "shot_type": "wide",
+      "scene_plate": "assets/scenes/scenery/hospital-corridor.svg",
+      "grade": "night-blue",
+      "ui_template": "info-card",
+      "cut": {
+        "type": "soft",
+        "soft_frames": 5
+      },
+      "camera": {
+        "push_in_pct": 3.8,
+        "pan_pct": 0.9
+      },
+      "motion": {
+        "tilt_deg": 0,
+        "yaw_deg": 0,
+        "blink_sec": 4,
+        "hold_frames": 20
+      },
+      "captions": {
+        "first_index": 73,
+        "last_index": 85,
+        "change_sec": 1.5
+      },
+      "actors": [
+        {
+          "id": "narrator",
+          "outfit": "dhaka",
+          "expression": "surprised",
+          "motion": "file",
+          "x": 0.48,
+          "facing": "right"
+        }
+      ]
+    },
+    {
+      "scene_number": 7,
+      "start": 38.862,
+      "end": 46.15,
+      "speaker": "narrator",
+      "shot_type": "insert",
+      "scene_plate": "assets/scenes/scenery/study-desk.svg",
+      "grade": "warm-red",
+      "ui_template": "info-card",
+      "cut": {
+        "type": "hard",
+        "soft_frames": 0
+      },
+      "camera": {
+        "push_in_pct": 4.2,
+        "pan_pct": 1.0
+      },
+      "motion": {
+        "tilt_deg": 0,
+        "yaw_deg": 0,
+        "blink_sec": 4,
+        "hold_frames": 20
+      },
+      "captions": {
+        "first_index": 86,
+        "last_index": 102,
+        "change_sec": 1.5
+      },
+      "actors": [
+        {
+          "id": "narrator",
+          "outfit": "dhaka",
+          "expression": "surprised",
+          "motion": "file",
+          "x": 0.5,
+          "facing": "right"
+        }
+      ]
+    },
+    {
+      "scene_number": 8,
+      "start": 46.15,
+      "end": 50.575,
+      "speaker": "narrator",
+      "shot_type": "medium",
+      "scene_plate": "assets/scenes/scenery/hospital-corridor.svg",
+      "grade": "night-blue",
+      "ui_template": "quote-card",
+      "cut": {
+        "type": "hard",
+        "soft_frames": 0
+      },
+      "camera": {
+        "push_in_pct": 2.6,
+        "pan_pct": 0.6
+      },
+      "motion": {
+        "tilt_deg": 0,
+        "yaw_deg": 0,
+        "blink_sec": 4,
+        "hold_frames": 20
+      },
+      "captions": {
+        "first_index": 103,
+        "last_index": 113,
+        "change_sec": 1.5
+      },
+      "actors": [
+        {
+          "id": "narrator",
+          "outfit": "dhaka",
+          "expression": "sad",
+          "motion": "file",
+          "x": 0.5,
+          "facing": "right"
+        }
+      ]
+    },
+    {
+      "scene_number": 9,
+      "start": 50.575,
+      "end": 58.096,
+      "speaker": "brother",
+      "shot_type": "two-shot",
+      "scene_plate": "assets/scenes/scenery/tea-stall-dawn.svg",
+      "grade": "golden",
+      "ui_template": "end-question",
+      "cut": {
+        "type": "soft",
+        "soft_frames": 5
+      },
+      "camera": {
+        "push_in_pct": 4.0,
+        "pan_pct": 0.8
+      },
+      "motion": {
+        "tilt_deg": 0,
+        "yaw_deg": 0,
+        "blink_sec": 4,
+        "hold_frames": 20
+      },
+      "captions": {
+        "first_index": 114,
+        "last_index": 127,
+        "change_sec": 1.5
+      },
+      "actors": [
+        {
+          "id": "brother",
+          "outfit": "village",
+          "expression": "smile",
+          "motion": "cup",
+          "x": 0.4,
+          "facing": "right"
+        },
+        {
+          "id": "narrator",
+          "outfit": "village",
+          "expression": "smile",
+          "motion": "cup",
+          "x": 0.62,
+          "facing": "left"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,1801 @@
+{
+  "language": "bn",
+  "gender": "male",
+  "voice": "bn-BD-PradeepNeural",
+  "sample_rate": 44100,
+  "channels": 1,
+  "script_file": "projects\\video-009\\02-script\\latest_script.json",
+  "audio_file": "projects\\video-009\\03-voice\\voiceover.mp3",
+  "total_duration_sec": 58.096,
+  "segments": [
+    {
+      "scene_number": 0,
+      "label": "hook",
+      "text": "আমি ভাবতাম আমার বড় ভাই-ই আমার সবচেয়ে বড় শত্রু।"
+    },
+    {
+      "scene_number": 1,
+      "label": "scene_1",
+      "text": "প্রতিটা কাজে সে আমাকে বাধা দিত। আমার প্রতিটা স্বপ্নকে ছোট করে দিত।"
+    },
+    {
+      "scene_number": 2,
+      "label": "scene_2",
+      "text": "ঢাকার বড় চুক্তিতে সই করার আগে ভাই বারবার বলত, কাগজপত্র আরেকবার ভালো করে যাচাই করো।"
+    },
+    {
+      "scene_number": 3,
+      "label": "scene_3",
+      "text": "আমি ভাবতাম সে হিংসা করছে। ফোন না ধরলে ভাবতাম, ইচ্ছা করেই এড়িয়ে যাচ্ছে।"
+    },
+    {
+      "scene_number": 4,
+      "label": "scene_4",
+      "text": "একদিন রাগের মাথায় বলেই ফেললাম, তুমি নিজের সীমা দিয়ে আমার ভবিষ্যৎ টেনে নামাচ্ছ।"
+    },
+    {
+      "scene_number": 5,
+      "label": "scene_5",
+      "text": "ভাই কিছু বলল না। শুধু মাথা নিচু করে চুপচাপ বসে রইল।"
+    },
+    {
+      "scene_number": 6,
+      "label": "scene_6",
+      "text": "মাসখানেক পর ভাই হাসপাতালে। তার ঘর গোছাতে গিয়ে সিন্দুকের নিচে একটা ফাইল পেলাম।"
+    },
+    {
+      "scene_number": 7,
+      "label": "scene_7",
+      "text": "চুক্তিতে লেখা ছিল, সই করলেই দায় আমার, লাভ তাদের। ভাই নিজের সঞ্চয় দিয়ে সেই দায় মিটিয়ে দিয়েছিল।"
+    },
+    {
+      "scene_number": 8,
+      "label": "scene_8",
+      "text": "তখনই বুঝলাম, যে হাত পথ আগলায়, সে-ই আসলে খাদ ঢেকে রাখে।"
+    },
+    {
+      "scene_number": 9,
+      "label": "scene_9",
+      "text": "পরদিন ভাইয়ের হাতে এক কাপ চা দিলাম। আপনার জীবনে কে থামিয়ে বাঁচিয়েছে? কমেন্টে লিখুন।"
+    }
+  ],
+  "scene_boundaries": [
+    {
+      "scene_number": 0,
+      "label": "hook",
+      "text": "আমি ভাবতাম আমার বড় ভাই-ই আমার সবচেয়ে বড় শত্রু।",
+      "start": 0.113,
+      "end": 2.787
+    },
+    {
+      "scene_number": 1,
+      "label": "scene_1",
+      "text": "প্রতিটা কাজে সে আমাকে বাধা দিত। আমার প্রতিটা স্বপ্নকে ছোট করে দিত।",
+      "start": 3.763,
+      "end": 8.45
+    },
+    {
+      "scene_number": 2,
+      "label": "scene_2",
+      "text": "ঢাকার বড় চুক্তিতে সই করার আগে ভাই বারবার বলত, কাগজপত্র আরেকবার ভালো করে যাচাই করো।",
+      "start": 9.488,
+      "end": 14.75
+    },
+    {
+      "scene_number": 3,
+      "label": "scene_3",
+      "text": "আমি ভাবতাম সে হিংসা করছে। ফোন না ধরলে ভাবতাম, ইচ্ছা করেই এড়িয়ে যাচ্ছে।",
+      "start": 15.675,
+      "end": 20.95
+    },
+    {
+      "scene_number": 4,
+      "label": "scene_4",
+      "text": "একদিন রাগের মাথায় বলেই ফেললাম, তুমি নিজের সীমা দিয়ে আমার ভবিষ্যৎ টেনে নামাচ্ছ।",
+      "start": 21.962,
+      "end": 26.375
+    },
+    {
+      "scene_number": 5,
+      "label": "scene_5",
+      "text": "ভাই কিছু বলল না। শুধু মাথা নিচু করে চুপচাপ বসে রইল।",
+      "start": 27.45,
+      "end": 31.588
+    },
+    {
+      "scene_number": 6,
+      "label": "scene_6",
+      "text": "মাসখানেক পর ভাই হাসপাতালে। তার ঘর গোছাতে গিয়ে সিন্দুকের নিচে একটা ফাইল পেলাম।",
+      "start": 32.55,
+      "end": 37.9
+    },
+    {
+      "scene_number": 7,
+      "label": "scene_7",
+      "text": "চুক্তিতে লেখা ছিল, সই করলেই দায় আমার, লাভ তাদের। ভাই নিজের সঞ্চয় দিয়ে সেই দায় মিটিয়ে দিয়েছিল।",
+      "start": 38.862,
+      "end": 45.138
+    },
+    {
+      "scene_number": 8,
+      "label": "scene_8",
+      "text": "তখনই বুঝলাম, যে হাত পথ আগলায়, সে-ই আসলে খাদ ঢেকে রাখে।",
+      "start": 46.15,
+      "end": 49.613
+    },
+    {
+      "scene_number": 9,
+      "label": "scene_9",
+      "text": "পরদিন ভাইয়ের হাতে এক কাপ চা দিলাম। আপনার জীবনে কে থামিয়ে বাঁচিয়েছে? কমেন্টে লিখুন।",
+      "start": 50.575,
+      "end": 57.05
+    }
+  ],
+  "captions": [
+    {
+      "text": "আমি",
+      "start": 0.113,
+      "end": 0.35,
+      "scene_number": 0,
+      "safe_zone": {
+        "x": 0.06666666666666667,
+        "y": 0.78125,
+        "width": 0.8666666666666667,
+        "height": 0.21875
+      },
+      "max_chars_per_line": 18
+    },
+    {
+      "text": "ভাবতাম",
+      "start": 0.388,
+      "end": 0.812,
+      "scene_number": 0,
+      "safe_zone": {
+        "x": 0.06666666666666667,
+        "y": 0.78125,
+        "width": 0.8666666666666667,
+        "height": 0.21875
+      },
+      "max_chars_per_line": 18
+    },
+    {
+      "text": "আমার",
+      "start": 0.825,
+      "end": 1.062,
+      "scene_number": 0,
+      "safe_zone": {
+        "x": 0.06666666666666667,
+        "y": 0.78125,
+        "width": 0.8666666666666667,
+        "height": 0.21875
+      },
+      "max_chars_per_line": 18
+    },
+    {
+      "text": "বড়",
+      "start": 1.075,
+      "end": 1.287,
+      "scene_number": 0,
+      "safe_zone": {
+        "x": 0.06666666666666667,
+        "y": 0.78125,
+        "width": 0.8666666666666667,
+        "height": 0.21875
+      },
+      "max_chars_per_line": 18
+    },
+    {
+      "text": "ভাই-ই",
+      "start": 1.312,
+      "end": 1.575,
+      "scene_number": 0,
+      "safe_zone": {
+        "x": 0.06666666666666667,
+        "y": 0.78125,
+        "width": 0.8666666666666667,
+        "height": 0.21875
+      },
+      "max_chars_per_line": 18
+    },
+    {
+      "text": "আমার",
+      "start": 1.613,
+      "end": 1.825,
+      "scene_number": 0,
+      "safe_zone": {
+        "x": 0.06666666666666667,
+        "y": 0.78125,
+        "width": 0.8666666666666667,
+        "height": 0.21875
+      },
+      "max_chars_per_line": 18
+    },
+    {
+      "text": "সবচেয়ে",
+      "start": 1.825,
+      "end": 2.2,
+      "scene_number": 0,
+      "safe_zone": {
+        "x": 0.06666666666666667,
+        "y": 0.78125,
+        "width": 0.8666666666666667,
+        "height": 0.21875
+      },
+      "max_chars_per_line": 18
+    },
+    {
+      "text": "বড়",
+      "start": 2.212,
+      "end": 2.413,
+      "scene_number": 0,
+      "safe_zone": {
+        "x": 0.06666666666666667,
+        "y": 0.78125,
+        "width": 0.8666666666666667,
+        "height": 0.21875
+      },
+      "max_chars_per_line": 18
+    },
+    {
+      "text": "শত্রু",
+      "start": 2.425,
+      "end": 2.787,
+      "scene_number": 0,
+      "safe_zone": {
+        "x": 0.06666666666666667,
+        "y": 0.78125,
+        "width": 0.8666666666666667,
+        "height": 0.21875
+      },
+      "max_chars_per_line": 18
+    },
+    {
+      "text": "প্রতিটা",
+      "start": 3.763,
+      "end": 4.15,
+      "scene_number": 1,
+      "safe_zone": {
+        "x": 0.06666666666666667,
+        "y": 0.78125,
+        "width": 0.8666666666666667,
+        "height": 0.21875
+      },
+      "max_chars_per_line": 18
+    },
+    {
+      "text": "কাজে",
+      "start": 4.162,
+      "end": 4.487,
+      "scene_number": 1,
+      "safe_zone": {
+        "x": 0.06666666666666667,
+        "y": 0.78125,
+        "width": 0.8666666666666667,
+        "height": 0.21875
+      },
+      "max_chars_per_line": 18
+    },
+    {
+      "text": "সে",
+      "start": 4.5,
+      "end": 4.675,
+      "scene_number": 1,
+      "safe_zone": {
+        "x": 0.06666666666666667,
+        "y": 0.78125,
+        "width": 0.8666666666666667,
+        "height": 0.21875
+      },
+      "max_chars_per_line": 18
+    },
+    {
+      "text": "আমাকে",
+      "start": 4.688,
+      "end": 5.0,
+      "scene_number": 1,
+      "safe_zone": {
+        "x": 0.06666666666666667,
+        "y": 0.78125,
+        "width": 0.8666666666666667,
+        "height": 0.21875
+      },
+      "max_chars_per_line": 18
+    },
+    {
+      "text": "বাধা",
+      "start": 5.013,
+      "end": 5.275,
+      "scene_number": 1,
+      "safe_zone": {
+        "x": 0.06666666666666667,
+        "y": 0.78125,
+        "width": 0.8666666666666667,
+        "height": 0.21875
+      },
+      "max_chars_per_line": 18
+    },
+    {
+      "text": "দিত",
+      "start": 5.287,
+      "end": 5.5,
+      "scene_number": 1,
+      "safe_zone": {
+        "x": 0.06666666666666667,
+        "y": 0.78125,
+        "width": 0.8666666666666667,
+        "height": 0.21875
+      },
+      "max_chars_per_line": 18
+    },
+    {
+      "text": "আমার",
+      "start": 6.55,
+      "end": 6.837,
+      "scene_number": 1,
+      "safe_zone": {
+        "x": 0.06666666666666667,
+        "y": 0.78125,
+        "width": 0.8666666666666667,
+        "height": 0.21875
+      },
+      "max_chars_per_line": 18
+    },
+    {
+      "text": "প্রতিটা",
+      "start": 6.85,
+      "end": 7.25,
+      "scene_number": 1,
+      "safe_zone": {
+        "x": 0.06666666666666667,
+        "y": 0.78125,
+        "width": 0.8666666666666667,
+        "height": 0.21875
+      },
+      "max_chars_per_line": 18
+    },
+    {
+      "text": "স্বপ্নকে",
+      "start": 7.263,
+      "end": 7.725,
+      "scene_number": 1,
+      "safe_zone": {
+        "x": 0.06666666666666667,
+        "y": 0.78125,
+        "width": 0.8666666666666667,
+        "height": 0.21875
+      },
+      "max_chars_per_line": 18
+    },
+    {
+      "text": "ছোট",
+      "start": 7.737,
+      "end": 7.987,
+      "scene_number": 1,
+      "safe_zone": {
+        "x": 0.06666666666666667,
+        "y": 0.78125,
+        "width": 0.8666666666666667,
+        "height": 0.21875
+      },
+      "max_chars_per_line": 18
+    },
+    {
+      "text": "করে",
+      "start": 8.012,
+      "end": 8.225,
+      "scene_number": 1,
+      "safe_zone": {
+        "x": 0.06666666666666667,
+        "y": 0.78125,
+        "width": 0.8666666666666667,
+        "height": 0.21875
+      },
+      "max_chars_per_line": 18
+    },
+    {
+      "text": "দিত",
+      "start": 8.225,
+      "end": 8.45,
+      "scene_number": 1,
+      "safe_zone": {
+        "x": 0.06666666666666667,
+        "y": 0.78125,
+        "width": 0.8666666666666667,
+        "height": 0.21875
+      },
+      "max_chars_per_line": 18
+    },
+    {
+      "text": "ঢাকার",
+      "start": 9.488,
+      "end": 9.863,
+      "scene_number": 2,
+      "safe_zone": {
+        "x": 0.06666666666666667,
+        "y": 0.78125,
+        "width": 0.8666666666666667,
+        "height": 0.21875
+      },
+      "max_chars_per_line": 18
+    },
+    {
+      "text": "বড়",
+      "start": 9.9,
+      "end": 10.113,
+      "scene_number": 2,
+      "safe_zone": {
+        "x": 0.06666666666666667,
+        "y": 0.78125,
+        "width": 0.8666666666666667,
+        "height": 0.21875
+      },
+      "max_chars_per_line": 18
+    },
+    {
+      "text": "চুক্তিতে",
+      "start": 10.125,
+      "end": 10.6,
+      "scene_number": 2,
+      "safe_zone": {
+        "x": 0.06666666666666667,
+        "y": 0.78125,
+        "width": 0.8666666666666667,
+        "height": 0.21875
+      },
+      "max_chars_per_line": 18
+    },
+    {
+      "text": "সই",
+      "start": 10.625,
+      "end": 10.825,
+      "scene_number": 2,
+      "safe_zone": {
+        "x": 0.06666666666666667,
+        "y": 0.78125,
+        "width": 0.8666666666666667,
+        "height": 0.21875
+      },
+      "max_chars_per_line": 18
+    },
+    {
+      "text": "করার",
+      "start": 10.863,
+      "end": 11.163,
+      "scene_number": 2,
+      "safe_zone": {
+        "x": 0.06666666666666667,
+        "y": 0.78125,
+        "width": 0.8666666666666667,
+        "height": 0.21875
+      },
+      "max_chars_per_line": 18
+    },
+    {
+      "text": "আগে",
+      "start": 11.162,
+      "end": 11.387,
+      "scene_number": 2,
+      "safe_zone": {
+        "x": 0.06666666666666667,
+        "y": 0.78125,
+        "width": 0.8666666666666667,
+        "height": 0.21875
+      },
+      "max_chars_per_line": 18
+    },
+    {
+      "text": "ভাই",
+      "start": 11.412,
+      "end": 11.612,
+      "scene_number": 2,
+      "safe_zone": {
+        "x": 0.06666666666666667,
+        "y": 0.78125,
+        "width": 0.8666666666666667,
+        "height": 0.21875
+      },
+      "max_chars_per_line": 18
+    },
+    {
+      "text": "বারবার",
+      "start": 11.637,
+      "end": 11.987,
+      "scene_number": 2,
+      "safe_zone": {
+        "x": 0.06666666666666667,
+        "y": 0.78125,
+        "width": 0.8666666666666667,
+        "height": 0.21875
+      },
+      "max_chars_per_line": 18
+    },
+    {
+      "text": "বলত",
+      "start": 11.988,
+      "end": 12.288,
+      "scene_number": 2,
+      "safe_zone": {
+        "x": 0.06666666666666667,
+        "y": 0.78125,
+        "width": 0.8666666666666667,
+        "height": 0.21875
+      },
+      "max_chars_per_line": 18
+    },
+    {
+      "text": "কাগজপত্র",
+      "start": 12.475,
+      "end": 13.15,
+      "scene_number": 2,
+      "safe_zone": {
+        "x": 0.06666666666666667,
+        "y": 0.78125,
+        "width": 0.8666666666666667,
+        "height": 0.21875
+      },
+      "max_chars_per_line": 18
+    },
+    {
+      "text": "আরেকবার",
+      "start": 13.225,
+      "end": 13.662,
+      "scene_number": 2,
+      "safe_zone": {
+        "x": 0.06666666666666667,
+        "y": 0.78125,
+        "width": 0.8666666666666667,
+        "height": 0.21875
+      },
+      "max_chars_per_line": 18
+    },
+    {
+      "text": "ভালো",
+      "start": 13.675,
+      "end": 13.925,
+      "scene_number": 2,
+      "safe_zone": {
+        "x": 0.06666666666666667,
+        "y": 0.78125,
+        "width": 0.8666666666666667,
+        "height": 0.21875
+      },
+      "max_chars_per_line": 18
+    },
+    {
+      "text": "করে",
+      "start": 13.938,
+      "end": 14.137,
+      "scene_number": 2,
+      "safe_zone": {
+        "x": 0.06666666666666667,
+        "y": 0.78125,
+        "width": 0.8666666666666667,
+        "height": 0.21875
+      },
+      "max_chars_per_line": 18
+    },
+    {
+      "text": "যাচাই",
+      "start": 14.137,
+      "end": 14.475,
+      "scene_number": 2,
+      "safe_zone": {
+        "x": 0.06666666666666667,
+        "y": 0.78125,
+        "width": 0.8666666666666667,
+        "height": 0.21875
+      },
+      "max_chars_per_line": 18
+    },
+    {
+      "text": "করো",
+      "start": 14.5,
+      "end": 14.75,
+      "scene_number": 2,
+      "safe_zone": {
+        "x": 0.06666666666666667,
+        "y": 0.78125,
+        "width": 0.8666666666666667,
+        "height": 0.21875
+      },
+      "max_chars_per_line": 18
+    },
+    {
+      "text": "আমি",
+      "start": 15.675,
+      "end": 15.925,
+      "scene_number": 3,
+      "safe_zone": {
+        "x": 0.06666666666666667,
+        "y": 0.78125,
+        "width": 0.8666666666666667,
+        "height": 0.21875
+      },
+      "max_chars_per_line": 18
+    },
+    {
+      "text": "ভাবতাম",
+      "start": 15.95,
+      "end": 16.375,
+      "scene_number": 3,
+      "safe_zone": {
+        "x": 0.06666666666666667,
+        "y": 0.78125,
+        "width": 0.8666666666666667,
+        "height": 0.21875
+      },
+      "max_chars_per_line": 18
+    },
+    {
+      "text": "সে",
+      "start": 16.387,
+      "end": 16.562,
+      "scene_number": 3,
+      "safe_zone": {
+        "x": 0.06666666666666667,
+        "y": 0.78125,
+        "width": 0.8666666666666667,
+        "height": 0.21875
+      },
+      "max_chars_per_line": 18
+    },
+    {
+      "text": "হিংসা",
+      "start": 16.575,
+      "end": 16.912,
+      "scene_number": 3,
+      "safe_zone": {
+        "x": 0.06666666666666667,
+        "y": 0.78125,
+        "width": 0.8666666666666667,
+        "height": 0.21875
+      },
+      "max_chars_per_line": 18
+    },
+    {
+      "text": "করছে",
+      "start": 16.925,
+      "end": 17.363,
+      "scene_number": 3,
+      "safe_zone": {
+        "x": 0.06666666666666667,
+        "y": 0.78125,
+        "width": 0.8666666666666667,
+        "height": 0.21875
+      },
+      "max_chars_per_line": 18
+    },
+    {
+      "text": "ফোন",
+      "start": 18.35,
+      "end": 18.625,
+      "scene_number": 3,
+      "safe_zone": {
+        "x": 0.06666666666666667,
+        "y": 0.78125,
+        "width": 0.8666666666666667,
+        "height": 0.21875
+      },
+      "max_chars_per_line": 18
+    },
+    {
+      "text": "না",
+      "start": 18.65,
+      "end": 18.762,
+      "scene_number": 3,
+      "safe_zone": {
+        "x": 0.06666666666666667,
+        "y": 0.78125,
+        "width": 0.8666666666666667,
+        "height": 0.21875
+      },
+      "max_chars_per_line": 18
+    },
+    {
+      "text": "ধরলে",
+      "start": 18.788,
+      "end": 19.1,
+      "scene_number": 3,
+      "safe_zone": {
+        "x": 0.06666666666666667,
+        "y": 0.78125,
+        "width": 0.8666666666666667,
+        "height": 0.21875
+      },
+      "max_chars_per_line": 18
+    },
+    {
+      "text": "ভাবতাম",
+      "start": 19.113,
+      "end": 19.55,
+      "scene_number": 3,
+      "safe_zone": {
+        "x": 0.06666666666666667,
+        "y": 0.78125,
+        "width": 0.8666666666666667,
+        "height": 0.21875
+      },
+      "max_chars_per_line": 18
+    },
+    {
+      "text": "ইচ্ছা",
+      "start": 19.587,
+      "end": 19.925,
+      "scene_number": 3,
+      "safe_zone": {
+        "x": 0.06666666666666667,
+        "y": 0.78125,
+        "width": 0.8666666666666667,
+        "height": 0.21875
+      },
+      "max_chars_per_line": 18
+    },
+    {
+      "text": "করেই",
+      "start": 19.938,
+      "end": 20.238,
+      "scene_number": 3,
+      "safe_zone": {
+        "x": 0.06666666666666667,
+        "y": 0.78125,
+        "width": 0.8666666666666667,
+        "height": 0.21875
+      },
+      "max_chars_per_line": 18
+    },
+    {
+      "text": "এড়িয়ে",
+      "start": 20.262,
+      "end": 20.55,
+      "scene_number": 3,
+      "safe_zone": {
+        "x": 0.06666666666666667,
+        "y": 0.78125,
+        "width": 0.8666666666666667,
+        "height": 0.21875
+      },
+      "max_chars_per_line": 18
+    },
+    {
+      "text": "যাচ্ছে",
+      "start": 20.55,
+      "end": 20.95,
+      "scene_number": 3,
+      "safe_zone": {
+        "x": 0.06666666666666667,
+        "y": 0.78125,
+        "width": 0.8666666666666667,
+        "height": 0.21875
+      },
+      "max_chars_per_line": 18
+    },
+    {
+      "text": "একদিন",
+      "start": 21.962,
+      "end": 22.35,
+      "scene_number": 4,
+      "safe_zone": {
+        "x": 0.06666666666666667,
+        "y": 0.78125,
+        "width": 0.8666666666666667,
+        "height": 0.21875
+      },
+      "max_chars_per_line": 18
+    },
+    {
+      "text": "রাগের",
+      "start": 22.375,
+      "end": 22.7,
+      "scene_number": 4,
+      "safe_zone": {
+        "x": 0.06666666666666667,
+        "y": 0.78125,
+        "width": 0.8666666666666667,
+        "height": 0.21875
+      },
+      "max_chars_per_line": 18
+    },
+    {
+      "text": "মাথায়",
+      "start": 22.7,
+      "end": 23.012,
+      "scene_number": 4,
+      "safe_zone": {
+        "x": 0.06666666666666667,
+        "y": 0.78125,
+        "width": 0.8666666666666667,
+        "height": 0.21875
+      },
+      "max_chars_per_line": 18
+    },
+    {
+      "text": "বলেই",
+      "start": 23.025,
+      "end": 23.312,
+      "scene_number": 4,
+      "safe_zone": {
+        "x": 0.06666666666666667,
+        "y": 0.78125,
+        "width": 0.8666666666666667,
+        "height": 0.21875
+      },
+      "max_chars_per_line": 18
+    },
+    {
+      "text": "ফেললাম",
+      "start": 23.325,
+      "end": 23.712,
+      "scene_number": 4,
+      "safe_zone": {
+        "x": 0.06666666666666667,
+        "y": 0.78125,
+        "width": 0.8666666666666667,
+        "height": 0.21875
+      },
+      "max_chars_per_line": 18
+    },
+    {
+      "text": "তুমি",
+      "start": 23.788,
+      "end": 24.138,
+      "scene_number": 4,
+      "safe_zone": {
+        "x": 0.06666666666666667,
+        "y": 0.78125,
+        "width": 0.8666666666666667,
+        "height": 0.21875
+      },
+      "max_chars_per_line": 18
+    },
+    {
+      "text": "নিজের",
+      "start": 24.15,
+      "end": 24.462,
+      "scene_number": 4,
+      "safe_zone": {
+        "x": 0.06666666666666667,
+        "y": 0.78125,
+        "width": 0.8666666666666667,
+        "height": 0.21875
+      },
+      "max_chars_per_line": 18
+    },
+    {
+      "text": "সীমা",
+      "start": 24.462,
+      "end": 24.762,
+      "scene_number": 4,
+      "safe_zone": {
+        "x": 0.06666666666666667,
+        "y": 0.78125,
+        "width": 0.8666666666666667,
+        "height": 0.21875
+      },
+      "max_chars_per_line": 18
+    },
+    {
+      "text": "দিয়ে",
+      "start": 24.775,
+      "end": 24.962,
+      "scene_number": 4,
+      "safe_zone": {
+        "x": 0.06666666666666667,
+        "y": 0.78125,
+        "width": 0.8666666666666667,
+        "height": 0.21875
+      },
+      "max_chars_per_line": 18
+    },
+    {
+      "text": "আমার",
+      "start": 24.975,
+      "end": 25.213,
+      "scene_number": 4,
+      "safe_zone": {
+        "x": 0.06666666666666667,
+        "y": 0.78125,
+        "width": 0.8666666666666667,
+        "height": 0.21875
+      },
+      "max_chars_per_line": 18
+    },
+    {
+      "text": "ভবিষ্যৎ",
+      "start": 25.225,
+      "end": 25.725,
+      "scene_number": 4,
+      "safe_zone": {
+        "x": 0.06666666666666667,
+        "y": 0.78125,
+        "width": 0.8666666666666667,
+        "height": 0.21875
+      },
+      "max_chars_per_line": 18
+    },
+    {
+      "text": "টেনে",
+      "start": 25.725,
+      "end": 25.963,
+      "scene_number": 4,
+      "safe_zone": {
+        "x": 0.06666666666666667,
+        "y": 0.78125,
+        "width": 0.8666666666666667,
+        "height": 0.21875
+      },
+      "max_chars_per_line": 18
+    },
+    {
+      "text": "নামাচ্ছ",
+      "start": 25.975,
+      "end": 26.375,
+      "scene_number": 4,
+      "safe_zone": {
+        "x": 0.06666666666666667,
+        "y": 0.78125,
+        "width": 0.8666666666666667,
+        "height": 0.21875
+      },
+      "max_chars_per_line": 18
+    },
+    {
+      "text": "ভাই",
+      "start": 27.45,
+      "end": 27.65,
+      "scene_number": 5,
+      "safe_zone": {
+        "x": 0.06666666666666667,
+        "y": 0.78125,
+        "width": 0.8666666666666667,
+        "height": 0.21875
+      },
+      "max_chars_per_line": 18
+    },
+    {
+      "text": "কিছু",
+      "start": 27.725,
+      "end": 28.0,
+      "scene_number": 5,
+      "safe_zone": {
+        "x": 0.06666666666666667,
+        "y": 0.78125,
+        "width": 0.8666666666666667,
+        "height": 0.21875
+      },
+      "max_chars_per_line": 18
+    },
+    {
+      "text": "বলল",
+      "start": 28.012,
+      "end": 28.287,
+      "scene_number": 5,
+      "safe_zone": {
+        "x": 0.06666666666666667,
+        "y": 0.78125,
+        "width": 0.8666666666666667,
+        "height": 0.21875
+      },
+      "max_chars_per_line": 18
+    },
+    {
+      "text": "না",
+      "start": 28.337,
+      "end": 28.475,
+      "scene_number": 5,
+      "safe_zone": {
+        "x": 0.06666666666666667,
+        "y": 0.78125,
+        "width": 0.8666666666666667,
+        "height": 0.21875
+      },
+      "max_chars_per_line": 18
+    },
+    {
+      "text": "শুধু",
+      "start": 29.475,
+      "end": 29.738,
+      "scene_number": 5,
+      "safe_zone": {
+        "x": 0.06666666666666667,
+        "y": 0.78125,
+        "width": 0.8666666666666667,
+        "height": 0.21875
+      },
+      "max_chars_per_line": 18
+    },
+    {
+      "text": "মাথা",
+      "start": 29.762,
+      "end": 30.037,
+      "scene_number": 5,
+      "safe_zone": {
+        "x": 0.06666666666666667,
+        "y": 0.78125,
+        "width": 0.8666666666666667,
+        "height": 0.21875
+      },
+      "max_chars_per_line": 18
+    },
+    {
+      "text": "নিচু",
+      "start": 30.038,
+      "end": 30.312,
+      "scene_number": 5,
+      "safe_zone": {
+        "x": 0.06666666666666667,
+        "y": 0.78125,
+        "width": 0.8666666666666667,
+        "height": 0.21875
+      },
+      "max_chars_per_line": 18
+    },
+    {
+      "text": "করে",
+      "start": 30.325,
+      "end": 30.537,
+      "scene_number": 5,
+      "safe_zone": {
+        "x": 0.06666666666666667,
+        "y": 0.78125,
+        "width": 0.8666666666666667,
+        "height": 0.21875
+      },
+      "max_chars_per_line": 18
+    },
+    {
+      "text": "চুপচাপ",
+      "start": 30.55,
+      "end": 31.0,
+      "scene_number": 5,
+      "safe_zone": {
+        "x": 0.06666666666666667,
+        "y": 0.78125,
+        "width": 0.8666666666666667,
+        "height": 0.21875
+      },
+      "max_chars_per_line": 18
+    },
+    {
+      "text": "বসে",
+      "start": 31.0,
+      "end": 31.275,
+      "scene_number": 5,
+      "safe_zone": {
+        "x": 0.06666666666666667,
+        "y": 0.78125,
+        "width": 0.8666666666666667,
+        "height": 0.21875
+      },
+      "max_chars_per_line": 18
+    },
+    {
+      "text": "রইল",
+      "start": 31.288,
+      "end": 31.588,
+      "scene_number": 5,
+      "safe_zone": {
+        "x": 0.06666666666666667,
+        "y": 0.78125,
+        "width": 0.8666666666666667,
+        "height": 0.21875
+      },
+      "max_chars_per_line": 18
+    },
+    {
+      "text": "মাসখানেক",
+      "start": 32.55,
+      "end": 33.087,
+      "scene_number": 6,
+      "safe_zone": {
+        "x": 0.06666666666666667,
+        "y": 0.78125,
+        "width": 0.8666666666666667,
+        "height": 0.21875
+      },
+      "max_chars_per_line": 18
+    },
+    {
+      "text": "পর",
+      "start": 33.112,
+      "end": 33.312,
+      "scene_number": 6,
+      "safe_zone": {
+        "x": 0.06666666666666667,
+        "y": 0.78125,
+        "width": 0.8666666666666667,
+        "height": 0.21875
+      },
+      "max_chars_per_line": 18
+    },
+    {
+      "text": "ভাই",
+      "start": 33.325,
+      "end": 33.538,
+      "scene_number": 6,
+      "safe_zone": {
+        "x": 0.06666666666666667,
+        "y": 0.78125,
+        "width": 0.8666666666666667,
+        "height": 0.21875
+      },
+      "max_chars_per_line": 18
+    },
+    {
+      "text": "হাসপাতালে",
+      "start": 33.55,
+      "end": 34.15,
+      "scene_number": 6,
+      "safe_zone": {
+        "x": 0.06666666666666667,
+        "y": 0.78125,
+        "width": 0.8666666666666667,
+        "height": 0.21875
+      },
+      "max_chars_per_line": 18
+    },
+    {
+      "text": "তার",
+      "start": 35.112,
+      "end": 35.337,
+      "scene_number": 6,
+      "safe_zone": {
+        "x": 0.06666666666666667,
+        "y": 0.78125,
+        "width": 0.8666666666666667,
+        "height": 0.21875
+      },
+      "max_chars_per_line": 18
+    },
+    {
+      "text": "ঘর",
+      "start": 35.35,
+      "end": 35.6,
+      "scene_number": 6,
+      "safe_zone": {
+        "x": 0.06666666666666667,
+        "y": 0.78125,
+        "width": 0.8666666666666667,
+        "height": 0.21875
+      },
+      "max_chars_per_line": 18
+    },
+    {
+      "text": "গোছাতে",
+      "start": 35.625,
+      "end": 36.025,
+      "scene_number": 6,
+      "safe_zone": {
+        "x": 0.06666666666666667,
+        "y": 0.78125,
+        "width": 0.8666666666666667,
+        "height": 0.21875
+      },
+      "max_chars_per_line": 18
+    },
+    {
+      "text": "গিয়ে",
+      "start": 36.038,
+      "end": 36.275,
+      "scene_number": 6,
+      "safe_zone": {
+        "x": 0.06666666666666667,
+        "y": 0.78125,
+        "width": 0.8666666666666667,
+        "height": 0.21875
+      },
+      "max_chars_per_line": 18
+    },
+    {
+      "text": "সিন্দুকের",
+      "start": 36.288,
+      "end": 36.775,
+      "scene_number": 6,
+      "safe_zone": {
+        "x": 0.06666666666666667,
+        "y": 0.78125,
+        "width": 0.8666666666666667,
+        "height": 0.21875
+      },
+      "max_chars_per_line": 18
+    },
+    {
+      "text": "নিচে",
+      "start": 36.775,
+      "end": 37.05,
+      "scene_number": 6,
+      "safe_zone": {
+        "x": 0.06666666666666667,
+        "y": 0.78125,
+        "width": 0.8666666666666667,
+        "height": 0.21875
+      },
+      "max_chars_per_line": 18
+    },
+    {
+      "text": "একটা",
+      "start": 37.062,
+      "end": 37.275,
+      "scene_number": 6,
+      "safe_zone": {
+        "x": 0.06666666666666667,
+        "y": 0.78125,
+        "width": 0.8666666666666667,
+        "height": 0.21875
+      },
+      "max_chars_per_line": 18
+    },
+    {
+      "text": "ফাইল",
+      "start": 37.275,
+      "end": 37.55,
+      "scene_number": 6,
+      "safe_zone": {
+        "x": 0.06666666666666667,
+        "y": 0.78125,
+        "width": 0.8666666666666667,
+        "height": 0.21875
+      },
+      "max_chars_per_line": 18
+    },
+    {
+      "text": "পেলাম",
+      "start": 37.562,
+      "end": 37.9,
+      "scene_number": 6,
+      "safe_zone": {
+        "x": 0.06666666666666667,
+        "y": 0.78125,
+        "width": 0.8666666666666667,
+        "height": 0.21875
+      },
+      "max_chars_per_line": 18
+    },
+    {
+      "text": "চুক্তিতে",
+      "start": 38.862,
+      "end": 39.362,
+      "scene_number": 7,
+      "safe_zone": {
+        "x": 0.06666666666666667,
+        "y": 0.78125,
+        "width": 0.8666666666666667,
+        "height": 0.21875
+      },
+      "max_chars_per_line": 18
+    },
+    {
+      "text": "লেখা",
+      "start": 39.375,
+      "end": 39.625,
+      "scene_number": 7,
+      "safe_zone": {
+        "x": 0.06666666666666667,
+        "y": 0.78125,
+        "width": 0.8666666666666667,
+        "height": 0.21875
+      },
+      "max_chars_per_line": 18
+    },
+    {
+      "text": "ছিল",
+      "start": 39.638,
+      "end": 39.888,
+      "scene_number": 7,
+      "safe_zone": {
+        "x": 0.06666666666666667,
+        "y": 0.78125,
+        "width": 0.8666666666666667,
+        "height": 0.21875
+      },
+      "max_chars_per_line": 18
+    },
+    {
+      "text": "সই",
+      "start": 40.025,
+      "end": 40.262,
+      "scene_number": 7,
+      "safe_zone": {
+        "x": 0.06666666666666667,
+        "y": 0.78125,
+        "width": 0.8666666666666667,
+        "height": 0.21875
+      },
+      "max_chars_per_line": 18
+    },
+    {
+      "text": "করলেই",
+      "start": 40.3,
+      "end": 40.662,
+      "scene_number": 7,
+      "safe_zone": {
+        "x": 0.06666666666666667,
+        "y": 0.78125,
+        "width": 0.8666666666666667,
+        "height": 0.21875
+      },
+      "max_chars_per_line": 18
+    },
+    {
+      "text": "দায়",
+      "start": 40.663,
+      "end": 40.837,
+      "scene_number": 7,
+      "safe_zone": {
+        "x": 0.06666666666666667,
+        "y": 0.78125,
+        "width": 0.8666666666666667,
+        "height": 0.21875
+      },
+      "max_chars_per_line": 18
+    },
+    {
+      "text": "আমার",
+      "start": 40.85,
+      "end": 41.138,
+      "scene_number": 7,
+      "safe_zone": {
+        "x": 0.06666666666666667,
+        "y": 0.78125,
+        "width": 0.8666666666666667,
+        "height": 0.21875
+      },
+      "max_chars_per_line": 18
+    },
+    {
+      "text": "লাভ",
+      "start": 41.2,
+      "end": 41.475,
+      "scene_number": 7,
+      "safe_zone": {
+        "x": 0.06666666666666667,
+        "y": 0.78125,
+        "width": 0.8666666666666667,
+        "height": 0.21875
+      },
+      "max_chars_per_line": 18
+    },
+    {
+      "text": "তাদের",
+      "start": 41.487,
+      "end": 41.837,
+      "scene_number": 7,
+      "safe_zone": {
+        "x": 0.06666666666666667,
+        "y": 0.78125,
+        "width": 0.8666666666666667,
+        "height": 0.21875
+      },
+      "max_chars_per_line": 18
+    },
+    {
+      "text": "ভাই",
+      "start": 42.763,
+      "end": 42.975,
+      "scene_number": 7,
+      "safe_zone": {
+        "x": 0.06666666666666667,
+        "y": 0.78125,
+        "width": 0.8666666666666667,
+        "height": 0.21875
+      },
+      "max_chars_per_line": 18
+    },
+    {
+      "text": "নিজের",
+      "start": 43.038,
+      "end": 43.337,
+      "scene_number": 7,
+      "safe_zone": {
+        "x": 0.06666666666666667,
+        "y": 0.78125,
+        "width": 0.8666666666666667,
+        "height": 0.21875
+      },
+      "max_chars_per_line": 18
+    },
+    {
+      "text": "সঞ্চয়",
+      "start": 43.337,
+      "end": 43.725,
+      "scene_number": 7,
+      "safe_zone": {
+        "x": 0.06666666666666667,
+        "y": 0.78125,
+        "width": 0.8666666666666667,
+        "height": 0.21875
+      },
+      "max_chars_per_line": 18
+    },
+    {
+      "text": "দিয়ে",
+      "start": 43.737,
+      "end": 43.938,
+      "scene_number": 7,
+      "safe_zone": {
+        "x": 0.06666666666666667,
+        "y": 0.78125,
+        "width": 0.8666666666666667,
+        "height": 0.21875
+      },
+      "max_chars_per_line": 18
+    },
+    {
+      "text": "সেই",
+      "start": 43.962,
+      "end": 44.175,
+      "scene_number": 7,
+      "safe_zone": {
+        "x": 0.06666666666666667,
+        "y": 0.78125,
+        "width": 0.8666666666666667,
+        "height": 0.21875
+      },
+      "max_chars_per_line": 18
+    },
+    {
+      "text": "দায়",
+      "start": 44.175,
+      "end": 44.362,
+      "scene_number": 7,
+      "safe_zone": {
+        "x": 0.06666666666666667,
+        "y": 0.78125,
+        "width": 0.8666666666666667,
+        "height": 0.21875
+      },
+      "max_chars_per_line": 18
+    },
+    {
+      "text": "মিটিয়ে",
+      "start": 44.375,
+      "end": 44.688,
+      "scene_number": 7,
+      "safe_zone": {
+        "x": 0.06666666666666667,
+        "y": 0.78125,
+        "width": 0.8666666666666667,
+        "height": 0.21875
+      },
+      "max_chars_per_line": 18
+    },
+    {
+      "text": "দিয়েছিল",
+      "start": 44.688,
+      "end": 45.138,
+      "scene_number": 7,
+      "safe_zone": {
+        "x": 0.06666666666666667,
+        "y": 0.78125,
+        "width": 0.8666666666666667,
+        "height": 0.21875
+      },
+      "max_chars_per_line": 18
+    },
+    {
+      "text": "তখনই",
+      "start": 46.15,
+      "end": 46.525,
+      "scene_number": 8,
+      "safe_zone": {
+        "x": 0.06666666666666667,
+        "y": 0.78125,
+        "width": 0.8666666666666667,
+        "height": 0.21875
+      },
+      "max_chars_per_line": 18
+    },
+    {
+      "text": "বুঝলাম",
+      "start": 46.55,
+      "end": 46.987,
+      "scene_number": 8,
+      "safe_zone": {
+        "x": 0.06666666666666667,
+        "y": 0.78125,
+        "width": 0.8666666666666667,
+        "height": 0.21875
+      },
+      "max_chars_per_line": 18
+    },
+    {
+      "text": "যে",
+      "start": 47.025,
+      "end": 47.25,
+      "scene_number": 8,
+      "safe_zone": {
+        "x": 0.06666666666666667,
+        "y": 0.78125,
+        "width": 0.8666666666666667,
+        "height": 0.21875
+      },
+      "max_chars_per_line": 18
+    },
+    {
+      "text": "হাত",
+      "start": 47.263,
+      "end": 47.513,
+      "scene_number": 8,
+      "safe_zone": {
+        "x": 0.06666666666666667,
+        "y": 0.78125,
+        "width": 0.8666666666666667,
+        "height": 0.21875
+      },
+      "max_chars_per_line": 18
+    },
+    {
+      "text": "পথ",
+      "start": 47.513,
+      "end": 47.725,
+      "scene_number": 8,
+      "safe_zone": {
+        "x": 0.06666666666666667,
+        "y": 0.78125,
+        "width": 0.8666666666666667,
+        "height": 0.21875
+      },
+      "max_chars_per_line": 18
+    },
+    {
+      "text": "আগলায়",
+      "start": 47.737,
+      "end": 48.1,
+      "scene_number": 8,
+      "safe_zone": {
+        "x": 0.06666666666666667,
+        "y": 0.78125,
+        "width": 0.8666666666666667,
+        "height": 0.21875
+      },
+      "max_chars_per_line": 18
+    },
+    {
+      "text": "সে-ই",
+      "start": 48.188,
+      "end": 48.475,
+      "scene_number": 8,
+      "safe_zone": {
+        "x": 0.06666666666666667,
+        "y": 0.78125,
+        "width": 0.8666666666666667,
+        "height": 0.21875
+      },
+      "max_chars_per_line": 18
+    },
+    {
+      "text": "আসলে",
+      "start": 48.487,
+      "end": 48.8,
+      "scene_number": 8,
+      "safe_zone": {
+        "x": 0.06666666666666667,
+        "y": 0.78125,
+        "width": 0.8666666666666667,
+        "height": 0.21875
+      },
+      "max_chars_per_line": 18
+    },
+    {
+      "text": "খাদ",
+      "start": 48.812,
+      "end": 49.062,
+      "scene_number": 8,
+      "safe_zone": {
+        "x": 0.06666666666666667,
+        "y": 0.78125,
+        "width": 0.8666666666666667,
+        "height": 0.21875
+      },
+      "max_chars_per_line": 18
+    },
+    {
+      "text": "ঢেকে",
+      "start": 49.062,
+      "end": 49.312,
+      "scene_number": 8,
+      "safe_zone": {
+        "x": 0.06666666666666667,
+        "y": 0.78125,
+        "width": 0.8666666666666667,
+        "height": 0.21875
+      },
+      "max_chars_per_line": 18
+    },
+    {
+      "text": "রাখে",
+      "start": 49.325,
+      "end": 49.613,
+      "scene_number": 8,
+      "safe_zone": {
+        "x": 0.06666666666666667,
+        "y": 0.78125,
+        "width": 0.8666666666666667,
+        "height": 0.21875
+      },
+      "max_chars_per_line": 18
+    },
+    {
+      "text": "পরদিন",
+      "start": 50.575,
+      "end": 51.0,
+      "scene_number": 9,
+      "safe_zone": {
+        "x": 0.06666666666666667,
+        "y": 0.78125,
+        "width": 0.8666666666666667,
+        "height": 0.21875
+      },
+      "max_chars_per_line": 18
+    },
+    {
+      "text": "ভাইয়ের",
+      "start": 51.025,
+      "end": 51.35,
+      "scene_number": 9,
+      "safe_zone": {
+        "x": 0.06666666666666667,
+        "y": 0.78125,
+        "width": 0.8666666666666667,
+        "height": 0.21875
+      },
+      "max_chars_per_line": 18
+    },
+    {
+      "text": "হাতে",
+      "start": 51.35,
+      "end": 51.625,
+      "scene_number": 9,
+      "safe_zone": {
+        "x": 0.06666666666666667,
+        "y": 0.78125,
+        "width": 0.8666666666666667,
+        "height": 0.21875
+      },
+      "max_chars_per_line": 18
+    },
+    {
+      "text": "এক",
+      "start": 51.65,
+      "end": 51.812,
+      "scene_number": 9,
+      "safe_zone": {
+        "x": 0.06666666666666667,
+        "y": 0.78125,
+        "width": 0.8666666666666667,
+        "height": 0.21875
+      },
+      "max_chars_per_line": 18
+    },
+    {
+      "text": "কাপ",
+      "start": 51.825,
+      "end": 52.038,
+      "scene_number": 9,
+      "safe_zone": {
+        "x": 0.06666666666666667,
+        "y": 0.78125,
+        "width": 0.8666666666666667,
+        "height": 0.21875
+      },
+      "max_chars_per_line": 18
+    },
+    {
+      "text": "চা",
+      "start": 52.05,
+      "end": 52.2,
+      "scene_number": 9,
+      "safe_zone": {
+        "x": 0.06666666666666667,
+        "y": 0.78125,
+        "width": 0.8666666666666667,
+        "height": 0.21875
+      },
+      "max_chars_per_line": 18
+    },
+    {
+      "text": "দিলাম",
+      "start": 52.212,
+      "end": 52.538,
+      "scene_number": 9,
+      "safe_zone": {
+        "x": 0.06666666666666667,
+        "y": 0.78125,
+        "width": 0.8666666666666667,
+        "height": 0.21875
+      },
+      "max_chars_per_line": 18
+    },
+    {
+      "text": "আপনার",
+      "start": 53.525,
+      "end": 53.862,
+      "scene_number": 9,
+      "safe_zone": {
+        "x": 0.06666666666666667,
+        "y": 0.78125,
+        "width": 0.8666666666666667,
+        "height": 0.21875
+      },
+      "max_chars_per_line": 18
+    },
+    {
+      "text": "জীবনে",
+      "start": 53.888,
+      "end": 54.238,
+      "scene_number": 9,
+      "safe_zone": {
+        "x": 0.06666666666666667,
+        "y": 0.78125,
+        "width": 0.8666666666666667,
+        "height": 0.21875
+      },
+      "max_chars_per_line": 18
+    },
+    {
+      "text": "কে",
+      "start": 54.25,
+      "end": 54.375,
+      "scene_number": 9,
+      "safe_zone": {
+        "x": 0.06666666666666667,
+        "y": 0.78125,
+        "width": 0.8666666666666667,
+        "height": 0.21875
+      },
+      "max_chars_per_line": 18
+    },
+    {
+      "text": "থামিয়ে",
+      "start": 54.388,
+      "end": 54.725,
+      "scene_number": 9,
+      "safe_zone": {
+        "x": 0.06666666666666667,
+        "y": 0.78125,
+        "width": 0.8666666666666667,
+        "height": 0.21875
+      },
+      "max_chars_per_line": 18
+    },
+    {
+      "text": "বাঁচিয়েছে",
+      "start": 54.725,
+      "end": 55.288,
+      "scene_number": 9,
+      "safe_zone": {
+        "x": 0.06666666666666667,
+        "y": 0.78125,
+        "width": 0.8666666666666667,
+        "height": 0.21875
+      },
+      "max_chars_per_line": 18
+    },
+    {
+      "text": "কমেন্টে",
+      "start": 56.237,
+      "end": 56.662,
+      "scene_number": 9,
+      "safe_zone": {
+        "x": 0.06666666666666667,
+        "y": 0.78125,
+        "width": 0.8666666666666667,
+        "height": 0.21875
+      },
+      "max_chars_per_line": 18
+    },
+    {
+      "text": "লিখুন",
+      "start": 56.675,
+      "end": 57.05,
+      "scene_number": 9,
+      "safe_zone": {
+        "x": 0.06666666666666667,
+        "y": 0.78125,
+        "width": 0.8666666666666667,
+        "height": 0.21875
+      },
+      "max_chars_per_line": 18
+    }
+  ],
+  "source": "projects\\video-009\\03-voice\\captions.json"
+}

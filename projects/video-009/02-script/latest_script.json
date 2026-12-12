@@ -1,0 +1,99 @@
+{
+  "language": "bn",
+  "title": "যে হাত পথ আগলায়, সে-ই খাদ ঢেকে রাখে",
+  "hook": "আমি ভাবতাম আমার বড় ভাই-ই আমার সবচেয়ে বড় শত্রু।",
+  "video_type": "shorts",
+  "total_duration_sec": 54,
+  "scenes": [
+    {
+      "scene_number": 1,
+      "narration": "প্রতিটা কাজে সে আমাকে বাধা দিত। আমার প্রতিটা স্বপ্নকে ছোট করে দিত।",
+      "visual_prompt": "Vertical 9:16 cinematic 2D animation: two brothers standing far apart on a rain-soaked village path at dusk, the elder in a plain tee under an umbrella, the younger in a city shirt; cold grey-green light, visible empty space between them.",
+      "highlight_words": [
+        "বড় ভাই",
+        "শত্রু"
+      ],
+      "duration_sec": 6
+    },
+    {
+      "scene_number": 2,
+      "narration": "ঢাকার বড় চুক্তিতে সই করার আগে ভাই বারবার বলত, কাগজপত্র আরেকবার ভালো করে যাচাই করো।",
+      "visual_prompt": "Vertical 9:16 cinematic 2D animation: the younger brother at a study desk with a thick contract folder, the elder standing behind him pointing at a clause; warm desk lamp, rain streaking the window behind.",
+      "highlight_words": [
+        "কাগজপত্র",
+        "যাচাই"
+      ],
+      "duration_sec": 6
+    },
+    {
+      "scene_number": 3,
+      "narration": "আমি ভাবতাম সে হিংসা করছে। ফোন না ধরলে ভাবতাম, ইচ্ছা করেই এড়িয়ে যাচ্ছে।",
+      "visual_prompt": "Vertical 9:16 cinematic 2D animation: the younger brother on a night street holding a phone to his ear, the screen glow on his face, no answer; blurred traffic bokeh behind him.",
+      "highlight_words": [
+        "হিংসা",
+        "এড়িয়ে"
+      ],
+      "duration_sec": 5
+    },
+    {
+      "scene_number": 4,
+      "narration": "একদিন রাগের মাথায় বলেই ফেললাম, তুমি নিজের সীমা দিয়ে আমার ভবিষ্যৎ টেনে নামাচ্ছ।",
+      "visual_prompt": "Vertical 9:16 cinematic 2D animation: a dim bedroom at night, the younger brother shouting with an open hand, the elder standing still; one warm bulb, heavy shadows on the wall.",
+      "highlight_words": [
+        "সীমা",
+        "ভবিষ্যৎ"
+      ],
+      "duration_sec": 6
+    },
+    {
+      "scene_number": 5,
+      "narration": "ভাই কিছু বলল না। শুধু মাথা নিচু করে চুপচাপ বসে রইল।",
+      "visual_prompt": "Vertical 9:16 cinematic 2D animation: the elder brother sitting alone on the edge of a bed, head down, hands folded; a single lamp above him, the rest of the room in deep shadow.",
+      "highlight_words": [
+        "মাথা নিচু",
+        "চুপচাপ"
+      ],
+      "duration_sec": 4
+    },
+    {
+      "scene_number": 6,
+      "narration": "মাসখানেক পর ভাই হাসপাতালে। তার ঘর গোছাতে গিয়ে সিন্দুকের নিচে একটা ফাইল পেলাম।",
+      "visual_prompt": "Vertical 9:16 cinematic 2D animation: a pale hospital corridor, the younger brother crouching beside an old wooden chest with a broken padlock, a thick file in his hand; cool teal light, warm glow from a nearby room.",
+      "highlight_words": [
+        "সিন্দুকের",
+        "ফাইল"
+      ],
+      "duration_sec": 7
+    },
+    {
+      "scene_number": 7,
+      "narration": "চুক্তিতে লেখা ছিল, সই করলেই দায় আমার, লাভ তাদের। ভাই নিজের সঞ্চয় দিয়ে সেই দায় মিটিয়ে দিয়েছিল।",
+      "visual_prompt": "Vertical 9:16 cinematic 2D animation: close-up of the contract pages in shaking hands, a red seal on the last page, a bank slip clipped behind; warm lamp light from below.",
+      "highlight_words": [
+        "দায় আমার",
+        "সঞ্চয়"
+      ],
+      "duration_sec": 9
+    },
+    {
+      "scene_number": 8,
+      "narration": "তখনই বুঝলাম, যে হাত পথ আগলায়, সে-ই আসলে খাদ ঢেকে রাখে।",
+      "visual_prompt": "Vertical 9:16 cinematic 2D animation: the younger brother alone in the hospital corridor pressing the file to his chest, the crowd blurred into bokeh around him, one cold overhead light.",
+      "highlight_words": [
+        "পথ আগলায়",
+        "খাদ ঢেকে"
+      ],
+      "duration_sec": 5
+    },
+    {
+      "scene_number": 9,
+      "narration": "পরদিন ভাইয়ের হাতে এক কাপ চা দিলাম। আপনার জীবনে কে থামিয়ে বাঁচিয়েছে? কমেন্টে লিখুন।",
+      "visual_prompt": "Vertical 9:16 cinematic 2D animation: dawn at a pond-side tea stall, two glasses of tea steaming on a wooden bench, the two brothers sitting close together, warm golden light through the trees.",
+      "highlight_words": [
+        "এক কাপ চা",
+        "কমেন্টে"
+      ],
+      "duration_sec": 6
+    }
+  ]
+}

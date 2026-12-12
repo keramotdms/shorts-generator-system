@@ -1,0 +1,62 @@
+{
+  "project": "video-009",
+  "context": {
+    "niche": "Personal finance / side hustles",
+    "language": "bn",
+    "audience_location": "Bangladesh / Bangla-speaking",
+    "video": {
+      "length_sec": [
+        30,
+        130
+      ],
+      "aspect_ratio": "9:16",
+      "resolution": "1080x1920",
+      "long": {
+        "min_length_sec": 300,
+        "aspect_ratio": "16:9",
+        "resolution": "1920x1080"
+      }
+    }
+  },
+  "script": {
+    "language": "bn",
+    "title": "যে হাত পথ আগলায়, সে-ই খাদ ঢেকে রাখে",
+    "hook": "আমি ভাবতাম আমার বড় ভাই-ই আমার সবচেয়ে বড় শত্রু।",
+    "video_type": "shorts",
+    "total_duration_sec": 54,
+    "scene_count": 9
+  },
+  "voiceover": "projects/video-009/03-voice/voiceover.mp3",
+  "characters": {
+    "cast": "projects/video-009/04-character/cast.json",
+    "ids": [
+      "brother",
+      "father",
+      "narrator"
+    ]
+  },
+  "scene_plan": "projects/video-009/05-scene/scene-plan.json",
+  "scene_images": [
+    "assets/scenes/scenery/village-rain.svg",
+    "assets/scenes/scenery/study-desk.svg",
+    "assets/scenes/scenery/street-night.svg",
+    "assets/scenes/scenery/bedroom-night.svg",
+    "assets/scenes/scenery/bedroom-night.svg",
+    "assets/scenes/scenery/hospital-corridor.svg",
+    "assets/scenes/scenery/study-desk.svg",
+    "assets/scenes/scenery/hospital-corridor.svg",
+    "assets/scenes/scenery/tea-stall-dawn.svg"
+  ],
+  "scenes": [
+    "scene_001.mp4",
+    "scene_002.mp4",
+    "scene_003.mp4",
+    "scene_004.mp4",
+    "scene_005.mp4",
+    "scene_006.mp4",
+    "scene_007.mp4",
+    "scene_008.mp4",
+    "scene_009.mp4"
+  ],
+  "status": "PASS"
+}

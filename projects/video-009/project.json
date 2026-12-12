@@ -1,0 +1,18 @@
+{
+  "project": "video-009",
+  "name": "যে হাত পথ আগলায় — Shorts কাট",
+  "status": "in-production",
+  "niche": "Personal finance / side hustles",
+  "language": "bn",
+  "audience_location": "Bangladesh / Bangla-speaking",
+  "style_profile": "explainer-limited",
+  "cast": ["ref-young", "ref-brother", "ref-father"],
+  "voice_source": "tts",
+  "video": {
+    "length_sec": [30, 130],
+    "aspect_ratio": "9:16",
+    "resolution": "1080x1920"
+  },
+  "pipeline_state": "pipeline-state.json",
+  "note": "Vertical Short of the video-008 long-form story, cut to one hook, one mistake, one reveal and one cup of tea. Cast ids come from 04-character/cast.json: narrator is the younger brother, brother is the elder, father is their father."
+}

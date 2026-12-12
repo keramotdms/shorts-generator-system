@@ -1,0 +1,139 @@
+{
+  "version": 1,
+  "project": "video-009",
+  "characters": {
+    "narrator": {
+      "name": "রাফি",
+      "role": "ছোট ভাই / বর্ণনাকারী",
+      "head": "ref-young",
+      "look": {
+        "age": "২৭ বছর",
+        "garment": "shirt",
+        "sex": "m",
+        "hair_style": "side-part",
+        "pants": "#3B4757",
+        "shoes": "formal",
+        "watch": true,
+        "necklace": false,
+        "tilak": "",
+        "gold": "",
+        "beard": "",
+        "mustache": ""
+      },
+      "outfits": {
+        "village": {
+          "garment": "shirt",
+          "cloth": "#7FA3C4",
+          "cloth_light": "#A8C4DC",
+          "cloth_shadow": "#5C7C99",
+          "pants": "#3B4757",
+          "shoes": "sneaker",
+          "watch": false
+        },
+        "dhaka": {
+          "garment": "shirt",
+          "cloth": "#F2F0E9",
+          "cloth_light": "#FFFFFF",
+          "cloth_shadow": "#CFC9BC",
+          "pants": "#2E3A4E",
+          "shoes": "formal",
+          "watch": true,
+          "tie": "#26324A"
+        },
+        "eid": {
+          "garment": "panjabi",
+          "cloth": "#E8D9B0",
+          "cloth_light": "#F6EBCB",
+          "cloth_shadow": "#C7B58C",
+          "pants": "#F2EDE0",
+          "shoes": "sandal",
+          "watch": true
+        }
+      }
+    },
+    "brother": {
+      "name": "বড় ভাই",
+      "role": "বড় ভাই",
+      "head": "ref-brother",
+      "look": {
+        "age": "৩৩ বছর",
+        "garment": "tee",
+        "sex": "m",
+        "hair_style": "crop",
+        "mustache": "#241D19",
+        "beard": "",
+        "pants": "#2F3A4A",
+        "shoes": "sneaker",
+        "watch": true,
+        "necklace": false,
+        "tilak": "",
+        "gold": ""
+      },
+      "outfits": {
+        "village": {
+          "garment": "tee",
+          "cloth": "#5F8D6B",
+          "cloth_light": "#82AC8C",
+          "cloth_shadow": "#436B4E",
+          "pants": "#2F3A4A",
+          "shoes": "sneaker",
+          "watch": true
+        },
+        "press": {
+          "garment": "shirt",
+          "sleeve": "short",
+          "cloth": "#4E6A7A",
+          "cloth_light": "#7392A3",
+          "cloth_shadow": "#35505E",
+          "pants": "#3A4453",
+          "shoes": "formal",
+          "watch": true
+        },
+        "hospital": {
+          "garment": "kurti",
+          "sleeve": "short",
+          "cloth": "#DDE8E4",
+          "cloth_light": "#F4F9F6",
+          "cloth_shadow": "#B9CBC5",
+          "pants": "#DDE8E4",
+          "shoes": "sandal",
+          "watch": false
+        }
+      }
+    },
+    "father": {
+      "name": "বাবা",
+      "role": "বাবা",
+      "head": "ref-father",
+      "look": {
+        "age": "৬০ বছর",
+        "garment": "panjabi",
+        "sex": "m",
+        "hair": "#6E6259",
+        "hair_dark": "#4A403A",
+        "hair_light": "#C9C2B8",
+        "brow": "#4A403A",
+        "mustache": "#8A8078",
+        "beard": "",
+        "glasses": "#4A403A",
+        "pants": "#F2EDE0",
+        "shoes": "sandal",
+        "watch": true,
+        "necklace": false,
+        "tilak": "",
+        "gold": ""
+      },
+      "outfits": {
+        "retired": {
+          "garment": "panjabi",
+          "cloth": "#F7F4EC",
+          "cloth_light": "#FFFFFF",
+          "cloth_shadow": "#D8D2C4",
+          "pants": "#F2EDE0",
+          "shoes": "sandal",
+          "watch": false
+        }
+      }
+    }
+  }
+}

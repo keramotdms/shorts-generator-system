@@ -1189,7 +1189,7 @@
       }
     },
     "thumbnail-designer": {
-      "input": "projects/<project>/08-final-test/final-video.mp4 + projects/<project>/02-script/latest_script.json",
+      "input": "projects/<project>/08-final-test/final-video.mp4 + projects/<project>/02-script/latest_script.json + projects/<project>/07-edit/thumbnail.json",
       "output": "projects/<project>/07-edit/thumbnail-designer.json",
       "upstream": "final video",
       "downstream": "description-maker",
@@ -1201,6 +1201,7 @@
       "requires": "ffmpeg",
       "schema": "media-effect",
       "format": {
+        "projects/<project>/07-edit/thumbnail.png": "png_frame",
         "projects/<project>/07-edit/thumbnail-designer.json": "json_utf8"
       }
     },

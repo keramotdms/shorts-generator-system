@@ -103,6 +103,7 @@ projects/*/05-scene/stills/*.svg
 projects/*/07-edit/captions.ass
 projects/*/07-edit/safe-zone-preview.png
 projects/*/07-edit/*-inputs.txt
+projects/*/07-edit/thumbnail.svg
 
 # ===== Regenerable character studio art (self-tests rebuild it) =====
 assets/characters/*/layered.svg

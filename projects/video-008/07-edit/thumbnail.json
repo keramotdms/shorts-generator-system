@@ -1,0 +1,31 @@
+{
+  "version": 1,
+  "project": "video-008",
+  "canvas": [1280, 720],
+  "kicker": "সত্যি গল্প",
+  "lines": ["ভাই বাধা দিত", "সিন্দুকে ছিল সত্য"],
+  "accent_line": 1,
+  "cast": {
+    "id": "narrator",
+    "outfit": "dhaka",
+    "expression": "surprised",
+    "prop": "file",
+    "arm": [[760, 800], [640, 700]],
+    "scale": 1.35,
+    "head_center": [985, 300]
+  },
+  "palette": {
+    "deep": "#0B1A21",
+    "wall": "#17303A",
+    "wall_light": "#22454F",
+    "floor": "#0A151A",
+    "lamp": "#F2C14E",
+    "accent": "#F7C24B",
+    "text": "#FFFFFF",
+    "danger": "#C0392B",
+    "wood": "#8A5F3B",
+    "wood_dark": "#5E3E25",
+    "paper": "#E8DCC0"
+  },
+  "summary": "Narrator holding the contract file in a night hospital corridor, the open wooden chest glowing at the bottom left, two-line Bangla headline top left."
+}

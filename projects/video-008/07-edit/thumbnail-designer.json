@@ -1,0 +1,24 @@
+{
+  "status": "PASS",
+  "skill": "thumbnail-designer",
+  "project": "video-008",
+  "generated_at": "2026-12-12T01:43:40Z",
+  "video": "projects\\video-008\\07-edit\\thumbnail.png",
+  "duration_sec": 1.0,
+  "width": 1280,
+  "height": 720,
+  "has_audio": false,
+  "parameters": {
+    "source": "projects\\video-008\\07-edit\\thumbnail.json",
+    "lines": [
+      "ভাই বাধা দিত",
+      "সিন্দুকে ছিল সত্য"
+    ],
+    "font_size": 92,
+    "text_ink_px": 656,
+    "text_safe_limit_px": 768,
+    "cast": "narrator",
+    "sha256": "a54bf5818977f933"
+  },
+  "summary": "Narrator holding the contract file in a night hospital corridor, the open wooden chest glowing at the bottom left, two-line Bangla headline top left."
+}

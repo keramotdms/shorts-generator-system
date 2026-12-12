@@ -19,10 +19,15 @@ Use after the final edit and before description-maker, when the video needs a st
 
 # Purpose
 
-Grab one representative frame from the finished Short and stamp the uppercase project title on it as a single PNG thumbnail.
+Give the finished video a still image that matches its title, in one of two ways:
+
+1. **Designed thumbnail (preferred for long-form).** `scripts/thumbnail_builder.py` draws a 1280x720 frame from the same cast and palette as the video: one face, one prop, two lines of Bangla. It is deterministic and does not depend on which video frame was lucky.
+2. **Frame grab.** When no `thumbnail.json` exists, take one representative frame from the finished video and stamp the title on it as a single PNG.
 
 # Input
 
+- `projects/<project>/07-edit/thumbnail.json` (designed path: canvas, kicker, two headline lines, cast, palette)
+- `projects/<project>/04-character/cast.json` (designed path: cast looks and outfits)
 - `projects/<project>/08-final-test/final-video.mp4`
 - `projects/<project>/02-script/latest_script.json`
 - Context is read through project-memory from `config/channel.json` and `config/style-bible.json`; nothing niche/language/style is hardcoded.
@@ -33,6 +38,9 @@ Grab one representative frame from the finished Short and stamp the uppercase pr
 - `projects/<project>/07-edit/thumbnail-designer.json`
 
 - Format `json_utf8`: `projects/<project>/07-edit/thumbnail-designer.json`
+- Format `png_frame` (variant `thumbnail-16x9`): `projects/<project>/07-edit/thumbnail.png`
+
+The designed path always writes 1280x720 and refuses to finish if the headline ink reaches past 60% of the width, so text can never land on the face.
 
 # Thumbnail parameters
 
@@ -79,6 +87,17 @@ Schema: `config/schemas/media-effect.json`
 
 # Steps
 
+**Designed path**
+
+1. Read `07-edit/thumbnail.json` and register the project cast.
+2. Draw the plate, the open-chest prop, the cast bust and the headline in one SVG at 1280x720, with the Bangla face embedded as base64 so Edge never falls back to a Latin font.
+3. Rasterize with Edge, confirm the PNG header reports 1280x720.
+4. Render the headline layer alone on transparency and measure its rightmost ink pixel; stop if it passes 60% of the width.
+5. Write `07-edit/thumbnail-designer.json`, validate it against `config/schemas/media-effect.json` and check the PNG with `scripts/format_validator.py ... png_frame`.
+6. Run `python scripts/thumbnail_builder.py --project <project>`.
+
+**Frame-grab path**
+
 1. Read the title from the PROJECT value and the font from project-memory.
 2. Require ffmpeg and print BLOCKED with the FFMPEG_PATH hint when absent.
 3. Compute a safe frame index from the probed duration and fps.
@@ -88,6 +107,8 @@ Schema: `config/schemas/media-effect.json`
 
 # How to test
 
+- `python scripts/thumbnail_builder.py --project video-008` writes the designed PNG and report; open `projects/video-008/07-edit/thumbnail.png` and confirm the face is unclipped and the headline clear of it.
+- `python scripts/format_validator.py projects/video-008/07-edit/thumbnail.png png_frame` should print PASS (variant `thumbnail-16x9`).
 - `python scripts/skill_tools.py thumbnail-designer --self-test` extracts a titled PNG from generated media and checks it with ffprobe.
 - Run `python tests/test_no_template.py` and confirm this skill is not listed.
 - The filled example above is validated against `config/schemas/media-effect.json` by `tests/test_no_template.py`.

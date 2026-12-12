@@ -142,6 +142,11 @@
           "id": "long-16x9",
           "when": {"width": 1920, "height": 1080},
           "checks": {}
+        },
+        {
+          "id": "thumbnail-16x9",
+          "when": {"width": 1280, "height": 720},
+          "checks": {}
         }
       ]
     },

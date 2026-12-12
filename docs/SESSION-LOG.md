@@ -4,6 +4,24 @@ One entry per work session. Newest entry goes at the top.
 
 Backfilled from `git log` on 2026-11-24 using these known facts: **Home = toolchain setup (`fb84b29`)**, **Office = everything else**. No commit needed `PC: Unknown`.
 
+## 2026-12-12 | PC: Office | commit: 7330c81
+
+### What was done
+
+- Rebuilt `video-008`'s picture against the recorded narration: four characters with ten looks, two-character staging in 44/48 scenes, 48 re-rendered 1920x1080 clips, rough cut with voice, burned Bangla captions, final export and handover. Timing never moved: same 125 cues, 423.1 s.
+- New hospital cabin (occupied bed, IV, window light), chest and contract inserts, and 24-frame actor loops (12 fps) for walk, umbrella, file, cup, reach and watch; the scene plan was rewritten beat by beat to the spoken lines.
+- Fixed a caption bug: per-word `\fad` made every word boundary dip to transparent (hollow glyphs at 400.0 s, blank at 200.0 s). Fades now apply only at phrase edges, `fade_frames[1]` drives the fade-out, and `tests/test_caption_layout.py` pins it (14 rules).
+- Final: 423.1 s, 1920x1080, 30 fps, H.264/AAC, 29,391,700 bytes; safe-zone 1,061 captions / 0 violations; health check 128 PASS / 0 FAIL; handover READY.
+
+### What is pending
+
+- Watch the final file once end to end, then upload it; description and thumbnail are ready.
+- A separate vertical cut of the same story already exists as `video-009`.
+
+### Next step
+
+- Upload `projects/video-008/08-final-test/final-video.mp4` with `09-description/description.md`, then record the publish date here.
+
 ## 2026-12-11 | PC: Office | commit: 62e79ac
 
 ### What was done

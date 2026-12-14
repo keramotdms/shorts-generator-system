@@ -12,11 +12,6 @@ import sys
 from pathlib import Path
 from typing import Any
 
-try:
-    import edge_tts
-except ImportError:
-    sys.exit("edge-tts is not installed. Install it with: pip install edge-tts")
-
 ROOT = Path(__file__).resolve().parent.parent
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
@@ -77,13 +72,15 @@ def build_segments(data: dict[str, Any]) -> list[dict[str, Any]]:
         if not narration:
             continue
         scene_number = int(scene.get("scene_number", index))
-        segments.append(
-            {
-                "scene_number": scene_number,
-                "label": f"scene_{scene_number}",
-                "text": narration,
-            }
-        )
+        segment = {
+            "scene_number": scene_number,
+            "label": f"scene_{scene_number}",
+            "text": narration,
+        }
+        emotion = str(scene.get("emotion", "") or "").strip().lower()
+        if emotion:
+            segment["emotion"] = emotion
+        segments.append(segment)
 
     if not segments:
         sys.exit("No narration text found in the script.")
@@ -128,6 +125,15 @@ async def synthesize(
     audio_path: Path,
 ) -> list[dict[str, Any]]:
     """Stream audio to disk and collect WordBoundary caption events."""
+    # Imported here, not at module level: the clone backend imports this module
+    # from an interpreter that has no edge-tts (and must not need one).
+    try:
+        import edge_tts
+    except ImportError as exc:
+        raise SystemExit(
+            "edge-tts is not installed. Install it with: pip install edge-tts"
+        ) from exc
+
     try:
         communicate = edge_tts.Communicate(text, voice, boundary="WordBoundary")
     except TypeError:

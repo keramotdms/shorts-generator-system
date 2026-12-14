@@ -27,7 +27,12 @@
             "maxItems": 2,
             "items": {"type": "string", "minLength": 1}
           },
-          "duration_sec": {"type": "number", "minimum": 1, "maximum": 30}
+          "duration_sec": {"type": "number", "minimum": 1, "maximum": 30},
+          "emotion": {
+            "type": "string",
+            "minLength": 1,
+            "description": "How this scene must be delivered. Must name a reference in config/voice-catalog.json -> clone.references (neutral, angry, grief, tender). Omit it and narrator-voice falls back to the role preset."
+          }
         }
       }
     }

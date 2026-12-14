@@ -13,7 +13,8 @@
         "বড় ভাই",
         "শত্রু"
       ],
-      "duration_sec": 6
+      "duration_sec": 6,
+      "emotion": "tense"
     },
     {
       "scene_number": 2,
@@ -23,7 +24,8 @@
         "কাগজপত্র",
         "যাচাই"
       ],
-      "duration_sec": 6
+      "duration_sec": 6,
+      "emotion": "neutral"
     },
     {
       "scene_number": 3,
@@ -33,7 +35,8 @@
         "হিংসা",
         "এড়িয়ে"
       ],
-      "duration_sec": 5
+      "duration_sec": 5,
+      "emotion": "tense"
     },
     {
       "scene_number": 4,
@@ -43,7 +46,8 @@
         "সীমা",
         "ভবিষ্যৎ"
       ],
-      "duration_sec": 6
+      "duration_sec": 6,
+      "emotion": "angry"
     },
     {
       "scene_number": 5,
@@ -53,7 +57,8 @@
         "মাথা নিচু",
         "চুপচাপ"
       ],
-      "duration_sec": 4
+      "duration_sec": 4,
+      "emotion": "grief"
     },
     {
       "scene_number": 6,
@@ -63,7 +68,8 @@
         "সিন্দুকের",
         "ফাইল"
       ],
-      "duration_sec": 7
+      "duration_sec": 7,
+      "emotion": "grief"
     },
     {
       "scene_number": 7,
@@ -73,7 +79,8 @@
         "দায় আমার",
         "সঞ্চয়"
       ],
-      "duration_sec": 9
+      "duration_sec": 9,
+      "emotion": "grief"
     },
     {
       "scene_number": 8,
@@ -83,7 +90,8 @@
         "পথ আগলায়",
         "খাদ ঢেকে"
       ],
-      "duration_sec": 5
+      "duration_sec": 5,
+      "emotion": "tender"
     },
     {
       "scene_number": 9,
@@ -93,7 +101,8 @@
         "এক কাপ চা",
         "কমেন্টে"
       ],
-      "duration_sec": 6
+      "duration_sec": 6,
+      "emotion": "tender"
     }
   ]
 }

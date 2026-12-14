@@ -102,7 +102,9 @@
   },
   "voice": {
     "language": "bn",
-    "default_gender": "male"
+    "default_gender": "male",
+    "backend": "clone",
+    "backend_note": "clone = IndicF5 renders the creator's own voice from the references in config/voice-catalog.json -> clone (needs .venv-indicf5). edge-tts = the catalogue's neural voice ids."
   },
   "channel": {
     "niche": "Personal finance / side hustles",

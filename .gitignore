@@ -64,6 +64,10 @@ research/trend-inputs/*
 !research/trend-cache/.gitkeep
 !research/trend-inputs/.gitkeep
 
+# ===== Voice listening tests (local only, not pipeline output) =====
+projects/*/03-voice/tts-samples/
+projects/*/03-voice/clone-trial/
+
 # ===== Generated / temporary files =====
 cache/
 .tmp/
@@ -79,6 +83,8 @@ __pycache__/
 *.py[cod]
 *.egg-info/
 .venv/
+.venv-indicf5/
+.venv-align/
 venv/
 env/
 .pytest_cache/
@@ -109,3 +115,6 @@ projects/*/07-edit/thumbnail.svg
 assets/characters/*/layered.svg
 assets/characters/*/preview.png
 assets/characters/*/qa-sheet.png
+
+# ===== Temporary listening pages for voice references =====
+assets/voice/_listen/

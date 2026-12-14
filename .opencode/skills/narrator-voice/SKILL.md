@@ -17,13 +17,19 @@ Use after the script is locked and `voiceover-organizer` has fixed the reading o
 
 # Purpose
 
-Turn `projects/<project>/02-script/latest_script.json`, `config/style-bible.json` and `config/voice-catalog.json` into this project's narrator take: one voice for the whole Short, one delivery preset per spoken segment, the joined `voiceover.mp3`, the word timings in `captions.json` and a plan that tells `voiceover-tester` what the take was supposed to be. Nothing is hardcoded — the language and the gender come from the style bible's `voice` block, the voice id and every rate/pitch/volume come from `config/voice-catalog.json`, and `scripts/narrator_voice.py` holds no voice id, rate or pitch string of its own (the self-test greps the file for them). The hook segment is read with `roles.first`, the last segment with `roles.last`, every other segment with `roles.default`.
+Turn `projects/<project>/02-script/latest_script.json`, `config/style-bible.json` and `config/voice-catalog.json` into this project's narrator take: one voice for the whole Short, one delivery per spoken segment, the joined `voiceover.mp3`, the word timings in `captions.json` and a plan that tells `voiceover-tester` what the take was supposed to be. Nothing is hardcoded — the language and the gender come from the style bible's `voice` block, the voice id and every rate/pitch/volume come from `config/voice-catalog.json`, and `scripts/narrator_voice.py` holds no voice id, rate, pitch, model id or reference path of its own (the self-test greps the file for them). The hook segment is read with `roles.first`, the last segment with `roles.last`, every other segment with `roles.default`.
+
+Two backends render the take, chosen by `config/style-bible.json` -> `voice.backend`:
+
+- `edge-tts` (default): the catalogue's neural voice ids, one preset per segment.
+- `clone`: IndicF5 renders **the creator's own voice** from the reference clips in `config/voice-catalog.json` -> `clone.references`. Each reference is a whole slice of the creator's own recording and carries the exact transcript of that slice. Because IndicF5 copies the delivery of its reference, a scene's `emotion` field selects the reference and therefore the performance: measured medians run 125 Hz (`grief`) to 156 Hz (`neutral`), but the audible difference is the delivery, not one pitch number. A scene without an `emotion` falls back to `clone.preset_references`. Clone mode needs the isolated `.venv-indicf5` interpreter (see `docs/voice-clone.md`); the main interpreter stays free of torch.
 
 # Input
 
 - `projects/<project>/02-script/latest_script.json`
-- `config/style-bible.json`
-- `config/voice-catalog.json`
+- `config/style-bible.json` (including `voice.backend`)
+- `config/voice-catalog.json` (edge voice ids + presets, and `clone.references`)
+- For the clone backend: the source recording and sentence map the references were cut from (`projects/video-008/03-voice/voice-1.wav`, `.tmp/indicf5/sentence-map.json`), plus the script the reference texts are checked against. The clips themselves are generated, not committed: `*.wav` is ignored, so `scripts/build_voice_references.py` rebuilds them on demand and writes their text into the catalogue in the same step.
 - Context is read through project-memory from `config/channel.json` and `config/style-bible.json`; nothing niche/language/style is hardcoded.
 - `PROJECT` environment variable (defaults to `_template`).
 
@@ -83,19 +89,31 @@ Turn `projects/<project>/02-script/latest_script.json`, `config/style-bible.json
 7. Build `captions.json` (language, gender, voice, shifted words, scene boundaries) and `narrator-voice.json` (items, constraints, narrator, segments, audio with wpm and band) and validate both **in memory** against `captions`/`plan` before writing either file, so a failure leaves no half-written output. The plan status is `WARN` when the take falls outside the catalogue's `wpm` band for its language.
 8. Report `PASS narrator-voice: <voice> (<gender>, <language>) read N segments in X.Xs (…wpm, plan status …)` plus `OUTPUT` lines for the two JSON files.
 
+**When `voice.backend` is `clone`, steps 5-7 become**
+
+5. Read `clone` and resolve every scene's reference from `emotion`, else `preset_references`. References are **whole clips** in `assets/voice/<name>.wav`, cut once by `scripts/build_voice_references.py` from the creator's own recording, and each carries the exact text of its slice in the catalogue. That text is matched to the script through the sentence map; the cutter refuses a pick below 0.7 match, a clip over 12 s, or a clip whose declared text differs. Never cut a reference from `03-voice/captions.json`: its timings were measured to describe a different take. Only the clips a scene uses are required: a missing one stops the run naming it, while an unused missing name (today `cta`) is `INFO`.
+6. Load IndicF5 once (`clone.model`). The ungated mirror saved a `torch.compile`d checkpoint, so every transformer tensor is prefixed `ema_model._orig_mod.` and the repo's own loader silently loads **nothing** (the audio is noise). `scripts/clone_voice.py` strips the prefix, loads with `strict=False`, and fails unless missing and unexpected are both empty and one probe tensor matches exactly. `torch.compile` is patched to identity because Windows CPU builds ship no Triton.
+7. Render one wav per segment with `seed = clone.seed_base + index`, at the reference chosen by `emotion` (or `preset_references`), then stitch with `clone.gap_sec` of silence. The joined take is then fitted to the script's `total_duration_sec` with one `atempo` pass (pitch preserved, e.g. 52.85 s -> 54.00 s), and **every timing is scaled by the measured result**, so voiceover and video share one length. Encode to `44100Hz` mono mp3. Never generate the whole text in one call: one file per scene is what makes the timings exact.
+8. Build word timings with `clause_captions`: split the scene at `।`, `!`, `?`, `;`, `,`, `:` and `—`, apportion the measured **speech span** of that scene (not the file, which includes silence) by character length, then do the same inside each clause. Error stays inside one clause and cannot accumulate. The recogniser (faster-whisper in `.venv-align`) exists only to prove what a reference clip says, and is **not** in the caption path.
+
 **Acceptance criteria (numeric)**
 - Exactly 3 output files: 1 plan JSON, 1 MP3, 1 captions JSON — all under `projects/<project>/03-voice/`.
 - One voice id for the whole take, and that id appears nowhere in `scripts/narrator_voice.py`.
 - A hook segment and a last segment receive different presets from a middle segment; a one-segment script receives `roles.default`.
 - Word timings are monotonically non-decreasing and the last word ends no later than the take duration + 0.5s.
+- Clone backend: the take's measured duration equals the script's `total_duration_sec` within 0.1s (one atempo fit, pitch preserved), so the voiceover and the video are the same length by construction; every scaled caption still lies inside its scaled scene span.
+- Clone backend: every word of every scene appears exactly once in `captions`; each scene's first caption starts at or after that scene's measured speech start and its last caption ends at or before the measured speech end; no caption's `scene_number` can be reached by a global shift of another scene.
 - The MP3 matches `mp3_voice` (mp3 container, 44100Hz, ≤2 channels, ≤120s).
 - The plan passes `config/schemas/plan.json` and the captions payload passes `config/schemas/captions.json`.
 - Rendering twice in a row yields the same voice, presets, segment order and timings (only `generated_at` differs).
 
 # How to test
 
-- `python scripts/skill_tools.py narrator-voice --self-test` → expected `PASS narrator-voice: config/voice-catalog.json loaded ...`, then the no-hardcoded-voice, resolution, delivery, schema and real-render PASS lines, ending with `PASS narrator-voice: narrator-voice self-test complete`. Without network the render line is `BLOCKED narrator-voice: ...` and the offline checks still pass.
+- `python scripts/skill_tools.py narrator-voice --self-test` → expected `PASS narrator-voice: config/voice-catalog.json loaded ...`, then the no-hardcoded-voice, resolution, delivery, schema and real-render PASS lines, ending with `PASS narrator-voice: narrator-voice self-test complete`. Without network the edge-tts render line is `BLOCKED narrator-voice: ...` and the offline checks still pass. Under `.venv-indicf5` the demo renders through the clone instead (about two minutes), so clone mode never needs edge-tts.
+- `python scripts/build_voice_references.py --list` → one line per usable sentence (time, duration, match, edge silence); `PASS ... wrote <name>.wav` when a `--pick` is cut.
 - `PROJECT=<project> python scripts/skill_tools.py narrator-voice` → expected `PASS narrator-voice: bn-BD-... (male, bn) read N segments in X.Xs` and `OUTPUT projects/<project>/03-voice/captions.json` + `OUTPUT projects/<project>/03-voice/narrator-voice.json`.
+- Clone backend, ~25 minutes for a 60s Short on CPU: `PROJECT=<project> .venv-indicf5\Scripts\python.exe scripts/skill_tools.py narrator-voice run` → one `SCENE narrator-voice: n/N <emotion> <sec>s in <sec>s` line per scene. Budget roughly 30x real time: 58s of speech ≈ 25-30 min, a 7-minute video ≈ 3 hours.
+- Clone backend, wrong interpreter: running the same command with the main Python must print `FAIL narrator-voice: missing torch, ...` and name `.venv-indicf5` — an honest failure, not a crash. Nothing is written.
 - `python scripts/format_validator.py projects/<project>/03-voice/voiceover.mp3 mp3_voice` → expected `PASS`.
 - **Listen to the take.** Play `projects/<project>/03-voice/voiceover.mp3`: the Bangla must be clear, the hook slightly quicker and the last line slower; a wrong numeral or a gender that does not match `voice.default_gender` is a FAIL, not a preference. Metrics are proxies — your ear decides.
 - `python scripts/schema_validator.py plan projects/<project>/03-voice/narrator-voice.json` → expected no errors.
@@ -107,4 +125,4 @@ script-writer and project-memory -> voiceover-tester, audio-mixer (and `voiceove
 
 # Failure handling
 
-If a required input is missing or invalid, stop without writing a partial output, log the reason to `projects/<project>/08-final-test/error-log.jsonl` via error-log-keeper, and report the exact missing path. If `config/voice-catalog.json` has no voice for the style bible's language and gender, report both values and ask project-memory to extend the catalogue — never pick a voice id in code. If edge-tts is missing, report `BLOCKED: edge-tts` with the install line `python -m pip install edge-tts` (`pip.exe` is blocked by Application Control here; never change Windows application-control settings). If the network drops mid-take, delete the partial `voiceover.mp3` and re-run — never keep a take that only half rendered. If ffmpeg is unavailable, report `BLOCKED: ffmpeg` with the `FFMPEG_PATH` hint.
+If a required input is missing or invalid, stop without writing a partial output, log the reason to `projects/<project>/08-final-test/error-log.jsonl` via error-log-keeper, and report the exact missing path. If `config/voice-catalog.json` has no voice for the style bible's language and gender, report both values and ask project-memory to extend the catalogue — never pick a voice id in code. If edge-tts is missing, report `BLOCKED: edge-tts` with the install line `python -m pip install edge-tts` (`pip.exe` is blocked by Application Control here; never change Windows application-control settings). With `voice.backend=clone`, a missing torch stack is `BLOCKED: clone stack` naming `.venv-indicf5` — never install into the main interpreter and never change Application Control to make a blocked DLL load. If a scene asks for a reference clip that is not on disk, stop and name both the clip and the scene: the clone engine must never run without the creator's voice, and an unused missing clip (today `cta`) stays `INFO`. Never invent or paraphrase a missing line, especially a CTA. If the network drops mid-take, delete the partial `voiceover.mp3` and re-run — never keep a take that only half rendered. If ffmpeg is unavailable, report `BLOCKED: ffmpeg` with the `FFMPEG_PATH` hint.

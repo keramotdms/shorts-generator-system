@@ -13,17 +13,20 @@ Backfilled from `git log` on 2026-11-24 using these known facts: **Home = toolch
 - Re-timed the scene plan to the fitted take (53.969 s, nine continuous scenes), rendered 9 scene clips (1,615 frames), assembled the rough cut, burned 48 caption phrases and exported 53.914 s / 1,080x1,920 / 4,412,232 bytes; safe-zone, bug-finder and handover are PASS / READY.
 - Rewrote `09-description/description.md` from the script (the old file was mojibake): 59-char title with the niche keyword and the hook promise, hook as line 1, four niche hashtags.
 - Logged the new lessons: check media length per stream, read Bangla text back after writing, give self-tests their own work folder.
+- The creator asked for the video and audio to be longer than 7 minutes; confirmed the story already has a finished **7:03 / 423.1 s 16:9** version (`video-008`) with the creator's own recorded voice, and the creator chose to use that one. `video-009` remains the 9:16 Short of the same story.
 
 ### What is pending
 
-- Watch `projects/video-009/08-final-test/final-video.mp4` once end to end, then upload it with `09-description/description.md`.
+- Watch + upload the **long video**: `projects/video-008/08-final-test/final-video.mp4` (7:03 / 423.1 s, 16:9). The creator confirmed this is the >7-minute deliverable; `video-009` stays as its 9:16 Short cut.
+- `video-009`'s 53.9 s Short is ready too, but is not the 7+ minute video.
+- `video-008`'s upload copy is 71 characters and 10 hashtags, above the description-maker limits (60 / 3-5); offer to tighten it before upload.
 - `cta` still has no reference clip; scene 9 uses `tender` until a 6-8 s direct-address line is recorded.
 - The clone reads at 142 wpm, above the catalogue's 110-130 band (plan WARN, kept as measured).
 - The channel name is still `TO BE DECIDED`, so there is no watermark.
 
 ### Next step
 
-- Watch the exported file, upload it, and record the publish date here.
+- Upload `video-008`'s 7:03 file with its description, then record the publish date here.
 
 ## 2026-12-12 | PC: Office | commit: 7330c81
 

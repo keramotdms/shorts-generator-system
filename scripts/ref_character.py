@@ -22,7 +22,7 @@ Characters:
     ref-elder-woman  grey low bun, off-white saree, glasses, bindi, wrinkles
     ref-father  short crop, moustache, khaki shirt
     ref-mother  black low bun, terracotta saree, bindi, necklace, wrinkles
-    ref-brother young crop, green t-shirt
+    ref-brother 30-year-old crop, moustache, green shirt
     ref-sister  centre part with a ponytail, purple kurti and yellow dupatta
     ref-boss    slick combed-back hair, navy suit, red tie, glasses
     ref-friend  short crop, orange t-shirt
@@ -107,9 +107,9 @@ CHARACTERS: dict[str, dict[str, object]] = {
         "skin": "#C8915F", "skin_light": "#E5B689", "skin_shadow": "#9D6A3C",
         "hair": "#231E1B", "hair_dark": "#141110", "hair_light": "#4A423C",
         "brow": "#241F1C", "lip": "",
-        "cloth": "#5F8D6B", "cloth_light": "#82AC8C", "cloth_shadow": "#436B4E",
+        "cloth": "#3F6E5A", "cloth_light": "#5C8C76", "cloth_shadow": "#2C5243",
         "glasses": "", "gold": "", "beard": "", "beard_dark": "",
-        "hair_style": "crop", "garment": "tee",
+        "hair_style": "crop", "garment": "shirt", "mustache": "#241D19",
         "iris": "#3A2A1C",
     },
     "ref-sister": {

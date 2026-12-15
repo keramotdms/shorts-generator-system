@@ -68,8 +68,9 @@ EXTRAS: dict[str, dict[str, object]] = {
         "necklace": True, "gold": "#D9A43C", "tilak": "", "watch": False,
     },
     "ref-brother": {
-        "age": "১৯ বছর", "garment": "tee", "sex": "m",
-        "pants": "#2F3A4A", "shoes": "sneaker", "watch": True,
+        "age": "৩০ বছর", "garment": "shirt", "sex": "m",
+        "mustache": "#241D19",
+        "pants": "#4A4438", "shoes": "sandal", "watch": True,
         "necklace": False, "tilak": "", "gold": "",
     },
     "ref-sister": {

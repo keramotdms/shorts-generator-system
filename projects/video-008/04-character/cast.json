@@ -56,14 +56,14 @@
       "role": "বড় ভাই",
       "head": "ref-brother",
       "look": {
-        "age": "৩৩ বছর",
-        "garment": "tee",
+        "age": "৩০ বছর",
+        "garment": "shirt",
         "sex": "m",
         "hair_style": "crop",
         "mustache": "#241D19",
         "beard": "",
-        "pants": "#2F3A4A",
-        "shoes": "sneaker",
+        "pants": "#4A4438",
+        "shoes": "sandal",
         "watch": true,
         "necklace": false,
         "tilak": "",
@@ -71,12 +71,12 @@
       },
       "outfits": {
         "village": {
-          "garment": "tee",
-          "cloth": "#5F8D6B",
-          "cloth_light": "#82AC8C",
-          "cloth_shadow": "#436B4E",
-          "pants": "#2F3A4A",
-          "shoes": "sneaker",
+          "garment": "shirt",
+          "cloth": "#3F6E5A",
+          "cloth_light": "#5C8C76",
+          "cloth_shadow": "#2C5243",
+          "pants": "#4A4438",
+          "shoes": "sandal",
           "watch": true
         },
         "press": {
@@ -86,7 +86,7 @@
           "cloth_light": "#7392A3",
           "cloth_shadow": "#35505E",
           "pants": "#3A4453",
-          "shoes": "formal",
+          "shoes": "sandal",
           "watch": true
         },
         "hospital": {

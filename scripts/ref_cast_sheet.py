@@ -7,7 +7,7 @@ grid whose labels are Bangla (Noto Sans Bengali embedded as a font data-URI so
 the conjuncts shape correctly in Edge).
 
 Run:  python scripts/ref_cast_sheet.py
-Out:  assets/characters/cast/cast-sheet.png  (2000x1400)
+Out:  assets/characters/cast/cast-sheet.png  (2380x1400)
 """
 from __future__ import annotations
 
@@ -28,8 +28,8 @@ FONT = ROOT / "assets/fonts/noto-sans-bengali/NotoSansBengali-Variable.ttf"
 TMP = ROOT / ".tmp" / "cast-sheet"
 OUT = ROOT / "assets/characters/cast/cast-sheet.png"
 
-W, H = 2000, 1400
-COLS, ROWS = 5, 2
+W, H = 2380, 1400
+COLS, ROWS = 6, 2
 CELL_W, CELL_H = 372, 600
 IMG_W, IMG_H = 352, 396
 CROP_Y, CROP_H = 346, 1214
@@ -47,7 +47,9 @@ CAST: list[tuple[str, str, str, str, str]] = [
      "গোঁফ, খাকি শার্ট, ঘড়ি", "neutral"),
     ("ref-mother", "মা", "৪২ বছর",
      "টেরাকোটা শাড়ি, খোঁপা, চুড়ি", "smile"),
-    ("ref-brother", "বড় ভাই", "৩০ বছর",
+    ("ref-brother", "ভাই", "১৯ বছর",
+     "সবুজ টি-শার্ট, ঘড়ি, জুতা", "smile"),
+    ("ref-elder-brother", "বড় ভাই", "৩০ বছর",
      "সবুজ শার্ট, প্যান্ট, স্যান্ডেল", "smile"),
     ("ref-sister", "বোন", "২১ বছর",
      "বেগুনি কোর্তা, ওড়না, বেণী", "smile"),
@@ -123,7 +125,7 @@ def build_svg() -> str:
              f'<text x="{MARGIN}" y="60" font-size="44" font-weight="700" '
              f'fill="#FFFFFF">ক্যারেক্টার কাস্ট শিট</text>',
              f'<text x="{MARGIN}" y="102" font-size="26" fill="#C9D2E0">'
-             f'১০ জন · বয়স অনুযায়ী পোশাক · একই 2D reference style</text>']
+             f'১১ জন · বয়স অনুযায়ী পোশাক · একই 2D reference style</text>']
     for index, (char_id, role, age, outfit, expres) in enumerate(CAST):
         col, row = index % COLS, index // COLS
         x = MARGIN + col * (CELL_W + GAP)

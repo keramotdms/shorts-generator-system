@@ -54,12 +54,12 @@
     "brother": {
       "name": "বড় ভাই",
       "role": "বড় ভাই",
-      "head": "ref-brother",
+      "head": "ref-elder-brother",
       "look": {
         "age": "৩০ বছর",
         "garment": "shirt",
         "sex": "m",
-        "hair_style": "crop",
+        "hair_style": "slick",
         "mustache": "#241D19",
         "beard": "",
         "pants": "#4A4438",

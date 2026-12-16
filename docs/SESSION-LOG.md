@@ -4,6 +4,24 @@ One entry per work session. Newest entry goes at the top.
 
 Backfilled from `git log` on 2026-11-24 using these known facts: **Home = toolchain setup (`fb84b29`)**, **Office = everything else**. No commit needed `PC: Unknown`.
 
+## 2026-12-16 | PC: Home | commit: af67047
+
+### What was done
+
+- Rebuilt `video-008`'s `voiceover.mp3` from the complete 437.76 s `voice-1.wav` (the shipped mp3 was a hard cut at 423.20 s that dropped scenes 47-48 and the story ending) and re-timed all 48 scenes and 1,061 captions to the measured words: caption-vs-speech lag -0.12 s (was +0.86 s), 46/47 cuts inside a real quiet dip, scene lengths 4.70-16.42 s.
+- Kept `ref-brother` as the younger brother and added the new `ref-elder-brother` (30 years old, slick hair, moustache, green shirt, loose dark pants, sandals) to the cast sheet; `video-008`'s brother role now uses it (outfits unchanged). Cleared stale brother caches and re-rendered all 48 scenes.
+- Raised `scene_compositor.MAX_SCENE_SEC` 15 -> 18 s because measured scene 40 runs ~16.4 s between pauses; fixed frame counts to `round(end*fps) - round(start*fps)` so the 48 clips total 13,133 frames (437.767 s) and `-shortest` no longer clips the 437.76 s voice tail; tests (14 rules) and docs updated.
+- Final `08-final-test/final-video.mp4`: 437.76 s (7:17.76), 1920x1080, 30 fps, H.264/AAC, 30,268,168 bytes; final audio matches the source recording at 0.9998+ correlation, speech ends 437.52 s, last burned caption "খাদ ঢেকে রাখে।" ends 437.66 s. Rough cut, 408 burned caption phrases, export, safe-zone, bug-finder, platform, accessibility, voiceover, video-quality, av-sync and handover all PASS; health check 128 PASS / 0 FAIL. `video-009` untouched.
+
+### What is pending
+
+- Watch the 7:17 final once end to end, then upload it with `09-description/description.md` (title is 71 chars and there are 10 hashtags, over the 60 / 3-5 limits; offer to tighten, not yet approved).
+- `video-009` stays as the 54 s 9:16 Short cut of the same story.
+
+### Next step
+
+- Upload `projects/video-008/08-final-test/final-video.mp4` after the title/hashtag trim decision, then record the publish date here.
+
 ## 2026-12-14 | PC: Home | commit: 8123832
 
 ### What was done

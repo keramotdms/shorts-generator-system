@@ -196,6 +196,19 @@ Use the handover skill with PROJECT=my-video. Verify projects/my-video/08-final-
 
 Expected: `ready: true`. If any asset is missing, handover writes both files but exits non-zero and lists the exact missing paths; fix them and repeat.
 
+### Upload SEO pack (every video)
+
+Every time a finished video is handed over, give the creator a copy-paste SEO pack (saved next to the description as `projects/<project>/09-description/seo-pack.md`) with:
+
+- **Author / channel name** (from `config/channel.json` `brand.name`; ask once if it is still `TO BE DECIDED`)
+- **Title** (<=60 chars) plus 1-2 alternative titles
+- **Description** (same as `description.md`)
+- **Tags** (YouTube Tags field, comma-separated, <=500 chars)
+- **Hashtags** (3-5, specific to this video — do not force the channel niche word if the story is not about it)
+- **Pinned comment** (one engaging question)
+- **Category, Language, Audience, Made for kids**
+- **Thumbnail path** and a short upload checklist
+
 ## Shortcut: voiceover + SRT → captioned video
 
 Use this when you already have a recorded voiceover and a subtitle file and do

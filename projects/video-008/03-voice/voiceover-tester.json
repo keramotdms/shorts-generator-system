@@ -1,0 +1,14 @@
+{
+  "skill": "voiceover-tester",
+  "status": "PASS",
+  "problems": [],
+  "details": {
+    "voiceover.mp3": {
+      "path": "projects\\video-008\\03-voice\\voiceover.mp3",
+      "width": null,
+      "height": null,
+      "duration_sec": 437.76,
+      "has_audio": true
+    }
+  }
+}

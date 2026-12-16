@@ -90,7 +90,7 @@ Reads one `scene-plan.json` scene and writes one `06-video/scenes/scene_NNN.mp4`
   `character_motion.floor_y_pct`; it breathes with `breathing_pct` / `bob_period_sec`;
 - output is `mp4_clip` (Shorts 1080x1920, long 1920x1080), 30 fps, H.264
   `yuv420p`, no audio — the voiceover joins in the rough cut;
-- refuses with the exact value when: the scene is outside 1-15 s, the grade id is
+- refuses with the exact value when: the scene is outside 1-18 s, the grade id is
   unknown, the speaker is not a cast id, the shot type has no scale entry, the
   camera move is bigger than `background.overscan_pct`, or the plate has no `bg-*`
   groups / the wrong aspect ratio.

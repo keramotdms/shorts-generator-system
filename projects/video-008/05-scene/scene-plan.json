@@ -7,12 +7,12 @@
     "height": 1080,
     "fps": 30
   },
-  "total_duration_sec": 423.2,
+  "total_duration_sec": 437.76,
   "scenes": [
     {
       "scene_number": 1,
       "start": 0.0,
-      "end": 11.087,
+      "end": 10.905,
       "speaker": "narrator",
       "shot_type": "two-shot",
       "scene_plate": "assets/scenes/scenery/wide/village-rain-wide.svg",
@@ -58,8 +58,8 @@
     },
     {
       "scene_number": 2,
-      "start": 11.087,
-      "end": 17.06,
+      "start": 10.905,
+      "end": 17.97,
       "speaker": "narrator",
       "shot_type": "insert",
       "scene_plate": "assets/scenes/scenery/wide/old-chest-insert.svg",
@@ -70,14 +70,14 @@
         "soft_frames": 0
       },
       "camera": {
-        "push_in_pct": 3.6,
-        "pan_pct": 1.1
+        "push_in_pct": 4.3,
+        "pan_pct": 1.3
       },
       "motion": {
         "tilt_deg": 0,
         "yaw_deg": 0,
         "blink_sec": 4,
-        "hold_frames": 20
+        "hold_frames": 24
       },
       "captions": {
         "first_index": 28,
@@ -88,8 +88,8 @@
     },
     {
       "scene_number": 3,
-      "start": 17.06,
-      "end": 24.557,
+      "start": 17.97,
+      "end": 25.18,
       "speaker": "narrator",
       "shot_type": "medium",
       "scene_plate": "assets/scenes/scenery/wide/street-night-wide.svg",
@@ -100,14 +100,14 @@
         "soft_frames": 0
       },
       "camera": {
-        "push_in_pct": 3.6,
+        "push_in_pct": 3.5,
         "pan_pct": 1.1
       },
       "motion": {
         "tilt_deg": 0,
         "yaw_deg": 0,
         "blink_sec": 4,
-        "hold_frames": 20
+        "hold_frames": 19
       },
       "captions": {
         "first_index": 43,
@@ -135,8 +135,8 @@
     },
     {
       "scene_number": 4,
-      "start": 24.557,
-      "end": 32.665,
+      "start": 25.18,
+      "end": 33.73,
       "speaker": "narrator",
       "shot_type": "two-shot",
       "scene_plate": "assets/scenes/scenery/wide/dhaka-lobby-wide.svg",
@@ -147,14 +147,14 @@
         "soft_frames": 0
       },
       "camera": {
-        "push_in_pct": 2.8,
-        "pan_pct": 1.0
+        "push_in_pct": 3.0,
+        "pan_pct": 1.1
       },
       "motion": {
         "tilt_deg": 0,
         "yaw_deg": 0,
         "blink_sec": 4,
-        "hold_frames": 20
+        "hold_frames": 21
       },
       "captions": {
         "first_index": 63,
@@ -182,8 +182,8 @@
     },
     {
       "scene_number": 5,
-      "start": 32.665,
-      "end": 39.123,
+      "start": 33.73,
+      "end": 39.02,
       "speaker": "narrator",
       "shot_type": "closeup",
       "scene_plate": "assets/scenes/scenery/wide/dhaka-lobby-wide.svg",
@@ -194,14 +194,14 @@
         "soft_frames": 5
       },
       "camera": {
-        "push_in_pct": 4.6,
-        "pan_pct": 1.2
+        "push_in_pct": 3.8,
+        "pan_pct": 1.0
       },
       "motion": {
         "tilt_deg": 0,
         "yaw_deg": 0,
         "blink_sec": 4,
-        "hold_frames": 20
+        "hold_frames": 16
       },
       "captions": {
         "first_index": 85,
@@ -221,8 +221,8 @@
     },
     {
       "scene_number": 6,
-      "start": 39.123,
-      "end": 45.096,
+      "start": 39.02,
+      "end": 45.1,
       "speaker": "narrator",
       "shot_type": "medium",
       "scene_plate": "assets/scenes/scenery/wide/study-desk-wide.svg",
@@ -233,7 +233,7 @@
         "soft_frames": 0
       },
       "camera": {
-        "push_in_pct": 3.6,
+        "push_in_pct": 3.7,
         "pan_pct": 1.1
       },
       "motion": {
@@ -260,8 +260,8 @@
     },
     {
       "scene_number": 7,
-      "start": 45.096,
-      "end": 52.289,
+      "start": 45.1,
+      "end": 52.17,
       "speaker": "brother",
       "shot_type": "two-shot",
       "scene_plate": "assets/scenes/scenery/wide/village-rain-wide.svg",
@@ -307,8 +307,8 @@
     },
     {
       "scene_number": 8,
-      "start": 52.289,
-      "end": 57.957,
+      "start": 52.17,
+      "end": 59.05,
       "speaker": "narrator",
       "shot_type": "closeup",
       "scene_plate": "assets/scenes/scenery/wide/study-desk-wide.svg",
@@ -319,14 +319,14 @@
         "soft_frames": 0
       },
       "camera": {
-        "push_in_pct": 4.6,
-        "pan_pct": 1.2
+        "push_in_pct": 5.6,
+        "pan_pct": 1.5
       },
       "motion": {
         "tilt_deg": 0,
         "yaw_deg": 0,
         "blink_sec": 4,
-        "hold_frames": 20
+        "hold_frames": 24
       },
       "captions": {
         "first_index": 133,
@@ -346,8 +346,8 @@
     },
     {
       "scene_number": 9,
-      "start": 57.957,
-      "end": 66.924,
+      "start": 59.05,
+      "end": 68.47,
       "speaker": "brother",
       "shot_type": "medium",
       "scene_plate": "assets/scenes/scenery/wide/tea-stall-wide.svg",
@@ -358,14 +358,14 @@
         "soft_frames": 0
       },
       "camera": {
-        "push_in_pct": 3.6,
-        "pan_pct": 1.1
+        "push_in_pct": 3.8,
+        "pan_pct": 1.2
       },
       "motion": {
         "tilt_deg": 0,
         "yaw_deg": 0,
         "blink_sec": 4,
-        "hold_frames": 20
+        "hold_frames": 21
       },
       "captions": {
         "first_index": 147,
@@ -385,8 +385,8 @@
     },
     {
       "scene_number": 10,
-      "start": 66.924,
-      "end": 72.038,
+      "start": 68.47,
+      "end": 74.93,
       "speaker": "narrator",
       "shot_type": "wide",
       "scene_plate": "assets/scenes/scenery/wide/village-rain-wide.svg",
@@ -397,14 +397,14 @@
         "soft_frames": 0
       },
       "camera": {
-        "push_in_pct": 2.8,
-        "pan_pct": 1.0
+        "push_in_pct": 3.5,
+        "pan_pct": 1.3
       },
       "motion": {
         "tilt_deg": 0,
         "yaw_deg": 0,
         "blink_sec": 4,
-        "hold_frames": 20
+        "hold_frames": 25
       },
       "captions": {
         "first_index": 171,
@@ -432,8 +432,8 @@
     },
     {
       "scene_number": 11,
-      "start": 72.038,
-      "end": 78.621,
+      "start": 74.93,
+      "end": 81.28,
       "speaker": "brother",
       "shot_type": "two-shot",
       "scene_plate": "assets/scenes/scenery/wide/village-rain-wide.svg",
@@ -444,14 +444,14 @@
         "soft_frames": 5
       },
       "camera": {
-        "push_in_pct": 2.8,
+        "push_in_pct": 2.7,
         "pan_pct": 1.0
       },
       "motion": {
         "tilt_deg": 0,
         "yaw_deg": 0,
         "blink_sec": 4,
-        "hold_frames": 20
+        "hold_frames": 19
       },
       "captions": {
         "first_index": 184,
@@ -479,8 +479,8 @@
     },
     {
       "scene_number": 12,
-      "start": 78.621,
-      "end": 85.509,
+      "start": 81.28,
+      "end": 87.91,
       "speaker": "brother",
       "shot_type": "two-shot",
       "scene_plate": "assets/scenes/scenery/wide/tea-stall-wide.svg",
@@ -491,14 +491,14 @@
         "soft_frames": 0
       },
       "camera": {
-        "push_in_pct": 2.8,
+        "push_in_pct": 2.7,
         "pan_pct": 1.0
       },
       "motion": {
         "tilt_deg": 0,
         "yaw_deg": 0,
         "blink_sec": 4,
-        "hold_frames": 20
+        "hold_frames": 19
       },
       "captions": {
         "first_index": 201,
@@ -526,8 +526,8 @@
     },
     {
       "scene_number": 13,
-      "start": 85.509,
-      "end": 93.312,
+      "start": 87.91,
+      "end": 95.07,
       "speaker": "brother",
       "shot_type": "insert",
       "scene_plate": "assets/scenes/scenery/wide/tea-stall-wide.svg",
@@ -538,14 +538,14 @@
         "soft_frames": 5
       },
       "camera": {
-        "push_in_pct": 3.6,
-        "pan_pct": 1.1
+        "push_in_pct": 3.3,
+        "pan_pct": 1.0
       },
       "motion": {
         "tilt_deg": 0,
         "yaw_deg": 0,
         "blink_sec": 4,
-        "hold_frames": 20
+        "hold_frames": 18
       },
       "captions": {
         "first_index": 219,
@@ -573,8 +573,8 @@
     },
     {
       "scene_number": 14,
-      "start": 93.312,
-      "end": 100.795,
+      "start": 95.07,
+      "end": 101.61,
       "speaker": "narrator",
       "shot_type": "medium",
       "scene_plate": "assets/scenes/scenery/wide/village-rain-wide.svg",
@@ -585,14 +585,14 @@
         "soft_frames": 0
       },
       "camera": {
-        "push_in_pct": 3.6,
-        "pan_pct": 1.1
+        "push_in_pct": 3.1,
+        "pan_pct": 1.0
       },
       "motion": {
         "tilt_deg": 0,
         "yaw_deg": 0,
         "blink_sec": 4,
-        "hold_frames": 20
+        "hold_frames": 17
       },
       "captions": {
         "first_index": 236,
@@ -620,8 +620,8 @@
     },
     {
       "scene_number": 15,
-      "start": 100.795,
-      "end": 110.357,
+      "start": 101.61,
+      "end": 111.57,
       "speaker": "narrator",
       "shot_type": "wide",
       "scene_plate": "assets/scenes/scenery/wide/tea-stall-wide.svg",
@@ -632,14 +632,14 @@
         "soft_frames": 0
       },
       "camera": {
-        "push_in_pct": 2.8,
+        "push_in_pct": 2.9,
         "pan_pct": 1.0
       },
       "motion": {
         "tilt_deg": 0,
         "yaw_deg": 0,
         "blink_sec": 4,
-        "hold_frames": 20
+        "hold_frames": 21
       },
       "captions": {
         "first_index": 253,
@@ -667,8 +667,8 @@
     },
     {
       "scene_number": 16,
-      "start": 110.357,
-      "end": 122.054,
+      "start": 111.57,
+      "end": 124.54,
       "speaker": "father",
       "shot_type": "wide",
       "scene_plate": "assets/scenes/scenery/wide/living-room-wide.svg",
@@ -679,14 +679,14 @@
         "soft_frames": 0
       },
       "camera": {
-        "push_in_pct": 2.8,
-        "pan_pct": 1.0
+        "push_in_pct": 3.1,
+        "pan_pct": 1.1
       },
       "motion": {
         "tilt_deg": 0,
         "yaw_deg": 0,
         "blink_sec": 4,
-        "hold_frames": 20
+        "hold_frames": 22
       },
       "captions": {
         "first_index": 276,
@@ -714,8 +714,8 @@
     },
     {
       "scene_number": 17,
-      "start": 122.054,
-      "end": 128.637,
+      "start": 124.54,
+      "end": 131.505,
       "speaker": "father",
       "shot_type": "insert",
       "scene_plate": "assets/scenes/scenery/wide/living-room-wide.svg",
@@ -726,14 +726,14 @@
         "soft_frames": 5
       },
       "camera": {
-        "push_in_pct": 3.6,
-        "pan_pct": 1.1
+        "push_in_pct": 3.8,
+        "pan_pct": 1.2
       },
       "motion": {
         "tilt_deg": 0,
         "yaw_deg": 0,
         "blink_sec": 4,
-        "hold_frames": 20
+        "hold_frames": 21
       },
       "captions": {
         "first_index": 306,
@@ -753,8 +753,8 @@
     },
     {
       "scene_number": 18,
-      "start": 128.637,
-      "end": 136.744,
+      "start": 131.505,
+      "end": 140.16,
       "speaker": "narrator",
       "shot_type": "medium",
       "scene_plate": "assets/scenes/scenery/wide/dhaka-lobby-wide.svg",
@@ -765,14 +765,14 @@
         "soft_frames": 0
       },
       "camera": {
-        "push_in_pct": 3.6,
-        "pan_pct": 1.1
+        "push_in_pct": 3.8,
+        "pan_pct": 1.2
       },
       "motion": {
         "tilt_deg": 0,
         "yaw_deg": 0,
         "blink_sec": 4,
-        "hold_frames": 20
+        "hold_frames": 21
       },
       "captions": {
         "first_index": 323,
@@ -792,8 +792,8 @@
     },
     {
       "scene_number": 19,
-      "start": 136.744,
-      "end": 145.766,
+      "start": 140.16,
+      "end": 151.13,
       "speaker": "brother",
       "shot_type": "wide",
       "scene_plate": "assets/scenes/scenery/wide/press-room-wide.svg",
@@ -804,14 +804,14 @@
         "soft_frames": 0
       },
       "camera": {
-        "push_in_pct": 2.8,
-        "pan_pct": 1.0
+        "push_in_pct": 3.4,
+        "pan_pct": 1.2
       },
       "motion": {
         "tilt_deg": 0,
         "yaw_deg": 0,
         "blink_sec": 4,
-        "hold_frames": 20
+        "hold_frames": 24
       },
       "captions": {
         "first_index": 345,
@@ -831,8 +831,8 @@
     },
     {
       "scene_number": 20,
-      "start": 145.766,
-      "end": 159.112,
+      "start": 151.13,
+      "end": 164.33,
       "speaker": "brother",
       "shot_type": "medium",
       "scene_plate": "assets/scenes/scenery/wide/press-room-wide.svg",
@@ -870,8 +870,8 @@
     },
     {
       "scene_number": 21,
-      "start": 159.112,
-      "end": 170.074,
+      "start": 164.33,
+      "end": 175.56,
       "speaker": "narrator",
       "shot_type": "two-shot",
       "scene_plate": "assets/scenes/scenery/wide/living-room-wide.svg",
@@ -882,7 +882,7 @@
         "soft_frames": 0
       },
       "camera": {
-        "push_in_pct": 2.8,
+        "push_in_pct": 2.9,
         "pan_pct": 1.0
       },
       "motion": {
@@ -917,8 +917,8 @@
     },
     {
       "scene_number": 22,
-      "start": 170.074,
-      "end": 177.557,
+      "start": 175.56,
+      "end": 182.86,
       "speaker": "brother",
       "shot_type": "closeup",
       "scene_plate": "assets/scenes/scenery/wide/living-room-wide.svg",
@@ -929,7 +929,7 @@
         "soft_frames": 5
       },
       "camera": {
-        "push_in_pct": 4.6,
+        "push_in_pct": 4.5,
         "pan_pct": 1.2
       },
       "motion": {
@@ -956,8 +956,8 @@
     },
     {
       "scene_number": 23,
-      "start": 177.557,
-      "end": 187.12,
+      "start": 182.86,
+      "end": 192.27,
       "speaker": "narrator",
       "shot_type": "medium",
       "scene_plate": "assets/scenes/scenery/wide/study-desk-wide.svg",
@@ -968,7 +968,7 @@
         "soft_frames": 0
       },
       "camera": {
-        "push_in_pct": 3.6,
+        "push_in_pct": 3.5,
         "pan_pct": 1.1
       },
       "motion": {
@@ -995,8 +995,8 @@
     },
     {
       "scene_number": 24,
-      "start": 187.12,
-      "end": 198.691,
+      "start": 192.27,
+      "end": 203.67,
       "speaker": "narrator",
       "shot_type": "medium",
       "scene_plate": "assets/scenes/scenery/wide/bedroom-night-wide.svg",
@@ -1007,7 +1007,7 @@
         "soft_frames": 0
       },
       "camera": {
-        "push_in_pct": 3.6,
+        "push_in_pct": 3.5,
         "pan_pct": 1.1
       },
       "motion": {
@@ -1042,8 +1042,8 @@
     },
     {
       "scene_number": 25,
-      "start": 198.691,
-      "end": 207.354,
+      "start": 203.67,
+      "end": 213.15,
       "speaker": "narrator",
       "shot_type": "insert",
       "scene_plate": "assets/scenes/scenery/wide/study-desk-wide.svg",
@@ -1054,14 +1054,14 @@
         "soft_frames": 0
       },
       "camera": {
-        "push_in_pct": 3.6,
-        "pan_pct": 1.1
+        "push_in_pct": 3.9,
+        "pan_pct": 1.2
       },
       "motion": {
         "tilt_deg": 0,
         "yaw_deg": 0,
         "blink_sec": 4,
-        "hold_frames": 20
+        "hold_frames": 22
       },
       "captions": {
         "first_index": 498,
@@ -1081,8 +1081,8 @@
     },
     {
       "scene_number": 26,
-      "start": 207.354,
-      "end": 219.605,
+      "start": 213.15,
+      "end": 225.61,
       "speaker": "narrator",
       "shot_type": "medium",
       "scene_plate": "assets/scenes/scenery/wide/study-desk-wide.svg",
@@ -1093,7 +1093,7 @@
         "soft_frames": 5
       },
       "camera": {
-        "push_in_pct": 3.6,
+        "push_in_pct": 3.7,
         "pan_pct": 1.1
       },
       "motion": {
@@ -1120,8 +1120,8 @@
     },
     {
       "scene_number": 27,
-      "start": 219.605,
-      "end": 226.188,
+      "start": 225.61,
+      "end": 231.94,
       "speaker": "narrator",
       "shot_type": "wide",
       "scene_plate": "assets/scenes/scenery/wide/living-room-wide.svg",
@@ -1132,14 +1132,14 @@
         "soft_frames": 0
       },
       "camera": {
-        "push_in_pct": 2.8,
+        "push_in_pct": 2.7,
         "pan_pct": 1.0
       },
       "motion": {
         "tilt_deg": 0,
         "yaw_deg": 0,
         "blink_sec": 4,
-        "hold_frames": 20
+        "hold_frames": 19
       },
       "captions": {
         "first_index": 552,
@@ -1167,8 +1167,8 @@
     },
     {
       "scene_number": 28,
-      "start": 226.188,
-      "end": 233.38,
+      "start": 231.94,
+      "end": 239.45,
       "speaker": "narrator",
       "shot_type": "two-shot",
       "scene_plate": "assets/scenes/scenery/wide/living-room-wide.svg",
@@ -1179,14 +1179,14 @@
         "soft_frames": 5
       },
       "camera": {
-        "push_in_pct": 2.8,
+        "push_in_pct": 2.9,
         "pan_pct": 1.0
       },
       "motion": {
         "tilt_deg": 0,
         "yaw_deg": 0,
         "blink_sec": 4,
-        "hold_frames": 20
+        "hold_frames": 21
       },
       "captions": {
         "first_index": 569,
@@ -1214,8 +1214,8 @@
     },
     {
       "scene_number": 29,
-      "start": 233.38,
-      "end": 241.473,
+      "start": 239.45,
+      "end": 246.81,
       "speaker": "narrator",
       "shot_type": "closeup",
       "scene_plate": "assets/scenes/scenery/wide/living-room-wide.svg",
@@ -1226,14 +1226,14 @@
         "soft_frames": 5
       },
       "camera": {
-        "push_in_pct": 4.6,
-        "pan_pct": 1.2
+        "push_in_pct": 4.2,
+        "pan_pct": 1.1
       },
       "motion": {
         "tilt_deg": 0,
         "yaw_deg": 0,
         "blink_sec": 4,
-        "hold_frames": 20
+        "hold_frames": 18
       },
       "captions": {
         "first_index": 588,
@@ -1253,8 +1253,8 @@
     },
     {
       "scene_number": 30,
-      "start": 241.473,
-      "end": 252.795,
+      "start": 246.81,
+      "end": 255.61,
       "speaker": "brother",
       "shot_type": "closeup",
       "scene_plate": "assets/scenes/scenery/wide/living-room-wide.svg",
@@ -1265,14 +1265,14 @@
         "soft_frames": 5
       },
       "camera": {
-        "push_in_pct": 4.6,
-        "pan_pct": 1.2
+        "push_in_pct": 3.6,
+        "pan_pct": 0.9
       },
       "motion": {
         "tilt_deg": 0,
         "yaw_deg": 0,
         "blink_sec": 4,
-        "hold_frames": 20
+        "hold_frames": 16
       },
       "captions": {
         "first_index": 607,
@@ -1292,8 +1292,8 @@
     },
     {
       "scene_number": 31,
-      "start": 252.795,
-      "end": 258.949,
+      "start": 255.61,
+      "end": 260.42,
       "speaker": "narrator",
       "shot_type": "medium",
       "scene_plate": "assets/scenes/scenery/wide/bedroom-night-wide.svg",
@@ -1304,14 +1304,14 @@
         "soft_frames": 0
       },
       "camera": {
-        "push_in_pct": 3.6,
-        "pan_pct": 1.1
+        "push_in_pct": 2.8,
+        "pan_pct": 0.9
       },
       "motion": {
         "tilt_deg": 0,
         "yaw_deg": 0,
         "blink_sec": 4,
-        "hold_frames": 20
+        "hold_frames": 16
       },
       "captions": {
         "first_index": 632,
@@ -1331,8 +1331,8 @@
     },
     {
       "scene_number": 32,
-      "start": 258.949,
-      "end": 267.291,
+      "start": 260.42,
+      "end": 268.09,
       "speaker": "narrator",
       "shot_type": "wide",
       "scene_plate": "assets/scenes/scenery/wide/ceremony-hall-wide.svg",
@@ -1343,14 +1343,14 @@
         "soft_frames": 0
       },
       "camera": {
-        "push_in_pct": 2.8,
-        "pan_pct": 1.0
+        "push_in_pct": 2.6,
+        "pan_pct": 0.9
       },
       "motion": {
         "tilt_deg": 0,
         "yaw_deg": 0,
         "blink_sec": 4,
-        "hold_frames": 20
+        "hold_frames": 18
       },
       "captions": {
         "first_index": 646,
@@ -1386,8 +1386,8 @@
     },
     {
       "scene_number": 33,
-      "start": 267.291,
-      "end": 278.309,
+      "start": 268.09,
+      "end": 278.055,
       "speaker": "narrator",
       "shot_type": "wide",
       "scene_plate": "assets/scenes/scenery/wide/street-night-wide.svg",
@@ -1398,14 +1398,14 @@
         "soft_frames": 5
       },
       "camera": {
-        "push_in_pct": 2.8,
-        "pan_pct": 1.0
+        "push_in_pct": 2.5,
+        "pan_pct": 0.9
       },
       "motion": {
         "tilt_deg": 0,
         "yaw_deg": 0,
         "blink_sec": 4,
-        "hold_frames": 20
+        "hold_frames": 18
       },
       "captions": {
         "first_index": 665,
@@ -1433,8 +1433,8 @@
     },
     {
       "scene_number": 34,
-      "start": 278.309,
-      "end": 289.395,
+      "start": 278.055,
+      "end": 290.82,
       "speaker": "narrator",
       "shot_type": "medium",
       "scene_plate": "assets/scenes/scenery/wide/street-night-wide.svg",
@@ -1445,14 +1445,14 @@
         "soft_frames": 0
       },
       "camera": {
-        "push_in_pct": 3.6,
-        "pan_pct": 1.1
+        "push_in_pct": 4.1,
+        "pan_pct": 1.3
       },
       "motion": {
         "tilt_deg": 0,
         "yaw_deg": 0,
         "blink_sec": 4,
-        "hold_frames": 20
+        "hold_frames": 23
       },
       "captions": {
         "first_index": 689,
@@ -1472,8 +1472,8 @@
     },
     {
       "scene_number": 35,
-      "start": 289.395,
-      "end": 298.972,
+      "start": 290.82,
+      "end": 302.79,
       "speaker": "narrator",
       "shot_type": "two-shot",
       "scene_plate": "assets/scenes/scenery/wide/hospital-corridor-wide.svg",
@@ -1484,14 +1484,14 @@
         "soft_frames": 0
       },
       "camera": {
-        "push_in_pct": 2.8,
-        "pan_pct": 1.0
+        "push_in_pct": 3.5,
+        "pan_pct": 1.2
       },
       "motion": {
         "tilt_deg": 0,
         "yaw_deg": 0,
         "blink_sec": 4,
-        "hold_frames": 20
+        "hold_frames": 25
       },
       "captions": {
         "first_index": 717,
@@ -1519,8 +1519,8 @@
     },
     {
       "scene_number": 36,
-      "start": 298.972,
-      "end": 305.235,
+      "start": 302.79,
+      "end": 307.49,
       "speaker": "doctor",
       "shot_type": "medium",
       "scene_plate": "assets/scenes/scenery/wide/hospital-corridor-wide.svg",
@@ -1531,14 +1531,14 @@
         "soft_frames": 5
       },
       "camera": {
-        "push_in_pct": 3.6,
-        "pan_pct": 1.1
+        "push_in_pct": 2.7,
+        "pan_pct": 0.8
       },
       "motion": {
         "tilt_deg": 0,
         "yaw_deg": 0,
         "blink_sec": 4,
-        "hold_frames": 20
+        "hold_frames": 15
       },
       "captions": {
         "first_index": 743,
@@ -1566,8 +1566,8 @@
     },
     {
       "scene_number": 37,
-      "start": 305.235,
-      "end": 318.582,
+      "start": 307.49,
+      "end": 321.7,
       "speaker": "narrator",
       "shot_type": "insert",
       "scene_plate": "assets/scenes/scenery/wide/old-chest-insert.svg",
@@ -1578,14 +1578,14 @@
         "soft_frames": 0
       },
       "camera": {
-        "push_in_pct": 3.6,
-        "pan_pct": 1.1
+        "push_in_pct": 3.8,
+        "pan_pct": 1.2
       },
       "motion": {
         "tilt_deg": 0,
         "yaw_deg": 0,
         "blink_sec": 4,
-        "hold_frames": 20
+        "hold_frames": 21
       },
       "captions": {
         "first_index": 756,
@@ -1596,8 +1596,8 @@
     },
     {
       "scene_number": 38,
-      "start": 318.582,
-      "end": 329.059,
+      "start": 321.7,
+      "end": 333.26,
       "speaker": "narrator",
       "shot_type": "medium",
       "scene_plate": "assets/scenes/scenery/wide/bedroom-night-wide.svg",
@@ -1608,14 +1608,14 @@
         "soft_frames": 5
       },
       "camera": {
-        "push_in_pct": 3.6,
-        "pan_pct": 1.1
+        "push_in_pct": 4.0,
+        "pan_pct": 1.2
       },
       "motion": {
         "tilt_deg": 0,
         "yaw_deg": 0,
         "blink_sec": 4,
-        "hold_frames": 20
+        "hold_frames": 22
       },
       "captions": {
         "first_index": 790,
@@ -1635,8 +1635,8 @@
     },
     {
       "scene_number": 39,
-      "start": 329.059,
-      "end": 341.67,
+      "start": 333.26,
+      "end": 347.97,
       "speaker": "narrator",
       "shot_type": "insert",
       "scene_plate": "assets/scenes/scenery/wide/documents-insert.svg",
@@ -1647,14 +1647,14 @@
         "soft_frames": 5
       },
       "camera": {
-        "push_in_pct": 3.6,
-        "pan_pct": 1.1
+        "push_in_pct": 4.2,
+        "pan_pct": 1.3
       },
       "motion": {
         "tilt_deg": 0,
         "yaw_deg": 0,
         "blink_sec": 4,
-        "hold_frames": 20
+        "hold_frames": 23
       },
       "captions": {
         "first_index": 816,
@@ -1665,8 +1665,8 @@
     },
     {
       "scene_number": 40,
-      "start": 341.67,
-      "end": 356.665,
+      "start": 347.97,
+      "end": 364.39,
       "speaker": "brother",
       "shot_type": "wide",
       "scene_plate": "assets/scenes/scenery/wide/study-desk-wide.svg",
@@ -1677,14 +1677,14 @@
         "soft_frames": 0
       },
       "camera": {
-        "push_in_pct": 2.8,
-        "pan_pct": 1.0
+        "push_in_pct": 3.1,
+        "pan_pct": 1.1
       },
       "motion": {
         "tilt_deg": 0,
         "yaw_deg": 0,
         "blink_sec": 4,
-        "hold_frames": 20
+        "hold_frames": 22
       },
       "captions": {
         "first_index": 849,
@@ -1704,8 +1704,8 @@
     },
     {
       "scene_number": 41,
-      "start": 356.665,
-      "end": 363.552,
+      "start": 364.39,
+      "end": 371.59,
       "speaker": "brother",
       "shot_type": "closeup",
       "scene_plate": "assets/scenes/scenery/wide/study-desk-wide.svg",
@@ -1716,14 +1716,14 @@
         "soft_frames": 5
       },
       "camera": {
-        "push_in_pct": 4.6,
-        "pan_pct": 1.2
+        "push_in_pct": 4.8,
+        "pan_pct": 1.3
       },
       "motion": {
         "tilt_deg": 0,
         "yaw_deg": 0,
         "blink_sec": 4,
-        "hold_frames": 20
+        "hold_frames": 21
       },
       "captions": {
         "first_index": 889,
@@ -1743,8 +1743,8 @@
     },
     {
       "scene_number": 42,
-      "start": 363.552,
-      "end": 374.334,
+      "start": 371.59,
+      "end": 384.22,
       "speaker": "narrator",
       "shot_type": "medium",
       "scene_plate": "assets/scenes/scenery/wide/hospital-corridor-wide.svg",
@@ -1755,14 +1755,14 @@
         "soft_frames": 0
       },
       "camera": {
-        "push_in_pct": 3.6,
-        "pan_pct": 1.1
+        "push_in_pct": 4.2,
+        "pan_pct": 1.3
       },
       "motion": {
         "tilt_deg": 0,
         "yaw_deg": 0,
         "blink_sec": 4,
-        "hold_frames": 20
+        "hold_frames": 23
       },
       "captions": {
         "first_index": 907,
@@ -1782,8 +1782,8 @@
     },
     {
       "scene_number": 43,
-      "start": 374.334,
-      "end": 380.917,
+      "start": 384.22,
+      "end": 391.48,
       "speaker": "narrator",
       "shot_type": "wide",
       "scene_plate": "assets/scenes/scenery/wide/hospital-corridor-wide.svg",
@@ -1794,14 +1794,14 @@
         "soft_frames": 5
       },
       "camera": {
-        "push_in_pct": 2.8,
-        "pan_pct": 1.0
+        "push_in_pct": 3.1,
+        "pan_pct": 1.1
       },
       "motion": {
         "tilt_deg": 0,
         "yaw_deg": 0,
         "blink_sec": 4,
-        "hold_frames": 20
+        "hold_frames": 22
       },
       "captions": {
         "first_index": 934,
@@ -1822,8 +1822,8 @@
     },
     {
       "scene_number": 44,
-      "start": 380.917,
-      "end": 389.565,
+      "start": 391.48,
+      "end": 401.22,
       "speaker": "narrator",
       "shot_type": "wide",
       "scene_plate": "assets/scenes/scenery/wide/hospital-cabin-wide.svg",
@@ -1834,14 +1834,14 @@
         "soft_frames": 0
       },
       "camera": {
-        "push_in_pct": 2.8,
-        "pan_pct": 1.0
+        "push_in_pct": 3.2,
+        "pan_pct": 1.1
       },
       "motion": {
         "tilt_deg": 0,
         "yaw_deg": 0,
         "blink_sec": 4,
-        "hold_frames": 20
+        "hold_frames": 23
       },
       "captions": {
         "first_index": 951,
@@ -1872,8 +1872,8 @@
     },
     {
       "scene_number": 45,
-      "start": 389.565,
-      "end": 402.48,
+      "start": 401.22,
+      "end": 414.67,
       "speaker": "narrator",
       "shot_type": "two-shot",
       "scene_plate": "assets/scenes/scenery/wide/hospital-cabin-wide.svg",
@@ -1884,14 +1884,14 @@
         "soft_frames": 5
       },
       "camera": {
-        "push_in_pct": 2.8,
+        "push_in_pct": 2.9,
         "pan_pct": 1.0
       },
       "motion": {
         "tilt_deg": 0,
         "yaw_deg": 0,
         "blink_sec": 4,
-        "hold_frames": 20
+        "hold_frames": 21
       },
       "captions": {
         "first_index": 971,
@@ -1921,8 +1921,8 @@
     },
     {
       "scene_number": 46,
-      "start": 402.48,
-      "end": 412.362,
+      "start": 414.67,
+      "end": 425.12,
       "speaker": "narrator",
       "shot_type": "medium",
       "scene_plate": "assets/scenes/scenery/wide/hospital-cabin-wide.svg",
@@ -1933,14 +1933,14 @@
         "soft_frames": 5
       },
       "camera": {
-        "push_in_pct": 3.6,
-        "pan_pct": 1.1
+        "push_in_pct": 3.8,
+        "pan_pct": 1.2
       },
       "motion": {
         "tilt_deg": 0,
         "yaw_deg": 0,
         "blink_sec": 4,
-        "hold_frames": 20
+        "hold_frames": 21
       },
       "captions": {
         "first_index": 1005,
@@ -1970,8 +1970,8 @@
     },
     {
       "scene_number": 47,
-      "start": 412.362,
-      "end": 418.03,
+      "start": 425.12,
+      "end": 431.55,
       "speaker": "narrator",
       "shot_type": "insert",
       "scene_plate": "assets/scenes/scenery/wide/old-chest-insert.svg",
@@ -1982,14 +1982,14 @@
         "soft_frames": 0
       },
       "camera": {
-        "push_in_pct": 3.6,
-        "pan_pct": 1.1
+        "push_in_pct": 4.1,
+        "pan_pct": 1.2
       },
       "motion": {
         "tilt_deg": 0,
         "yaw_deg": 0,
         "blink_sec": 4,
-        "hold_frames": 20
+        "hold_frames": 23
       },
       "captions": {
         "first_index": 1032,
@@ -2000,8 +2000,8 @@
     },
     {
       "scene_number": 48,
-      "start": 418.03,
-      "end": 423.2,
+      "start": 431.55,
+      "end": 437.76,
       "speaker": "narrator",
       "shot_type": "wide",
       "scene_plate": "assets/scenes/scenery/wide/village-rain-wide.svg",
@@ -2012,14 +2012,14 @@
         "soft_frames": 0
       },
       "camera": {
-        "push_in_pct": 2.8,
-        "pan_pct": 1.0
+        "push_in_pct": 3.4,
+        "pan_pct": 1.2
       },
       "motion": {
         "tilt_deg": 0,
         "yaw_deg": 0,
         "blink_sec": 4,
-        "hold_frames": 20
+        "hold_frames": 24
       },
       "captions": {
         "first_index": 1046,

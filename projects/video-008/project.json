@@ -8,6 +8,7 @@
   "style_profile": "explainer-limited",
   "cast": [
     "ref-young",
+    "ref-elder-brother",
     "ref-brother",
     "ref-father"
   ],
@@ -21,5 +22,5 @@
     "resolution": "1920x1080"
   },
   "pipeline_state": "pipeline-state.json",
-  "note": "Long-form 16:9 version of video-008. Narration is the creator's own recorded voice; scene boundaries and word timings are measured from 03-voice/voiceover.srt, not from planned durations. ref-young is the narrator, ref-brother is his elder brother, ref-father is their father."
+  "note": "Long-form 16:9 version of video-008 (437.76 s, the full voice-1.wav recording). Narration is the creator's own recorded voice; scene boundaries and word timings are measured from the recording itself, not from planned durations. ref-young is the narrator, ref-elder-brother is his 30-year-old elder brother (the brother role in cast.json, green shirt + loose pants + sandals), ref-brother stays the younger-brother reference character, ref-father is their father."
 }

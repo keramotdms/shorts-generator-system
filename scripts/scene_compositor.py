@@ -42,10 +42,12 @@ LAYER_IDS = builder.LAYER_IDS
 SCENERY_DIR = ROOT / "assets" / "scenes" / "scenery"
 CACHE_DIR = ROOT / ".tmp" / SKILL
 
-# A scene clip shorter than a second cannot be cut, and anything past 15 s is a
-# different kind of shot, so the compositor refuses instead of guessing.
+# A scene clip shorter than a second cannot be cut, and anything past 18 s is a
+# different kind of shot, so the compositor refuses instead of guessing. The cap
+# was raised from 15 s when the measured full recording put one 40-word scene
+# (video-008 scene 40) at ~16 s with its cuts in real pauses.
 MIN_SCENE_SEC = 1.0
-MAX_SCENE_SEC = 15.0
+MAX_SCENE_SEC = 18.0
 
 
 # --------------------------------------------------------------- inputs
@@ -257,7 +259,11 @@ def build_spec(
         "start": start,
         "end": end,
         "duration_sec": round(duration, 3),
-        "frames": max(1, round(duration * fps)),
+        # Frame counts come from the absolute timeline, not from rounding each
+        # scene's length: 48 scenes rounded independently lost 3 frames on
+        # video-008, which made the concatenated video shorter than the voice
+        # track and let -shortest clip the last 93 ms of the recording.
+        "frames": max(1, round(end * fps) - round(start * fps)),
         "width": width,
         "height": height,
         "fps": fps,

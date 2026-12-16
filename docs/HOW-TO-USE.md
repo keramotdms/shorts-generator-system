@@ -102,7 +102,7 @@ python scripts\format_validator.py projects\my-video\06-video\scenes\scene_003.m
 
 It refuses, with the exact path or value, when the plate is missing a `bg-*` layer, the
 `speaker` is not a cast id, the grade is unknown, the camera move is larger than
-`background.overscan_pct`, or the scene is shorter than 1 s / longer than 15 s.
+`background.overscan_pct`, or the scene is shorter than 1 s / longer than 18 s.
 
 Where plates come from: `scenery-designer` generates the six palette-fitted library
 plates, all drawn for 1080x1920. A story that happens somewhere else needs its own SVG in

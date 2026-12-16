@@ -1,6373 +1,6373 @@
 {
   "language": "bn",
-  "total_duration_sec": 423.2,
-  "source": "projects/video-008/03-voice/voiceover.srt",
+  "total_duration_sec": 437.76,
+  "source": "word times measured from the final audio with faster-whisper; text from projects/video-008/02-script/latest_script.json",
   "audio_file": "projects/video-008/03-voice/voiceover.mp3",
   "captions": [
     {
       "text": "চার",
-      "start": 0.0,
-      "end": 0.219,
+      "start": 0.001,
+      "end": 0.54,
       "scene_number": 1
     },
     {
       "text": "বছর",
-      "start": 0.219,
-      "end": 0.439,
+      "start": 0.54,
+      "end": 0.92,
       "scene_number": 1
     },
     {
       "text": "ধরে",
-      "start": 0.439,
-      "end": 0.658,
+      "start": 0.92,
+      "end": 1.14,
       "scene_number": 1
     },
     {
       "text": "আমি",
-      "start": 0.658,
-      "end": 0.878,
+      "start": 1.14,
+      "end": 1.32,
       "scene_number": 1
     },
     {
       "text": "বিশ্বাস",
-      "start": 0.878,
-      "end": 1.39,
+      "start": 1.54,
+      "end": 1.76,
       "scene_number": 1
     },
     {
       "text": "করতাম,",
-      "start": 1.39,
-      "end": 1.829,
+      "start": 1.76,
+      "end": 2.08,
       "scene_number": 1
     },
     {
       "text": "আমার",
-      "start": 2.079,
-      "end": 2.327,
+      "start": 2.56,
+      "end": 2.76,
       "scene_number": 1
     },
     {
       "text": "জীবনের",
-      "start": 2.327,
-      "end": 2.699,
+      "start": 2.76,
+      "end": 3.24,
       "scene_number": 1
     },
     {
       "text": "সবচেয়ে",
-      "start": 2.699,
-      "end": 3.133,
+      "start": 3.24,
+      "end": 3.76,
       "scene_number": 1
     },
     {
       "text": "বড়",
-      "start": 3.133,
-      "end": 3.319,
+      "start": 3.76,
+      "end": 4.0,
       "scene_number": 1
     },
     {
       "text": "প্রতিদ্বন্দ্বী",
-      "start": 3.319,
-      "end": 4.188,
+      "start": 4.0,
+      "end": 4.66,
       "scene_number": 1
     },
     {
       "text": "আর",
-      "start": 4.188,
-      "end": 4.312,
+      "start": 4.66,
+      "end": 4.92,
       "scene_number": 1
     },
     {
       "text": "কেউ",
-      "start": 4.312,
-      "end": 4.498,
+      "start": 4.92,
+      "end": 5.1,
       "scene_number": 1
     },
     {
       "text": "নয়,",
-      "start": 4.498,
-      "end": 4.746,
+      "start": 5.62,
+      "end": 5.72,
       "scene_number": 1
     },
     {
       "text": "আমার",
-      "start": 4.746,
-      "end": 4.994,
+      "start": 5.72,
+      "end": 5.92,
       "scene_number": 1
     },
     {
       "text": "নিজের",
-      "start": 4.994,
-      "end": 5.304,
+      "start": 5.92,
+      "end": 6.38,
       "scene_number": 1
     },
     {
       "text": "বড়",
-      "start": 5.304,
-      "end": 5.49,
+      "start": 6.38,
+      "end": 6.64,
       "scene_number": 1
     },
     {
       "text": "ভাই।",
-      "start": 5.49,
-      "end": 5.738,
+      "start": 6.64,
+      "end": 7.3,
       "scene_number": 1
     },
     {
       "text": "যে",
-      "start": 6.888,
-      "end": 7.048,
+      "start": 7.48,
+      "end": 7.66,
       "scene_number": 1
     },
     {
       "text": "হাত",
-      "start": 7.048,
-      "end": 7.289,
+      "start": 7.66,
+      "end": 8.08,
       "scene_number": 1
     },
     {
       "text": "পথ",
-      "start": 7.289,
-      "end": 7.45,
+      "start": 8.08,
+      "end": 8.2,
       "scene_number": 1
     },
     {
       "text": "আগলায়,",
-      "start": 7.45,
-      "end": 8.011,
+      "start": 8.2,
+      "end": 9.1,
       "scene_number": 1
     },
     {
       "text": "সে-ই",
-      "start": 8.011,
-      "end": 8.332,
+      "start": 9.1,
+      "end": 9.4,
       "scene_number": 1
     },
     {
       "text": "অনেক",
-      "start": 8.332,
-      "end": 8.653,
+      "start": 9.48,
+      "end": 9.72,
       "scene_number": 1
     },
     {
       "text": "সময়",
-      "start": 8.653,
-      "end": 8.974,
+      "start": 9.72,
+      "end": 9.92,
       "scene_number": 1
     },
     {
       "text": "খাদ",
-      "start": 8.974,
-      "end": 9.215,
+      "start": 9.92,
+      "end": 10.3,
       "scene_number": 1
     },
     {
       "text": "ঢেকে",
-      "start": 9.215,
-      "end": 9.536,
+      "start": 10.3,
+      "end": 10.64,
       "scene_number": 1
     },
     {
       "text": "রাখে।",
-      "start": 9.536,
-      "end": 9.937,
+      "start": 10.64,
+      "end": 10.86,
       "scene_number": 1
     },
     {
       "text": "কিন্তু",
-      "start": 11.087,
-      "end": 11.472,
+      "start": 10.95,
+      "end": 11.69,
       "scene_number": 2
     },
     {
       "text": "এই",
-      "start": 11.472,
-      "end": 11.6,
+      "start": 11.76,
+      "end": 11.83,
       "scene_number": 2
     },
     {
       "text": "কথাটার",
-      "start": 11.6,
-      "end": 11.986,
+      "start": 11.83,
+      "end": 12.33,
       "scene_number": 2
     },
     {
       "text": "আসল",
-      "start": 11.986,
-      "end": 12.178,
+      "start": 12.53,
+      "end": 12.73,
       "scene_number": 2
     },
     {
       "text": "ওজন",
-      "start": 12.178,
-      "end": 12.371,
+      "start": 12.73,
+      "end": 13.07,
       "scene_number": 2
     },
     {
       "text": "আমি",
-      "start": 12.371,
-      "end": 12.563,
+      "start": 13.07,
+      "end": 13.27,
       "scene_number": 2
     },
     {
       "text": "সেদিন",
-      "start": 12.563,
-      "end": 12.884,
+      "start": 13.45,
+      "end": 13.63,
       "scene_number": 2
     },
     {
       "text": "বুঝেছিলাম,",
-      "start": 12.884,
-      "end": 13.526,
+      "start": 13.97,
+      "end": 14.57,
       "scene_number": 2
     },
     {
       "text": "যেদিন",
-      "start": 13.776,
-      "end": 14.024,
+      "start": 14.75,
+      "end": 14.91,
       "scene_number": 2
     },
     {
       "text": "ভাইয়ের",
-      "start": 14.024,
-      "end": 14.372,
+      "start": 14.91,
+      "end": 15.41,
       "scene_number": 2
     },
     {
       "text": "পুরোনো",
-      "start": 14.372,
-      "end": 14.669,
-      "scene_number": 2
-    },
-    {
-      "text": "কাঠের",
-      "start": 14.669,
-      "end": 14.917,
-      "scene_number": 2
-    },
-    {
-      "text": "সিন্দুকের",
-      "start": 14.917,
-      "end": 15.364,
-      "scene_number": 2
-    },
-    {
-      "text": "তালা",
-      "start": 15.364,
-      "end": 15.563,
-      "scene_number": 2
-    },
-    {
-      "text": "ভাঙলাম।",
-      "start": 15.563,
+      "start": 15.41,
       "end": 15.91,
       "scene_number": 2
     },
     {
+      "text": "কাঠের",
+      "start": 15.91,
+      "end": 16.27,
+      "scene_number": 2
+    },
+    {
+      "text": "সিন্দুকের",
+      "start": 16.27,
+      "end": 16.81,
+      "scene_number": 2
+    },
+    {
+      "text": "তালা",
+      "start": 16.81,
+      "end": 17.05,
+      "scene_number": 2
+    },
+    {
+      "text": "ভাঙলাম।",
+      "start": 17.05,
+      "end": 17.969,
+      "scene_number": 2
+    },
+    {
       "text": "মানুষ",
-      "start": 17.06,
-      "end": 17.348,
+      "start": 17.971,
+      "end": 18.57,
       "scene_number": 3
     },
     {
       "text": "অনেক",
-      "start": 17.348,
-      "end": 17.578,
+      "start": 18.57,
+      "end": 18.91,
       "scene_number": 3
     },
     {
       "text": "সময়",
-      "start": 17.578,
-      "end": 17.808,
+      "start": 18.91,
+      "end": 19.27,
       "scene_number": 3
     },
     {
       "text": "সামনে",
-      "start": 17.808,
-      "end": 18.096,
+      "start": 19.27,
+      "end": 19.73,
       "scene_number": 3
     },
     {
       "text": "দাঁড়িয়ে",
-      "start": 18.096,
-      "end": 18.613,
+      "start": 19.73,
+      "end": 20.05,
       "scene_number": 3
     },
     {
       "text": "থাকা",
-      "start": 18.613,
-      "end": 18.843,
+      "start": 20.05,
+      "end": 20.25,
       "scene_number": 3
     },
     {
       "text": "মানুষটাকে",
-      "start": 18.843,
-      "end": 19.361,
+      "start": 20.52,
+      "end": 20.79,
       "scene_number": 3
     },
     {
       "text": "শত্রু",
-      "start": 19.361,
-      "end": 19.649,
+      "start": 20.79,
+      "end": 21.23,
       "scene_number": 3
     },
     {
       "text": "ভেবে",
-      "start": 19.649,
-      "end": 19.879,
+      "start": 21.23,
+      "end": 21.53,
       "scene_number": 3
     },
     {
       "text": "বসে,",
-      "start": 19.879,
-      "end": 20.109,
+      "start": 21.73,
+      "end": 21.93,
       "scene_number": 3
     },
     {
       "text": "কারণ",
-      "start": 20.359,
-      "end": 20.664,
+      "start": 21.93,
+      "end": 22.37,
       "scene_number": 3
     },
     {
       "text": "সে",
-      "start": 20.664,
-      "end": 20.816,
+      "start": 22.37,
+      "end": 22.53,
       "scene_number": 3
     },
     {
       "text": "দূর",
-      "start": 20.816,
-      "end": 21.045,
+      "start": 22.53,
+      "end": 22.93,
       "scene_number": 3
     },
     {
       "text": "থেকে",
-      "start": 21.045,
-      "end": 21.35,
+      "start": 22.93,
+      "end": 23.15,
       "scene_number": 3
     },
     {
       "text": "দেখতে",
-      "start": 21.35,
-      "end": 21.731,
+      "start": 23.15,
+      "end": 23.47,
       "scene_number": 3
     },
     {
       "text": "পায়",
-      "start": 21.731,
-      "end": 22.035,
+      "start": 23.47,
+      "end": 23.75,
       "scene_number": 3
     },
     {
       "text": "যে",
-      "start": 22.035,
-      "end": 22.188,
+      "start": 23.82,
+      "end": 23.89,
       "scene_number": 3
     },
     {
       "text": "গর্তটা",
-      "start": 22.188,
-      "end": 22.645,
+      "start": 23.89,
+      "end": 24.35,
       "scene_number": 3
     },
     {
       "text": "ঠিক",
-      "start": 22.645,
-      "end": 22.874,
+      "start": 24.73,
+      "end": 24.83,
       "scene_number": 3
     },
     {
       "text": "কোথায়।",
-      "start": 22.874,
-      "end": 23.407,
+      "start": 24.83,
+      "end": 25.179,
       "scene_number": 3
     },
     {
       "text": "চার",
-      "start": 24.557,
-      "end": 24.747,
+      "start": 25.23,
+      "end": 25.63,
       "scene_number": 4
     },
     {
       "text": "বছর",
-      "start": 24.747,
-      "end": 24.937,
+      "start": 25.63,
+      "end": 25.97,
       "scene_number": 4
     },
     {
       "text": "আগে",
-      "start": 24.937,
-      "end": 25.127,
+      "start": 25.97,
+      "end": 26.17,
       "scene_number": 4
     },
     {
       "text": "আমি",
-      "start": 25.127,
-      "end": 25.316,
+      "start": 26.17,
+      "end": 26.31,
       "scene_number": 4
     },
     {
       "text": "যখন",
-      "start": 25.316,
-      "end": 25.506,
+      "start": 26.543,
+      "end": 26.777,
       "scene_number": 4
     },
     {
       "text": "ঢাকায়",
-      "start": 25.506,
-      "end": 25.886,
+      "start": 26.777,
+      "end": 27.01,
       "scene_number": 4
     },
     {
       "text": "বড়",
-      "start": 25.886,
-      "end": 26.076,
+      "start": 27.01,
+      "end": 27.31,
       "scene_number": 4
     },
     {
       "text": "কর্পোরেট",
-      "start": 26.076,
-      "end": 26.582,
+      "start": 27.31,
+      "end": 27.75,
       "scene_number": 4
     },
     {
       "text": "চুক্তির",
-      "start": 26.582,
-      "end": 27.025,
+      "start": 27.75,
+      "end": 28.15,
       "scene_number": 4
     },
     {
       "text": "পেছনে",
-      "start": 27.025,
-      "end": 27.341,
+      "start": 28.15,
+      "end": 28.49,
       "scene_number": 4
     },
     {
       "text": "ছুটছিলাম,",
-      "start": 27.341,
-      "end": 27.911,
+      "start": 28.49,
+      "end": 29.49,
       "scene_number": 4
     },
     {
       "text": "তখন",
-      "start": 28.161,
-      "end": 28.351,
+      "start": 29.49,
+      "end": 29.85,
       "scene_number": 4
     },
     {
       "text": "ভাইয়ের",
-      "start": 28.351,
-      "end": 28.794,
+      "start": 29.85,
+      "end": 30.33,
       "scene_number": 4
     },
     {
       "text": "প্রতিটি",
-      "start": 28.794,
-      "end": 29.237,
+      "start": 30.33,
+      "end": 30.81,
       "scene_number": 4
     },
     {
       "text": "সতর্কবার্তা",
-      "start": 29.237,
-      "end": 29.933,
+      "start": 30.81,
+      "end": 31.35,
       "scene_number": 4
     },
     {
       "text": "আমার",
-      "start": 29.933,
-      "end": 30.186,
+      "start": 31.47,
+      "end": 31.87,
       "scene_number": 4
     },
     {
       "text": "কাছে",
-      "start": 30.186,
-      "end": 30.439,
+      "start": 31.87,
+      "end": 32.13,
       "scene_number": 4
     },
     {
       "text": "মনে",
-      "start": 30.439,
-      "end": 30.629,
+      "start": 32.13,
+      "end": 32.35,
       "scene_number": 4
     },
     {
       "text": "হতো",
-      "start": 30.629,
-      "end": 30.819,
+      "start": 32.35,
+      "end": 32.61,
       "scene_number": 4
     },
     {
       "text": "এক",
-      "start": 30.819,
-      "end": 30.945,
+      "start": 32.61,
+      "end": 33.01,
       "scene_number": 4
     },
     {
       "text": "একটা",
-      "start": 30.945,
-      "end": 31.199,
+      "start": 33.01,
+      "end": 33.07,
       "scene_number": 4
     },
     {
       "text": "শেকল।",
-      "start": 31.199,
-      "end": 31.515,
+      "start": 33.07,
+      "end": 33.729,
       "scene_number": 4
     },
     {
       "text": "আমি",
-      "start": 32.665,
-      "end": 33.085,
+      "start": 33.731,
+      "end": 34.13,
       "scene_number": 5
     },
     {
       "text": "ভাবতাম,",
-      "start": 33.085,
-      "end": 34.065,
+      "start": 34.13,
+      "end": 35.07,
       "scene_number": 5
     },
     {
       "text": "সে",
-      "start": 34.315,
-      "end": 34.45,
+      "start": 35.183,
+      "end": 35.297,
       "scene_number": 5
     },
     {
       "text": "হয়তো",
-      "start": 34.45,
-      "end": 34.789,
+      "start": 35.297,
+      "end": 35.41,
       "scene_number": 5
     },
     {
       "text": "নিজের",
-      "start": 34.789,
-      "end": 35.128,
+      "start": 35.41,
+      "end": 35.93,
       "scene_number": 5
     },
     {
       "text": "গণ্ডি",
-      "start": 35.128,
-      "end": 35.467,
+      "start": 35.93,
+      "end": 36.21,
       "scene_number": 5
     },
     {
       "text": "ছাড়তে",
-      "start": 35.467,
-      "end": 35.873,
+      "start": 36.457,
+      "end": 36.703,
       "scene_number": 5
     },
     {
       "text": "পারছে",
-      "start": 35.873,
-      "end": 36.212,
+      "start": 36.703,
+      "end": 36.95,
       "scene_number": 5
     },
     {
       "text": "না",
-      "start": 36.212,
-      "end": 36.347,
+      "start": 36.95,
+      "end": 37.15,
       "scene_number": 5
     },
     {
       "text": "বলে",
-      "start": 36.347,
-      "end": 36.55,
+      "start": 37.15,
+      "end": 37.21,
       "scene_number": 5
     },
     {
       "text": "আমাকেও",
-      "start": 36.55,
-      "end": 36.957,
+      "start": 37.21,
+      "end": 37.51,
       "scene_number": 5
     },
     {
       "text": "আটকে",
-      "start": 36.957,
-      "end": 37.228,
+      "start": 37.51,
+      "end": 37.93,
       "scene_number": 5
     },
     {
       "text": "রাখতে",
-      "start": 37.228,
-      "end": 37.567,
+      "start": 38.04,
+      "end": 38.15,
       "scene_number": 5
     },
     {
       "text": "চাইছে।",
-      "start": 37.567,
-      "end": 37.973,
+      "start": 38.15,
+      "end": 38.89,
       "scene_number": 5
     },
     {
       "text": "কিন্তু",
-      "start": 39.123,
-      "end": 39.506,
+      "start": 39.42,
+      "end": 39.98,
       "scene_number": 6
     },
     {
       "text": "সত্যিটা",
-      "start": 39.506,
-      "end": 39.953,
+      "start": 39.98,
+      "end": 40.04,
       "scene_number": 6
     },
     {
       "text": "যে",
-      "start": 39.953,
-      "end": 40.08,
+      "start": 40.04,
+      "end": 40.16,
       "scene_number": 6
     },
     {
       "text": "এতটা",
-      "start": 40.08,
-      "end": 40.335,
+      "start": 40.16,
+      "end": 40.58,
       "scene_number": 6
     },
     {
       "text": "গভীর",
-      "start": 40.335,
-      "end": 40.591,
+      "start": 40.58,
+      "end": 41.14,
       "scene_number": 6
     },
     {
       "text": "আর",
-      "start": 40.591,
-      "end": 40.718,
+      "start": 41.14,
+      "end": 41.48,
       "scene_number": 6
     },
     {
       "text": "নিঃস্বার্থ",
-      "start": 40.718,
-      "end": 41.356,
+      "start": 41.48,
+      "end": 42.04,
       "scene_number": 6
     },
     {
       "text": "হতে",
-      "start": 41.356,
-      "end": 41.548,
+      "start": 42.33,
+      "end": 42.62,
       "scene_number": 6
     },
     {
       "text": "পারে,",
-      "start": 41.548,
-      "end": 41.867,
+      "start": 42.62,
+      "end": 42.69,
       "scene_number": 6
     },
     {
       "text": "তা",
-      "start": 42.117,
-      "end": 42.258,
+      "start": 42.69,
+      "end": 42.99,
       "scene_number": 6
     },
     {
       "text": "আমি",
-      "start": 42.258,
-      "end": 42.469,
+      "start": 42.99,
+      "end": 43.15,
       "scene_number": 6
     },
     {
       "text": "তখন",
-      "start": 42.469,
-      "end": 42.68,
+      "start": 43.15,
+      "end": 43.43,
       "scene_number": 6
     },
     {
       "text": "কল্পনাও",
-      "start": 42.68,
-      "end": 43.172,
+      "start": 43.43,
+      "end": 43.93,
       "scene_number": 6
     },
     {
       "text": "করতে",
-      "start": 43.172,
-      "end": 43.454,
+      "start": 44.03,
+      "end": 44.31,
       "scene_number": 6
     },
     {
       "text": "পারিনি।",
-      "start": 43.454,
-      "end": 43.946,
+      "start": 44.31,
+      "end": 45.099,
       "scene_number": 6
     },
     {
       "text": "ছোটবেলা",
-      "start": 45.096,
-      "end": 45.589,
+      "start": 45.49,
+      "end": 45.67,
       "scene_number": 7
     },
     {
       "text": "থেকেই",
-      "start": 45.589,
-      "end": 45.94,
+      "start": 45.67,
+      "end": 45.91,
       "scene_number": 7
     },
     {
       "text": "ভাই",
-      "start": 45.94,
-      "end": 46.151,
+      "start": 45.91,
+      "end": 46.17,
       "scene_number": 7
     },
     {
       "text": "ছিল",
-      "start": 46.151,
-      "end": 46.363,
+      "start": 46.17,
+      "end": 46.39,
       "scene_number": 7
     },
     {
       "text": "খুব",
-      "start": 46.363,
-      "end": 46.574,
+      "start": 46.39,
+      "end": 46.69,
       "scene_number": 7
     },
     {
       "text": "মাপা",
-      "start": 46.574,
-      "end": 46.855,
+      "start": 46.69,
+      "end": 47.01,
       "scene_number": 7
     },
     {
       "text": "কথার",
-      "start": 46.855,
-      "end": 47.137,
+      "start": 47.01,
+      "end": 47.35,
       "scene_number": 7
     },
     {
       "text": "মানুষ,",
-      "start": 47.137,
-      "end": 47.559,
+      "start": 47.35,
+      "end": 48.09,
       "scene_number": 7
     },
     {
       "text": "আর",
-      "start": 47.559,
-      "end": 47.7,
+      "start": 48.09,
+      "end": 48.27,
       "scene_number": 7
     },
     {
       "text": "আমি",
-      "start": 47.7,
-      "end": 47.911,
+      "start": 48.27,
+      "end": 48.57,
       "scene_number": 7
     },
     {
       "text": "ছিলাম",
-      "start": 47.911,
-      "end": 48.262,
+      "start": 48.57,
+      "end": 48.75,
       "scene_number": 7
     },
     {
       "text": "অস্থির,",
-      "start": 48.262,
-      "end": 48.755,
+      "start": 48.75,
+      "end": 49.49,
       "scene_number": 7
     },
     {
       "text": "সবকিছু",
-      "start": 49.005,
-      "end": 49.393,
+      "start": 49.75,
+      "end": 50.07,
       "scene_number": 7
     },
     {
       "text": "দ্রুত",
-      "start": 49.393,
-      "end": 49.716,
+      "start": 50.07,
+      "end": 50.53,
       "scene_number": 7
     },
     {
       "text": "বদলে",
-      "start": 49.716,
-      "end": 49.975,
+      "start": 50.53,
+      "end": 50.87,
       "scene_number": 7
     },
     {
       "text": "ফেলতে",
-      "start": 49.975,
-      "end": 50.298,
+      "start": 50.87,
+      "end": 51.21,
       "scene_number": 7
     },
     {
       "text": "চাওয়া",
-      "start": 50.298,
-      "end": 50.686,
+      "start": 51.34,
+      "end": 51.47,
       "scene_number": 7
     },
     {
       "text": "এক",
-      "start": 50.686,
-      "end": 50.816,
+      "start": 51.47,
+      "end": 51.67,
       "scene_number": 7
     },
     {
       "text": "তরুণ।",
-      "start": 50.816,
-      "end": 51.139,
+      "start": 51.67,
+      "end": 52.09,
       "scene_number": 7
     },
     {
       "text": "আমার",
-      "start": 52.289,
-      "end": 52.504,
+      "start": 52.171,
+      "end": 52.59,
       "scene_number": 8
     },
     {
       "text": "মাথায়",
-      "start": 52.504,
-      "end": 52.827,
+      "start": 52.59,
+      "end": 52.89,
       "scene_number": 8
     },
     {
       "text": "সবসময়",
-      "start": 52.827,
-      "end": 53.15,
+      "start": 53.19,
+      "end": 53.49,
       "scene_number": 8
     },
     {
       "text": "ছুটত",
-      "start": 53.15,
-      "end": 53.365,
+      "start": 53.49,
+      "end": 53.83,
       "scene_number": 8
     },
     {
       "text": "নতুন",
-      "start": 53.365,
-      "end": 53.58,
+      "start": 53.83,
+      "end": 54.23,
       "scene_number": 8
     },
     {
       "text": "পরিকল্পনা,",
-      "start": 53.58,
-      "end": 54.118,
+      "start": 54.53,
+      "end": 54.99,
       "scene_number": 8
     },
     {
       "text": "দ্রুত",
-      "start": 54.368,
-      "end": 54.645,
+      "start": 55.42,
+      "end": 55.85,
       "scene_number": 8
     },
     {
       "text": "এগিয়ে",
-      "start": 54.645,
-      "end": 54.978,
+      "start": 55.85,
+      "end": 56.25,
       "scene_number": 8
     },
     {
       "text": "যাওয়ার",
-      "start": 54.978,
-      "end": 55.366,
+      "start": 56.45,
+      "end": 56.65,
       "scene_number": 8
     },
     {
       "text": "তাড়া",
-      "start": 55.366,
-      "end": 55.643,
+      "start": 56.65,
+      "end": 57.09,
       "scene_number": 8
     },
     {
       "text": "আর",
-      "start": 55.643,
-      "end": 55.754,
+      "start": 57.09,
+      "end": 57.33,
       "scene_number": 8
     },
     {
       "text": "নিজের",
-      "start": 55.754,
-      "end": 56.031,
+      "start": 57.33,
+      "end": 57.61,
       "scene_number": 8
     },
     {
       "text": "পরিচয়ের",
-      "start": 56.031,
-      "end": 56.474,
+      "start": 57.61,
+      "end": 58.17,
       "scene_number": 8
     },
     {
       "text": "লড়াই।",
-      "start": 56.474,
-      "end": 56.807,
+      "start": 58.17,
+      "end": 59.01,
       "scene_number": 8
     },
     {
       "text": "অন্যদিকে",
-      "start": 57.957,
-      "end": 58.445,
+      "start": 59.47,
+      "end": 59.69,
       "scene_number": 9
     },
     {
       "text": "ভাই",
-      "start": 58.445,
-      "end": 58.628,
+      "start": 59.69,
+      "end": 59.93,
       "scene_number": 9
     },
     {
       "text": "ছিল",
-      "start": 58.628,
-      "end": 58.811,
+      "start": 59.93,
+      "end": 60.21,
       "scene_number": 9
     },
     {
       "text": "ধৈর্য",
-      "start": 58.811,
-      "end": 59.115,
+      "start": 60.55,
+      "end": 60.89,
       "scene_number": 9
     },
     {
       "text": "আর",
-      "start": 59.115,
-      "end": 59.237,
+      "start": 60.89,
+      "end": 61.17,
       "scene_number": 9
     },
     {
       "text": "নীরবতার",
-      "start": 59.237,
-      "end": 59.664,
+      "start": 61.3,
+      "end": 61.43,
       "scene_number": 9
     },
     {
       "text": "প্রতীক—",
-      "start": 59.664,
-      "end": 60.091,
+      "start": 61.43,
+      "end": 61.93,
       "scene_number": 9
     },
     {
       "text": "হাজার",
-      "start": 60.341,
-      "end": 60.777,
+      "start": 62.38,
+      "end": 62.86,
       "scene_number": 9
     },
     {
       "text": "কথার",
-      "start": 60.777,
-      "end": 61.125,
+      "start": 62.86,
+      "end": 63.14,
       "scene_number": 9
     },
     {
       "text": "মাঝেও",
-      "start": 61.125,
-      "end": 61.56,
+      "start": 63.14,
+      "end": 63.4,
       "scene_number": 9
     },
     {
       "text": "সে",
-      "start": 61.56,
-      "end": 61.735,
+      "start": 63.52,
+      "end": 63.68,
       "scene_number": 9
     },
     {
       "text": "খুব",
-      "start": 61.735,
-      "end": 61.996,
+      "start": 63.68,
+      "end": 63.96,
       "scene_number": 9
     },
     {
       "text": "কম",
-      "start": 61.996,
-      "end": 62.17,
+      "start": 63.96,
+      "end": 64.22,
       "scene_number": 9
     },
     {
       "text": "কথা",
-      "start": 62.17,
-      "end": 62.432,
+      "start": 64.22,
+      "end": 64.54,
       "scene_number": 9
     },
     {
       "text": "বলত,",
-      "start": 62.432,
-      "end": 62.78,
+      "start": 64.54,
+      "end": 65.28,
       "scene_number": 9
     },
     {
       "text": "কিন্তু",
-      "start": 63.03,
-      "end": 63.396,
+      "start": 65.527,
+      "end": 65.773,
       "scene_number": 9
     },
     {
       "text": "যেটুকু",
-      "start": 63.396,
-      "end": 63.762,
+      "start": 65.773,
+      "end": 66.02,
       "scene_number": 9
     },
     {
       "text": "বলত",
-      "start": 63.762,
-      "end": 63.945,
+      "start": 66.02,
+      "end": 66.46,
       "scene_number": 9
     },
     {
       "text": "তার",
-      "start": 63.945,
-      "end": 64.128,
+      "start": 66.46,
+      "end": 66.68,
       "scene_number": 9
     },
     {
       "text": "ভেতরে",
-      "start": 64.128,
-      "end": 64.432,
+      "start": 66.68,
+      "end": 67.08,
       "scene_number": 9
     },
     {
       "text": "একটা",
-      "start": 64.432,
-      "end": 64.676,
+      "start": 67.08,
+      "end": 67.14,
       "scene_number": 9
     },
     {
       "text": "অদ্ভুত",
-      "start": 64.676,
-      "end": 65.042,
+      "start": 67.28,
+      "end": 67.84,
       "scene_number": 9
     },
     {
       "text": "স্থিরতা",
-      "start": 65.042,
-      "end": 65.469,
+      "start": 67.84,
+      "end": 68.26,
       "scene_number": 9
     },
     {
       "text": "থাকত।",
-      "start": 65.469,
-      "end": 65.774,
+      "start": 68.26,
+      "end": 68.44,
       "scene_number": 9
     },
     {
       "text": "আমাদের",
-      "start": 66.924,
-      "end": 67.214,
+      "start": 68.471,
+      "end": 69.57,
       "scene_number": 10
     },
     {
       "text": "শৈশবের",
-      "start": 67.214,
-      "end": 67.504,
+      "start": 69.86,
+      "end": 70.15,
       "scene_number": 10
     },
     {
       "text": "সবচেয়ে",
-      "start": 67.504,
-      "end": 67.842,
+      "start": 70.15,
+      "end": 70.61,
       "scene_number": 10
     },
     {
       "text": "সুন্দর",
-      "start": 67.842,
-      "end": 68.133,
+      "start": 70.61,
+      "end": 71.09,
       "scene_number": 10
     },
     {
       "text": "স্মৃতিগুলো",
-      "start": 68.133,
-      "end": 68.616,
+      "start": 71.09,
+      "end": 71.37,
       "scene_number": 10
     },
     {
       "text": "জড়িয়ে",
-      "start": 68.616,
-      "end": 68.954,
+      "start": 71.59,
+      "end": 72.03,
       "scene_number": 10
     },
     {
       "text": "আছে",
-      "start": 68.954,
-      "end": 69.099,
+      "start": 72.03,
+      "end": 72.25,
       "scene_number": 10
     },
     {
       "text": "বৃষ্টির",
-      "start": 69.099,
-      "end": 69.438,
+      "start": 72.25,
+      "end": 72.73,
       "scene_number": 10
     },
     {
       "text": "সকাল",
-      "start": 69.438,
-      "end": 69.631,
+      "start": 72.73,
+      "end": 73.33,
       "scene_number": 10
     },
     {
       "text": "আর",
-      "start": 69.631,
-      "end": 69.728,
+      "start": 73.33,
+      "end": 73.47,
       "scene_number": 10
     },
     {
       "text": "পুকুরপাড়ের",
-      "start": 69.728,
-      "end": 70.26,
+      "start": 73.47,
+      "end": 73.87,
       "scene_number": 10
     },
     {
       "text": "চায়ের",
-      "start": 70.26,
-      "end": 70.55,
+      "start": 74.09,
+      "end": 74.53,
       "scene_number": 10
     },
     {
       "text": "দোকানে।",
-      "start": 70.55,
-      "end": 70.888,
+      "start": 74.53,
+      "end": 74.91,
       "scene_number": 10
     },
     {
       "text": "আকাশে",
-      "start": 72.038,
-      "end": 72.419,
+      "start": 74.95,
+      "end": 75.57,
       "scene_number": 11
     },
     {
       "text": "কালো",
-      "start": 72.419,
-      "end": 72.724,
+      "start": 75.57,
+      "end": 75.93,
       "scene_number": 11
     },
     {
       "text": "মেঘ",
-      "start": 72.724,
-      "end": 72.952,
+      "start": 75.93,
+      "end": 75.99,
       "scene_number": 11
     },
     {
       "text": "জমলেই",
-      "start": 72.952,
-      "end": 73.333,
+      "start": 75.99,
+      "end": 76.41,
       "scene_number": 11
     },
     {
       "text": "ভাই",
-      "start": 73.333,
-      "end": 73.562,
+      "start": 76.67,
+      "end": 76.89,
       "scene_number": 11
     },
     {
       "text": "ছাতা",
-      "start": 73.562,
-      "end": 73.867,
+      "start": 76.89,
+      "end": 77.27,
       "scene_number": 11
     },
     {
       "text": "খুলে",
-      "start": 73.867,
-      "end": 74.172,
+      "start": 77.27,
+      "end": 77.53,
       "scene_number": 11
     },
     {
       "text": "আমার",
-      "start": 74.172,
-      "end": 74.477,
+      "start": 77.53,
+      "end": 77.73,
       "scene_number": 11
     },
     {
       "text": "মাথার",
-      "start": 74.477,
-      "end": 74.858,
+      "start": 77.73,
+      "end": 78.19,
       "scene_number": 11
     },
     {
       "text": "ওপর",
-      "start": 74.858,
-      "end": 75.086,
+      "start": 78.19,
+      "end": 78.29,
       "scene_number": 11
     },
     {
       "text": "ধরত,",
-      "start": 75.086,
-      "end": 75.391,
+      "start": 78.29,
+      "end": 78.87,
       "scene_number": 11
     },
     {
       "text": "নিজের",
-      "start": 75.641,
-      "end": 75.936,
+      "start": 79.05,
+      "end": 79.41,
       "scene_number": 11
     },
     {
       "text": "কাঁধ",
-      "start": 75.936,
-      "end": 76.172,
+      "start": 79.41,
+      "end": 79.73,
       "scene_number": 11
     },
     {
       "text": "ভিজিয়ে",
-      "start": 76.172,
-      "end": 76.586,
+      "start": 79.73,
+      "end": 80.05,
       "scene_number": 11
     },
     {
       "text": "আমাকে",
-      "start": 76.586,
-      "end": 76.881,
+      "start": 80.05,
+      "end": 80.45,
       "scene_number": 11
     },
     {
       "text": "শুকনো",
-      "start": 76.881,
-      "end": 77.176,
+      "start": 80.45,
+      "end": 80.87,
       "scene_number": 11
     },
     {
       "text": "রাখত।",
-      "start": 77.176,
-      "end": 77.471,
+      "start": 80.87,
+      "end": 81.279,
       "scene_number": 11
     },
     {
       "text": "পুকুরপাড়ের",
-      "start": 78.621,
-      "end": 79.292,
+      "start": 81.43,
+      "end": 82.05,
       "scene_number": 12
     },
     {
       "text": "সেই",
-      "start": 79.292,
-      "end": 79.474,
+      "start": 82.05,
+      "end": 82.17,
       "scene_number": 12
     },
     {
       "text": "ছোট্ট",
-      "start": 79.474,
-      "end": 79.779,
+      "start": 82.17,
+      "end": 82.65,
       "scene_number": 12
     },
     {
       "text": "চায়ের",
-      "start": 79.779,
-      "end": 80.145,
+      "start": 82.65,
+      "end": 83.05,
       "scene_number": 12
     },
     {
       "text": "দোকানে",
-      "start": 80.145,
-      "end": 80.511,
-      "scene_number": 12
-    },
-    {
-      "text": "বেঞ্চে",
-      "start": 80.511,
-      "end": 80.877,
-      "scene_number": 12
-    },
-    {
-      "text": "বসে",
-      "start": 80.877,
-      "end": 81.06,
-      "scene_number": 12
-    },
-    {
-      "text": "ভাই",
-      "start": 81.06,
-      "end": 81.242,
-      "scene_number": 12
-    },
-    {
-      "text": "নিজের",
-      "start": 81.242,
-      "end": 81.547,
-      "scene_number": 12
-    },
-    {
-      "text": "কাপ",
-      "start": 81.547,
-      "end": 81.73,
-      "scene_number": 12
-    },
-    {
-      "text": "থেকে",
-      "start": 81.73,
-      "end": 81.974,
-      "scene_number": 12
-    },
-    {
-      "text": "অর্ধেক",
-      "start": 82.224,
-      "end": 82.698,
-      "scene_number": 12
-    },
-    {
-      "text": "গরম",
-      "start": 82.698,
-      "end": 82.936,
-      "scene_number": 12
-    },
-    {
-      "text": "চা",
-      "start": 82.936,
-      "end": 83.094,
-      "scene_number": 12
-    },
-    {
-      "text": "ঢেলে",
-      "start": 83.094,
+      "start": 83.05,
       "end": 83.41,
       "scene_number": 12
     },
     {
-      "text": "আমার",
+      "text": "বেঞ্চে",
       "start": 83.41,
-      "end": 83.726,
+      "end": 83.85,
+      "scene_number": 12
+    },
+    {
+      "text": "বসে",
+      "start": 83.85,
+      "end": 84.19,
+      "scene_number": 12
+    },
+    {
+      "text": "ভাই",
+      "start": 84.19,
+      "end": 84.43,
+      "scene_number": 12
+    },
+    {
+      "text": "নিজের",
+      "start": 84.43,
+      "end": 84.85,
+      "scene_number": 12
+    },
+    {
+      "text": "কাপ",
+      "start": 84.85,
+      "end": 85.09,
+      "scene_number": 12
+    },
+    {
+      "text": "থেকে",
+      "start": 85.09,
+      "end": 85.33,
+      "scene_number": 12
+    },
+    {
+      "text": "অর্ধেক",
+      "start": 85.33,
+      "end": 85.77,
+      "scene_number": 12
+    },
+    {
+      "text": "গরম",
+      "start": 85.77,
+      "end": 86.17,
+      "scene_number": 12
+    },
+    {
+      "text": "চা",
+      "start": 86.17,
+      "end": 86.51,
+      "scene_number": 12
+    },
+    {
+      "text": "ঢেলে",
+      "start": 86.51,
+      "end": 86.73,
+      "scene_number": 12
+    },
+    {
+      "text": "আমার",
+      "start": 86.73,
+      "end": 86.95,
       "scene_number": 12
     },
     {
       "text": "হাতে",
-      "start": 83.726,
-      "end": 84.043,
+      "start": 86.95,
+      "end": 87.27,
       "scene_number": 12
     },
     {
       "text": "দিত।",
-      "start": 84.043,
-      "end": 84.359,
+      "start": 87.27,
+      "end": 87.71,
       "scene_number": 12
     },
     {
       "text": "সেদিন",
-      "start": 85.509,
-      "end": 86.009,
+      "start": 88.25,
+      "end": 88.39,
       "scene_number": 13
     },
     {
       "text": "বুঝতাম",
-      "start": 86.009,
-      "end": 86.609,
+      "start": 88.39,
+      "end": 88.91,
       "scene_number": 13
     },
     {
       "text": "না,",
-      "start": 86.609,
-      "end": 86.909,
+      "start": 88.91,
+      "end": 89.09,
       "scene_number": 13
     },
     {
       "text": "চা",
-      "start": 87.159,
-      "end": 87.293,
+      "start": 89.45,
+      "end": 89.81,
       "scene_number": 13
     },
     {
       "text": "ঢেলে",
-      "start": 87.293,
-      "end": 87.561,
+      "start": 89.81,
+      "end": 90.07,
       "scene_number": 13
     },
     {
       "text": "দেওয়ার",
-      "start": 87.561,
-      "end": 88.031,
+      "start": 90.07,
+      "end": 90.33,
       "scene_number": 13
     },
     {
       "text": "মতো",
-      "start": 88.031,
-      "end": 88.232,
+      "start": 90.33,
+      "end": 90.57,
       "scene_number": 13
     },
     {
       "text": "সহজ",
-      "start": 88.232,
-      "end": 88.433,
+      "start": 90.57,
+      "end": 91.01,
       "scene_number": 13
     },
     {
       "text": "কাজটার",
-      "start": 88.433,
-      "end": 88.835,
+      "start": 91.21,
+      "end": 91.41,
       "scene_number": 13
     },
     {
       "text": "ভেতরেও",
-      "start": 88.835,
-      "end": 89.238,
+      "start": 91.41,
+      "end": 91.85,
       "scene_number": 13
     },
     {
       "text": "কতখানি",
-      "start": 89.238,
-      "end": 89.64,
+      "start": 92.25,
+      "end": 92.47,
       "scene_number": 13
     },
     {
       "text": "ভাগ",
-      "start": 89.64,
-      "end": 89.841,
+      "start": 92.47,
+      "end": 92.85,
       "scene_number": 13
     },
     {
       "text": "করে",
-      "start": 89.841,
-      "end": 90.043,
+      "start": 92.85,
+      "end": 93.27,
       "scene_number": 13
     },
     {
       "text": "নেওয়ার",
-      "start": 90.043,
-      "end": 90.512,
+      "start": 93.47,
+      "end": 93.67,
       "scene_number": 13
     },
     {
       "text": "মানসিকতা",
-      "start": 90.762,
-      "end": 91.322,
+      "start": 93.67,
+      "end": 93.87,
       "scene_number": 13
     },
     {
       "text": "লুকিয়ে",
-      "start": 91.322,
-      "end": 91.812,
+      "start": 93.87,
+      "end": 94.29,
       "scene_number": 13
     },
     {
       "text": "থাকে।",
-      "start": 91.812,
-      "end": 92.162,
+      "start": 94.29,
+      "end": 95.069,
       "scene_number": 13
     },
     {
       "text": "আমাদের",
-      "start": 93.312,
-      "end": 93.668,
+      "start": 95.29,
+      "end": 95.45,
       "scene_number": 14
     },
     {
       "text": "সম্পর্কটা",
-      "start": 93.668,
-      "end": 94.201,
+      "start": 95.45,
+      "end": 95.99,
       "scene_number": 14
     },
     {
       "text": "কখনোই",
-      "start": 94.201,
-      "end": 94.498,
+      "start": 96.15,
+      "end": 96.53,
       "scene_number": 14
     },
     {
       "text": "খুব",
-      "start": 94.498,
-      "end": 94.675,
+      "start": 96.53,
+      "end": 96.69,
       "scene_number": 14
     },
     {
       "text": "উচ্চকিত",
-      "start": 94.675,
-      "end": 95.09,
+      "start": 97.03,
+      "end": 97.27,
       "scene_number": 14
     },
     {
       "text": "ছিল",
-      "start": 95.09,
-      "end": 95.268,
+      "start": 97.27,
+      "end": 97.33,
       "scene_number": 14
     },
     {
       "text": "না।",
-      "start": 95.268,
-      "end": 95.446,
+      "start": 97.33,
+      "end": 97.67,
       "scene_number": 14
     },
     {
       "text": "তর্ক",
-      "start": 96.596,
-      "end": 96.909,
+      "start": 97.75,
+      "end": 98.47,
       "scene_number": 14
     },
     {
       "text": "বা",
-      "start": 96.909,
-      "end": 97.065,
+      "start": 98.51,
+      "end": 98.57,
       "scene_number": 14
     },
     {
       "text": "কোলাহল",
-      "start": 97.065,
-      "end": 97.534,
+      "start": 98.57,
+      "end": 99.11,
       "scene_number": 14
     },
     {
       "text": "ছিল",
-      "start": 97.534,
-      "end": 97.769,
+      "start": 99.11,
+      "end": 99.47,
       "scene_number": 14
     },
     {
       "text": "না,",
-      "start": 97.769,
-      "end": 98.003,
+      "start": 99.47,
+      "end": 99.85,
       "scene_number": 14
     },
     {
       "text": "ছিল",
-      "start": 98.003,
-      "end": 98.238,
+      "start": 99.93,
+      "end": 100.09,
       "scene_number": 14
     },
     {
       "text": "এক",
-      "start": 98.238,
-      "end": 98.394,
+      "start": 100.09,
+      "end": 100.23,
       "scene_number": 14
     },
     {
       "text": "ধরনের",
-      "start": 98.394,
-      "end": 98.785,
+      "start": 100.23,
+      "end": 100.59,
       "scene_number": 14
     },
     {
       "text": "চুপচাপ",
-      "start": 98.785,
-      "end": 99.254,
+      "start": 100.89,
+      "end": 101.17,
       "scene_number": 14
     },
     {
       "text": "ভরসা।",
-      "start": 99.254,
-      "end": 99.645,
+      "start": 101.17,
+      "end": 101.609,
       "scene_number": 14
     },
     {
       "text": "আমি",
-      "start": 100.795,
-      "end": 101.008,
+      "start": 101.81,
+      "end": 101.99,
       "scene_number": 15
     },
     {
       "text": "জানতাম,",
-      "start": 101.008,
-      "end": 101.504,
+      "start": 101.99,
+      "end": 102.73,
       "scene_number": 15
     },
     {
       "text": "বিপদে",
-      "start": 101.504,
-      "end": 101.859,
+      "start": 102.93,
+      "end": 103.37,
       "scene_number": 15
     },
     {
       "text": "পড়লে",
-      "start": 101.859,
-      "end": 102.213,
+      "start": 103.37,
+      "end": 103.63,
       "scene_number": 15
     },
     {
       "text": "ভাই",
-      "start": 102.213,
-      "end": 102.426,
+      "start": 103.63,
+      "end": 103.85,
       "scene_number": 15
     },
     {
       "text": "পাশে",
-      "start": 102.426,
-      "end": 102.709,
+      "start": 103.85,
+      "end": 104.25,
       "scene_number": 15
     },
     {
       "text": "থাকবে,",
-      "start": 102.709,
-      "end": 103.135,
+      "start": 104.25,
+      "end": 104.73,
       "scene_number": 15
     },
     {
       "text": "আর",
-      "start": 103.135,
-      "end": 103.277,
+      "start": 104.95,
+      "end": 105.03,
       "scene_number": 15
     },
     {
       "text": "ভাই",
-      "start": 103.277,
-      "end": 103.489,
+      "start": 105.03,
+      "end": 105.39,
       "scene_number": 15
     },
     {
       "text": "জানত,",
-      "start": 103.489,
-      "end": 103.844,
+      "start": 105.39,
+      "end": 106.07,
       "scene_number": 15
     },
     {
       "text": "আমি",
-      "start": 104.094,
-      "end": 104.29,
+      "start": 106.13,
+      "end": 106.35,
       "scene_number": 15
     },
     {
       "text": "নিজের",
-      "start": 104.29,
-      "end": 104.617,
+      "start": 106.35,
+      "end": 106.75,
       "scene_number": 15
     },
     {
       "text": "মতো",
-      "start": 104.617,
-      "end": 104.813,
+      "start": 106.75,
+      "end": 106.97,
       "scene_number": 15
     },
     {
       "text": "করে",
-      "start": 104.813,
-      "end": 105.008,
+      "start": 106.97,
+      "end": 107.13,
       "scene_number": 15
     },
     {
       "text": "ছুটতে",
-      "start": 105.008,
-      "end": 105.335,
+      "start": 107.13,
+      "end": 107.47,
       "scene_number": 15
     },
     {
       "text": "ভালোবাসি।",
-      "start": 105.335,
-      "end": 105.923,
+      "start": 107.47,
+      "end": 108.11,
       "scene_number": 15
     },
     {
       "text": "সেই",
-      "start": 107.073,
-      "end": 107.273,
+      "start": 108.29,
+      "end": 108.45,
       "scene_number": 15
     },
     {
       "text": "সম্পর্কটা",
-      "start": 107.273,
-      "end": 107.873,
+      "start": 108.49,
+      "end": 108.97,
       "scene_number": 15
     },
     {
       "text": "ছিল",
-      "start": 107.873,
-      "end": 108.073,
+      "start": 109.09,
+      "end": 109.33,
       "scene_number": 15
     },
     {
       "text": "সহজ,",
-      "start": 108.073,
-      "end": 108.34,
+      "start": 109.33,
+      "end": 110.05,
       "scene_number": 15
     },
     {
       "text": "সরল",
-      "start": 108.34,
-      "end": 108.54,
+      "start": 110.19,
+      "end": 110.79,
       "scene_number": 15
     },
     {
       "text": "আর",
-      "start": 108.54,
-      "end": 108.674,
+      "start": 110.79,
+      "end": 110.91,
       "scene_number": 15
     },
     {
       "text": "নির্ভার।",
-      "start": 108.674,
-      "end": 109.207,
+      "start": 110.91,
+      "end": 111.569,
       "scene_number": 15
     },
     {
       "text": "বাবা",
-      "start": 110.357,
-      "end": 110.587,
+      "start": 111.571,
+      "end": 112.69,
       "scene_number": 16
     },
     {
       "text": "অবসর",
-      "start": 110.587,
-      "end": 110.817,
+      "start": 113.23,
+      "end": 113.51,
       "scene_number": 16
     },
     {
       "text": "নেওয়ার",
-      "start": 110.817,
-      "end": 111.22,
+      "start": 113.51,
+      "end": 113.57,
       "scene_number": 16
     },
     {
       "text": "পর",
-      "start": 111.22,
-      "end": 111.335,
+      "start": 113.57,
+      "end": 113.71,
       "scene_number": 16
     },
     {
       "text": "সংসারের",
-      "start": 111.335,
-      "end": 111.738,
+      "start": 113.71,
+      "end": 114.27,
       "scene_number": 16
     },
     {
       "text": "দায়িত্বের",
-      "start": 111.738,
-      "end": 112.313,
+      "start": 114.27,
+      "end": 114.71,
       "scene_number": 16
     },
     {
       "text": "হিসাবটা",
-      "start": 112.313,
-      "end": 112.716,
+      "start": 115.003,
+      "end": 115.297,
       "scene_number": 16
     },
     {
       "text": "হঠাৎ",
-      "start": 112.716,
-      "end": 112.946,
+      "start": 115.297,
+      "end": 115.59,
       "scene_number": 16
     },
     {
       "text": "বদলে",
-      "start": 112.946,
-      "end": 113.176,
+      "start": 115.59,
+      "end": 115.95,
       "scene_number": 16
     },
     {
       "text": "গেল।",
-      "start": 113.176,
-      "end": 113.406,
+      "start": 115.95,
+      "end": 116.19,
       "scene_number": 16
     },
     {
       "text": "অবসরের",
-      "start": 114.556,
-      "end": 114.946,
+      "start": 116.21,
+      "end": 116.97,
       "scene_number": 16
     },
     {
       "text": "পর",
-      "start": 114.946,
-      "end": 115.076,
+      "start": 116.97,
+      "end": 117.23,
       "scene_number": 16
     },
     {
       "text": "যখন",
-      "start": 115.076,
-      "end": 115.271,
+      "start": 117.23,
+      "end": 117.53,
       "scene_number": 16
     },
     {
       "text": "প্রথম",
-      "start": 115.271,
-      "end": 115.596,
+      "start": 117.53,
+      "end": 117.89,
       "scene_number": 16
     },
     {
       "text": "মাসের",
-      "start": 115.596,
-      "end": 115.921,
+      "start": 117.89,
+      "end": 118.23,
       "scene_number": 16
     },
     {
       "text": "বাড়িভাড়া",
-      "start": 115.921,
-      "end": 116.57,
+      "start": 118.23,
+      "end": 118.85,
       "scene_number": 16
     },
     {
       "text": "আর",
-      "start": 116.57,
-      "end": 116.7,
+      "start": 118.85,
+      "end": 119.03,
       "scene_number": 16
     },
     {
       "text": "বকেয়া",
-      "start": 116.7,
-      "end": 117.09,
+      "start": 119.03,
+      "end": 119.09,
       "scene_number": 16
     },
     {
       "text": "বিলের",
-      "start": 117.09,
-      "end": 117.415,
+      "start": 119.09,
+      "end": 119.73,
       "scene_number": 16
     },
     {
       "text": "চাপ",
-      "start": 117.415,
-      "end": 117.61,
+      "start": 119.73,
+      "end": 120.09,
       "scene_number": 16
     },
     {
       "text": "একসাথে",
-      "start": 117.61,
-      "end": 118.0,
+      "start": 120.35,
+      "end": 120.57,
       "scene_number": 16
     },
     {
       "text": "সামনে",
-      "start": 118.0,
-      "end": 118.325,
+      "start": 120.57,
+      "end": 120.99,
       "scene_number": 16
     },
     {
       "text": "এল,",
-      "start": 118.325,
-      "end": 118.52,
+      "start": 120.99,
+      "end": 121.51,
       "scene_number": 16
     },
     {
       "text": "তখনই",
-      "start": 118.77,
-      "end": 119.037,
+      "start": 121.77,
+      "end": 122.13,
       "scene_number": 16
     },
     {
       "text": "টের",
-      "start": 119.037,
-      "end": 119.237,
+      "start": 122.13,
+      "end": 122.19,
       "scene_number": 16
     },
     {
       "text": "পেলাম",
-      "start": 119.237,
-      "end": 119.57,
+      "start": 122.19,
+      "end": 122.73,
       "scene_number": 16
     },
     {
       "text": "সংসার",
-      "start": 119.57,
-      "end": 119.904,
+      "start": 122.73,
+      "end": 123.21,
       "scene_number": 16
     },
     {
       "text": "চালানো",
-      "start": 119.904,
-      "end": 120.304,
+      "start": 123.21,
+      "end": 123.63,
       "scene_number": 16
     },
     {
       "text": "কতটা",
-      "start": 120.304,
-      "end": 120.571,
+      "start": 123.63,
+      "end": 123.85,
       "scene_number": 16
     },
     {
       "text": "কঠিন।",
-      "start": 120.571,
-      "end": 120.904,
+      "start": 123.97,
+      "end": 124.539,
       "scene_number": 16
     },
     {
       "text": "বাবা",
-      "start": 122.054,
-      "end": 122.245,
+      "start": 124.73,
+      "end": 125.09,
       "scene_number": 17
     },
     {
       "text": "নিজের",
-      "start": 122.245,
-      "end": 122.483,
+      "start": 125.09,
+      "end": 125.45,
       "scene_number": 17
     },
     {
       "text": "হাতের",
-      "start": 122.483,
-      "end": 122.721,
+      "start": 125.45,
+      "end": 125.77,
       "scene_number": 17
     },
     {
       "text": "প্রিয়",
-      "start": 122.721,
-      "end": 123.006,
+      "start": 125.77,
+      "end": 126.13,
       "scene_number": 17
     },
     {
       "text": "পুরোনো",
-      "start": 123.006,
-      "end": 123.292,
+      "start": 126.13,
+      "end": 126.55,
       "scene_number": 17
     },
     {
       "text": "রিস্টওয়াচটাও",
-      "start": 123.292,
-      "end": 123.911,
+      "start": 126.9,
+      "end": 127.25,
       "scene_number": 17
     },
     {
       "text": "নীরবে",
-      "start": 123.911,
-      "end": 124.149,
+      "start": 127.25,
+      "end": 127.65,
       "scene_number": 17
     },
     {
       "text": "বিক্রি",
-      "start": 124.149,
-      "end": 124.435,
+      "start": 127.65,
+      "end": 127.97,
       "scene_number": 17
     },
     {
       "text": "করে",
-      "start": 124.435,
-      "end": 124.578,
+      "start": 127.97,
+      "end": 128.19,
       "scene_number": 17
     },
     {
       "text": "দিয়েছিলেন,",
-      "start": 124.578,
-      "end": 125.102,
+      "start": 128.54,
+      "end": 128.89,
       "scene_number": 17
     },
     {
       "text": "যাতে",
-      "start": 125.352,
-      "end": 125.583,
+      "start": 128.89,
+      "end": 129.17,
       "scene_number": 17
     },
     {
       "text": "মাসের",
-      "start": 125.583,
-      "end": 125.871,
+      "start": 129.59,
+      "end": 130.05,
       "scene_number": 17
     },
     {
       "text": "শুরুতেই",
-      "start": 125.871,
-      "end": 126.275,
+      "start": 130.24,
+      "end": 130.43,
       "scene_number": 17
     },
     {
       "text": "টানাটানিটা",
-      "start": 126.275,
-      "end": 126.852,
+      "start": 130.43,
+      "end": 130.63,
       "scene_number": 17
     },
     {
       "text": "চোখে",
-      "start": 126.852,
-      "end": 127.083,
+      "start": 130.87,
+      "end": 131.11,
       "scene_number": 17
     },
     {
       "text": "না",
-      "start": 127.083,
-      "end": 127.198,
+      "start": 131.11,
+      "end": 131.23,
       "scene_number": 17
     },
     {
       "text": "লাগে।",
-      "start": 127.198,
-      "end": 127.487,
+      "start": 131.23,
+      "end": 131.49,
       "scene_number": 17
     },
     {
       "text": "ঠিক",
-      "start": 128.637,
-      "end": 128.823,
+      "start": 131.52,
+      "end": 132.32,
       "scene_number": 18
     },
     {
       "text": "সেই",
-      "start": 128.823,
-      "end": 129.01,
+      "start": 132.32,
+      "end": 132.54,
       "scene_number": 18
     },
     {
       "text": "সময়েই",
-      "start": 129.01,
-      "end": 129.382,
+      "start": 132.64,
+      "end": 133.12,
       "scene_number": 18
     },
     {
       "text": "আমি",
-      "start": 129.382,
-      "end": 129.568,
+      "start": 133.12,
+      "end": 133.36,
       "scene_number": 18
     },
     {
       "text": "ঢাকায়",
-      "start": 129.568,
-      "end": 129.941,
+      "start": 133.36,
+      "end": 133.82,
       "scene_number": 18
     },
     {
       "text": "একটা",
-      "start": 129.941,
-      "end": 130.189,
+      "start": 133.82,
+      "end": 134.04,
       "scene_number": 18
     },
     {
       "text": "বড়",
-      "start": 130.189,
-      "end": 130.376,
+      "start": 134.04,
+      "end": 134.48,
       "scene_number": 18
     },
     {
       "text": "কর্পোরেট",
-      "start": 130.376,
-      "end": 130.872,
+      "start": 134.48,
+      "end": 135.12,
       "scene_number": 18
     },
     {
       "text": "চুক্তির",
-      "start": 130.872,
-      "end": 131.307,
+      "start": 135.12,
+      "end": 135.42,
       "scene_number": 18
     },
     {
       "text": "সুযোগ",
-      "start": 131.307,
-      "end": 131.617,
+      "start": 135.62,
+      "end": 135.82,
       "scene_number": 18
     },
     {
       "text": "পেলাম—",
-      "start": 131.617,
-      "end": 131.99,
+      "start": 135.82,
+      "end": 136.42,
       "scene_number": 18
     },
     {
       "text": "যেটা",
-      "start": 132.24,
-      "end": 132.471,
+      "start": 136.62,
+      "end": 136.82,
       "scene_number": 18
     },
     {
       "text": "আমার",
-      "start": 132.471,
-      "end": 132.703,
+      "start": 136.82,
+      "end": 137.08,
       "scene_number": 18
     },
     {
       "text": "ক্যারিয়ারের",
-      "start": 132.703,
-      "end": 133.397,
+      "start": 137.08,
+      "end": 137.72,
       "scene_number": 18
     },
     {
       "text": "মোড়",
-      "start": 133.397,
-      "end": 133.628,
+      "start": 137.72,
+      "end": 137.98,
       "scene_number": 18
     },
     {
       "text": "ঘুরিয়ে",
-      "start": 133.628,
-      "end": 134.033,
+      "start": 137.98,
+      "end": 138.36,
       "scene_number": 18
     },
     {
       "text": "দিতে",
-      "start": 134.033,
-      "end": 134.264,
+      "start": 138.36,
+      "end": 138.58,
       "scene_number": 18
     },
     {
       "text": "পারত",
-      "start": 134.264,
-      "end": 134.495,
+      "start": 138.58,
+      "end": 139.0,
       "scene_number": 18
     },
     {
       "text": "বলে",
-      "start": 134.495,
-      "end": 134.669,
+      "start": 139.0,
+      "end": 139.12,
       "scene_number": 18
     },
     {
       "text": "আমি",
-      "start": 134.669,
-      "end": 134.842,
+      "start": 139.12,
+      "end": 139.24,
       "scene_number": 18
     },
     {
       "text": "বিশ্বাস",
-      "start": 134.842,
-      "end": 135.247,
+      "start": 139.51,
+      "end": 139.78,
       "scene_number": 18
     },
     {
       "text": "করতাম।",
-      "start": 135.247,
-      "end": 135.594,
+      "start": 139.78,
+      "end": 140.159,
       "scene_number": 18
     },
     {
       "text": "একই",
-      "start": 136.744,
-      "end": 136.93,
+      "start": 140.161,
+      "end": 140.84,
       "scene_number": 19
     },
     {
       "text": "সময়ে",
-      "start": 136.93,
-      "end": 137.239,
+      "start": 140.84,
+      "end": 141.14,
       "scene_number": 19
     },
     {
       "text": "ভাই",
-      "start": 137.239,
-      "end": 137.425,
+      "start": 141.14,
+      "end": 141.42,
       "scene_number": 19
     },
     {
       "text": "সিদ্ধান্ত",
-      "start": 137.425,
-      "end": 137.982,
+      "start": 141.42,
+      "end": 141.92,
       "scene_number": 19
     },
     {
       "text": "নিল,",
-      "start": 137.982,
-      "end": 138.23,
+      "start": 141.94,
+      "end": 142.5,
       "scene_number": 19
     },
     {
       "text": "সে",
-      "start": 138.23,
-      "end": 138.354,
+      "start": 142.7,
+      "end": 142.8,
       "scene_number": 19
     },
     {
       "text": "শহরের",
-      "start": 138.354,
-      "end": 138.664,
+      "start": 142.8,
+      "end": 143.32,
       "scene_number": 19
     },
     {
       "text": "বাইরে",
-      "start": 138.664,
-      "end": 138.973,
+      "start": 143.32,
+      "end": 143.78,
       "scene_number": 19
     },
     {
       "text": "পুরোনো",
-      "start": 138.973,
-      "end": 139.345,
+      "start": 143.78,
+      "end": 144.22,
       "scene_number": 19
     },
     {
       "text": "প্রেসের",
-      "start": 139.345,
-      "end": 139.778,
+      "start": 144.22,
+      "end": 144.6,
       "scene_number": 19
     },
     {
       "text": "কাজটাই",
-      "start": 139.778,
-      "end": 140.15,
+      "start": 144.6,
+      "end": 144.92,
       "scene_number": 19
     },
     {
       "text": "ধরে",
-      "start": 140.15,
-      "end": 140.335,
+      "start": 145.04,
+      "end": 145.3,
       "scene_number": 19
     },
     {
       "text": "রাখবে।",
-      "start": 140.335,
-      "end": 140.707,
+      "start": 145.3,
+      "end": 145.7,
       "scene_number": 19
     },
     {
       "text": "কিন্তু",
-      "start": 141.857,
-      "end": 142.18,
+      "start": 145.72,
+      "end": 146.2,
       "scene_number": 19
     },
     {
       "text": "কিছুদিনের",
-      "start": 142.18,
-      "end": 142.664,
+      "start": 146.54,
+      "end": 146.88,
       "scene_number": 19
     },
     {
       "text": "মধ্যেই",
-      "start": 142.664,
-      "end": 142.987,
+      "start": 146.88,
+      "end": 147.04,
       "scene_number": 19
     },
     {
       "text": "প্রেসের",
-      "start": 142.987,
-      "end": 143.364,
+      "start": 147.2,
+      "end": 147.64,
       "scene_number": 19
     },
     {
       "text": "যন্ত্রপাতি",
-      "start": 143.364,
-      "end": 143.902,
+      "start": 147.64,
+      "end": 148.34,
       "scene_number": 19
     },
     {
       "text": "আর",
-      "start": 143.902,
-      "end": 144.009,
+      "start": 148.34,
+      "end": 148.48,
       "scene_number": 19
     },
     {
       "text": "কাগজের",
-      "start": 144.009,
-      "end": 144.332,
+      "start": 148.48,
+      "end": 149.06,
       "scene_number": 19
     },
     {
       "text": "খরচ",
-      "start": 144.332,
-      "end": 144.494,
+      "start": 149.06,
+      "end": 149.36,
       "scene_number": 19
     },
     {
       "text": "সামলানো",
-      "start": 144.494,
-      "end": 144.87,
+      "start": 149.36,
+      "end": 149.74,
       "scene_number": 19
     },
     {
       "text": "কঠিন",
-      "start": 144.87,
-      "end": 145.086,
+      "start": 149.84,
+      "end": 150.24,
       "scene_number": 19
     },
     {
       "text": "হয়ে",
-      "start": 145.086,
-      "end": 145.301,
+      "start": 150.24,
+      "end": 150.46,
       "scene_number": 19
     },
     {
       "text": "উঠল;",
-      "start": 145.301,
-      "end": 145.516,
+      "start": 150.46,
+      "end": 151.12,
       "scene_number": 19
     },
     {
       "text": "যেদিন",
-      "start": 145.766,
-      "end": 146.062,
+      "start": 151.4,
+      "end": 151.58,
       "scene_number": 20
     },
     {
       "text": "পুরোনো",
-      "start": 146.062,
-      "end": 146.418,
+      "start": 151.58,
+      "end": 152.06,
       "scene_number": 20
     },
     {
       "text": "প্রেসটা",
-      "start": 146.418,
-      "end": 146.833,
+      "start": 152.06,
+      "end": 152.42,
       "scene_number": 20
     },
     {
       "text": "চিরতরে",
-      "start": 146.833,
-      "end": 147.189,
+      "start": 152.42,
+      "end": 153.0,
       "scene_number": 20
     },
     {
       "text": "বন্ধ",
-      "start": 147.189,
-      "end": 147.426,
+      "start": 153.0,
+      "end": 153.42,
       "scene_number": 20
     },
     {
       "text": "হয়ে",
-      "start": 147.426,
-      "end": 147.663,
+      "start": 153.42,
+      "end": 153.54,
       "scene_number": 20
     },
     {
       "text": "গেল,",
-      "start": 147.663,
-      "end": 147.9,
+      "start": 153.54,
+      "end": 154.14,
       "scene_number": 20
     },
     {
       "text": "সেদিন",
-      "start": 148.15,
-      "end": 148.507,
+      "start": 154.32,
+      "end": 154.46,
       "scene_number": 20
     },
     {
       "text": "ভাই",
-      "start": 148.507,
-      "end": 148.721,
+      "start": 154.46,
+      "end": 154.72,
       "scene_number": 20
     },
     {
       "text": "নিজের",
-      "start": 148.721,
-      "end": 149.078,
+      "start": 154.72,
+      "end": 155.18,
       "scene_number": 20
     },
     {
       "text": "হাতের",
-      "start": 149.078,
-      "end": 149.435,
+      "start": 155.18,
+      "end": 155.46,
       "scene_number": 20
     },
     {
       "text": "স্বপ্ন",
-      "start": 149.435,
-      "end": 149.863,
+      "start": 155.46,
+      "end": 155.96,
       "scene_number": 20
     },
     {
       "text": "আর",
-      "start": 149.863,
-      "end": 150.005,
+      "start": 155.96,
+      "end": 156.14,
       "scene_number": 20
     },
     {
       "text": "দিনের",
-      "start": 150.005,
-      "end": 150.362,
+      "start": 156.14,
+      "end": 156.56,
       "scene_number": 20
     },
     {
       "text": "পর",
-      "start": 150.362,
-      "end": 150.505,
+      "start": 156.56,
+      "end": 156.76,
       "scene_number": 20
     },
     {
       "text": "দিন",
-      "start": 150.505,
-      "end": 150.719,
+      "start": 156.76,
+      "end": 156.88,
       "scene_number": 20
     },
     {
       "text": "গড়া",
-      "start": 150.719,
-      "end": 151.004,
+      "start": 156.88,
+      "end": 157.24,
       "scene_number": 20
     },
     {
       "text": "কাজটাকে",
-      "start": 151.004,
-      "end": 151.504,
+      "start": 157.49,
+      "end": 157.74,
       "scene_number": 20
     },
     {
       "text": "চুপচাপ",
-      "start": 151.754,
-      "end": 152.248,
+      "start": 157.74,
+      "end": 158.0,
       "scene_number": 20
     },
     {
       "text": "গুটিয়ে",
-      "start": 152.248,
-      "end": 152.825,
+      "start": 158.18,
+      "end": 158.6,
       "scene_number": 20
     },
     {
       "text": "নিল।",
-      "start": 152.825,
-      "end": 153.154,
+      "start": 158.6,
+      "end": 158.76,
       "scene_number": 20
     },
     {
       "text": "তবু",
-      "start": 154.304,
-      "end": 154.487,
+      "start": 158.79,
+      "end": 159.59,
       "scene_number": 20
     },
     {
       "text": "সে",
-      "start": 154.487,
-      "end": 154.609,
+      "start": 159.59,
+      "end": 159.73,
       "scene_number": 20
     },
     {
       "text": "কোনো",
-      "start": 154.609,
-      "end": 154.853,
+      "start": 159.73,
+      "end": 159.93,
       "scene_number": 20
     },
     {
       "text": "অভিযোগ",
-      "start": 154.853,
-      "end": 155.219,
+      "start": 160.2,
+      "end": 160.47,
       "scene_number": 20
     },
     {
       "text": "করেনি,",
-      "start": 155.219,
-      "end": 155.584,
+      "start": 160.47,
+      "end": 161.01,
       "scene_number": 20
     },
     {
       "text": "শুধু",
-      "start": 155.584,
-      "end": 155.828,
+      "start": 161.22,
+      "end": 161.43,
       "scene_number": 20
     },
     {
       "text": "সংসারের",
-      "start": 155.828,
-      "end": 156.255,
+      "start": 161.43,
+      "end": 162.15,
       "scene_number": 20
     },
     {
       "text": "হাল",
-      "start": 156.255,
-      "end": 156.438,
+      "start": 162.15,
+      "end": 162.73,
       "scene_number": 20
     },
     {
       "text": "ধরার",
-      "start": 156.438,
-      "end": 156.682,
+      "start": 162.73,
+      "end": 162.79,
       "scene_number": 20
     },
     {
       "text": "বাস্তবতা",
-      "start": 156.682,
-      "end": 157.169,
+      "start": 162.79,
+      "end": 163.29,
       "scene_number": 20
     },
     {
       "text": "মেনে",
-      "start": 157.169,
-      "end": 157.413,
+      "start": 163.29,
+      "end": 163.59,
       "scene_number": 20
     },
     {
       "text": "নিয়েছিল।",
-      "start": 157.413,
-      "end": 157.962,
+      "start": 163.81,
+      "end": 164.329,
       "scene_number": 20
     },
     {
       "text": "সমস্যা",
-      "start": 159.112,
-      "end": 159.579,
+      "start": 164.331,
+      "end": 165.15,
       "scene_number": 21
     },
     {
       "text": "শুরু",
-      "start": 159.579,
-      "end": 159.89,
+      "start": 165.15,
+      "end": 165.33,
       "scene_number": 21
     },
     {
       "text": "হলো",
-      "start": 159.89,
-      "end": 160.123,
+      "start": 165.33,
+      "end": 165.55,
       "scene_number": 21
     },
     {
       "text": "তখনই,",
-      "start": 160.123,
-      "end": 160.512,
+      "start": 165.55,
+      "end": 166.31,
       "scene_number": 21
     },
     {
       "text": "যখন",
-      "start": 160.762,
-      "end": 160.956,
+      "start": 166.57,
+      "end": 166.79,
       "scene_number": 21
     },
     {
       "text": "আমি",
-      "start": 160.956,
-      "end": 161.149,
+      "start": 166.79,
+      "end": 167.01,
       "scene_number": 21
     },
     {
       "text": "আমার",
-      "start": 161.149,
-      "end": 161.407,
+      "start": 167.01,
+      "end": 167.27,
       "scene_number": 21
     },
     {
       "text": "চুক্তি",
-      "start": 161.407,
-      "end": 161.794,
+      "start": 167.27,
+      "end": 167.85,
       "scene_number": 21
     },
     {
       "text": "ও",
-      "start": 161.794,
-      "end": 161.859,
+      "start": 167.9,
+      "end": 167.96,
       "scene_number": 21
     },
     {
       "text": "নতুন",
-      "start": 161.859,
-      "end": 162.117,
+      "start": 167.96,
+      "end": 168.39,
       "scene_number": 21
     },
     {
       "text": "কাজের",
-      "start": 162.117,
-      "end": 162.439,
+      "start": 168.39,
+      "end": 168.71,
       "scene_number": 21
     },
     {
       "text": "পরিকল্পনা",
-      "start": 162.439,
-      "end": 163.02,
+      "start": 168.71,
+      "end": 169.41,
       "scene_number": 21
     },
     {
       "text": "নিয়ে",
-      "start": 163.02,
-      "end": 163.342,
+      "start": 169.41,
+      "end": 169.61,
       "scene_number": 21
     },
     {
       "text": "এগোতে",
-      "start": 163.342,
-      "end": 163.665,
+      "start": 169.61,
+      "end": 169.91,
       "scene_number": 21
     },
     {
       "text": "চাইলাম।",
-      "start": 163.665,
-      "end": 164.116,
+      "start": 169.91,
+      "end": 170.29,
       "scene_number": 21
     },
     {
       "text": "আমি",
-      "start": 165.266,
-      "end": 165.459,
+      "start": 170.49,
+      "end": 170.93,
       "scene_number": 21
     },
     {
       "text": "খেয়াল",
-      "start": 165.459,
-      "end": 165.844,
+      "start": 170.93,
+      "end": 171.33,
       "scene_number": 21
     },
     {
       "text": "করলাম,",
-      "start": 165.844,
-      "end": 166.229,
+      "start": 171.33,
+      "end": 171.99,
       "scene_number": 21
     },
     {
       "text": "আমার",
-      "start": 166.229,
-      "end": 166.485,
+      "start": 172.13,
+      "end": 172.37,
       "scene_number": 21
     },
     {
       "text": "প্রতিটি",
-      "start": 166.485,
-      "end": 166.935,
+      "start": 172.37,
+      "end": 172.81,
       "scene_number": 21
     },
     {
       "text": "বড়",
-      "start": 166.935,
-      "end": 167.127,
+      "start": 172.81,
+      "end": 173.23,
       "scene_number": 21
     },
     {
       "text": "পদক্ষেপে",
-      "start": 167.127,
-      "end": 167.64,
+      "start": 173.23,
+      "end": 173.83,
       "scene_number": 21
     },
     {
       "text": "ভাই",
-      "start": 167.64,
-      "end": 167.833,
+      "start": 173.83,
+      "end": 174.09,
       "scene_number": 21
     },
     {
       "text": "কেমন",
-      "start": 167.833,
-      "end": 168.09,
+      "start": 174.09,
+      "end": 174.37,
       "scene_number": 21
     },
     {
       "text": "যেন",
-      "start": 168.09,
-      "end": 168.282,
+      "start": 174.37,
+      "end": 174.63,
       "scene_number": 21
     },
     {
       "text": "বেঁকে",
-      "start": 168.282,
-      "end": 168.603,
+      "start": 174.63,
+      "end": 174.95,
       "scene_number": 21
     },
     {
       "text": "বসছে।",
-      "start": 168.603,
-      "end": 168.924,
+      "start": 174.95,
+      "end": 175.559,
       "scene_number": 21
     },
     {
       "text": "কখনো",
-      "start": 170.074,
-      "end": 170.348,
+      "start": 175.67,
+      "end": 176.11,
       "scene_number": 22
     },
     {
       "text": "সে",
-      "start": 170.348,
-      "end": 170.486,
+      "start": 176.11,
+      "end": 176.25,
       "scene_number": 22
     },
     {
       "text": "বলছে,",
-      "start": 170.486,
-      "end": 170.829,
+      "start": 176.25,
+      "end": 177.01,
       "scene_number": 22
     },
     {
       "text": "এই",
-      "start": 170.829,
-      "end": 170.966,
+      "start": 177.14,
+      "end": 177.27,
       "scene_number": 22
     },
     {
       "text": "চুক্তিতে",
-      "start": 170.966,
-      "end": 171.515,
+      "start": 177.27,
+      "end": 177.71,
       "scene_number": 22
     },
     {
       "text": "এত",
-      "start": 171.515,
-      "end": 171.652,
+      "start": 177.83,
+      "end": 178.11,
       "scene_number": 22
     },
     {
       "text": "তাড়াহুড়ো",
-      "start": 171.652,
-      "end": 172.338,
+      "start": 178.11,
+      "end": 178.65,
       "scene_number": 22
     },
     {
       "text": "কোরো",
-      "start": 172.338,
-      "end": 172.612,
+      "start": 178.65,
+      "end": 178.87,
       "scene_number": 22
     },
     {
       "text": "না।",
-      "start": 172.612,
-      "end": 172.818,
+      "start": 178.87,
+      "end": 179.07,
       "scene_number": 22
     },
     {
       "text": "কখনো",
-      "start": 173.968,
-      "end": 174.19,
+      "start": 179.09,
+      "end": 179.67,
       "scene_number": 22
     },
     {
       "text": "বলছে,",
-      "start": 174.19,
-      "end": 174.467,
+      "start": 179.67,
+      "end": 180.37,
       "scene_number": 22
     },
     {
       "text": "কাগজপত্রগুলো",
-      "start": 174.467,
-      "end": 175.132,
+      "start": 180.87,
+      "end": 181.19,
       "scene_number": 22
     },
     {
       "text": "আরেকবার",
-      "start": 175.132,
-      "end": 175.52,
+      "start": 181.53,
+      "end": 181.69,
       "scene_number": 22
     },
     {
       "text": "ভালো",
-      "start": 175.52,
-      "end": 175.742,
+      "start": 181.69,
+      "end": 182.05,
       "scene_number": 22
     },
     {
       "text": "করে",
-      "start": 175.742,
-      "end": 175.908,
+      "start": 182.05,
+      "end": 182.19,
       "scene_number": 22
     },
     {
       "text": "যাচাই",
-      "start": 175.908,
-      "end": 176.185,
+      "start": 182.19,
+      "end": 182.59,
       "scene_number": 22
     },
     {
       "text": "করো।",
-      "start": 176.185,
-      "end": 176.407,
+      "start": 182.59,
+      "end": 182.859,
       "scene_number": 22
     },
     {
       "text": "প্রথম",
-      "start": 177.557,
-      "end": 177.824,
+      "start": 183.01,
+      "end": 183.37,
       "scene_number": 23
     },
     {
       "text": "দিকে",
-      "start": 177.824,
-      "end": 178.037,
+      "start": 183.37,
+      "end": 183.53,
       "scene_number": 23
     },
     {
       "text": "ভেবেছিলাম,",
-      "start": 178.037,
-      "end": 178.571,
+      "start": 183.53,
+      "end": 183.85,
       "scene_number": 23
     },
     {
       "text": "হয়তো",
-      "start": 178.571,
-      "end": 178.837,
+      "start": 184.73,
+      "end": 184.83,
       "scene_number": 23
     },
     {
       "text": "এমনিই",
-      "start": 178.837,
-      "end": 179.104,
+      "start": 184.83,
+      "end": 185.19,
       "scene_number": 23
     },
     {
       "text": "সাবধান",
-      "start": 179.104,
-      "end": 179.424,
+      "start": 185.19,
+      "end": 185.73,
       "scene_number": 23
     },
     {
       "text": "করছে।",
-      "start": 179.424,
-      "end": 179.691,
+      "start": 185.73,
+      "end": 185.93,
       "scene_number": 23
     },
     {
       "text": "কিন্তু",
-      "start": 180.841,
-      "end": 181.299,
+      "start": 186.39,
+      "end": 186.71,
       "scene_number": 23
     },
     {
       "text": "দিন",
-      "start": 181.299,
-      "end": 181.527,
+      "start": 186.71,
+      "end": 187.07,
       "scene_number": 23
     },
     {
       "text": "যত",
-      "start": 181.527,
-      "end": 181.68,
+      "start": 187.07,
+      "end": 187.39,
       "scene_number": 23
     },
     {
       "text": "যেতে",
-      "start": 181.68,
-      "end": 181.985,
+      "start": 187.39,
+      "end": 187.65,
       "scene_number": 23
     },
     {
       "text": "লাগল,",
-      "start": 181.985,
-      "end": 182.366,
+      "start": 187.65,
+      "end": 188.37,
       "scene_number": 23
     },
     {
       "text": "তার",
-      "start": 182.616,
-      "end": 182.826,
+      "start": 188.47,
+      "end": 188.63,
       "scene_number": 23
     },
     {
       "text": "এই",
-      "start": 182.826,
-      "end": 182.965,
+      "start": 188.69,
+      "end": 188.75,
       "scene_number": 23
     },
     {
       "text": "সতর্কতাগুলো",
-      "start": 182.965,
-      "end": 183.734,
+      "start": 188.75,
+      "end": 189.17,
       "scene_number": 23
     },
     {
       "text": "আমার",
-      "start": 183.734,
-      "end": 184.013,
+      "start": 189.65,
+      "end": 189.87,
       "scene_number": 23
     },
     {
       "text": "কাছে",
-      "start": 184.013,
-      "end": 184.293,
+      "start": 189.87,
+      "end": 190.17,
       "scene_number": 23
     },
     {
       "text": "অহেতুক",
-      "start": 184.293,
-      "end": 184.712,
+      "start": 190.17,
+      "end": 190.79,
       "scene_number": 23
     },
     {
       "text": "বাধা",
-      "start": 184.712,
-      "end": 184.992,
+      "start": 190.79,
+      "end": 190.85,
       "scene_number": 23
     },
     {
       "text": "বলে",
-      "start": 184.992,
-      "end": 185.201,
+      "start": 190.85,
+      "end": 191.23,
       "scene_number": 23
     },
     {
       "text": "মনে",
-      "start": 185.201,
-      "end": 185.411,
+      "start": 191.23,
+      "end": 191.47,
       "scene_number": 23
     },
     {
       "text": "হতে",
-      "start": 185.411,
-      "end": 185.621,
+      "start": 191.47,
+      "end": 191.65,
       "scene_number": 23
     },
     {
       "text": "লাগল।",
-      "start": 185.621,
-      "end": 185.97,
+      "start": 191.65,
+      "end": 192.269,
       "scene_number": 23
     },
     {
       "text": "ধীরে",
-      "start": 187.12,
-      "end": 187.391,
+      "start": 192.59,
+      "end": 193.07,
       "scene_number": 24
     },
     {
       "text": "ধীরে",
-      "start": 187.391,
-      "end": 187.662,
+      "start": 193.07,
+      "end": 193.45,
       "scene_number": 24
     },
     {
       "text": "আমার",
-      "start": 187.662,
-      "end": 187.933,
+      "start": 193.45,
+      "end": 193.71,
       "scene_number": 24
     },
     {
       "text": "মনের",
-      "start": 187.933,
-      "end": 188.204,
+      "start": 193.71,
+      "end": 194.05,
       "scene_number": 24
     },
     {
       "text": "ভেতরে",
-      "start": 188.204,
-      "end": 188.543,
+      "start": 194.05,
+      "end": 194.39,
       "scene_number": 24
     },
     {
       "text": "একটা",
-      "start": 188.543,
-      "end": 188.814,
+      "start": 194.39,
+      "end": 194.61,
       "scene_number": 24
     },
     {
       "text": "তিক্ত",
-      "start": 188.814,
-      "end": 189.152,
+      "start": 194.61,
+      "end": 195.15,
       "scene_number": 24
     },
     {
       "text": "ধারণা",
-      "start": 189.152,
-      "end": 189.491,
+      "start": 195.15,
+      "end": 195.63,
       "scene_number": 24
     },
     {
       "text": "শিকড়",
-      "start": 189.491,
-      "end": 189.83,
+      "start": 195.63,
+      "end": 196.03,
       "scene_number": 24
     },
     {
       "text": "গাড়তে",
-      "start": 189.83,
-      "end": 190.236,
+      "start": 196.03,
+      "end": 196.33,
       "scene_number": 24
     },
     {
       "text": "শুরু",
-      "start": 190.236,
-      "end": 190.507,
+      "start": 196.33,
+      "end": 196.61,
       "scene_number": 24
     },
     {
       "text": "করল।",
-      "start": 190.507,
-      "end": 190.778,
+      "start": 196.61,
+      "end": 196.95,
       "scene_number": 24
     },
     {
       "text": "আমি",
-      "start": 191.928,
-      "end": 192.208,
+      "start": 197.0,
+      "end": 197.38,
       "scene_number": 24
     },
     {
       "text": "ভাবতে",
-      "start": 192.208,
-      "end": 192.675,
+      "start": 197.38,
+      "end": 197.78,
       "scene_number": 24
     },
     {
       "text": "লাগলাম,",
-      "start": 192.675,
-      "end": 193.328,
+      "start": 197.78,
+      "end": 198.46,
       "scene_number": 24
     },
     {
       "text": "ভাই",
-      "start": 193.578,
-      "end": 193.794,
+      "start": 198.66,
+      "end": 199.06,
       "scene_number": 24
     },
     {
       "text": "নিজে",
-      "start": 193.794,
-      "end": 194.082,
+      "start": 199.06,
+      "end": 199.5,
       "scene_number": 24
     },
     {
       "text": "বড়",
-      "start": 194.082,
-      "end": 194.299,
+      "start": 199.5,
+      "end": 199.9,
       "scene_number": 24
     },
     {
       "text": "শহরের",
-      "start": 194.299,
-      "end": 194.659,
+      "start": 199.9,
+      "end": 200.26,
       "scene_number": 24
     },
     {
       "text": "ঝুঁকি",
-      "start": 194.659,
-      "end": 195.019,
+      "start": 200.26,
+      "end": 200.6,
       "scene_number": 24
     },
     {
       "text": "নিতে",
-      "start": 195.019,
-      "end": 195.307,
+      "start": 200.6,
+      "end": 200.86,
       "scene_number": 24
     },
     {
       "text": "ভয়",
-      "start": 195.307,
-      "end": 195.523,
+      "start": 200.86,
+      "end": 201.16,
       "scene_number": 24
     },
     {
       "text": "পায়",
-      "start": 195.523,
-      "end": 195.812,
+      "start": 201.16,
+      "end": 201.4,
       "scene_number": 24
     },
     {
       "text": "বলেই",
-      "start": 195.812,
-      "end": 196.1,
+      "start": 201.4,
+      "end": 201.78,
       "scene_number": 24
     },
     {
       "text": "আমাকেও",
-      "start": 196.1,
-      "end": 196.532,
+      "start": 201.78,
+      "end": 202.2,
       "scene_number": 24
     },
     {
       "text": "আটকে",
-      "start": 196.532,
-      "end": 196.82,
+      "start": 202.2,
+      "end": 202.6,
       "scene_number": 24
     },
     {
       "text": "রাখতে",
-      "start": 196.82,
-      "end": 197.181,
+      "start": 202.6,
+      "end": 202.9,
       "scene_number": 24
     },
     {
       "text": "চায়।",
-      "start": 197.181,
-      "end": 197.541,
+      "start": 202.9,
+      "end": 203.669,
       "scene_number": 24
     },
     {
       "text": "একদিন",
-      "start": 198.691,
-      "end": 198.965,
+      "start": 203.98,
+      "end": 204.12,
       "scene_number": 25
     },
     {
       "text": "জরুরি",
-      "start": 198.965,
-      "end": 199.238,
+      "start": 204.12,
+      "end": 204.64,
       "scene_number": 25
     },
     {
       "text": "প্রয়োজনে",
-      "start": 199.238,
-      "end": 199.731,
+      "start": 204.64,
+      "end": 205.06,
       "scene_number": 25
     },
     {
       "text": "ভাইকে",
-      "start": 199.731,
-      "end": 200.005,
+      "start": 205.24,
+      "end": 205.44,
       "scene_number": 25
     },
     {
       "text": "বারবার",
-      "start": 200.005,
-      "end": 200.333,
+      "start": 205.7,
+      "end": 205.84,
       "scene_number": 25
     },
     {
       "text": "ফোন",
-      "start": 200.333,
-      "end": 200.498,
+      "start": 205.84,
+      "end": 206.12,
       "scene_number": 25
     },
     {
       "text": "করলাম,",
-      "start": 200.498,
-      "end": 200.826,
+      "start": 206.12,
+      "end": 206.78,
       "scene_number": 25
     },
     {
       "text": "কিন্তু",
-      "start": 201.076,
-      "end": 201.567,
+      "start": 206.88,
+      "end": 207.1,
       "scene_number": 25
     },
     {
       "text": "ওপাশ",
-      "start": 201.567,
-      "end": 201.894,
+      "start": 207.1,
+      "end": 207.52,
       "scene_number": 25
     },
     {
       "text": "থেকে",
-      "start": 201.894,
-      "end": 202.221,
+      "start": 207.52,
+      "end": 207.78,
       "scene_number": 25
     },
     {
       "text": "কোনো",
-      "start": 202.221,
-      "end": 202.548,
+      "start": 207.78,
+      "end": 208.04,
       "scene_number": 25
     },
     {
       "text": "সাড়া",
-      "start": 202.548,
-      "end": 202.957,
+      "start": 208.04,
+      "end": 208.42,
       "scene_number": 25
     },
     {
       "text": "এল",
-      "start": 202.957,
-      "end": 203.121,
+      "start": 208.42,
+      "end": 208.66,
       "scene_number": 25
     },
     {
       "text": "না—",
-      "start": 203.121,
-      "end": 203.366,
+      "start": 208.66,
+      "end": 209.0,
       "scene_number": 25
     },
     {
       "text": "আর",
-      "start": 203.366,
-      "end": 203.529,
+      "start": 209.04,
+      "end": 209.3,
       "scene_number": 25
     },
     {
       "text": "আমার",
-      "start": 203.529,
-      "end": 203.857,
+      "start": 209.3,
+      "end": 209.56,
       "scene_number": 25
     },
     {
       "text": "মনে",
-      "start": 203.857,
-      "end": 204.102,
+      "start": 209.56,
+      "end": 209.78,
       "scene_number": 25
     },
     {
       "text": "হলো,",
-      "start": 204.102,
-      "end": 204.429,
+      "start": 209.78,
+      "end": 210.46,
       "scene_number": 25
     },
     {
       "text": "সে",
-      "start": 204.679,
-      "end": 204.781,
+      "start": 210.58,
+      "end": 210.7,
       "scene_number": 25
     },
     {
       "text": "ইচ্ছাকৃতভাবেই",
-      "start": 204.781,
-      "end": 205.441,
+      "start": 210.7,
+      "end": 211.36,
       "scene_number": 25
     },
     {
       "text": "আমাকে",
-      "start": 205.441,
-      "end": 205.696,
+      "start": 211.54,
+      "end": 211.84,
       "scene_number": 25
     },
     {
       "text": "দূরে",
-      "start": 205.696,
-      "end": 205.899,
+      "start": 211.84,
+      "end": 212.12,
       "scene_number": 25
     },
     {
       "text": "রাখছে।",
-      "start": 205.899,
-      "end": 206.204,
+      "start": 212.12,
+      "end": 213.149,
       "scene_number": 25
     },
     {
       "text": "কাজের",
-      "start": 207.354,
-      "end": 207.726,
+      "start": 213.18,
+      "end": 213.66,
       "scene_number": 26
     },
     {
       "text": "অগ্রগতি",
-      "start": 207.726,
-      "end": 208.246,
+      "start": 213.66,
+      "end": 214.14,
       "scene_number": 26
     },
     {
       "text": "যখন",
-      "start": 208.246,
-      "end": 208.469,
+      "start": 214.29,
+      "end": 214.44,
       "scene_number": 26
     },
     {
       "text": "থমকে",
-      "start": 208.469,
-      "end": 208.766,
+      "start": 214.44,
+      "end": 214.88,
       "scene_number": 26
     },
     {
       "text": "যেত",
-      "start": 208.766,
-      "end": 208.99,
+      "start": 214.88,
+      "end": 215.26,
       "scene_number": 26
     },
     {
       "text": "বা",
-      "start": 208.99,
-      "end": 209.138,
+      "start": 215.36,
+      "end": 215.46,
       "scene_number": 26
     },
     {
       "text": "কোনো",
-      "start": 209.138,
-      "end": 209.436,
+      "start": 215.46,
+      "end": 215.7,
       "scene_number": 26
     },
     {
       "text": "কাগজ",
-      "start": 209.436,
-      "end": 209.733,
+      "start": 215.7,
+      "end": 216.06,
       "scene_number": 26
     },
     {
       "text": "আটকে",
-      "start": 209.733,
-      "end": 210.03,
+      "start": 216.06,
+      "end": 216.44,
       "scene_number": 26
     },
     {
       "text": "থাকত,",
-      "start": 210.03,
-      "end": 210.402,
+      "start": 216.44,
+      "end": 216.96,
       "scene_number": 26
     },
     {
       "text": "তখন",
-      "start": 210.652,
-      "end": 210.873,
+      "start": 217.34,
+      "end": 217.5,
       "scene_number": 26
     },
     {
       "text": "আমি",
-      "start": 210.873,
-      "end": 211.094,
+      "start": 217.5,
+      "end": 217.7,
       "scene_number": 26
     },
     {
       "text": "সব",
-      "start": 211.094,
-      "end": 211.241,
+      "start": 217.7,
+      "end": 218.24,
       "scene_number": 26
     },
     {
       "text": "দোষ",
-      "start": 211.241,
-      "end": 211.462,
+      "start": 218.24,
+      "end": 218.56,
       "scene_number": 26
     },
     {
       "text": "ভাইয়ের",
-      "start": 211.462,
-      "end": 211.977,
+      "start": 218.56,
+      "end": 218.92,
       "scene_number": 26
     },
     {
       "text": "ওপর",
-      "start": 211.977,
-      "end": 212.198,
+      "start": 218.92,
+      "end": 219.12,
       "scene_number": 26
     },
     {
       "text": "চাপাতাম।",
-      "start": 212.198,
-      "end": 212.787,
+      "start": 219.12,
+      "end": 219.72,
       "scene_number": 26
     },
     {
       "text": "তার",
-      "start": 213.937,
-      "end": 214.125,
+      "start": 219.72,
+      "end": 220.16,
       "scene_number": 26
     },
     {
       "text": "শান্ত",
-      "start": 214.125,
-      "end": 214.437,
+      "start": 220.16,
+      "end": 220.64,
       "scene_number": 26
     },
     {
       "text": "স্বভাবকে",
-      "start": 214.437,
-      "end": 214.938,
+      "start": 220.64,
+      "end": 221.02,
       "scene_number": 26
     },
     {
       "text": "আমার",
-      "start": 214.938,
-      "end": 215.188,
+      "start": 221.14,
+      "end": 221.36,
       "scene_number": 26
     },
     {
       "text": "কাছে",
-      "start": 215.188,
-      "end": 215.438,
+      "start": 221.36,
+      "end": 221.62,
       "scene_number": 26
     },
     {
       "text": "মনে",
-      "start": 215.438,
-      "end": 215.626,
+      "start": 221.62,
+      "end": 221.8,
       "scene_number": 26
     },
     {
       "text": "হতো",
-      "start": 215.626,
-      "end": 215.813,
+      "start": 221.8,
+      "end": 222.02,
       "scene_number": 26
     },
     {
       "text": "উদাসীনতা,",
-      "start": 215.813,
-      "end": 216.376,
+      "start": 222.02,
+      "end": 222.9,
       "scene_number": 26
     },
     {
       "text": "আর",
-      "start": 216.626,
-      "end": 216.74,
+      "start": 223.1,
+      "end": 223.3,
       "scene_number": 26
     },
     {
       "text": "তার",
-      "start": 216.74,
-      "end": 216.912,
+      "start": 223.3,
+      "end": 223.5,
       "scene_number": 26
     },
     {
       "text": "প্রশ্নগুলোকে",
-      "start": 216.912,
-      "end": 217.598,
+      "start": 223.5,
+      "end": 224.24,
       "scene_number": 26
     },
     {
       "text": "মনে",
-      "start": 217.598,
-      "end": 217.769,
+      "start": 224.34,
+      "end": 224.52,
       "scene_number": 26
     },
     {
       "text": "হতো",
-      "start": 217.769,
-      "end": 217.941,
+      "start": 224.52,
+      "end": 224.78,
       "scene_number": 26
     },
     {
       "text": "অবিশ্বাস।",
-      "start": 217.941,
-      "end": 218.455,
+      "start": 225.27,
+      "end": 225.609,
       "scene_number": 26
     },
     {
       "text": "আমরা",
-      "start": 219.605,
-      "end": 219.903,
+      "start": 225.76,
+      "end": 226.06,
       "scene_number": 27
     },
     {
       "text": "একই",
-      "start": 219.903,
-      "end": 220.127,
+      "start": 226.06,
+      "end": 226.44,
       "scene_number": 27
     },
     {
       "text": "ছাদের",
-      "start": 220.127,
-      "end": 220.499,
+      "start": 226.44,
+      "end": 226.82,
       "scene_number": 27
     },
     {
       "text": "নিচে",
-      "start": 220.499,
-      "end": 220.798,
+      "start": 226.82,
+      "end": 227.22,
       "scene_number": 27
     },
     {
       "text": "বা",
-      "start": 220.798,
-      "end": 220.947,
+      "start": 227.31,
+      "end": 227.4,
       "scene_number": 27
     },
     {
       "text": "একই",
-      "start": 220.947,
-      "end": 221.17,
+      "start": 227.4,
+      "end": 227.76,
       "scene_number": 27
     },
     {
       "text": "পরিবারের",
-      "start": 221.17,
-      "end": 221.766,
+      "start": 227.76,
+      "end": 228.22,
       "scene_number": 27
     },
     {
       "text": "অংশ",
-      "start": 221.766,
-      "end": 221.99,
+      "start": 228.22,
+      "end": 228.66,
       "scene_number": 27
     },
     {
       "text": "হয়েও",
-      "start": 221.99,
-      "end": 222.363,
+      "start": 228.66,
+      "end": 228.9,
       "scene_number": 27
     },
     {
       "text": "ধীরে",
-      "start": 222.363,
-      "end": 222.661,
+      "start": 228.9,
+      "end": 229.34,
       "scene_number": 27
     },
     {
       "text": "ধীরে",
-      "start": 222.661,
-      "end": 222.959,
+      "start": 229.34,
+      "end": 229.58,
       "scene_number": 27
     },
     {
       "text": "দুজন",
-      "start": 223.209,
-      "end": 223.461,
+      "start": 229.72,
+      "end": 229.92,
       "scene_number": 27
     },
     {
       "text": "ভিন্ন",
-      "start": 223.461,
-      "end": 223.777,
+      "start": 229.92,
+      "end": 230.34,
       "scene_number": 27
     },
     {
       "text": "মেরুতে",
-      "start": 223.777,
-      "end": 224.155,
+      "start": 230.34,
+      "end": 230.68,
       "scene_number": 27
     },
     {
       "text": "সরে",
-      "start": 224.155,
-      "end": 224.344,
+      "start": 230.68,
+      "end": 230.96,
       "scene_number": 27
     },
     {
       "text": "যেতে",
-      "start": 224.344,
-      "end": 224.597,
+      "start": 230.96,
+      "end": 231.18,
       "scene_number": 27
     },
     {
       "text": "লাগলাম।",
-      "start": 224.597,
-      "end": 225.038,
+      "start": 231.18,
+      "end": 231.52,
       "scene_number": 27
     },
     {
       "text": "একদিন",
-      "start": 226.188,
-      "end": 226.488,
+      "start": 232.28,
+      "end": 232.4,
       "scene_number": 28
     },
     {
       "text": "সন্ধ্যাবেলা",
-      "start": 226.488,
-      "end": 227.149,
+      "start": 232.4,
+      "end": 232.8,
       "scene_number": 28
     },
     {
       "text": "কথা",
-      "start": 227.149,
-      "end": 227.329,
+      "start": 233.04,
+      "end": 233.46,
       "scene_number": 28
     },
     {
       "text": "কাটাকাটির",
-      "start": 227.329,
-      "end": 227.869,
+      "start": 233.74,
+      "end": 234.02,
       "scene_number": 28
     },
     {
       "text": "এক",
-      "start": 227.869,
-      "end": 227.989,
+      "start": 234.02,
+      "end": 234.24,
       "scene_number": 28
     },
     {
       "text": "পর্যায়ে",
-      "start": 227.989,
-      "end": 228.47,
+      "start": 234.24,
+      "end": 234.66,
       "scene_number": 28
     },
     {
       "text": "আমি",
-      "start": 228.47,
-      "end": 228.65,
+      "start": 234.66,
+      "end": 234.88,
       "scene_number": 28
     },
     {
       "text": "আর",
-      "start": 228.65,
-      "end": 228.77,
+      "start": 234.88,
+      "end": 234.96,
       "scene_number": 28
     },
     {
       "text": "নিজেকে",
-      "start": 228.77,
-      "end": 229.13,
+      "start": 234.96,
+      "end": 235.2,
       "scene_number": 28
     },
     {
       "text": "ধরে",
-      "start": 229.13,
-      "end": 229.31,
+      "start": 235.3,
+      "end": 235.6,
       "scene_number": 28
     },
     {
       "text": "রাখতে",
-      "start": 229.31,
-      "end": 229.611,
+      "start": 235.6,
+      "end": 235.88,
       "scene_number": 28
     },
     {
       "text": "পারলাম",
-      "start": 229.611,
-      "end": 229.971,
+      "start": 236.06,
+      "end": 236.28,
       "scene_number": 28
     },
     {
       "text": "না।",
-      "start": 229.971,
-      "end": 230.151,
+      "start": 236.28,
+      "end": 236.84,
       "scene_number": 28
     },
     {
       "text": "রাগের",
-      "start": 231.301,
-      "end": 231.587,
+      "start": 236.84,
+      "end": 237.3,
       "scene_number": 28
     },
     {
       "text": "মাথায়",
-      "start": 231.587,
-      "end": 231.93,
+      "start": 237.3,
+      "end": 237.52,
       "scene_number": 28
     },
     {
       "text": "ভাইকে",
-      "start": 231.93,
-      "end": 232.216,
+      "start": 237.74,
+      "end": 237.86,
       "scene_number": 28
     },
     {
       "text": "সরাসরি",
-      "start": 232.216,
-      "end": 232.558,
+      "start": 237.86,
+      "end": 238.34,
       "scene_number": 28
     },
     {
       "text": "বলেই",
-      "start": 232.558,
-      "end": 232.787,
+      "start": 238.34,
+      "end": 238.6,
       "scene_number": 28
     },
     {
       "text": "বসলাম,",
-      "start": 232.787,
-      "end": 233.13,
+      "start": 238.68,
+      "end": 239.449,
       "scene_number": 28
     },
     {
       "text": "তুমি",
-      "start": 233.38,
-      "end": 233.597,
+      "start": 239.56,
+      "end": 239.76,
       "scene_number": 29
     },
     {
       "text": "নিজের",
-      "start": 233.597,
-      "end": 233.868,
+      "start": 239.76,
+      "end": 240.2,
       "scene_number": 29
     },
     {
       "text": "সীমা",
-      "start": 233.868,
-      "end": 234.085,
+      "start": 240.2,
+      "end": 240.62,
       "scene_number": 29
     },
     {
       "text": "দিয়ে",
-      "start": 234.085,
-      "end": 234.356,
+      "start": 240.62,
+      "end": 240.68,
       "scene_number": 29
     },
     {
       "text": "আমার",
-      "start": 234.356,
-      "end": 234.573,
+      "start": 240.68,
+      "end": 240.8,
       "scene_number": 29
     },
     {
       "text": "ভবিষ্যৎটাকে",
-      "start": 234.573,
-      "end": 235.169,
+      "start": 240.8,
+      "end": 241.28,
       "scene_number": 29
     },
     {
       "text": "টেনে",
-      "start": 235.169,
-      "end": 235.386,
+      "start": 241.5,
+      "end": 241.76,
       "scene_number": 29
     },
     {
       "text": "নামাচ্ছ।",
-      "start": 235.386,
-      "end": 235.82,
+      "start": 241.76,
+      "end": 242.36,
       "scene_number": 29
     },
     {
       "text": "কথাটা",
-      "start": 236.97,
-      "end": 237.36,
+      "start": 242.83,
+      "end": 243.31,
       "scene_number": 29
     },
     {
       "text": "বলার",
-      "start": 237.36,
-      "end": 237.672,
+      "start": 243.31,
+      "end": 243.71,
       "scene_number": 29
     },
     {
       "text": "পর",
-      "start": 237.672,
-      "end": 237.828,
+      "start": 243.71,
+      "end": 243.91,
       "scene_number": 29
     },
     {
       "text": "ঘরের",
-      "start": 237.828,
-      "end": 238.14,
+      "start": 244.1,
+      "end": 244.29,
       "scene_number": 29
     },
     {
       "text": "ভেতর",
-      "start": 238.14,
-      "end": 238.452,
+      "start": 244.29,
+      "end": 244.59,
       "scene_number": 29
     },
     {
       "text": "যেন",
-      "start": 238.452,
-      "end": 238.685,
+      "start": 244.59,
+      "end": 244.85,
       "scene_number": 29
     },
     {
       "text": "একটা",
-      "start": 238.685,
-      "end": 238.997,
+      "start": 244.93,
+      "end": 245.01,
       "scene_number": 29
     },
     {
       "text": "ভারী",
-      "start": 238.997,
-      "end": 239.309,
+      "start": 245.01,
+      "end": 245.49,
       "scene_number": 29
     },
     {
       "text": "নীরবতা",
-      "start": 239.309,
-      "end": 239.777,
+      "start": 245.49,
+      "end": 245.99,
       "scene_number": 29
     },
     {
       "text": "নেমে",
-      "start": 239.777,
-      "end": 240.089,
+      "start": 245.99,
+      "end": 246.11,
       "scene_number": 29
     },
     {
       "text": "এল।",
-      "start": 240.089,
-      "end": 240.323,
+      "start": 246.11,
+      "end": 246.809,
       "scene_number": 29
     },
     {
       "text": "ভাই",
-      "start": 241.473,
-      "end": 241.742,
+      "start": 246.811,
+      "end": 247.19,
       "scene_number": 30
     },
     {
       "text": "কোনো",
-      "start": 241.742,
-      "end": 242.101,
+      "start": 247.19,
+      "end": 247.41,
       "scene_number": 30
     },
     {
       "text": "তর্ক",
-      "start": 242.101,
-      "end": 242.46,
+      "start": 247.41,
+      "end": 247.79,
       "scene_number": 30
     },
     {
       "text": "করল",
-      "start": 242.46,
-      "end": 242.729,
+      "start": 247.79,
+      "end": 248.13,
       "scene_number": 30
     },
     {
       "text": "না।",
-      "start": 242.729,
-      "end": 242.998,
+      "start": 248.13,
+      "end": 248.43,
       "scene_number": 30
     },
     {
       "text": "একটা",
-      "start": 244.148,
-      "end": 244.469,
+      "start": 248.56,
+      "end": 248.69,
       "scene_number": 30
     },
     {
       "text": "কড়া",
-      "start": 244.469,
-      "end": 244.79,
+      "start": 248.69,
+      "end": 249.05,
       "scene_number": 30
     },
     {
       "text": "জবাবও",
-      "start": 244.79,
-      "end": 245.191,
+      "start": 249.05,
+      "end": 249.43,
       "scene_number": 30
     },
     {
       "text": "দিল",
-      "start": 245.191,
-      "end": 245.431,
+      "start": 249.43,
+      "end": 249.67,
       "scene_number": 30
     },
     {
       "text": "না।",
-      "start": 245.431,
-      "end": 245.672,
+      "start": 249.67,
+      "end": 250.11,
       "scene_number": 30
     },
     {
       "text": "শুধু",
-      "start": 246.822,
-      "end": 247.127,
+      "start": 250.25,
+      "end": 250.39,
       "scene_number": 30
     },
     {
       "text": "মাথা",
-      "start": 247.127,
-      "end": 247.432,
+      "start": 250.39,
+      "end": 250.81,
       "scene_number": 30
     },
     {
       "text": "নিচু",
-      "start": 247.432,
-      "end": 247.737,
+      "start": 250.81,
+      "end": 251.11,
       "scene_number": 30
     },
     {
       "text": "করে",
-      "start": 247.737,
-      "end": 247.965,
+      "start": 251.11,
+      "end": 251.31,
       "scene_number": 30
     },
     {
       "text": "চুপচাপ",
-      "start": 247.965,
-      "end": 248.423,
+      "start": 251.31,
+      "end": 251.55,
       "scene_number": 30
     },
     {
       "text": "বসে",
-      "start": 248.423,
-      "end": 248.651,
+      "start": 251.71,
+      "end": 252.05,
       "scene_number": 30
     },
     {
       "text": "রইল,",
-      "start": 248.651,
-      "end": 248.956,
+      "start": 252.05,
+      "end": 252.63,
       "scene_number": 30
     },
     {
       "text": "যেন",
-      "start": 249.206,
-      "end": 249.435,
+      "start": 252.69,
+      "end": 252.95,
       "scene_number": 30
     },
     {
       "text": "আঘাতটা",
-      "start": 249.435,
-      "end": 249.892,
+      "start": 253.39,
+      "end": 253.53,
       "scene_number": 30
     },
     {
       "text": "সে",
-      "start": 249.892,
-      "end": 250.044,
+      "start": 253.53,
+      "end": 253.67,
       "scene_number": 30
     },
     {
       "text": "নিজের",
-      "start": 250.044,
-      "end": 250.425,
+      "start": 253.67,
+      "end": 254.11,
       "scene_number": 30
     },
     {
       "text": "ভেতরেই",
-      "start": 250.425,
-      "end": 250.883,
+      "start": 254.11,
+      "end": 254.45,
       "scene_number": 30
     },
     {
       "text": "হজম",
-      "start": 250.883,
-      "end": 251.111,
+      "start": 254.45,
+      "end": 254.81,
       "scene_number": 30
     },
     {
       "text": "করে",
-      "start": 251.111,
-      "end": 251.34,
+      "start": 254.81,
+      "end": 255.11,
       "scene_number": 30
     },
     {
       "text": "নিল।",
-      "start": 251.34,
-      "end": 251.645,
+      "start": 255.11,
+      "end": 255.609,
       "scene_number": 30
     },
     {
       "text": "সেই",
-      "start": 252.795,
-      "end": 253.009,
+      "start": 255.83,
+      "end": 255.89,
       "scene_number": 31
     },
     {
       "text": "মুহূর্তের",
-      "start": 253.009,
-      "end": 253.651,
+      "start": 255.89,
+      "end": 256.85,
       "scene_number": 31
     },
     {
       "text": "পর",
-      "start": 253.651,
-      "end": 253.794,
+      "start": 256.85,
+      "end": 256.91,
       "scene_number": 31
     },
     {
       "text": "আমিও",
-      "start": 253.794,
-      "end": 254.08,
+      "start": 256.91,
+      "end": 257.55,
       "scene_number": 31
     },
     {
       "text": "জেদ",
-      "start": 254.08,
-      "end": 254.294,
+      "start": 257.55,
+      "end": 257.91,
       "scene_number": 31
     },
     {
       "text": "আর",
-      "start": 254.294,
-      "end": 254.436,
+      "start": 257.91,
+      "end": 258.05,
       "scene_number": 31
     },
     {
       "text": "অভিমানে",
-      "start": 254.436,
-      "end": 254.936,
+      "start": 258.05,
+      "end": 258.41,
       "scene_number": 31
     },
     {
       "text": "ভাইয়ের",
-      "start": 254.936,
-      "end": 255.435,
+      "start": 258.617,
+      "end": 258.823,
       "scene_number": 31
     },
     {
       "text": "সাথে",
-      "start": 255.435,
-      "end": 255.721,
+      "start": 258.823,
+      "end": 259.03,
       "scene_number": 31
     },
     {
       "text": "কথা",
-      "start": 255.721,
-      "end": 255.935,
+      "start": 259.03,
+      "end": 259.37,
       "scene_number": 31
     },
     {
       "text": "বলা",
-      "start": 255.935,
-      "end": 256.149,
+      "start": 259.37,
+      "end": 259.53,
       "scene_number": 31
     },
     {
       "text": "বন্ধ",
-      "start": 256.399,
-      "end": 256.83,
+      "start": 259.53,
+      "end": 259.85,
       "scene_number": 31
     },
     {
       "text": "করে",
-      "start": 256.83,
-      "end": 257.153,
+      "start": 260.04,
+      "end": 260.23,
       "scene_number": 31
     },
     {
       "text": "দিলাম।",
-      "start": 257.153,
-      "end": 257.799,
+      "start": 260.23,
+      "end": 260.419,
       "scene_number": 31
     },
     {
       "text": "ঈদের",
-      "start": 258.949,
-      "end": 259.203,
+      "start": 260.715,
+      "end": 260.94,
       "scene_number": 32
     },
     {
       "text": "দিনও",
-      "start": 259.203,
-      "end": 259.457,
+      "start": 260.94,
+      "end": 261.2,
       "scene_number": 32
     },
     {
       "text": "সেই",
-      "start": 259.457,
-      "end": 259.648,
+      "start": 261.2,
+      "end": 261.32,
       "scene_number": 32
     },
     {
       "text": "দূরত্ব",
-      "start": 259.648,
-      "end": 260.029,
+      "start": 261.42,
+      "end": 261.78,
       "scene_number": 32
     },
     {
       "text": "ঘোচেনি।",
-      "start": 260.029,
-      "end": 260.473,
+      "start": 261.78,
+      "end": 262.14,
       "scene_number": 32
     },
     {
       "text": "বাড়ির",
-      "start": 261.623,
-      "end": 261.973,
+      "start": 262.72,
+      "end": 263.1,
       "scene_number": 32
     },
     {
       "text": "সবাই",
-      "start": 261.973,
-      "end": 262.207,
+      "start": 263.1,
+      "end": 263.44,
       "scene_number": 32
     },
     {
       "text": "ব্যস্ত",
-      "start": 262.207,
-      "end": 262.557,
+      "start": 263.44,
+      "end": 263.78,
       "scene_number": 32
     },
     {
       "text": "থাকলেও",
-      "start": 262.557,
-      "end": 262.907,
+      "start": 263.78,
+      "end": 264.14,
       "scene_number": 32
     },
     {
       "text": "আমাদের",
-      "start": 262.907,
-      "end": 263.258,
+      "start": 264.22,
+      "end": 264.56,
       "scene_number": 32
     },
     {
       "text": "মধ্যে",
-      "start": 263.258,
-      "end": 263.55,
+      "start": 264.632,
+      "end": 264.704,
       "scene_number": 32
     },
     {
       "text": "একটাও",
-      "start": 263.55,
-      "end": 263.842,
+      "start": 264.704,
+      "end": 264.776,
       "scene_number": 32
     },
     {
       "text": "কথা",
-      "start": 263.842,
-      "end": 264.017,
+      "start": 264.776,
+      "end": 264.848,
       "scene_number": 32
     },
     {
       "text": "হয়নি,",
-      "start": 264.017,
-      "end": 264.367,
+      "start": 264.848,
+      "end": 264.92,
       "scene_number": 32
     },
     {
       "text": "কেউ",
-      "start": 264.617,
-      "end": 264.808,
+      "start": 264.92,
+      "end": 265.98,
       "scene_number": 32
     },
     {
       "text": "কাউকে",
-      "start": 264.808,
-      "end": 265.125,
+      "start": 266.12,
+      "end": 266.66,
       "scene_number": 32
     },
     {
       "text": "এগিয়ে",
-      "start": 265.125,
-      "end": 265.506,
+      "start": 266.66,
+      "end": 267.14,
       "scene_number": 32
     },
     {
       "text": "এসে",
-      "start": 265.506,
-      "end": 265.696,
+      "start": 267.14,
+      "end": 267.22,
       "scene_number": 32
     },
     {
       "text": "ডাকেনি।",
-      "start": 265.696,
-      "end": 266.141,
+      "start": 267.22,
+      "end": 267.76,
       "scene_number": 32
     },
     {
       "text": "আমাদের",
-      "start": 267.291,
-      "end": 267.709,
+      "start": 268.19,
+      "end": 268.59,
       "scene_number": 33
     },
     {
       "text": "মাঝের",
-      "start": 267.709,
-      "end": 268.058,
+      "start": 268.79,
+      "end": 268.99,
       "scene_number": 33
     },
     {
       "text": "দূরত্বটা",
-      "start": 268.058,
-      "end": 268.615,
+      "start": 268.99,
+      "end": 269.43,
       "scene_number": 33
     },
     {
       "text": "আর",
-      "start": 268.615,
-      "end": 268.754,
+      "start": 269.61,
+      "end": 269.77,
       "scene_number": 33
     },
     {
       "text": "শুধু",
-      "start": 268.754,
-      "end": 269.033,
+      "start": 269.77,
+      "end": 269.99,
       "scene_number": 33
     },
     {
       "text": "কথার",
-      "start": 269.033,
-      "end": 269.312,
+      "start": 269.99,
+      "end": 270.43,
       "scene_number": 33
     },
     {
       "text": "রইল",
-      "start": 269.312,
-      "end": 269.521,
+      "start": 270.43,
+      "end": 270.83,
       "scene_number": 33
     },
     {
       "text": "না,",
-      "start": 269.521,
-      "end": 269.73,
+      "start": 270.83,
+      "end": 270.95,
       "scene_number": 33
     },
     {
       "text": "সেটা",
-      "start": 269.98,
-      "end": 270.285,
+      "start": 271.18,
+      "end": 271.44,
       "scene_number": 33
     },
     {
       "text": "হয়ে",
-      "start": 270.285,
-      "end": 270.59,
+      "start": 271.56,
+      "end": 271.8,
       "scene_number": 33
     },
     {
       "text": "উঠল",
-      "start": 270.59,
-      "end": 270.819,
+      "start": 271.8,
+      "end": 272.04,
       "scene_number": 33
     },
     {
       "text": "এক",
-      "start": 270.819,
-      "end": 270.971,
+      "start": 272.04,
+      "end": 272.18,
       "scene_number": 33
     },
     {
       "text": "কঠিন",
-      "start": 270.971,
-      "end": 271.276,
+      "start": 272.18,
+      "end": 272.62,
       "scene_number": 33
     },
     {
       "text": "নীরবতা।",
-      "start": 271.276,
-      "end": 271.81,
+      "start": 272.62,
+      "end": 273.34,
       "scene_number": 33
     },
     {
       "text": "কয়েক",
-      "start": 272.96,
-      "end": 273.306,
+      "start": 273.41,
+      "end": 273.91,
       "scene_number": 33
     },
     {
       "text": "মাস",
-      "start": 273.306,
-      "end": 273.514,
+      "start": 274.1,
+      "end": 274.29,
       "scene_number": 33
     },
     {
       "text": "এভাবেই",
-      "start": 273.514,
-      "end": 273.93,
+      "start": 274.29,
+      "end": 274.57,
       "scene_number": 33
     },
     {
       "text": "কেটে",
-      "start": 273.93,
-      "end": 274.207,
+      "start": 274.57,
+      "end": 274.87,
       "scene_number": 33
     },
     {
       "text": "গেল।",
-      "start": 274.207,
-      "end": 274.484,
+      "start": 274.87,
+      "end": 275.41,
       "scene_number": 33
     },
     {
       "text": "আমাদের",
-      "start": 275.634,
-      "end": 275.986,
+      "start": 275.41,
+      "end": 275.89,
       "scene_number": 33
     },
     {
       "text": "কথা",
-      "start": 275.986,
-      "end": 276.162,
+      "start": 275.89,
+      "end": 276.27,
       "scene_number": 33
     },
     {
       "text": "বন্ধ,",
-      "start": 276.162,
-      "end": 276.455,
+      "start": 276.27,
+      "end": 276.69,
       "scene_number": 33
     },
     {
       "text": "সম্পর্ক",
-      "start": 276.455,
-      "end": 276.866,
+      "start": 276.71,
+      "end": 277.47,
       "scene_number": 33
     },
     {
       "text": "শীতল।",
-      "start": 276.866,
-      "end": 277.159,
+      "start": 277.47,
+      "end": 278.04,
       "scene_number": 33
     },
     {
       "text": "ঠিক",
-      "start": 278.309,
-      "end": 278.501,
+      "start": 278.07,
+      "end": 278.53,
       "scene_number": 34
     },
     {
       "text": "তখনই",
-      "start": 278.501,
-      "end": 278.756,
+      "start": 278.53,
+      "end": 278.93,
       "scene_number": 34
     },
     {
       "text": "একদিন",
-      "start": 278.756,
-      "end": 279.076,
+      "start": 279.05,
+      "end": 279.21,
       "scene_number": 34
     },
     {
       "text": "খবর",
-      "start": 279.076,
-      "end": 279.268,
+      "start": 279.21,
+      "end": 279.57,
       "scene_number": 34
     },
     {
       "text": "এল,",
-      "start": 279.268,
-      "end": 279.46,
+      "start": 279.57,
+      "end": 280.15,
       "scene_number": 34
     },
     {
       "text": "ভাই",
-      "start": 279.46,
-      "end": 279.651,
+      "start": 280.467,
+      "end": 280.783,
       "scene_number": 34
     },
     {
       "text": "হঠাৎ",
-      "start": 279.651,
-      "end": 279.907,
+      "start": 280.783,
+      "end": 281.1,
       "scene_number": 34
     },
     {
       "text": "গুরুতর",
-      "start": 279.907,
-      "end": 280.291,
+      "start": 281.1,
+      "end": 281.5,
       "scene_number": 34
     },
     {
       "text": "অসুস্থ",
-      "start": 280.291,
-      "end": 280.674,
+      "start": 281.64,
+      "end": 282.1,
       "scene_number": 34
     },
     {
       "text": "হয়ে",
-      "start": 280.674,
-      "end": 280.93,
+      "start": 282.1,
+      "end": 282.26,
       "scene_number": 34
     },
     {
       "text": "হাসপাতালে",
-      "start": 280.93,
-      "end": 281.505,
+      "start": 282.26,
+      "end": 282.86,
       "scene_number": 34
     },
     {
       "text": "ভর্তি",
-      "start": 281.505,
-      "end": 281.825,
+      "start": 282.86,
+      "end": 283.2,
       "scene_number": 34
     },
     {
       "text": "হয়েছে।",
-      "start": 281.825,
-      "end": 282.272,
+      "start": 283.44,
+      "end": 283.58,
       "scene_number": 34
     },
     {
       "text": "খবরটা",
-      "start": 283.422,
-      "end": 283.761,
+      "start": 284.19,
+      "end": 284.61,
       "scene_number": 34
     },
     {
       "text": "শুনে",
-      "start": 283.761,
-      "end": 284.032,
+      "start": 284.71,
+      "end": 284.97,
       "scene_number": 34
     },
     {
       "text": "বুকের",
-      "start": 284.032,
-      "end": 284.371,
+      "start": 284.97,
+      "end": 285.35,
       "scene_number": 34
     },
     {
       "text": "ভেতরটা",
-      "start": 284.371,
-      "end": 284.777,
+      "start": 285.35,
+      "end": 285.63,
       "scene_number": 34
     },
     {
       "text": "কেমন",
-      "start": 284.777,
-      "end": 285.048,
+      "start": 285.75,
+      "end": 286.01,
       "scene_number": 34
     },
     {
       "text": "যেন",
-      "start": 285.048,
-      "end": 285.251,
+      "start": 286.01,
+      "end": 286.29,
       "scene_number": 34
     },
     {
       "text": "কেঁপে",
-      "start": 285.251,
-      "end": 285.59,
+      "start": 286.29,
+      "end": 286.63,
       "scene_number": 34
     },
     {
       "text": "উঠল;",
-      "start": 285.59,
-      "end": 285.861,
+      "start": 286.63,
+      "end": 287.09,
       "scene_number": 34
     },
     {
       "text": "অভিমানের",
-      "start": 286.111,
-      "end": 286.467,
+      "start": 287.495,
+      "end": 287.9,
       "scene_number": 34
     },
     {
       "text": "দেয়াল",
-      "start": 286.467,
-      "end": 286.733,
+      "start": 287.9,
+      "end": 288.22,
       "scene_number": 34
     },
     {
       "text": "মুহূর্তেই",
-      "start": 286.733,
-      "end": 287.134,
+      "start": 288.22,
+      "end": 288.6,
       "scene_number": 34
     },
     {
       "text": "ভেঙে",
-      "start": 287.134,
-      "end": 287.311,
+      "start": 288.83,
+      "end": 289.06,
       "scene_number": 34
     },
     {
       "text": "পড়ল",
-      "start": 287.311,
-      "end": 287.489,
+      "start": 289.06,
+      "end": 289.32,
       "scene_number": 34
     },
     {
       "text": "দুশ্চিন্তার",
-      "start": 287.489,
-      "end": 287.978,
+      "start": 289.32,
+      "end": 290.0,
       "scene_number": 34
     },
     {
       "text": "সামনে।",
-      "start": 287.978,
-      "end": 288.245,
+      "start": 290.0,
+      "end": 290.819,
       "scene_number": 34
     },
     {
       "text": "হাসপাতালে",
-      "start": 289.395,
-      "end": 289.761,
+      "start": 290.94,
+      "end": 291.58,
       "scene_number": 35
     },
     {
       "text": "পৌঁছে",
-      "start": 289.761,
-      "end": 289.964,
+      "start": 291.58,
+      "end": 292.0,
       "scene_number": 35
     },
     {
       "text": "করিডোরে",
-      "start": 289.964,
-      "end": 290.249,
+      "start": 292.0,
+      "end": 292.56,
       "scene_number": 35
     },
     {
       "text": "দাঁড়িয়ে",
-      "start": 290.249,
-      "end": 290.614,
+      "start": 292.56,
+      "end": 292.82,
       "scene_number": 35
     },
     {
       "text": "অপেক্ষা",
-      "start": 290.614,
-      "end": 290.899,
+      "start": 292.82,
+      "end": 293.22,
       "scene_number": 35
     },
     {
       "text": "করছিলাম।",
-      "start": 290.899,
-      "end": 291.224,
+      "start": 293.22,
+      "end": 294.16,
       "scene_number": 35
     },
     {
       "text": "কিছুক্ষণ",
-      "start": 292.374,
-      "end": 292.828,
+      "start": 294.16,
+      "end": 294.64,
       "scene_number": 35
     },
     {
       "text": "পর",
-      "start": 292.828,
-      "end": 292.941,
+      "start": 294.64,
+      "end": 294.74,
       "scene_number": 35
     },
     {
       "text": "ডাক্তার",
-      "start": 292.941,
-      "end": 293.338,
+      "start": 294.74,
+      "end": 295.22,
       "scene_number": 35
     },
     {
       "text": "বেরিয়ে",
-      "start": 293.338,
-      "end": 293.735,
+      "start": 295.22,
+      "end": 295.48,
       "scene_number": 35
     },
     {
       "text": "এসে",
-      "start": 293.735,
-      "end": 293.905,
+      "start": 295.61,
+      "end": 295.74,
       "scene_number": 35
     },
     {
       "text": "গম্ভীর",
-      "start": 293.905,
-      "end": 294.246,
+      "start": 295.74,
+      "end": 296.16,
       "scene_number": 35
     },
     {
       "text": "মুখে",
-      "start": 294.246,
-      "end": 294.473,
+      "start": 296.16,
+      "end": 296.38,
       "scene_number": 35
     },
     {
       "text": "বললেন,",
-      "start": 294.473,
-      "end": 294.813,
+      "start": 296.38,
+      "end": 296.96,
       "scene_number": 35
     },
     {
       "text": "অতিরিক্ত",
-      "start": 295.063,
-      "end": 295.507,
+      "start": 297.02,
+      "end": 297.9,
       "scene_number": 35
     },
     {
       "text": "মানসিক",
-      "start": 295.507,
-      "end": 295.839,
+      "start": 297.9,
+      "end": 298.42,
       "scene_number": 35
     },
     {
       "text": "চাপ",
-      "start": 295.839,
-      "end": 296.005,
+      "start": 298.42,
+      "end": 298.86,
       "scene_number": 35
     },
     {
       "text": "আর",
-      "start": 296.005,
-      "end": 296.116,
+      "start": 298.86,
+      "end": 299.08,
       "scene_number": 35
     },
     {
       "text": "দীর্ঘদিনের",
-      "start": 296.116,
-      "end": 296.671,
+      "start": 299.46,
+      "end": 299.82,
       "scene_number": 35
     },
     {
       "text": "অবহেলায়",
-      "start": 296.671,
-      "end": 297.114,
+      "start": 299.82,
+      "end": 300.32,
       "scene_number": 35
     },
     {
       "text": "তার",
-      "start": 297.114,
-      "end": 297.281,
+      "start": 300.32,
+      "end": 300.54,
       "scene_number": 35
     },
     {
       "text": "শরীরে",
-      "start": 297.281,
-      "end": 297.558,
+      "start": 300.54,
+      "end": 301.04,
       "scene_number": 35
     },
     {
       "text": "বড়",
-      "start": 297.558,
-      "end": 297.724,
+      "start": 301.04,
+      "end": 301.1,
       "scene_number": 35
     },
     {
       "text": "ধরনের",
-      "start": 297.724,
-      "end": 298.001,
+      "start": 301.1,
+      "end": 301.7,
       "scene_number": 35
     },
     {
       "text": "ধাক্কা",
-      "start": 298.001,
-      "end": 298.334,
+      "start": 301.7,
+      "end": 302.1,
       "scene_number": 35
     },
     {
       "text": "লেগেছে,",
-      "start": 298.334,
-      "end": 298.722,
+      "start": 302.1,
+      "end": 302.7,
       "scene_number": 35
     },
     {
       "text": "এখন",
-      "start": 298.972,
-      "end": 299.19,
+      "start": 302.94,
+      "end": 303.18,
       "scene_number": 36
     },
     {
       "text": "সুস্থ",
-      "start": 299.19,
-      "end": 299.553,
+      "start": 303.18,
+      "end": 303.6,
       "scene_number": 36
     },
     {
       "text": "হতে",
-      "start": 299.553,
-      "end": 299.77,
+      "start": 303.6,
+      "end": 303.8,
       "scene_number": 36
     },
     {
       "text": "সময়",
-      "start": 299.77,
-      "end": 300.061,
+      "start": 303.8,
+      "end": 304.14,
       "scene_number": 36
     },
     {
       "text": "লাগবে।",
-      "start": 300.061,
-      "end": 300.496,
+      "start": 304.14,
+      "end": 304.64,
       "scene_number": 36
     },
     {
       "text": "ডাক্তারের",
-      "start": 301.646,
-      "end": 302.209,
+      "start": 304.64,
+      "end": 305.26,
       "scene_number": 36
     },
     {
       "text": "কথা",
-      "start": 302.209,
-      "end": 302.396,
+      "start": 305.26,
+      "end": 305.54,
       "scene_number": 36
     },
     {
       "text": "শুনে",
-      "start": 302.396,
-      "end": 302.647,
+      "start": 305.54,
+      "end": 305.94,
       "scene_number": 36
     },
     {
       "text": "হাত-পা",
-      "start": 302.647,
-      "end": 303.022,
+      "start": 305.94,
+      "end": 306.24,
       "scene_number": 36
     },
     {
       "text": "যেন",
-      "start": 303.022,
-      "end": 303.209,
+      "start": 306.5,
+      "end": 306.76,
       "scene_number": 36
     },
     {
       "text": "ঠান্ডা",
-      "start": 303.209,
-      "end": 303.585,
+      "start": 306.76,
+      "end": 307.02,
       "scene_number": 36
     },
     {
       "text": "হয়ে",
-      "start": 303.585,
-      "end": 303.835,
+      "start": 307.02,
+      "end": 307.28,
       "scene_number": 36
     },
     {
       "text": "গেল।",
-      "start": 303.835,
-      "end": 304.085,
+      "start": 307.28,
+      "end": 307.42,
       "scene_number": 36
     },
     {
       "text": "হাসপাতালে",
-      "start": 305.235,
-      "end": 305.692,
+      "start": 307.56,
+      "end": 308.3,
       "scene_number": 37
     },
     {
       "text": "ছুটোছুটির",
-      "start": 305.692,
-      "end": 306.15,
+      "start": 308.58,
+      "end": 308.9,
       "scene_number": 37
     },
     {
       "text": "মাঝে",
-      "start": 306.15,
-      "end": 306.353,
+      "start": 308.9,
+      "end": 309.3,
       "scene_number": 37
     },
     {
       "text": "ভাইয়ের",
-      "start": 306.353,
-      "end": 306.709,
+      "start": 309.3,
+      "end": 309.7,
       "scene_number": 37
     },
     {
       "text": "ঘর",
-      "start": 306.709,
-      "end": 306.81,
+      "start": 309.87,
+      "end": 310.04,
       "scene_number": 37
     },
     {
       "text": "গোছাতে",
-      "start": 306.81,
-      "end": 307.115,
+      "start": 310.04,
+      "end": 310.5,
       "scene_number": 37
     },
     {
       "text": "গিয়ে",
-      "start": 307.115,
-      "end": 307.369,
+      "start": 310.5,
+      "end": 310.88,
       "scene_number": 37
     },
     {
       "text": "পুরোনো",
-      "start": 307.369,
-      "end": 307.674,
+      "start": 311.06,
+      "end": 311.24,
       "scene_number": 37
     },
     {
       "text": "কাঠের",
-      "start": 307.674,
-      "end": 307.928,
+      "start": 311.24,
+      "end": 311.7,
       "scene_number": 37
     },
     {
       "text": "সিন্দুকের",
-      "start": 307.928,
-      "end": 308.386,
+      "start": 311.7,
+      "end": 312.2,
       "scene_number": 37
     },
     {
       "text": "নিচে",
-      "start": 308.386,
-      "end": 308.589,
+      "start": 312.2,
+      "end": 312.44,
       "scene_number": 37
     },
     {
       "text": "লুকানো",
-      "start": 308.839,
-      "end": 309.259,
+      "start": 312.44,
+      "end": 312.82,
       "scene_number": 37
     },
     {
       "text": "একটি",
-      "start": 309.259,
-      "end": 309.539,
+      "start": 312.92,
+      "end": 313.04,
       "scene_number": 37
     },
     {
       "text": "ফাইল",
-      "start": 309.539,
-      "end": 309.819,
+      "start": 313.04,
+      "end": 313.4,
       "scene_number": 37
     },
     {
       "text": "পেলাম।",
-      "start": 309.819,
-      "end": 310.239,
+      "start": 313.4,
+      "end": 313.66,
       "scene_number": 37
     },
     {
       "text": "সিন্দুকের",
-      "start": 311.389,
-      "end": 311.888,
+      "start": 313.68,
+      "end": 314.72,
       "scene_number": 37
     },
     {
       "text": "তালা",
-      "start": 311.888,
-      "end": 312.11,
+      "start": 314.72,
+      "end": 315.08,
       "scene_number": 37
     },
     {
       "text": "ভেঙে",
-      "start": 312.11,
-      "end": 312.331,
+      "start": 315.08,
+      "end": 315.36,
       "scene_number": 37
     },
     {
       "text": "যখন",
-      "start": 312.331,
-      "end": 312.497,
+      "start": 315.47,
+      "end": 315.58,
       "scene_number": 37
     },
     {
       "text": "ফাইলটা",
-      "start": 312.497,
-      "end": 312.83,
+      "start": 315.58,
+      "end": 315.88,
       "scene_number": 37
     },
     {
       "text": "খুললাম,",
-      "start": 312.83,
-      "end": 313.218,
+      "start": 315.98,
+      "end": 316.92,
       "scene_number": 37
     },
     {
       "text": "তখন",
-      "start": 313.468,
-      "end": 313.648,
+      "start": 317.04,
+      "end": 317.26,
       "scene_number": 37
     },
     {
       "text": "ভেতরের",
-      "start": 313.648,
-      "end": 314.009,
+      "start": 317.26,
+      "end": 317.7,
       "scene_number": 37
     },
     {
       "text": "কাগজপত্রগুলো",
-      "start": 314.009,
-      "end": 314.729,
+      "start": 318.1,
+      "end": 318.48,
       "scene_number": 37
     },
     {
       "text": "দেখে",
-      "start": 314.729,
-      "end": 314.97,
+      "start": 318.66,
+      "end": 318.94,
       "scene_number": 37
     },
     {
       "text": "আমার",
-      "start": 314.97,
-      "end": 315.21,
+      "start": 318.94,
+      "end": 319.22,
       "scene_number": 37
     },
     {
       "text": "পায়ের",
-      "start": 315.21,
-      "end": 315.57,
+      "start": 319.22,
+      "end": 319.72,
       "scene_number": 37
     },
     {
       "text": "তলার",
-      "start": 315.57,
-      "end": 315.81,
+      "start": 319.72,
+      "end": 320.06,
       "scene_number": 37
     },
     {
       "text": "মাটি",
-      "start": 315.81,
-      "end": 316.051,
+      "start": 320.06,
+      "end": 320.38,
       "scene_number": 37
     },
     {
       "text": "সরে",
-      "start": 316.051,
-      "end": 316.231,
+      "start": 320.38,
+      "end": 320.68,
       "scene_number": 37
     },
     {
       "text": "যাওয়ার",
-      "start": 316.231,
-      "end": 316.651,
+      "start": 320.78,
+      "end": 320.88,
       "scene_number": 37
     },
     {
       "text": "মতো",
-      "start": 316.651,
-      "end": 316.831,
+      "start": 320.88,
+      "end": 321.02,
       "scene_number": 37
     },
     {
       "text": "অবস্থা",
-      "start": 316.831,
-      "end": 317.192,
+      "start": 321.02,
+      "end": 321.48,
       "scene_number": 37
     },
     {
       "text": "হলো।",
-      "start": 317.192,
-      "end": 317.432,
+      "start": 321.48,
+      "end": 321.699,
       "scene_number": 37
     },
     {
       "text": "সেখানে",
-      "start": 318.582,
-      "end": 318.928,
+      "start": 321.78,
+      "end": 322.58,
       "scene_number": 38
     },
     {
       "text": "ছিল",
-      "start": 318.928,
-      "end": 319.101,
+      "start": 322.58,
+      "end": 322.78,
       "scene_number": 38
     },
     {
       "text": "সেই",
-      "start": 319.101,
-      "end": 319.274,
+      "start": 322.78,
+      "end": 323.1,
       "scene_number": 38
     },
     {
       "text": "পুরোনো",
-      "start": 319.274,
-      "end": 319.62,
+      "start": 323.1,
+      "end": 323.5,
       "scene_number": 38
     },
     {
       "text": "কর্পোরেট",
-      "start": 319.62,
-      "end": 320.082,
+      "start": 323.5,
+      "end": 324.04,
       "scene_number": 38
     },
     {
       "text": "চুক্তির",
-      "start": 320.082,
-      "end": 320.485,
+      "start": 324.04,
+      "end": 324.52,
       "scene_number": 38
     },
     {
       "text": "নথি,",
-      "start": 320.485,
-      "end": 320.716,
+      "start": 324.52,
+      "end": 325.14,
       "scene_number": 38
     },
     {
       "text": "কয়েকটা",
-      "start": 320.966,
-      "end": 321.361,
+      "start": 325.4,
+      "end": 325.66,
       "scene_number": 38
     },
     {
       "text": "আইনি",
-      "start": 321.361,
-      "end": 321.587,
+      "start": 325.66,
+      "end": 326.04,
       "scene_number": 38
     },
     {
       "text": "নোটিশের",
-      "start": 321.587,
-      "end": 321.982,
+      "start": 326.04,
+      "end": 326.54,
       "scene_number": 38
     },
     {
       "text": "কপি",
-      "start": 321.982,
-      "end": 322.152,
+      "start": 326.54,
+      "end": 326.94,
       "scene_number": 38
     },
     {
       "text": "আর",
-      "start": 322.152,
-      "end": 322.265,
+      "start": 326.94,
+      "end": 327.16,
       "scene_number": 38
     },
     {
       "text": "ব্যাংকের",
-      "start": 322.265,
-      "end": 322.716,
+      "start": 327.16,
+      "end": 327.64,
       "scene_number": 38
     },
     {
       "text": "কিছু",
-      "start": 322.716,
-      "end": 322.942,
+      "start": 327.64,
+      "end": 327.92,
       "scene_number": 38
     },
     {
       "text": "পুরোনো",
-      "start": 322.942,
-      "end": 323.281,
+      "start": 327.92,
+      "end": 328.34,
       "scene_number": 38
     },
     {
       "text": "লেনদেনের",
-      "start": 323.281,
-      "end": 323.733,
+      "start": 328.34,
+      "end": 328.9,
       "scene_number": 38
     },
     {
       "text": "কাগজ।",
-      "start": 323.733,
-      "end": 324.015,
+      "start": 328.9,
+      "end": 329.38,
       "scene_number": 38
     },
     {
       "text": "কাগজগুলো",
-      "start": 325.165,
-      "end": 325.622,
+      "start": 329.97,
+      "end": 330.19,
       "scene_number": 38
     },
     {
       "text": "পড়তে",
-      "start": 325.622,
-      "end": 325.908,
+      "start": 330.19,
+      "end": 330.57,
       "scene_number": 38
     },
     {
       "text": "পড়তে",
-      "start": 325.908,
-      "end": 326.194,
+      "start": 330.57,
+      "end": 330.97,
       "scene_number": 38
     },
     {
       "text": "প্রতিটি",
-      "start": 326.194,
-      "end": 326.594,
+      "start": 330.97,
+      "end": 331.43,
       "scene_number": 38
     },
     {
       "text": "টুকরো",
-      "start": 326.594,
-      "end": 326.88,
+      "start": 331.43,
+      "end": 331.87,
       "scene_number": 38
     },
     {
       "text": "জোড়া",
-      "start": 326.88,
-      "end": 327.166,
+      "start": 331.87,
+      "end": 332.11,
       "scene_number": 38
     },
     {
       "text": "লাগতে",
-      "start": 327.166,
-      "end": 327.452,
+      "start": 332.11,
+      "end": 332.37,
       "scene_number": 38
     },
     {
       "text": "শুরু",
-      "start": 327.452,
-      "end": 327.68,
+      "start": 332.37,
+      "end": 332.43,
       "scene_number": 38
     },
     {
       "text": "করল।",
-      "start": 327.68,
-      "end": 327.909,
+      "start": 332.43,
+      "end": 333.259,
       "scene_number": 38
     },
     {
       "text": "যে",
-      "start": 329.059,
-      "end": 329.181,
+      "start": 333.66,
+      "end": 333.81,
       "scene_number": 39
     },
     {
       "text": "চুক্তিটা",
-      "start": 329.181,
-      "end": 329.669,
+      "start": 333.81,
+      "end": 334.21,
       "scene_number": 39
     },
     {
       "text": "আটকে",
-      "start": 329.669,
-      "end": 329.912,
+      "start": 334.41,
+      "end": 334.83,
       "scene_number": 39
     },
     {
       "text": "যাওয়ায়",
-      "start": 329.912,
-      "end": 330.4,
+      "start": 335.0,
+      "end": 335.17,
       "scene_number": 39
     },
     {
       "text": "আমি",
-      "start": 330.4,
-      "end": 330.583,
+      "start": 335.17,
+      "end": 335.37,
       "scene_number": 39
     },
     {
       "text": "দিনের",
-      "start": 330.583,
-      "end": 330.888,
+      "start": 335.37,
+      "end": 335.77,
       "scene_number": 39
     },
     {
       "text": "পর",
-      "start": 330.888,
-      "end": 331.01,
+      "start": 335.83,
+      "end": 335.97,
       "scene_number": 39
     },
     {
       "text": "দিন",
-      "start": 331.01,
-      "end": 331.193,
+      "start": 335.97,
+      "end": 336.19,
       "scene_number": 39
     },
     {
       "text": "ভাইকে",
-      "start": 331.193,
-      "end": 331.498,
+      "start": 336.43,
+      "end": 336.55,
       "scene_number": 39
     },
     {
       "text": "দোষারোপ",
-      "start": 331.498,
-      "end": 331.924,
+      "start": 336.55,
+      "end": 337.09,
       "scene_number": 39
     },
     {
       "text": "করছিলাম,",
-      "start": 331.924,
-      "end": 332.412,
+      "start": 337.09,
+      "end": 338.09,
       "scene_number": 39
     },
     {
       "text": "সেটার",
-      "start": 332.662,
-      "end": 332.991,
+      "start": 338.09,
+      "end": 338.33,
       "scene_number": 39
     },
     {
       "text": "আড়ালে",
-      "start": 332.991,
-      "end": 333.385,
+      "start": 338.55,
+      "end": 338.95,
       "scene_number": 39
     },
     {
       "text": "আসলে",
-      "start": 333.385,
-      "end": 333.648,
+      "start": 338.95,
+      "end": 339.37,
       "scene_number": 39
     },
     {
       "text": "বড়",
-      "start": 333.648,
-      "end": 333.846,
+      "start": 339.37,
+      "end": 339.43,
       "scene_number": 39
     },
     {
       "text": "ধরনের",
-      "start": 333.846,
-      "end": 334.175,
+      "start": 339.43,
+      "end": 340.07,
       "scene_number": 39
     },
     {
       "text": "প্রতারণা",
-      "start": 334.175,
-      "end": 334.701,
+      "start": 340.07,
+      "end": 340.77,
       "scene_number": 39
     },
     {
       "text": "ও",
-      "start": 334.701,
-      "end": 334.766,
+      "start": 340.88,
+      "end": 340.99,
       "scene_number": 39
     },
     {
       "text": "আইনি",
-      "start": 334.766,
-      "end": 335.03,
+      "start": 340.99,
+      "end": 341.37,
       "scene_number": 39
     },
     {
       "text": "দায়",
-      "start": 335.03,
-      "end": 335.293,
+      "start": 341.37,
+      "end": 341.53,
       "scene_number": 39
     },
     {
       "text": "লুকিয়ে",
-      "start": 335.293,
-      "end": 335.753,
+      "start": 341.53,
+      "end": 341.99,
       "scene_number": 39
     },
     {
       "text": "ছিল।",
-      "start": 335.753,
-      "end": 336.016,
+      "start": 341.99,
+      "end": 342.37,
       "scene_number": 39
     },
     {
       "text": "চুক্তির",
-      "start": 337.166,
-      "end": 337.585,
+      "start": 342.37,
+      "end": 342.95,
       "scene_number": 39
     },
     {
       "text": "ওই",
-      "start": 337.585,
-      "end": 337.705,
+      "start": 343.06,
+      "end": 343.17,
       "scene_number": 39
     },
     {
       "text": "একটা",
-      "start": 337.705,
-      "end": 337.945,
+      "start": 343.17,
+      "end": 343.39,
       "scene_number": 39
     },
     {
       "text": "ধারায়",
-      "start": 337.945,
-      "end": 338.304,
+      "start": 343.49,
+      "end": 343.83,
       "scene_number": 39
     },
     {
       "text": "লেখা",
-      "start": 338.304,
-      "end": 338.544,
+      "start": 344.11,
+      "end": 344.89,
       "scene_number": 39
     },
     {
       "text": "ছিল—সই",
-      "start": 338.544,
-      "end": 338.903,
+      "start": 345.05,
+      "end": 345.43,
       "scene_number": 39
     },
     {
       "text": "করলেই",
-      "start": 338.903,
-      "end": 339.202,
+      "start": 345.43,
+      "end": 345.87,
       "scene_number": 39
     },
     {
       "text": "দায়টা",
-      "start": 339.202,
-      "end": 339.562,
+      "start": 345.87,
+      "end": 346.17,
       "scene_number": 39
     },
     {
       "text": "আমার,",
-      "start": 339.562,
-      "end": 339.861,
+      "start": 346.27,
+      "end": 346.89,
       "scene_number": 39
     },
     {
       "text": "লাভটা",
-      "start": 339.861,
-      "end": 340.161,
+      "start": 347.14,
+      "end": 347.39,
       "scene_number": 39
     },
     {
       "text": "তাদের।",
-      "start": 340.161,
-      "end": 340.52,
+      "start": 347.39,
+      "end": 347.969,
       "scene_number": 39
     },
     {
       "text": "ভাই",
-      "start": 341.67,
-      "end": 341.883,
+      "start": 348.27,
+      "end": 348.67,
       "scene_number": 40
     },
     {
       "text": "সেই",
-      "start": 341.883,
-      "end": 342.097,
+      "start": 348.917,
+      "end": 349.163,
       "scene_number": 40
     },
     {
       "text": "বিপদটা",
-      "start": 342.097,
-      "end": 342.524,
+      "start": 349.163,
+      "end": 349.41,
       "scene_number": 40
     },
     {
       "text": "অনেক",
-      "start": 342.524,
-      "end": 342.808,
+      "start": 349.41,
+      "end": 349.77,
       "scene_number": 40
     },
     {
       "text": "আগেই",
-      "start": 342.808,
-      "end": 343.093,
+      "start": 349.77,
+      "end": 350.07,
       "scene_number": 40
     },
     {
       "text": "আঁচ",
-      "start": 343.093,
-      "end": 343.306,
+      "start": 350.36,
+      "end": 350.65,
       "scene_number": 40
     },
     {
       "text": "করেছিল।",
-      "start": 343.306,
-      "end": 343.804,
+      "start": 350.65,
+      "end": 350.87,
       "scene_number": 40
     },
     {
       "text": "সে",
-      "start": 344.954,
-      "end": 345.091,
+      "start": 350.9,
+      "end": 351.32,
       "scene_number": 40
     },
     {
       "text": "কাউকে",
-      "start": 345.091,
-      "end": 345.434,
+      "start": 351.64,
+      "end": 351.78,
       "scene_number": 40
     },
     {
       "text": "কিছু",
-      "start": 345.434,
-      "end": 345.709,
+      "start": 351.78,
+      "end": 352.08,
       "scene_number": 40
     },
     {
       "text": "না",
-      "start": 345.709,
-      "end": 345.846,
+      "start": 352.08,
+      "end": 352.62,
       "scene_number": 40
     },
     {
       "text": "জানিয়ে,",
-      "start": 345.846,
-      "end": 346.395,
+      "start": 352.62,
+      "end": 353.18,
       "scene_number": 40
     },
     {
       "text": "কোনো",
-      "start": 346.395,
-      "end": 346.669,
+      "start": 353.26,
+      "end": 353.52,
       "scene_number": 40
     },
     {
       "text": "কৃতিত্ব",
-      "start": 346.669,
-      "end": 347.149,
+      "start": 353.52,
+      "end": 354.16,
       "scene_number": 40
     },
     {
       "text": "না",
-      "start": 347.149,
-      "end": 347.286,
+      "start": 354.16,
+      "end": 354.36,
       "scene_number": 40
     },
     {
       "text": "নিয়ে,",
-      "start": 347.286,
-      "end": 347.698,
+      "start": 354.36,
+      "end": 354.98,
       "scene_number": 40
     },
     {
       "text": "নীরবে",
-      "start": 347.948,
-      "end": 348.258,
+      "start": 355.26,
+      "end": 355.7,
       "scene_number": 40
     },
     {
       "text": "নিজের",
-      "start": 348.258,
-      "end": 348.569,
+      "start": 355.7,
+      "end": 356.14,
       "scene_number": 40
     },
     {
       "text": "সঞ্চয়",
-      "start": 348.569,
-      "end": 348.941,
+      "start": 356.14,
+      "end": 356.62,
       "scene_number": 40
     },
     {
       "text": "ভেঙে",
-      "start": 348.941,
-      "end": 349.19,
+      "start": 356.62,
+      "end": 357.0,
       "scene_number": 40
     },
     {
       "text": "সেই",
-      "start": 349.19,
-      "end": 349.376,
+      "start": 357.12,
+      "end": 357.24,
       "scene_number": 40
     },
     {
       "text": "আইনি",
-      "start": 349.376,
-      "end": 349.624,
+      "start": 357.24,
+      "end": 357.8,
       "scene_number": 40
     },
     {
       "text": "ও",
-      "start": 349.624,
-      "end": 349.687,
+      "start": 357.88,
+      "end": 357.96,
       "scene_number": 40
     },
     {
       "text": "আর্থিক",
-      "start": 349.687,
-      "end": 350.059,
+      "start": 357.96,
+      "end": 358.34,
       "scene_number": 40
     },
     {
       "text": "ঝামেলা",
-      "start": 350.059,
-      "end": 350.432,
+      "start": 358.34,
+      "end": 358.74,
       "scene_number": 40
     },
     {
       "text": "সামলে",
-      "start": 350.432,
-      "end": 350.742,
+      "start": 358.74,
+      "end": 359.14,
       "scene_number": 40
     },
     {
       "text": "নিয়েছিল।",
-      "start": 350.742,
-      "end": 351.301,
+      "start": 359.46,
+      "end": 359.94,
       "scene_number": 40
     },
     {
       "text": "সে",
-      "start": 352.451,
-      "end": 352.585,
+      "start": 360.18,
+      "end": 360.3,
       "scene_number": 40
     },
     {
       "text": "চেয়েছিল",
-      "start": 352.585,
-      "end": 353.123,
+      "start": 360.66,
+      "end": 360.86,
       "scene_number": 40
     },
     {
       "text": "আমি",
-      "start": 353.123,
-      "end": 353.324,
+      "start": 360.92,
+      "end": 361.04,
       "scene_number": 40
     },
     {
       "text": "যেন",
-      "start": 353.324,
-      "end": 353.526,
+      "start": 361.04,
+      "end": 361.24,
       "scene_number": 40
     },
     {
       "text": "কোনো",
-      "start": 353.526,
-      "end": 353.795,
+      "start": 361.24,
+      "end": 361.6,
       "scene_number": 40
     },
     {
       "text": "কলঙ্ক",
-      "start": 353.795,
-      "end": 354.131,
+      "start": 361.6,
+      "end": 362.16,
       "scene_number": 40
     },
     {
       "text": "বা",
-      "start": 354.131,
-      "end": 354.265,
+      "start": 362.22,
+      "end": 362.28,
       "scene_number": 40
     },
     {
       "text": "ক্ষতির",
-      "start": 354.265,
-      "end": 354.668,
+      "start": 362.28,
+      "end": 362.8,
       "scene_number": 40
     },
     {
       "text": "বোঝা",
-      "start": 354.668,
-      "end": 354.937,
+      "start": 362.8,
+      "end": 363.08,
       "scene_number": 40
     },
     {
       "text": "ছাড়া",
-      "start": 354.937,
-      "end": 355.273,
+      "start": 363.08,
+      "end": 363.3,
       "scene_number": 40
     },
     {
       "text": "নিরাপদে",
-      "start": 355.273,
-      "end": 355.743,
+      "start": 363.3,
+      "end": 363.66,
       "scene_number": 40
     },
     {
       "text": "এগোতে",
-      "start": 355.743,
-      "end": 356.079,
+      "start": 363.9,
+      "end": 364.18,
       "scene_number": 40
     },
     {
       "text": "পারি,",
-      "start": 356.079,
-      "end": 356.415,
+      "start": 364.18,
+      "end": 364.389,
       "scene_number": 40
     },
     {
       "text": "এমনকি",
-      "start": 356.665,
-      "end": 357.029,
+      "start": 364.42,
+      "end": 365.04,
       "scene_number": 41
     },
     {
       "text": "সেই",
-      "start": 357.029,
-      "end": 357.248,
+      "start": 365.36,
+      "end": 365.8,
       "scene_number": 41
     },
     {
       "text": "সত্যটা",
-      "start": 357.248,
-      "end": 357.685,
+      "start": 365.87,
+      "end": 365.94,
       "scene_number": 41
     },
     {
       "text": "গোপন",
-      "start": 357.685,
-      "end": 357.977,
+      "start": 365.94,
+      "end": 366.36,
       "scene_number": 41
     },
     {
       "text": "রাখার",
-      "start": 357.977,
-      "end": 358.341,
+      "start": 366.36,
+      "end": 366.7,
       "scene_number": 41
     },
     {
       "text": "জন্য",
-      "start": 358.341,
-      "end": 358.633,
+      "start": 366.7,
+      "end": 367.02,
       "scene_number": 41
     },
     {
       "text": "নিজের",
-      "start": 358.633,
-      "end": 358.998,
+      "start": 367.02,
+      "end": 367.4,
       "scene_number": 41
     },
     {
       "text": "ওপর",
-      "start": 358.998,
-      "end": 359.216,
+      "start": 367.4,
+      "end": 367.68,
       "scene_number": 41
     },
     {
       "text": "আসা",
-      "start": 359.216,
-      "end": 359.435,
+      "start": 367.68,
+      "end": 368.0,
       "scene_number": 41
     },
     {
       "text": "সমস্ত",
-      "start": 359.435,
-      "end": 359.799,
+      "start": 368.0,
+      "end": 368.54,
       "scene_number": 41
     },
     {
       "text": "ভুল",
-      "start": 359.799,
-      "end": 360.018,
+      "start": 368.54,
+      "end": 368.96,
       "scene_number": 41
     },
     {
       "text": "বোঝাবুঝি",
-      "start": 360.268,
-      "end": 360.756,
+      "start": 369.16,
+      "end": 369.36,
       "scene_number": 41
     },
     {
       "text": "আর",
-      "start": 360.756,
-      "end": 360.878,
+      "start": 369.36,
+      "end": 369.56,
       "scene_number": 41
     },
     {
       "text": "অপমানও",
-      "start": 360.878,
-      "end": 361.244,
+      "start": 369.56,
+      "end": 370.22,
       "scene_number": 41
     },
     {
       "text": "সে",
-      "start": 361.244,
-      "end": 361.365,
+      "start": 370.32,
+      "end": 370.42,
       "scene_number": 41
     },
     {
       "text": "মাথা",
-      "start": 361.365,
-      "end": 361.609,
+      "start": 370.42,
+      "end": 370.7,
       "scene_number": 41
     },
     {
       "text": "পেতে",
-      "start": 361.609,
-      "end": 361.853,
+      "start": 370.7,
+      "end": 370.96,
       "scene_number": 41
     },
     {
       "text": "নিয়েছিল।",
-      "start": 361.853,
-      "end": 362.402,
+      "start": 371.12,
+      "end": 371.32,
       "scene_number": 41
     },
     {
       "text": "হাসপাতালের",
-      "start": 363.552,
-      "end": 364.016,
+      "start": 372.11,
+      "end": 372.71,
       "scene_number": 42
     },
     {
       "text": "করিডোরে",
-      "start": 364.016,
-      "end": 364.341,
+      "start": 372.71,
+      "end": 373.27,
       "scene_number": 42
     },
     {
       "text": "দাঁড়িয়ে",
-      "start": 364.341,
-      "end": 364.759,
+      "start": 373.27,
+      "end": 373.55,
       "scene_number": 42
     },
     {
       "text": "ফাইলটা",
-      "start": 364.759,
-      "end": 365.037,
+      "start": 373.55,
+      "end": 373.85,
       "scene_number": 42
     },
     {
       "text": "বুকে",
-      "start": 365.037,
-      "end": 365.223,
+      "start": 373.93,
+      "end": 374.23,
       "scene_number": 42
     },
     {
       "text": "চেপে",
-      "start": 365.223,
-      "end": 365.409,
+      "start": 374.23,
+      "end": 374.49,
       "scene_number": 42
     },
     {
       "text": "ধরলাম।",
-      "start": 365.409,
-      "end": 365.687,
+      "start": 374.49,
+      "end": 375.09,
       "scene_number": 42
     },
     {
       "text": "চারপাশের",
-      "start": 366.837,
-      "end": 367.261,
+      "start": 375.09,
+      "end": 375.73,
       "scene_number": 42
     },
     {
       "text": "মানুষের",
-      "start": 367.261,
-      "end": 367.632,
+      "start": 375.73,
+      "end": 376.15,
       "scene_number": 42
     },
     {
       "text": "কোলাহল,",
-      "start": 367.632,
-      "end": 368.003,
+      "start": 376.15,
+      "end": 376.91,
       "scene_number": 42
     },
     {
       "text": "হুইলচেয়ারের",
-      "start": 368.003,
-      "end": 368.639,
+      "start": 377.07,
+      "end": 377.75,
       "scene_number": 42
     },
     {
       "text": "শব্দ",
-      "start": 368.639,
-      "end": 368.852,
+      "start": 377.75,
+      "end": 378.33,
       "scene_number": 42
     },
     {
       "text": "আর",
-      "start": 368.852,
-      "end": 368.958,
+      "start": 378.33,
+      "end": 378.45,
       "scene_number": 42
     },
     {
       "text": "ব্যস্ততা—",
-      "start": 368.958,
-      "end": 369.435,
+      "start": 378.45,
+      "end": 379.37,
       "scene_number": 42
     },
     {
       "text": "সবকিছু",
-      "start": 369.435,
-      "end": 369.753,
+      "start": 379.83,
+      "end": 380.07,
       "scene_number": 42
     },
     {
       "text": "যেন",
-      "start": 369.753,
-      "end": 369.912,
+      "start": 380.07,
+      "end": 380.31,
       "scene_number": 42
     },
     {
       "text": "দূরে",
-      "start": 369.912,
-      "end": 370.124,
+      "start": 380.31,
+      "end": 380.59,
       "scene_number": 42
     },
     {
       "text": "সরে",
-      "start": 370.124,
-      "end": 370.283,
+      "start": 380.59,
+      "end": 380.91,
       "scene_number": 42
     },
     {
       "text": "গেল,",
-      "start": 370.283,
-      "end": 370.495,
+      "start": 380.91,
+      "end": 381.35,
       "scene_number": 42
     },
     {
       "text": "আর",
-      "start": 370.745,
-      "end": 370.893,
+      "start": 381.35,
+      "end": 381.67,
       "scene_number": 42
     },
     {
       "text": "বুকের",
-      "start": 370.893,
-      "end": 371.262,
+      "start": 381.67,
+      "end": 382.11,
       "scene_number": 42
     },
     {
       "text": "ভেতরটা",
-      "start": 371.262,
-      "end": 371.706,
+      "start": 382.11,
+      "end": 382.41,
       "scene_number": 42
     },
     {
       "text": "কেমন",
-      "start": 371.706,
-      "end": 372.001,
+      "start": 382.53,
+      "end": 382.79,
       "scene_number": 42
     },
     {
       "text": "যেন",
-      "start": 372.001,
-      "end": 372.223,
+      "start": 382.79,
+      "end": 383.09,
       "scene_number": 42
     },
     {
       "text": "ফাঁকা",
-      "start": 372.223,
-      "end": 372.593,
+      "start": 383.09,
+      "end": 383.47,
       "scene_number": 42
     },
     {
       "text": "হয়ে",
-      "start": 372.593,
-      "end": 372.888,
+      "start": 383.47,
+      "end": 383.67,
       "scene_number": 42
     },
     {
       "text": "গেল।",
-      "start": 372.888,
-      "end": 373.184,
+      "start": 383.67,
+      "end": 383.95,
       "scene_number": 42
     },
     {
       "text": "এতদিন",
-      "start": 374.334,
-      "end": 374.588,
+      "start": 384.91,
+      "end": 385.09,
       "scene_number": 43
     },
     {
       "text": "যাকে",
-      "start": 374.588,
-      "end": 374.791,
+      "start": 385.09,
+      "end": 385.33,
       "scene_number": 43
     },
     {
       "text": "আমি",
-      "start": 374.791,
-      "end": 374.944,
+      "start": 385.33,
+      "end": 385.49,
       "scene_number": 43
     },
     {
       "text": "প্রতিদ্বন্দ্বী",
-      "start": 374.944,
-      "end": 375.655,
+      "start": 385.49,
+      "end": 386.19,
       "scene_number": 43
     },
     {
       "text": "বা",
-      "start": 375.655,
-      "end": 375.757,
+      "start": 386.3,
+      "end": 386.41,
       "scene_number": 43
     },
     {
       "text": "বাধা",
-      "start": 375.757,
-      "end": 375.96,
+      "start": 386.41,
+      "end": 386.81,
       "scene_number": 43
     },
     {
       "text": "ভেবেছিলাম,",
-      "start": 375.96,
-      "end": 376.468,
+      "start": 386.81,
+      "end": 387.13,
       "scene_number": 43
     },
     {
       "text": "সে",
-      "start": 376.718,
-      "end": 376.848,
+      "start": 387.87,
+      "end": 388.05,
       "scene_number": 43
     },
     {
       "text": "আসলে",
-      "start": 376.848,
-      "end": 377.107,
+      "start": 388.05,
+      "end": 388.41,
       "scene_number": 43
     },
     {
       "text": "আমার",
-      "start": 377.107,
-      "end": 377.367,
+      "start": 388.41,
+      "end": 388.61,
       "scene_number": 43
     },
     {
       "text": "অগোচরে",
-      "start": 377.367,
-      "end": 377.756,
+      "start": 388.61,
+      "end": 389.13,
       "scene_number": 43
     },
     {
       "text": "এক",
-      "start": 377.756,
-      "end": 377.886,
+      "start": 389.13,
+      "end": 389.33,
       "scene_number": 43
     },
     {
       "text": "বিশাল",
-      "start": 377.886,
-      "end": 378.21,
+      "start": 389.33,
+      "end": 389.85,
       "scene_number": 43
     },
     {
       "text": "পাহাড়ের",
-      "start": 378.21,
-      "end": 378.729,
+      "start": 389.85,
+      "end": 390.35,
       "scene_number": 43
     },
     {
       "text": "মতো",
-      "start": 378.729,
-      "end": 378.924,
+      "start": 390.35,
+      "end": 390.55,
       "scene_number": 43
     },
     {
       "text": "দাঁড়িয়ে",
-      "start": 378.924,
-      "end": 379.508,
+      "start": 390.73,
+      "end": 390.91,
       "scene_number": 43
     },
     {
       "text": "ছিল।",
-      "start": 379.508,
-      "end": 379.767,
+      "start": 390.91,
+      "end": 391.29,
       "scene_number": 43
     },
     {
       "text": "পরদিন",
-      "start": 380.917,
-      "end": 381.171,
+      "start": 392.11,
+      "end": 392.27,
       "scene_number": 44
     },
     {
       "text": "সকালে",
-      "start": 381.171,
-      "end": 381.425,
+      "start": 392.27,
+      "end": 392.67,
       "scene_number": 44
     },
     {
       "text": "ভাইয়ের",
-      "start": 381.425,
-      "end": 381.781,
+      "start": 392.67,
+      "end": 392.99,
       "scene_number": 44
     },
     {
       "text": "কেবিনে",
-      "start": 381.781,
-      "end": 382.085,
+      "start": 392.99,
+      "end": 393.33,
       "scene_number": 44
     },
     {
       "text": "ঢুকলাম।",
-      "start": 382.085,
-      "end": 382.441,
+      "start": 393.33,
+      "end": 393.85,
       "scene_number": 44
     },
     {
       "text": "হাসপাতালের",
-      "start": 383.591,
-      "end": 384.053,
+      "start": 393.85,
+      "end": 394.93,
       "scene_number": 44
     },
     {
       "text": "সাদা",
-      "start": 384.053,
-      "end": 384.238,
+      "start": 394.93,
+      "end": 395.37,
       "scene_number": 44
     },
     {
       "text": "বিছানায়",
-      "start": 384.238,
-      "end": 384.607,
+      "start": 395.37,
+      "end": 395.83,
       "scene_number": 44
     },
     {
       "text": "শুয়ে",
-      "start": 384.607,
-      "end": 384.838,
+      "start": 395.83,
+      "end": 396.05,
       "scene_number": 44
     },
     {
       "text": "থাকা",
-      "start": 384.838,
-      "end": 385.023,
+      "start": 396.05,
+      "end": 396.33,
       "scene_number": 44
     },
     {
       "text": "মানুষটার",
-      "start": 385.023,
-      "end": 385.393,
+      "start": 396.56,
+      "end": 396.79,
       "scene_number": 44
     },
     {
       "text": "চেহারায়",
-      "start": 385.393,
-      "end": 385.762,
+      "start": 396.79,
+      "end": 397.29,
       "scene_number": 44
     },
     {
       "text": "ক্লান্তির",
-      "start": 385.762,
-      "end": 386.178,
+      "start": 397.29,
+      "end": 397.93,
       "scene_number": 44
     },
     {
       "text": "ছাপ",
-      "start": 386.178,
-      "end": 386.317,
+      "start": 398.1,
+      "end": 398.27,
       "scene_number": 44
     },
     {
       "text": "স্পষ্ট,",
-      "start": 386.317,
-      "end": 386.64,
+      "start": 398.27,
+      "end": 399.15,
       "scene_number": 44
     },
     {
       "text": "তবু",
-      "start": 386.89,
-      "end": 387.073,
+      "start": 399.37,
+      "end": 399.49,
       "scene_number": 44
     },
     {
       "text": "মুখে",
-      "start": 387.073,
-      "end": 387.317,
+      "start": 399.69,
+      "end": 399.89,
       "scene_number": 44
     },
     {
       "text": "এক",
-      "start": 387.317,
-      "end": 387.439,
+      "start": 399.89,
+      "end": 400.05,
       "scene_number": 44
     },
     {
       "text": "অদ্ভুত",
-      "start": 387.439,
-      "end": 387.805,
+      "start": 400.05,
+      "end": 400.49,
       "scene_number": 44
     },
     {
       "text": "প্রশান্তি।",
-      "start": 387.805,
-      "end": 388.415,
+      "start": 400.49,
+      "end": 401.05,
       "scene_number": 44
     },
     {
       "text": "আমি",
-      "start": 389.565,
-      "end": 389.823,
+      "start": 401.24,
+      "end": 401.64,
       "scene_number": 45
     },
     {
       "text": "পাশে",
-      "start": 389.823,
-      "end": 390.167,
+      "start": 401.64,
+      "end": 402.04,
       "scene_number": 45
     },
     {
       "text": "বসে",
-      "start": 390.167,
-      "end": 390.425,
+      "start": 402.04,
+      "end": 402.32,
       "scene_number": 45
     },
     {
       "text": "তার",
-      "start": 390.425,
-      "end": 390.683,
+      "start": 402.32,
+      "end": 402.54,
       "scene_number": 45
     },
     {
       "text": "হাতে",
-      "start": 390.683,
-      "end": 391.027,
+      "start": 402.54,
+      "end": 402.78,
       "scene_number": 45
     },
     {
       "text": "এক",
-      "start": 391.027,
-      "end": 391.199,
+      "start": 402.94,
+      "end": 403.06,
       "scene_number": 45
     },
     {
       "text": "কাপ",
-      "start": 391.199,
-      "end": 391.456,
+      "start": 403.06,
+      "end": 403.3,
       "scene_number": 45
     },
     {
       "text": "গরম",
-      "start": 391.456,
-      "end": 391.714,
+      "start": 403.3,
+      "end": 403.7,
       "scene_number": 45
     },
     {
       "text": "চা",
-      "start": 391.714,
-      "end": 391.886,
+      "start": 403.7,
+      "end": 404.04,
       "scene_number": 45
     },
     {
       "text": "এগিয়ে",
-      "start": 391.886,
-      "end": 392.402,
+      "start": 404.04,
+      "end": 404.32,
       "scene_number": 45
     },
     {
       "text": "দিলাম,",
-      "start": 392.402,
-      "end": 392.918,
+      "start": 404.32,
+      "end": 404.86,
       "scene_number": 45
     },
     {
       "text": "ঠিক",
-      "start": 393.168,
-      "end": 393.323,
+      "start": 404.86,
+      "end": 405.28,
       "scene_number": 45
     },
     {
       "text": "যেমনটা",
-      "start": 393.323,
-      "end": 393.632,
+      "start": 405.28,
+      "end": 405.56,
       "scene_number": 45
     },
     {
       "text": "সে",
-      "start": 393.632,
-      "end": 393.736,
+      "start": 405.79,
+      "end": 406.02,
       "scene_number": 45
     },
     {
       "text": "একদিন",
-      "start": 393.736,
-      "end": 393.994,
+      "start": 406.02,
+      "end": 406.24,
       "scene_number": 45
     },
     {
       "text": "বৃষ্টির",
-      "start": 393.994,
-      "end": 394.355,
+      "start": 406.24,
+      "end": 406.56,
       "scene_number": 45
     },
     {
       "text": "সকালে",
-      "start": 394.355,
-      "end": 394.613,
+      "start": 406.56,
+      "end": 407.08,
       "scene_number": 45
     },
     {
       "text": "পুকুরপাড়ের",
-      "start": 394.613,
-      "end": 395.18,
+      "start": 407.14,
+      "end": 407.58,
       "scene_number": 45
     },
     {
       "text": "চায়ের",
-      "start": 395.18,
-      "end": 395.49,
+      "start": 407.8,
+      "end": 408.24,
       "scene_number": 45
     },
     {
       "text": "দোকানে",
-      "start": 395.49,
-      "end": 395.8,
+      "start": 408.24,
+      "end": 408.54,
       "scene_number": 45
     },
     {
       "text": "আমাকে",
-      "start": 395.8,
-      "end": 396.058,
+      "start": 408.54,
+      "end": 408.86,
       "scene_number": 45
     },
     {
       "text": "দিয়েছিল।",
-      "start": 396.058,
-      "end": 396.522,
+      "start": 409.16,
+      "end": 409.94,
       "scene_number": 45
     },
     {
       "text": "ভাই",
-      "start": 397.672,
-      "end": 397.868,
+      "start": 409.94,
+      "end": 410.18,
       "scene_number": 45
     },
     {
       "text": "ক্লান্ত",
-      "start": 397.868,
-      "end": 398.325,
+      "start": 410.18,
+      "end": 410.64,
       "scene_number": 45
     },
     {
       "text": "চোখে",
-      "start": 398.325,
-      "end": 398.587,
+      "start": 410.83,
+      "end": 411.02,
       "scene_number": 45
     },
     {
       "text": "আমার",
-      "start": 398.587,
-      "end": 398.848,
+      "start": 411.02,
+      "end": 411.3,
       "scene_number": 45
     },
     {
       "text": "দিকে",
-      "start": 398.848,
-      "end": 399.109,
+      "start": 411.3,
+      "end": 411.54,
       "scene_number": 45
     },
     {
       "text": "তাকাল,",
-      "start": 399.109,
-      "end": 399.501,
+      "start": 411.54,
+      "end": 412.25,
       "scene_number": 45
     },
     {
       "text": "কিছুক্ষণ",
-      "start": 399.501,
-      "end": 400.024,
+      "start": 412.25,
+      "end": 412.83,
       "scene_number": 45
     },
     {
       "text": "চুপ",
-      "start": 400.024,
-      "end": 400.22,
+      "start": 412.83,
+      "end": 413.15,
       "scene_number": 45
     },
     {
       "text": "করে",
-      "start": 400.22,
-      "end": 400.416,
+      "start": 413.15,
+      "end": 413.39,
       "scene_number": 45
     },
     {
       "text": "থেকে",
-      "start": 400.416,
-      "end": 400.677,
+      "start": 413.39,
+      "end": 413.65,
       "scene_number": 45
     },
     {
       "text": "হালকা",
-      "start": 400.677,
-      "end": 401.003,
+      "start": 413.65,
+      "end": 414.07,
       "scene_number": 45
     },
     {
       "text": "হাসল।",
-      "start": 401.003,
-      "end": 401.33,
+      "start": 414.07,
+      "end": 414.669,
       "scene_number": 45
     },
     {
       "text": "সেই",
-      "start": 402.48,
-      "end": 402.695,
+      "start": 414.671,
+      "end": 415.17,
       "scene_number": 46
     },
     {
       "text": "ক্ষীণ",
-      "start": 402.695,
-      "end": 403.054,
+      "start": 415.45,
+      "end": 415.73,
       "scene_number": 46
     },
     {
       "text": "হাসির",
-      "start": 403.054,
-      "end": 403.413,
+      "start": 415.73,
+      "end": 416.15,
       "scene_number": 46
     },
     {
       "text": "ভেতরে",
-      "start": 403.413,
-      "end": 403.772,
+      "start": 416.15,
+      "end": 416.49,
       "scene_number": 46
     },
     {
       "text": "কোনো",
-      "start": 403.772,
-      "end": 404.059,
+      "start": 416.49,
+      "end": 416.77,
       "scene_number": 46
     },
     {
       "text": "অভিযোগ",
-      "start": 404.059,
-      "end": 404.489,
+      "start": 416.96,
+      "end": 417.15,
       "scene_number": 46
     },
     {
       "text": "ছিল",
-      "start": 404.489,
-      "end": 404.705,
+      "start": 417.15,
+      "end": 417.53,
       "scene_number": 46
     },
     {
       "text": "না,",
-      "start": 404.705,
-      "end": 404.92,
+      "start": 417.53,
+      "end": 417.97,
       "scene_number": 46
     },
     {
       "text": "ছিল",
-      "start": 405.17,
-      "end": 405.37,
+      "start": 417.97,
+      "end": 418.31,
       "scene_number": 46
     },
     {
       "text": "শুধু",
-      "start": 405.37,
-      "end": 405.637,
+      "start": 418.46,
+      "end": 418.61,
       "scene_number": 46
     },
     {
       "text": "পুরোনো",
-      "start": 405.637,
-      "end": 406.037,
+      "start": 418.61,
+      "end": 419.07,
       "scene_number": 46
     },
     {
       "text": "দিনের",
-      "start": 406.037,
-      "end": 406.37,
+      "start": 419.07,
+      "end": 419.37,
       "scene_number": 46
     },
     {
       "text": "সেই",
-      "start": 406.37,
-      "end": 406.57,
+      "start": 419.49,
+      "end": 419.61,
       "scene_number": 46
     },
     {
       "text": "চুপচাপ",
-      "start": 406.57,
-      "end": 406.971,
+      "start": 419.61,
+      "end": 419.95,
       "scene_number": 46
     },
     {
       "text": "ভরসা।",
-      "start": 406.971,
-      "end": 407.304,
+      "start": 420.23,
+      "end": 420.79,
       "scene_number": 46
     },
     {
       "text": "ঘর",
-      "start": 408.454,
-      "end": 408.582,
+      "start": 420.79,
+      "end": 421.25,
       "scene_number": 46
     },
     {
       "text": "থেকে",
-      "start": 408.582,
-      "end": 408.839,
+      "start": 421.25,
+      "end": 421.47,
       "scene_number": 46
     },
     {
       "text": "বেরোতে",
-      "start": 408.839,
-      "end": 409.224,
+      "start": 421.47,
+      "end": 421.83,
       "scene_number": 46
     },
     {
       "text": "বেরোতে",
-      "start": 409.224,
-      "end": 409.609,
+      "start": 421.83,
+      "end": 422.17,
       "scene_number": 46
     },
     {
       "text": "আবারও",
-      "start": 409.609,
-      "end": 409.93,
+      "start": 422.17,
+      "end": 422.59,
       "scene_number": 46
     },
     {
       "text": "চোখ",
-      "start": 409.93,
-      "end": 410.123,
+      "start": 422.59,
+      "end": 422.91,
       "scene_number": 46
     },
     {
       "text": "গেল",
-      "start": 410.123,
-      "end": 410.315,
+      "start": 422.91,
+      "end": 423.17,
       "scene_number": 46
     },
     {
       "text": "সেই",
-      "start": 410.315,
-      "end": 410.508,
+      "start": 423.17,
+      "end": 423.31,
       "scene_number": 46
     },
     {
       "text": "পুরোনো",
-      "start": 410.508,
-      "end": 410.893,
+      "start": 423.31,
+      "end": 423.77,
       "scene_number": 46
     },
     {
       "text": "কাঠের",
-      "start": 410.893,
-      "end": 411.214,
+      "start": 423.77,
+      "end": 424.21,
       "scene_number": 46
     },
     {
       "text": "সিন্দুকের",
-      "start": 411.214,
-      "end": 411.791,
+      "start": 424.21,
+      "end": 424.81,
       "scene_number": 46
     },
     {
       "text": "দিকে—",
-      "start": 411.791,
-      "end": 412.112,
+      "start": 424.81,
+      "end": 425.0,
       "scene_number": 46
     },
     {
       "text": "যেটা",
-      "start": 412.362,
-      "end": 412.591,
+      "start": 425.47,
+      "end": 425.94,
       "scene_number": 47
     },
     {
       "text": "একসময়",
-      "start": 412.591,
-      "end": 412.934,
+      "start": 425.94,
+      "end": 426.2,
       "scene_number": 47
     },
     {
       "text": "রহস্যের",
-      "start": 412.934,
-      "end": 413.334,
+      "start": 426.2,
+      "end": 426.82,
       "scene_number": 47
     },
     {
       "text": "মতো",
-      "start": 413.334,
-      "end": 413.505,
+      "start": 426.82,
+      "end": 427.02,
       "scene_number": 47
     },
     {
       "text": "তালাবদ্ধ",
-      "start": 413.505,
-      "end": 413.962,
+      "start": 427.02,
+      "end": 427.68,
       "scene_number": 47
     },
     {
       "text": "ছিল,",
-      "start": 413.962,
-      "end": 414.191,
+      "start": 427.68,
+      "end": 428.44,
       "scene_number": 47
     },
     {
       "text": "আজ",
-      "start": 414.441,
-      "end": 414.584,
+      "start": 428.56,
+      "end": 428.76,
       "scene_number": 47
     },
     {
       "text": "যেন",
-      "start": 414.584,
-      "end": 414.8,
+      "start": 428.76,
+      "end": 428.94,
       "scene_number": 47
     },
     {
       "text": "সেখানে",
-      "start": 414.8,
-      "end": 415.23,
+      "start": 428.94,
+      "end": 429.08,
       "scene_number": 47
     },
     {
       "text": "নীরব",
-      "start": 415.23,
-      "end": 415.517,
+      "start": 429.32,
+      "end": 429.8,
       "scene_number": 47
     },
     {
       "text": "কৃতজ্ঞতার",
-      "start": 415.517,
-      "end": 416.163,
+      "start": 429.8,
+      "end": 430.56,
       "scene_number": 47
     },
     {
       "text": "আলো",
-      "start": 416.163,
-      "end": 416.378,
+      "start": 430.56,
+      "end": 430.78,
       "scene_number": 47
     },
     {
       "text": "জমে",
-      "start": 416.378,
-      "end": 416.593,
+      "start": 430.78,
+      "end": 431.04,
       "scene_number": 47
     },
     {
       "text": "আছে।",
-      "start": 416.593,
-      "end": 416.88,
+      "start": 431.43,
+      "end": 431.549,
       "scene_number": 47
     },
     {
       "text": "তখন",
-      "start": 418.03,
-      "end": 418.247,
+      "start": 431.82,
+      "end": 432.14,
       "scene_number": 48
     },
     {
       "text": "আমি",
-      "start": 418.247,
-      "end": 418.463,
+      "start": 432.14,
+      "end": 432.3,
       "scene_number": 48
     },
     {
       "text": "নিঃশব্দে",
-      "start": 418.463,
-      "end": 419.041,
+      "start": 432.3,
+      "end": 432.86,
       "scene_number": 48
     },
     {
       "text": "বুঝে",
-      "start": 419.041,
-      "end": 419.33,
+      "start": 433.02,
+      "end": 433.18,
       "scene_number": 48
     },
     {
       "text": "নিলাম—",
-      "start": 419.33,
-      "end": 419.763,
+      "start": 433.18,
+      "end": 433.92,
       "scene_number": 48
     },
     {
       "text": "যে",
-      "start": 419.763,
-      "end": 419.907,
+      "start": 434.05,
+      "end": 434.18,
       "scene_number": 48
     },
     {
       "text": "হাত",
-      "start": 419.907,
-      "end": 420.124,
+      "start": 434.18,
+      "end": 434.66,
       "scene_number": 48
     },
     {
       "text": "পথ",
-      "start": 420.124,
-      "end": 420.269,
+      "start": 434.66,
+      "end": 434.8,
       "scene_number": 48
     },
     {
       "text": "আগলায়,",
-      "start": 420.269,
-      "end": 420.774,
+      "start": 434.8,
+      "end": 435.84,
       "scene_number": 48
     },
     {
       "text": "সে-ই",
-      "start": 421.024,
-      "end": 421.329,
+      "start": 435.9,
+      "end": 436.08,
       "scene_number": 48
     },
     {
       "text": "অনেক",
-      "start": 421.329,
-      "end": 421.634,
+      "start": 436.14,
+      "end": 436.46,
       "scene_number": 48
     },
     {
       "text": "সময়",
-      "start": 421.634,
-      "end": 421.939,
+      "start": 436.46,
+      "end": 436.66,
       "scene_number": 48
     },
     {
       "text": "খাদ",
-      "start": 421.939,
-      "end": 422.168,
+      "start": 436.66,
+      "end": 437.06,
       "scene_number": 48
     },
     {
       "text": "ঢেকে",
-      "start": 422.168,
-      "end": 422.473,
+      "start": 437.06,
+      "end": 437.4,
       "scene_number": 48
     },
     {
       "text": "রাখে।",
-      "start": 422.473,
-      "end": 422.854,
+      "start": 437.4,
+      "end": 437.66,
       "scene_number": 48
     }
   ]

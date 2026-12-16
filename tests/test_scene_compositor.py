@@ -57,6 +57,21 @@ def test_duration_and_frames() -> None:
     assert spec["frames"] == 240, spec
 
 
+def test_frames_follow_the_absolute_timeline() -> None:
+    """Fractional scene lengths must not lose frames at every cut.
+
+    video-008 has 48 scenes whose lengths are rounded to milliseconds; rounding
+    each length on its own dropped 3 frames, so the assembled video ended before
+    the voice track and -shortest clipped the last word. Frame counts must come
+    from round(end*fps) - round(start*fps) so the cuts add up to the total.
+    """
+    first = comp.build_spec(scene(start=0.0, end=10.9), profile(), 1080, 1920, 30)
+    second = comp.build_spec(scene(start=10.9, end=17.97), profile(), 1080, 1920, 30)
+    assert first["frames"] == 327, first["frames"]
+    assert second["frames"] == 212, second["frames"]
+    assert first["frames"] + second["frames"] == round(17.97 * 30)
+
+
 def test_overscan_follows_the_plan() -> None:
     spec = comp.build_spec(scene(), profile(), 1080, 1920, 30)
     assert spec["overscan"] == 1.12, spec
@@ -193,8 +208,9 @@ def main() -> int:
     tests = [
         ("deeper plate layers move faster, vignette stays in screen space", test_layer_depth_order),
         ("duration and frame count follow the plan", test_duration_and_frames),
+        ("fractional scene lengths keep every frame", test_frames_follow_the_absolute_timeline),
         ("camera movement must fit the overscan", test_overscan_follows_the_plan),
-        ("scene length outside 1-15 s is refused", test_scene_length_is_refused),
+        ("scene length outside 1-18 s is refused", test_scene_length_is_refused),
         ("unknown grade names the known grades", test_unknown_grade_lists_known_ones),
         ("unknown speaker names the cast", test_unknown_speaker_lists_cast),
         ("shot scale comes from the style profile", test_shot_scale_comes_from_profile),

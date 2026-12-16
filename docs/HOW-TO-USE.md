@@ -206,6 +206,7 @@ Every time a finished video is handed over, give the creator a copy-paste SEO pa
 - **Tags** (YouTube Tags field, comma-separated, <=500 chars)
 - **Hashtags** (3-5, specific to this video — do not force the channel niche word if the story is not about it)
 - **Pinned comment** (one engaging question)
+- **গল্পের শিক্ষা** — one line, starting with `গল্পের শিক্ষা:`, saying what the story teaches; also placed in the description
 - **Category, Language, Audience, Made for kids**
 - **Thumbnail path** and a short upload checklist
 

@@ -2,7 +2,7 @@
   "status": "PASS",
   "skill": "thumbnail-designer",
   "project": "video-008",
-  "generated_at": "2026-12-12T01:43:40Z",
+  "generated_at": "2026-12-17T14:21:28Z",
   "video": "projects\\video-008\\07-edit\\thumbnail.png",
   "duration_sec": 1.0,
   "width": 1280,
@@ -11,14 +11,14 @@
   "parameters": {
     "source": "projects\\video-008\\07-edit\\thumbnail.json",
     "lines": [
-      "ভাই বাধা দিত",
+      "ভাই কি শত্রু ছিল?",
       "সিন্দুকে ছিল সত্য"
     ],
-    "font_size": 92,
-    "text_ink_px": 656,
+    "font_size": 96,
+    "text_ink_px": 720,
     "text_safe_limit_px": 768,
-    "cast": "narrator",
-    "sha256": "a54bf5818977f933"
+    "cast": "brother",
+    "sha256": "b61e3aeb6d7a4c21"
   },
-  "summary": "Narrator holding the contract file in a night hospital corridor, the open wooden chest glowing at the bottom left, two-line Bangla headline top left."
+  "summary": "Elder brother (30, green shirt, moustache) holding the contract file under a warm halo, the old wooden chest open at the bottom left, bold two-line Bangla headline asking if the brother was an enemy and saying the truth was in the chest."
 }

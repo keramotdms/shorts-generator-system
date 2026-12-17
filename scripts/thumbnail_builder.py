@@ -134,6 +134,31 @@ def background(pal: dict[str, str], width: int, height: int) -> str:
 
 
 # ------------------------------------------------------------------- chest
+def glow(cfg: dict[str, Any], width: int, height: int) -> str:
+    """Optional warm halo behind the cast so the face pops off the plate."""
+    spec = cfg.get("glow")
+    if not isinstance(spec, dict):
+        return ""
+    cx = round(width * float(spec.get("x", 0.77)))
+    cy = round(height * float(spec.get("y", 0.40)))
+    radius = round(float(spec.get("radius", 0.34)) * width)
+    color = str(spec.get("color", cfg["palette"]["accent"]))
+    strong = float(spec.get("opacity", 0.42))
+    weak = float(spec.get("edge_opacity", 0.0))
+    return f"""
+<g id="glow">
+  <defs>
+    <radialGradient id="cast-halo">
+      <stop offset="0" stop-color="{color}" stop-opacity="{strong}"/>
+      <stop offset="0.55" stop-color="{color}" stop-opacity="{strong * 0.42:.3f}"/>
+      <stop offset="1" stop-color="{color}" stop-opacity="{weak}"/>
+    </radialGradient>
+  </defs>
+  <ellipse cx="{cx}" cy="{cy}" rx="{radius}" ry="{round(radius * 1.12)}"
+           fill="url(#cast-halo)"/>
+</g>"""
+
+
 def chest(pal: dict[str, str], x: int, y: int, scale: float) -> str:
     """The old wooden chest, lid open, warm light coming out of it."""
     wood, dark, gold = pal["wood"], pal["wood_dark"], pal["lamp"]
@@ -240,6 +265,10 @@ def character(cfg: dict[str, Any], width: int, height: int) -> str:
         anim["prop"] = str(cast["prop"])
     if cast.get("arm"):
         anim["arm_r"] = tuple(tuple(p) for p in cast["arm"])
+    if cast.get("head"):
+        anim["head"] = tuple(cast["head"])
+    if cast.get("jaw") is not None:
+        anim["jaw"] = float(cast["jaw"])
     body = fb.markup(
         cid,
         str(cast.get("expression", "neutral")),
@@ -305,6 +334,7 @@ def framed(cfg: dict[str, Any]) -> tuple[str, tuple[int, int]]:
     layers = [
         background(pal, width, height),
         scrim(pal, width, height),
+        glow(cfg, width, height),
         chest(pal, round(width * 0.02), round(height * 0.60),
               float(cfg.get("chest_scale", 1.02))),
         documents(pal, round(width * 0.355), round(height * 0.745),

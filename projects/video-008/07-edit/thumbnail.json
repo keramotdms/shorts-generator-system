@@ -3,29 +3,39 @@
   "project": "video-008",
   "canvas": [1280, 720],
   "kicker": "সত্যি গল্প",
-  "lines": ["ভাই বাধা দিত", "সিন্দুকে ছিল সত্য"],
+  "lines": ["ভাই কি শত্রু ছিল?", "সিন্দুকে ছিল সত্য"],
   "accent_line": 1,
+  "font_size": 96,
+  "glow": {
+    "x": 0.78,
+    "y": 0.38,
+    "radius": 0.31,
+    "color": "#FFD166",
+    "opacity": 0.38
+  },
+  "chest_scale": 0.92,
   "cast": {
-    "id": "narrator",
-    "outfit": "dhaka",
-    "expression": "surprised",
+    "id": "brother",
+    "outfit": "village",
+    "expression": "smile",
     "prop": "file",
-    "arm": [[760, 800], [640, 700]],
-    "scale": 1.35,
-    "head_center": [985, 300]
+    "arm": [[790, 820], [620, 705]],
+    "head": [0, 0, -3],
+    "scale": 1.62,
+    "head_center": [990, 305]
   },
   "palette": {
-    "deep": "#0B1A21",
-    "wall": "#17303A",
-    "wall_light": "#22454F",
-    "floor": "#0A151A",
-    "lamp": "#F2C14E",
-    "accent": "#F7C24B",
+    "deep": "#0B1C22",
+    "wall": "#1D3F48",
+    "wall_light": "#316674",
+    "floor": "#0B171C",
+    "lamp": "#FFD166",
+    "accent": "#FFD166",
     "text": "#FFFFFF",
-    "danger": "#C0392B",
-    "wood": "#8A5F3B",
+    "danger": "#E04B3A",
+    "wood": "#9A6A42",
     "wood_dark": "#5E3E25",
-    "paper": "#E8DCC0"
+    "paper": "#F1E6CC"
   },
-  "summary": "Narrator holding the contract file in a night hospital corridor, the open wooden chest glowing at the bottom left, two-line Bangla headline top left."
+  "summary": "Elder brother (30, green shirt, moustache) holding the contract file under a warm halo, the old wooden chest open at the bottom left, bold two-line Bangla headline asking if the brother was an enemy and saying the truth was in the chest."
 }

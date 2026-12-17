@@ -1,0 +1,18 @@
+{
+  "project": "video-010",
+  "name": "যা সহজে মেলে, তার দাম আগেই লেখা থাকে",
+  "status": "planning",
+  "niche": "Personal finance / side hustles",
+  "language": "bn",
+  "audience_location": "Bangladesh / Bangla-speaking",
+  "style_profile": "explainer-limited",
+  "cast": [],
+  "voice_source": "record",
+  "video": {
+    "length_sec": [30, 130],
+    "aspect_ratio": "9:16",
+    "resolution": "1080x1920"
+  },
+  "pipeline_state": "pipeline-state.json",
+  "note": "Creator-provided story: a web-agency owner takes a 1.2 lakh client deal with a 40k advance and no written payment schedule; the client vanishes. Partner Nahid's caution keeps the team's baseline costs safe. Format (long 16:9 vs Short 9:16) and cast are pending; voice_source is record (creator's own voice)."
+}

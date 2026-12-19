@@ -286,3 +286,8 @@ ormalize(hook) == normalize(scene[0].narration); 	ests/test_audio_segments.py pi
 
 - **A thumbnail should show the story's hero and ask the question the title makes.** The first `video-008` thumbnail showed the narrator in a shirt and tie with a blank surprised face; the creator said it was not working. New design: the elder brother (green shirt, moustache) holding the contract file under a warm halo, the open chest with the broken padlock at bottom left, and a bigger two-line question/answer headline (`ভাই কি শত্রু ছিল?` / `সিন্দুকে ছিল সত্য`, 96 px). Checked legibility by downscaling to 320x180, not only at 1280x720.
 - **Check props stay inside the frame after scaling.** The file in the brother's hand was clipped off the right edge at wrist `[700,720]`, scale 1.5; moving the wrist to `[620,705]` and widening the builder with `glow` and `cast.head` (tilt) kept the paper fully visible and the face off the text.
+
+## 2026-12-19 - long-form minimum lowered from 300 s to 180 s
+
+- **The creator's recorded story was 205 s, which matched neither profile (Shorts <= 130 s, long-form >= 300 s).** Asked the creator; they chose to lower the long-form minimum to 180 s (3 minutes) instead of padding or re-recording. Changed the single limit everywhere: `config/output-formats.json` (mp3_voice, wav_mix, mp4_final), `config/schemas/latest_script.json`, `config/schemas/scene-plan.json`, `config/channel.json`, `config/style-bible.json`, `scripts/make_captioned_video.py`, the skill docs and the tests. 130-179 s still fails as "fits neither profile".
+- Keep these limits in one place per layer and grep for the old number across config, schemas, skills and tests when a limit changes; the 300 was repeated in 14 files.

@@ -3,7 +3,7 @@
 
 These tests are pure Python: no FFmpeg, no Edge, no rendering. They pin the
 numbers the compositor hands to FFmpeg and the contract that lets a 113 s Short
-plan through while still holding long-form to 300 s.
+plan through while still holding long-form to 180 s.
 """
 
 from __future__ import annotations
@@ -178,10 +178,10 @@ def test_short_plan_allows_130_seconds() -> None:
     assert schema_errors(plan(total_duration_sec=130.5)), "131 s Short should be refused"
 
 
-def test_long_plan_requires_300_seconds() -> None:
+def test_long_plan_requires_180_seconds() -> None:
     long_plan = plan(
         format={"width": 1920, "height": 1080, "fps": 30},
-        total_duration_sec=300.0,
+        total_duration_sec=180.0,
     )
     assert schema_errors(long_plan) == [], schema_errors(long_plan)
     short_long = plan(
@@ -218,7 +218,7 @@ def main() -> int:
         ("character feet land on the floor line", test_character_placement_puts_feet_on_the_floor),
         ("grade filter reflects warmth and contrast", test_grade_filter_reflects_warmth),
         ("a 113 s Short plan passes, 131 s fails", test_short_plan_allows_130_seconds),
-        ("a 16:9 plan must reach 300 s", test_long_plan_requires_300_seconds),
+        ("a 16:9 plan must reach 180 s", test_long_plan_requires_180_seconds),
         ("the style profile schema covers the new keys", test_style_profile_schema_covers_new_keys),
     ]
     failures = 0

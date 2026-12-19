@@ -121,13 +121,13 @@ def main() -> int:
     else:
         errors.append("a BOM SRT still produced an output file")
 
-    edge = TMP / "voice200.mp3"
-    make_silence(edge, 200)
+    edge = TMP / "voice150.mp3"
+    make_silence(edge, 150)
     between = run("--voice", str(edge), "--srt", str(srt), "--out", str(TMP / "between.mp4"))
     if between.returncode == 0:
-        errors.append("200 s audio was accepted although it fits neither profile")
+        errors.append("150 s audio was accepted although it fits neither profile")
     elif "too long for a short" not in between.stderr:
-        errors.append(f"200 s audio failed without the shape message: {between.stderr.strip()[-200:]}")
+        errors.append(f"150 s audio failed without the shape message: {between.stderr.strip()[-200:]}")
 
     if errors:
         print(f"FAIL captioned-video: {len(errors)} problem(s)")
@@ -135,7 +135,7 @@ def main() -> int:
             print(" - " + error)
         return 1
     print("PASS captioned-video: rendered 1080x1920 with Bengali captions, gate passed, "
-          "BOM and 200 s audio refused")
+          "BOM and 150 s audio refused")
     return 0
 
 

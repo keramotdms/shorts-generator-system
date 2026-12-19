@@ -39,12 +39,14 @@ def test_variants(errors: list[str]) -> None:
         ("mp4_clip", {"width": 1920, "height": 1080, "duration_sec": 15}, "long-16x9"),
         ("mp4_clip", {"width": 1080, "height": 1920, "duration_sec": 15}, "shorts-9x16"),
         ("mp3_voice", {"duration_sec": 46}, "shorts"),
+        ("mp3_voice", {"duration_sec": 200}, "long"),
         ("mp3_voice", {"duration_sec": 480}, "long"),
         ("wav_mix", {"duration_sec": 46}, "shorts"),
         ("wav_mix", {"duration_sec": 480}, "long"),
+        ("mp4_final", {"width": 1920, "height": 1080, "duration_sec": 200}, "long-16x9"),
         ("png_frame", {"width": 1080, "height": 1920}, "shorts-9x16"),
         ("png_frame", {"width": 1920, "height": 1080}, "long-16x9"),
-        ("png_frame", {"width": 1280, "height": 720}, None),
+        ("png_frame", {"width": 1280, "height": 720}, "thumbnail-16x9"),
     ]
     for profile, facts, expected in cases:
         variant = choose(profile, facts)
@@ -56,8 +58,8 @@ def test_variants(errors: list[str]) -> None:
     long = choose("mp4_final", {"width": 1920, "height": 1080, "duration_sec": 480}) or {}
     if shorts.get("checks", {}).get("max_duration_sec") != 130:
         errors.append("mp4_final shorts variant: expected a 130 s maximum")
-    if long.get("checks", {}).get("min_duration_sec") != 300:
-        errors.append("mp4_final long variant: expected a 300 s minimum")
+    if long.get("checks", {}).get("min_duration_sec") != 180:
+        errors.append("mp4_final long variant: expected a 180 s minimum")
     if profiles.get("mp3_voice", {}).get("variants", [{}])[0].get("checks", {}).get("max_duration_sec") != 130:
         errors.append("mp3_voice shorts variant: expected a 130 s maximum")
 

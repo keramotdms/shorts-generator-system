@@ -61,13 +61,13 @@
       "variants": [
         {
           "id": "shorts",
-          "when": {"max_duration_exclusive": 300},
+          "when": {"max_duration_exclusive": 180},
           "checks": {"max_duration_sec": 130}
         },
         {
           "id": "long",
-          "when": {"min_duration_sec": 300},
-          "checks": {"min_duration_sec": 300}
+          "when": {"min_duration_sec": 180},
+          "checks": {"min_duration_sec": 180}
         }
       ]
     },
@@ -84,13 +84,13 @@
       "variants": [
         {
           "id": "shorts",
-          "when": {"max_duration_exclusive": 300},
+          "when": {"max_duration_exclusive": 180},
           "checks": {"max_duration_sec": 130}
         },
         {
           "id": "long",
-          "when": {"min_duration_sec": 300},
-          "checks": {"min_duration_sec": 300}
+          "when": {"min_duration_sec": 180},
+          "checks": {"min_duration_sec": 180}
         }
       ]
     },
@@ -204,7 +204,7 @@
         {
           "id": "long-16x9",
           "when": {"width": 1920, "height": 1080},
-          "checks": {"min_duration_sec": 300}
+          "checks": {"min_duration_sec": 180}
         }
       ]
     }

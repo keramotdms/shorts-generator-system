@@ -65,7 +65,8 @@ def test_four_parallax_layers_in_order() -> None:
     for name in EXPECTED:
         root = ElementTree.parse(WIDE / f"{name}.svg").getroot()
         ids = [child.get("id") for child in root if child.tag.endswith("g")]
-        assert tuple(ids) == LAYERS, (name, ids)
+        assert tuple(ids[:4]) == LAYERS, (name, ids)
+        assert tuple(ids[4:]) in ((), ("fg-occluders",)), (name, ids)
 
 
 def test_no_plate_is_blank() -> None:

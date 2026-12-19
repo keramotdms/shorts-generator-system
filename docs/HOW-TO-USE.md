@@ -234,8 +234,8 @@ python scripts\make_captioned_video.py `
 ```
 
 - `--mode auto` (default) picks the shape from the audio duration: 1080x1920
-  and at most 130 s for shorts, 1920x1080 and at least 300 s for long-form.
-  Audio between 130 s and 300 s fails, because it fits neither profile.
+  and at most 130 s for shorts, 1920x1080 and at least 180 s for long-form.
+  Audio between 130 s and 180 s fails, because it fits neither profile.
 - `--font` defaults to `Hind Siliguri`; `--crf`/`--preset` control x264 quality.
 - A wrong duration, a BOM, a malformed timestamp or a missing font fails before
   or after rendering instead of shipping a broken file.

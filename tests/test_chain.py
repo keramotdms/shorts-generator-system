@@ -54,7 +54,7 @@ SEEDS = {
     "config/style-profiles/explainer-limited.json", "config/voice-catalog.json",
     "assets/character-parts/parts.json",
     P + "project.json", P + "pipeline-state.json", P + "10-publish/inputs/", P, P + "08-final-test/",
-    P + "04-character/character-brief.json",
+    P + "04-character/character-brief.json", P + "07-edit/thumbnail.json",
 }
 
 ALLOWED_PREFIXES = ("projects/<project>/", "config/", "assets/", "research/")

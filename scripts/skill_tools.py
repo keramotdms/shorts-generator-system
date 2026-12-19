@@ -844,7 +844,7 @@ def cmd_checker(skill: str, args: argparse.Namespace) -> None:
             summary = probe_summary(target)
             details[pattern] = summary
             # The limits live in the output profile, never here: a Short may run
-            # to 130 s, a 16:9 long-form video starts at 300 s.
+            # to 130 s, a 16:9 long-form video starts at 180 s.
             profile = "mp4_final" if stage_number == 8 else "mp4_clip"
             errors, _infos = format_validator.validate_file(target, profile)
             problems.extend(f"{lib.relative(target)}: {error}" for error in errors)

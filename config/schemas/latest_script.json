@@ -2,7 +2,7 @@
   "$schema": "http://json-schema.org/draft-07/schema#",
   "$id": "latest_script.json",
   "title": "Video script",
-  "description": "A script is either a Short (video_type 'shorts', at most 130 s) or long-form (video_type 'long', at least 300 s).",
+  "description": "A script is either a Short (video_type 'shorts', at most 130 s) or long-form (video_type 'long', at least 180 s).",
   "type": "object",
   "required": ["language", "title", "hook", "video_type", "total_duration_sec", "scenes"],
   "properties": {
@@ -38,6 +38,6 @@
     }
   },
   "if": {"properties": {"video_type": {"const": "long"}}, "required": ["video_type"]},
-  "then": {"properties": {"total_duration_sec": {"minimum": 300}}},
+  "then": {"properties": {"total_duration_sec": {"minimum": 180}}},
   "else": {"properties": {"total_duration_sec": {"maximum": 130}}}
 }

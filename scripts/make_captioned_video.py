@@ -7,7 +7,7 @@ Input:  one audio file (mp3/wav/m4a), one SRT file (UTF-8, no BOM) and a
         background (a colour, a still image or a looping video clip).
 Output: one MP4 that satisfies the `mp4_final` profile for the project's
         video type: 1080x1920 at most 130 s (shorts) or 1920x1080 at least
-        300 s (long). The result is checked with format_validator.py before
+        180 s (long). The result is checked with format_validator.py before
         the script reports success.
 
 Usage:
@@ -34,7 +34,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 import skill_lib as lib  # noqa: E402
 
 SHORTS = {"width": 1080, "height": 1920, "max_sec": 130}
-LONG = {"width": 1920, "height": 1080, "min_sec": 300}
+LONG = {"width": 1920, "height": 1080, "min_sec": 180}
 FONTS_DIR = lib.ROOT / "assets" / "fonts"
 TMP_DIR = lib.ROOT / ".tmp" / "caption-burn"
 STYLE = (
@@ -100,7 +100,7 @@ def pick_mode(requested: str, seconds: float) -> dict[str, int]:
         if seconds > SHORTS["max_sec"]:
             fail(
                 f"audio is {seconds:.1f}s; shorts allows at most "
-                f"{SHORTS['max_sec']}s (use --mode long for 5 minutes or more)"
+                f"{SHORTS['max_sec']}s (use --mode long for 3 minutes or more)"
             )
         return SHORTS
     if requested == "long":

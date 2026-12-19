@@ -17,7 +17,7 @@ Use after story-thinker when the concept exists but nobody has decided which bea
 
 # Purpose
 
-Convert a loose story concept into a timed beat sheet where every scene has a single job and fits the Shorts format (up to 130 seconds) or a long-form plan (300 seconds or more).
+Convert a loose story concept into a timed beat sheet where every scene has a single job and fits the Shorts format (up to 130 seconds) or a long-form plan (180 seconds or more).
 
 # Input
 
@@ -36,7 +36,7 @@ Convert a loose story concept into a timed beat sheet where every scene has a si
 1. Use at most 4 beats for a 30-second video and at most 6 beats for a 60-second video.
 2. Give each beat 5–12 seconds for Shorts or 5–30 seconds for long-form; no beat may be shorter than 5 seconds.
 3. Assign exactly one job per beat: hook, problem, turn, payoff or closure.
-4. Sum every `start_sec`/`end_sec` pair to the channel's target: at most 130 seconds for Shorts, at least 300 seconds for long-form.
+4. Sum every `start_sec`/`end_sec` pair to the channel's target: at most 130 seconds for Shorts, at least 180 seconds for long-form.
 5. Describe each beat with one visual idea that the SVG scene builder can draw with flat shapes.
 
 # Output format (short example)
@@ -116,4 +116,4 @@ story-thinker -> hook-writer
 
 # Failure handling
 
-If the story file is missing or fails its schema, stop without writing a beat sheet and report the exact path. If the beats cannot fit the target (130 seconds for Shorts, 300 seconds for long-form), return a WARN with the overrun in seconds instead of inventing timings.
+If the story file is missing or fails its schema, stop without writing a beat sheet and report the exact path. If the beats cannot fit the target (130 seconds for Shorts, 180 seconds for long-form), return a WARN with the overrun in seconds instead of inventing timings.

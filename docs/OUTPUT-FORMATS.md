@@ -15,15 +15,15 @@ Output section are changed first.
 | `markdown` | `.md` | utf-8 | no_bom=True, utf8=True, non_empty=True |
 | `jsonl` | `.jsonl` | utf-8 | valid_jsonl=True, no_bom=True, utf8=True |
 | `csv` | `.csv` | utf-8 | valid_csv=True, no_bom=True, utf8=True |
-| `mp3_voice` | `.mp3` | binary | ffprobe=True, container_in=['mp3'], audio_codec=mp3, sample_rate_in=[44100, 48000], channels_max=2; variant `shorts` (under 300 s) max_duration_sec=130, variant `long` (300 s or more) min_duration_sec=300 |
-| `wav_mix` | `.wav` | binary | ffprobe=True, container_in=['wav'], audio_codec_in=['pcm_s16le', 'pcm_s24le', 'pcm_f32le'], sample_rate=48000, channels_max=2; variant `shorts` (under 300 s) max_duration_sec=130, variant `long` (300 s or more) min_duration_sec=300 |
+| `mp3_voice` | `.mp3` | binary | ffprobe=True, container_in=['mp3'], audio_codec=mp3, sample_rate_in=[44100, 48000], channels_max=2; variant `shorts` (under 180 s) max_duration_sec=130, variant `long` (180 s or more) min_duration_sec=180 |
+| `wav_mix` | `.wav` | binary | ffprobe=True, container_in=['wav'], audio_codec_in=['pcm_s16le', 'pcm_s24le', 'pcm_f32le'], sample_rate=48000, channels_max=2; variant `shorts` (under 180 s) max_duration_sec=130, variant `long` (180 s or more) min_duration_sec=180 |
 | `srt` | `.srt` | utf-8 | valid_srt=True, no_bom=True, utf8=True |
 | `svg_layered` | `.svg` | utf-8 | valid_xml=True, root_svg=True, layer_groups_min=1, no_bom=True |
 | `png_transparent` | `.png` | binary | png_signature=True, width_min=1, height_min=1, alpha_allowed=True |
 | `png_frame` | `.png` | binary | png_signature=True, color_type_in=[2, 6]; variant `shorts-9x16` 1080x1920, variant `long-16x9` 1920x1080 |
 | `ttf_font` | `.ttf` | binary | font_signature=True |
 | `mp4_clip` | `.mp4` | binary | ffprobe=True, container=mp4, video_codec=h264, pixel_format=yuv420p, fps=30, audio_codec_in=['aac', 'none']; variant `shorts-9x16` 1080x1920 max_duration_sec=130, variant `long-16x9` 1920x1080 |
-| `mp4_final` | `.mp4` | binary | ffprobe=True, container=mp4, video_codec=h264, video_profile=High, pixel_format=yuv420p, fps=30, audio_codec=aac, audio_sample_rate=48000, faststart=True; variant `shorts-9x16` 1080x1920 max_duration_sec=130, variant `long-16x9` 1920x1080 min_duration_sec=300 |
+| `mp4_final` | `.mp4` | binary | ffprobe=True, container=mp4, video_codec=h264, video_profile=High, pixel_format=yuv420p, fps=30, audio_codec=aac, audio_sample_rate=48000, faststart=True; variant `shorts-9x16` 1080x1920 max_duration_sec=130, variant `long-16x9` 1920x1080 min_duration_sec=180 |
 
 ## Output path -> profile, writer and readers
 
@@ -161,6 +161,7 @@ Output section are changed first.
 | `projects/<project>/07-edit/stock-asset-finder.json` | `json_utf8` | stock-asset-finder | broll-variety-planner |
 | `projects/<project>/07-edit/template-preset-manager.json` | `json_utf8` | template-preset-manager | variant-batch-renderer |
 | `projects/<project>/07-edit/thumbnail-designer.json` | `json_utf8` | thumbnail-designer | _(none in contracts)_ |
+| `projects/<project>/07-edit/thumbnail.png` | `png_frame` | thumbnail-designer | _(none in contracts)_ |
 | `projects/<project>/07-edit/transition-designer.json` | `json_utf8` | transition-designer | _(none in contracts)_ |
 | `projects/<project>/07-edit/variant-batch-renderer.json` | `json_utf8` | variant-batch-renderer | _(none in contracts)_ |
 | `projects/<project>/07-edit/video-editor.json` | `json_utf8` | video-editor | template-preset-manager |
@@ -198,7 +199,7 @@ Output section are changed first.
 ## Notes
 
 - `mp4_clip` covers scene clips, the rough cut and captioned video: H.264, yuv420p, 30 fps. The `shorts-9x16` variant is 1080x1920 and at most 130 s; the `long-16x9` variant is 1920x1080 with no scene-level duration cap.
-- `mp4_final` adds High profile, AAC 48 kHz and faststart `moov`. The `shorts-9x16` variant is 1080x1920 and at most 130 s; the `long-16x9` variant is 1920x1080 and at least 300 s (5 minutes).
+- `mp4_final` adds High profile, AAC 48 kHz and faststart `moov`. The `shorts-9x16` variant is 1080x1920 and at most 130 s; the `long-16x9` variant is 1920x1080 and at least 180 s (3 minutes).
 - A profile with `variants` chooses one entry from the probed facts (`width`/`height` for PNG and video, or `duration_sec` for audio). A file that matches no variant fails with the list of accepted shapes.
 - `png_frame` covers both frames: `shorts-9x16` (1080x1920) and `long-16x9` (1920x1080).
 - `png_transparent` covers character/scene renders; `png_frame` is the frame/thumbnail profile.

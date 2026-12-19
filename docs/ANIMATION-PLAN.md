@@ -40,7 +40,7 @@ So the missing piece is **composition logic**, not tooling.
 | # | Blocker | Where | Effect |
 |---|---|---|---|
 | 1 | Scene clips are a still PNG, resolution hardcoded | `scripts/skill_tools.py` -> `cmd_video_maker` (`scale=1080:1920`, no `zoompan`, no overlay) | no camera, no character, no 16:9 |
-| 2 | `scene-plan` rejects anything over 60 s | `config/schemas/scene-plan.json` -> `total_duration_sec` `maximum: 60` | video-007 (128 s) and long-form (300 s) fail validation |
+| 2 | `scene-plan` rejects anything over 60 s | `config/schemas/scene-plan.json` -> `total_duration_sec` `maximum: 60` | video-007 (128 s) and long-form (180 s+) fail validation |
 | 3 | No `05-scene/scene-plan.json` exists for any project | `projects/*` | `scenario-designer` is prompt-only and has never been run |
 | 4 | `svg_to_png` always flattens onto white | `scripts/svg_scene_builder.py` -> `svg_to_png` | character PNGs are opaque; alpha flag not passed |
 | 5 | Character clips are opaque white | `assets/characters/anim/*/*.mp4` (boss corner `255,255,255`, `yuv420p`) | clips cannot be overlaid on plates; single-frame PNGs can |
@@ -111,7 +111,7 @@ character, 30 fps), so a 113 s Short is roughly 8 minutes.
 
 ### Step 3 — wire it in — DONE
 - `scene-plan` schema: `total_duration_sec` is mode-aware — a 9:16 plan allows up
-  to 130 s, a 1920x1080 plan must reach 300 s (same if/then/else shape as
+  to 130 s, a 1920x1080 plan must reach 180 s (same if/then/else shape as
   `latest_script`);
 - `cmd_video_maker`: when `05-scene/scene-plan.json` exists it delegates to the
   compositor and writes `06-video/video-maker-report.json` with `mode: 2.5d`;

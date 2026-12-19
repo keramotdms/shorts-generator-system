@@ -109,7 +109,7 @@
   },
   "then": {
     "properties": {
-      "total_duration_sec": {"minimum": 300}
+      "total_duration_sec": {"minimum": 180}
     }
   },
   "else": {

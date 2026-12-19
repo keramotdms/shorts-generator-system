@@ -86,7 +86,7 @@ def test_schemas() -> list[str]:
         if problems:
             errors.append(f"schema fixture {name}: " + "; ".join(problems))
 
-    # latest_script carries two modes: Shorts <=130 s, long-form >=300 s.
+    # latest_script carries two modes: Shorts <=130 s, long-form >=180 s.
     script_schema = schema_validator.load_schema("latest_script")
 
     def script(total: float, video_type: str) -> dict:
@@ -111,8 +111,8 @@ def test_schemas() -> list[str]:
     for video_type, total, should_pass in (
         ("shorts", 130, True),
         ("shorts", 131, False),
-        ("long", 300, True),
-        ("long", 299, False),
+        ("long", 180, True),
+        ("long", 179, False),
     ):
         problems = schema_validator.validate(script(total, video_type), script_schema)
         verb = "pass" if should_pass else "fail"

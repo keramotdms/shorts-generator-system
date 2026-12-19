@@ -1,6 +1,6 @@
 ---
 name: script-writer
-description: Generates high-retention Shorts (up to 130 s) or long-form (at least 5 minutes) scripts in Bangla or English with scene-by-scene visual prompts and timing metadata saved as JSON.
+description: Generates high-retention Shorts (up to 130 s) or long-form (at least 3 minutes) scripts in Bangla or English with scene-by-scene visual prompts and timing metadata saved as JSON.
 category: script
 status: implemented
 phase: 2
@@ -11,7 +11,7 @@ batch: 3
 
 # Video Script Writer Skill
 
-When the user asks to write a script, read the requested type first. "Shorts" means `video_type: "shorts"` and at most 130 seconds; "Long-video" means `video_type: "long"` and at least 5 minutes (300 seconds). Follow these exact steps:
+When the user asks to write a script, read the requested type first. "Shorts" means `video_type: "shorts"` and at most 130 seconds; "Long-video" means `video_type: "long"` and at least 3 minutes (180 seconds). Follow these exact steps:
 
 1. **Language & Tone:** Write the `title`, `hook`, `narration`, and `highlight_words` in the language requested by the user (Bangla or English; default to natural, conversational Bangla if unspecified). Keep `visual_prompt` in clear English so code and rendering tools can easily parse it.
 2. **Hook First:** Start with a pattern-interrupt hook, shocking fact, or bold question that stops viewers from scrolling; hold the same hook for Shorts and long-form.
@@ -23,7 +23,7 @@ When the user asks to write a script, read the requested type first. "Shorts" me
      - `language`: `"bn"` or `"en"`
      - `title`: Catchy title
      - `hook`: The opening 3-second line
-     - `video_type`: `"shorts"` (at most 130 s) or `"long"` (at least 300 s)
+     - `video_type`: `"shorts"` (at most 130 s) or `"long"` (at least 180 s)
      - `total_duration_sec`: Target duration matching `video_type`
      - `scenes`: An array of objects, each containing:
        - `scene_number`: Integer
@@ -62,14 +62,14 @@ Writes the full script with scenes and timings.
 
 1. Read `config/channel.json` and `config/style-bible.json` through project-memory for language, video length and tone. Read `projects/<project>/02-script/story.json` and `projects/<project>/02-script/hook.json`; stop if either is missing or malformed.
 2. Copy the exact field `hook.json.text` into `latest_script.json.hook` unchanged; never rename it through prose alone. Write `title`, `narration` and `highlight_words` in the project language; keep every `visual_prompt` in plain English so renderers can parse it.
-3. Apply the pacing rules for the requested type: "Shorts" opens with a 0-3 s hook, keeps a fast body with 8-12 word sentences and ends with a CTA or loop, and must total at most 130 s. "Long-video" uses the same hook and sentence length, adds chapter cards, a worked example and a closing CTA, and must total at least 300 s.
+3. Apply the pacing rules for the requested type: "Shorts" opens with a 0-3 s hook, keeps a fast body with 8-12 word sentences and ends with a CTA or loop, and must total at most 130 s. "Long-video" uses the same hook and sentence length, adds chapter cards, a worked example and a closing CTA, and must total at least 180 s.
 4. Save `projects/<project>/02-script/latest_script.json` with `language`, `title`, `hook`, `video_type`, `total_duration_sec` and `scenes[].scene_number/narration/visual_prompt/highlight_words`. Give each scene a `duration_sec` (at most 30) whose sum is within 2 seconds of the total.
 5. Run `python scripts/schema_validator.py latest_script projects/<project>/02-script/latest_script.json`; re-open the file and confirm each `highlight_words` entry appears in its scene narration.
 6. Show a short summary in chat (title, duration, scene count). Log any problem to `projects/<project>/08-final-test/error-log.jsonl` and re-run after fixing the input.
 
 **Acceptance criteria**
 - `latest_script.json` passes `config/schemas/latest_script.json`.
-- `video_type` is `"shorts"` with `total_duration_sec` at most 130, or `"long"` with at least 300; scene durations sum within 2 seconds.
+- `video_type` is `"shorts"` with `total_duration_sec` at most 130, or `"long"` with at least 180; scene durations sum within 2 seconds.
 - 3 or more scenes, each with an English `visual_prompt` and 1-2 `highlight_words` present in its narration.
 - Hook text equals the approved `hook.json` text.
 
@@ -122,7 +122,7 @@ Writes the full script with scenes and timings.
 # How to test
 
 - Prompt: `Use the script-writer skill with PROJECT=<project>` after story and hook exist.
-- Checklist: expected `projects/<project>/02-script/latest_script.json` exists, parses, matches its declared `video_type` (Shorts at most 130 s, long-form at least 300 s), every scene has 1-2 `highlight_words` present in its narration, and no niche/language value is hardcoded.
+- Checklist: expected `projects/<project>/02-script/latest_script.json` exists, parses, matches its declared `video_type` (Shorts at most 130 s, long-form at least 180 s), every scene has 1-2 `highlight_words` present in its narration, and no niche/language value is hardcoded.
 
 # Depends on / feeds into
 
